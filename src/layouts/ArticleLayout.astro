@@ -17,7 +17,7 @@ interface Props {
   title: string;          // also the <h1> — use one of the three approved title formats
   description: string;
   slug: string;           // e.g. "instantly-vs-smartlead"
-  type: 'comparison' | 'alternatives' | 'review';
+  type: 'comparison' | 'alternatives' | 'review' | 'guide';
   tools: string[];        // tool ids featured (drives sticky CTAs + schema)
   datePublished: string;  // ISO date
   dateModified: string;   // ISO date
@@ -33,6 +33,7 @@ const section = {
   comparison: { name: 'Comparisons', href: '/comparisons/', meta: 'vs' as const },
   alternatives: { name: 'Alternatives', href: '/alternatives/', meta: 'alt' as const },
   review: { name: 'Reviews', href: '/reviews/', meta: 'review' as const },
+  guide: { name: 'Guides', href: '/guides/', meta: 'guide' as const },
 }[type];
 
 const crumbs = [

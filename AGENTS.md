@@ -25,3 +25,4 @@ Consult these guides before working on related tasks:
 - Every new page must be added to `src/data/articles.ts` (with `type` and `tools`); indexes, nav and Related Comparisons & Reviews update automatically. Only add pages that are live.
 - All CTA links go through `AffiliateLink.astro` / `affiliateUrl()` in `src/config/affiliate.ts`.
 - IndexNow: after `git push origin main`, wait 60 seconds for the Cloudflare deploy, then run `npm run indexnow -- <new page URLs>` (or `-- --all` after a build). 200/202 = accepted. Details in README.md.
+- Buyer-guide pages: use `<ArticleLayout type="guide" ...>` and `type: 'guide'` in `articles.ts`; they list on `/guides/` and join Related Comparisons & Reviews automatically.
