@@ -10,7 +10,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HOST = 'plainsightreviews.com';
-const KEY = '01f8c43eb7344b37910978bd33d6a493';
+const KEY = '90b68fd564584038ac36201c0601d4ad';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');

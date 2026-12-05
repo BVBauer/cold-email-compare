@@ -37,7 +37,7 @@ Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22
 - Then submit `https://YOURDOMAIN/sitemap-index.xml` in Google Search Console.
 
 ## IndexNow (instant indexing)
-The key file is `public/01f8c43eb7344b37910978bd33d6a493.txt`. After a push has deployed (wait ~60 s for Cloudflare Pages), ping the new URLs:
+The key file is `public/90b68fd564584038ac36201c0601d4ad.txt`. After a push has deployed (wait ~60 s for Cloudflare Pages), ping the new URLs:
 
     npm run indexnow -- https://plainsightreviews.com/new-page/ https://plainsightreviews.com/other-page/
     npm run build && npm run indexnow -- --all      # every URL in dist/sitemap-0.xml
