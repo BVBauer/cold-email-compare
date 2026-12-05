@@ -24,3 +24,24 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 18 | review | lemlist Review: Honest Pros, Cons & Real Pricing | P1 |
 | 19 | review | Woodpecker Review: Honest Pros, Cons & Real Pricing | P1 |
 | 20 | review | Saleshandy Review: Honest Pros, Cons & Real Pricing | P1 |
+
+# Phase 2 (starts after all 20 Phase 1 pages are LIVE)
+Use-case buyer guides and free calculators. Publish 2 per day in table order. Verify vendor pricing in the browser before every publish.
+
+| # | Format | Title | Priority |
+|---|---|---|---|
+| 21 | guide | Best Cold Email Software for Real Estate Agents (2026) | P2 |
+| 22 | guide | Best Cold Email Software for Recruitment Agencies (2026) | P2 |
+| 23 | guide | Best Cold Email Software for B2B SaaS Startups (2026) | P2 |
+| 24 | guide | Best Cold Email Software for Solo Founders (2026) | P2 |
+| 25 | guide | Best Cold Email Software for Marketing Agencies (2026) | P2 |
+| 26 | guide | Best Cold Email Software for Financial Advisors (2026) | P2 |
+| 27 | guide | Best Cold Email Software for Insurance Brokers (2026) | P2 |
+| 28 | guide | Best Cold Email Software for Commercial Cleaning & Local B2B Services (2026) | P2 |
+| 29 | guide | Best Cold Email Software for E-commerce Brands (2026) | P2 |
+| 30 | guide | Best Cold Email Software for Consultants & Coaches (2026) | P2 |
+| 31 | calculator | Cold Email Sending Volume & Domain Warmup Calculator (free, static vanilla JS) | P2 |
+| 32 | calculator | Cold Email Campaign ROI & Reply-Rate Calculator (free, static vanilla JS) | P2 |
+
+# Phase 3 (after all 32 pages are LIVE): ongoing pricing audit
+Each day, audit 3 vendor pricing pages in rotation in the browser. When a price or limit changed, update src/data/tools.ts, refresh `updatedDate` on every page that covers that vendor, and update its comparison tables. Log each audit in docs/PRICING_AUDIT_LOG.md.
