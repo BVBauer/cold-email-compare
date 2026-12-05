@@ -1,0 +1,42 @@
+---
+import type { Tool } from '../data/tools';
+import { CHECKED } from '../data/tools';
+import AffiliateLink from './AffiliateLink.astro';
+interface Props { tools: Tool[]; id?: string }
+const { tools, id = 'matrix' } = Astro.props;
+---
+<section id={id} aria-labelledby={`${id}-h`} class="scroll-mt-20">
+  <h2 id={`${id}-h`} class="text-2xl font-bold text-slate-900">Cold email software comparison matrix</h2>
+  <p class="mt-1 text-sm text-slate-600">Entry-level plan prices in USD, read from each vendor’s official pricing page on <time datetime={CHECKED}>{CHECKED}</time>. “verify” = needs a browser check.</p>
+  <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Comparison of Instantly, Smartlead, lemlist, Woodpecker and Saleshandy</caption>
+      <thead class="bg-brand-900 text-white">
+        <tr>
+          <th scope="col" class="sticky left-0 bg-brand-900 px-3 py-3">Tool</th>
+          <th scope="col" class="px-3 py-3">Entry price (monthly)</th>
+          <th scope="col" class="px-3 py-3">Entry price (yearly, per mo)</th>
+          <th scope="col" class="px-3 py-3">Mailboxes</th>
+          <th scope="col" class="px-3 py-3">Lead data</th>
+          <th scope="col" class="px-3 py-3">Multichannel</th>
+          <th scope="col" class="px-3 py-3">Best for</th>
+          <th scope="col" class="px-3 py-3"><span class="sr-only">Visit</span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {tools.map((t) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="sticky left-0 bg-inherit px-3 py-3 font-semibold text-slate-900">{t.name}</th>
+            <td class="px-3 py-3 font-medium">{t.entryMonthly}{t.entryStatus === 'verify' && !t.entryMonthly.includes('verify') && <span class="ml-1 rounded bg-amber-200 px-1.5 text-xs">verify</span>}</td>
+            <td class="px-3 py-3">{t.entryYearly}</td>
+            <td class="px-3 py-3">{t.mailboxes}</td>
+            <td class="px-3 py-3">{t.leadData}</td>
+            <td class="px-3 py-3">{t.multichannel}</td>
+            <td class="px-3 py-3">{t.bestFor}</td>
+            <td class="px-3 py-3"><AffiliateLink tool={t.id} variant="secondary">Try {t.name}</AffiliateLink></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

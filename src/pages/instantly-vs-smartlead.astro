@@ -1,0 +1,125 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+
+const instantly = toolById('instantly');
+const smartlead = toolById('smartlead');
+
+const faqs = [
+  {
+    q: 'Is Instantly or Smartlead cheaper?',
+    a: `At entry level Smartlead is cheaper: Base is $39/month ($32/month billed yearly) versus Instantly Growth at $47/month (monthly billing, browser-confirmed). Smartlead Base lists 6,000 sends a month versus 5,000 emails on Instantly Growth. Instantly yearly prices are not browser-confirmed (the yearly toggle would not switch); an earlier official-page figure of $37.60/month billed yearly is shown only as a note. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do Instantly and Smartlead charge per mailbox?',
+    a: 'Both pricing pages advertise unlimited email accounts rather than per-seat or per-inbox sending fees. Smartlead also sells optional marketplace mailboxes separately (listed from $3.99 to $9 per mailbox per month).',
+  },
+  {
+    q: 'Which is better for agencies?',
+    a: 'Smartlead lists client workspaces at $29 per client per month from the Pro plan, with 3 included on Unlimited Prime. Instantly’s pricing page sells an Agency bundle at $555/month (billed monthly) that combines high-volume outreach with 10,000 Instantly credits.',
+  },
+  {
+    q: 'Do I need to buy lead data separately?',
+    a: 'On Instantly, lead data and AI features run on a separate Credits subscription (Growth Credits is $47/month for 1,500 credits and a 450M+ lead database). On Smartlead, verified prospect emails are a paid add-on on Base and Pro and are listed as included on Unlimited Smart and Prime.',
+  },
+];
+
+const summary = `Smartlead is cheaper at entry level and has agency-style client workspaces; Instantly bundles a large lead database and AI features through a separate credits plan.`;
+---
+<ArticleLayout
+  title="Instantly vs Smartlead: Pricing, Features & Which Is Better (2026)"
+  description="Instantly vs Smartlead plan prices, send limits and agency features, compared using figures read from each vendor’s official pricing page."
+  slug="instantly-vs-smartlead"
+  type="comparison"
+  tools={['instantly', 'smartlead']}
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+>
+  <section aria-labelledby="verdict-h" class="my-6 rounded-xl border-l-4 border-brand-600 bg-brand-50 p-4">
+    <h2 id="verdict-h" class="!mt-0">Quick verdict</h2>
+    <ul>
+      <li><strong>Choose Smartlead</strong> if you are an agency or want the lowest entry price: Base is $39/month for 6,000 sends, and client workspaces are $29/client/month from Pro.</li>
+      <li><strong>Choose Instantly</strong> if you want sending, a 450M+ lead database and AI agents under one login, and you are fine paying for lead credits separately.</li>
+    </ul>
+    <p class="text-sm text-slate-600">How we researched this: we compared the vendors’ published pricing pages as of <time datetime={CHECKED}>{CHECKED}</time>. We have not run campaigns on either tool for this page, so verdicts reflect published plan limits and features, not deliverability testing.</p>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <AffiliateLink tool="instantly">Try Instantly</AffiliateLink>
+      <AffiliateLink tool="smartlead">Try Smartlead</AffiliateLink>
+    </div>
+  </section>
+
+  <h2>Instantly vs Smartlead at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Instantly and Smartlead, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Smartlead</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">Growth — $47/mo</td><td class="px-3 py-2">Base — $39/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">$37.60 (fetched from official page HTML; yearly toggle not browser-confirmed)</td><td class="px-3 py-2">$32</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">5,000 emails/month</td><td class="px-3 py-2">6,000 email sends/month</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan contacts</th><td class="px-3 py-2">1,000 uploaded contacts</td><td class="px-3 py-2">2,000 contacts</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">Unlimited (all plans)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Warmup</th><td class="px-3 py-2">Unlimited email warmup</td><td class="px-3 py-2">Built-in warmup and master inbox</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead database</th><td class="px-3 py-2">450M+ leads (separate Credits plan)</td><td class="px-3 py-2">Verified prospect emails: add-on on Base/Pro; listed as included on Smart/Prime</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Agency / client workspaces</th><td class="px-3 py-2">Agency bundle $555/mo (monthly billing)</td><td class="px-3 py-2">$29/client/mo from Pro; 3 included on Prime</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial / discount</th><td class="px-3 py-2">No free trial mentioned on the official pricing page</td><td class="px-3 py-2">Free trial, no card required; 50% off first month shown</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Contract</th><td class="px-3 py-2">Not stated on the pricing page — verify</td><td class="px-3 py-2">No lock-in; cancel anytime</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on 2026-12-05. Yearly Instantly figures (except Hypergrowth, which is omitted) come from earlier official-page HTML because the yearly toggle would not switch in the browser.</p>
+  <PricingTable tool={instantly} />
+  <PricingTable tool={smartlead} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Instantly"
+    pros={[
+      'Unlimited email accounts and unlimited email warmup on the plans listed.',
+      'Optional 450M+ B2B lead database and AI email writer through its Credits plan.',
+      'Built-in CRM integrated with its inbox on Hypergrowth and above.',
+    ]}
+    cons={[
+      'Lead data and AI run on a separate subscription, so the real monthly cost is higher than the $47 headline.',
+      'Entry plan includes only 1,000 uploaded contacts.',
+      'Yearly Outreach prices could not be confirmed in the browser (the yearly toggle would not switch on 2026-12-05).',
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      'Lower entry price: $39/month (or $32/month billed yearly).',
+      'Unlimited email accounts on all plans, with no lock-in contract.',
+      'Client workspaces at $29/client/month from Pro; 3 included on Unlimited Prime.',
+    ]}
+    cons={[
+      'Verified prospect emails are a paid add-on on Base and Pro.',
+      'Pricing is tiered by send volume, so costs step up sharply from Pro ($94) to Unlimited Smart ($174).',
+      'Optional marketplace mailboxes and extra servers are billed separately.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Instantly if…</h3>
+  <p>You are a founder or small team that wants to find leads, send, and manage replies in one place and will use the credits-based lead database and AI agents.</p>
+  <h3>Pick Smartlead if…</h3>
+  <p>You run outreach for several clients, or you bring your own lead lists and mainly need volume, rotation and client workspaces at the lowest entry cost.</p>
+  <p>Not sure yet? Both vendors let you start with their entry plans:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time.</li>
+  </ul>
+</ArticleLayout>

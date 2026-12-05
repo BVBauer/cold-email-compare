@@ -1,0 +1,8 @@
+# ColdEmailCompare
+> Independent cold email software comparisons (Instantly, Smartlead, lemlist, Woodpecker, Saleshandy). Pricing is read from vendors' official pages and dated on every page. Affiliate links are marked rel="sponsored nofollow".
+
+## Key pages
+- [Home / comparison matrix](https://example.com/)
+- [All comparisons](https://example.com/comparisons/)
+- [Instantly vs Smartlead](https://example.com/instantly-vs-smartlead/)
+- [Affiliate disclosure](https://example.com/affiliate-disclosure/)
