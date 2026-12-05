@@ -19,6 +19,8 @@ Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22
 - `src/layouts/ToolLayout.astro`, `src/lib/calculators.ts`, `src/pages/tools/` — the free static calculators (vanilla JS, no backend).
 - `docs/KEYWORD_PLAN.md` — the page plan (Phase 1: 20 pages, Phase 2: 12, Phase 3: pricing audit).
 - `scripts/indexnow.mjs` — IndexNow pinger (see below).
+- `scripts/validate-schema.mjs` — `npm run validate:schema` checks built FAQPage JSON-LD against the visible FAQs.
+- `docs/SOCIAL_RECAPS.md` — copy-paste recaps for LinkedIn/Medium, one per article.
 
 ## Before launch
 1. Set your domain in `astro.config.mjs` (`site`), `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`.

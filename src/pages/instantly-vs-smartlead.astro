@@ -28,6 +28,26 @@ const faqs = [
 ];
 
 const summary = `Smartlead is cheaper at entry level and has agency-style client workspaces; Instantly bundles a large lead database and AI features through a separate credits plan.`;
+
+const planOf = (t: typeof instantly, name: string) => t.plans.find((p) => p.name === name)!;
+const slBaseP = planOf(smartlead, 'Base');
+const slProP = planOf(smartlead, 'Pro');
+const instGrowthP = planOf(instantly, 'Growth');
+const pick = (p: { includes: string[] }, re: RegExp) => p.includes.find((i) => re.test(i)) ?? '';
+const verdict = {
+  overall: {
+    tool: 'smartlead',
+    reason: `Lower entry price and more headroom on paper: Base is ${slBaseP.monthly}/mo for ${pick(slBaseP, /sends/i)} and ${pick(slBaseP, /contacts/i)}, versus Instantly Growth at ${instGrowthP.monthly}/mo for ${pick(instGrowthP, /emails/i)} and ${pick(instGrowthP, /contact/i)}. Pick Instantly instead if you want a built-in lead database (sold separately as Credits).`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `Neither lists a permanent free plan. Smartlead offers a free trial (no card required) and shows 50% off the first month on its pricing page, from ${slBaseP.monthly}/mo. Instantly’s pricing page mentions no trial.`,
+  },
+  teams: {
+    tool: 'smartlead',
+    reason: `Built for agencies: client workspaces are $29/client/mo from Pro (${slProP.monthly}/mo, ${pick(slProP, /contacts/i)}), and 3 are included on Unlimited Prime. Instantly’s agency route is a $555/mo bundle.`,
+  },
+};
 ---
 <ArticleLayout
   title="Instantly vs Smartlead: Pricing, Features & Which Is Better (2026)"
@@ -38,20 +58,8 @@ const summary = `Smartlead is cheaper at entry level and has agency-style client
   datePublished="2026-12-05"
   dateModified="2026-12-05"
   faqs={faqs}
+  verdict={verdict}
 >
-  <section aria-labelledby="verdict-h" class="my-6 rounded-xl border-l-4 border-brand-600 bg-brand-50 p-4">
-    <h2 id="verdict-h" class="!mt-0">Quick verdict</h2>
-    <ul>
-      <li><strong>Choose Smartlead</strong> if you are an agency or want the lowest entry price: Base is $39/month for 6,000 sends, and client workspaces are $29/client/month from Pro.</li>
-      <li><strong>Choose Instantly</strong> if you want sending, a 450M+ lead database and AI agents under one login, and you are fine paying for lead credits separately.</li>
-    </ul>
-    <p class="text-sm text-slate-600">How we researched this: we compared the vendors’ published pricing pages as of <time datetime={CHECKED}>{CHECKED}</time>. We have not run campaigns on either tool for this page, so verdicts reflect published plan limits and features, not deliverability testing.</p>
-    <div class="mt-3 flex flex-wrap gap-2">
-      <AffiliateLink tool="instantly">Try Instantly</AffiliateLink>
-      <AffiliateLink tool="smartlead">Try Smartlead</AffiliateLink>
-    </div>
-  </section>
-
   <h2>Instantly vs Smartlead at a glance</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
     <table class="w-full min-w-[32rem] text-left text-sm">

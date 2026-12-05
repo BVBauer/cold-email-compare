@@ -54,6 +54,21 @@ const faqs = [
     a: `${instantly.name}: ${instantly.trial}. ${lemlist.name}: ${lemlist.trial}.`,
   },
 ];
+
+const verdict = {
+  overall: {
+    tool: 'lemlist',
+    reason: `More included in the entry plan: Email is ${lemEmail.monthly}/mo for ${lemEmailVolume}, a 650M+ lead database, and unlimited users and senders, versus ${instGrowthEmails} on Instantly Growth (${instGrowth.monthly}/mo) with lead data sold separately. Email-only senders with small volume can still do fine on Instantly.`,
+  },
+  starter: {
+    tool: 'instantly',
+    reason: `Lowest sticker price here: Growth is ${instGrowth.monthly}/mo for ${instGrowthEmails} and ${instGrowthContacts}, with unlimited accounts and warmup. No trial is listed on its pricing page; lemlist offers a 14-day free trial but starts at ${lemEmail.monthly}/mo.`,
+  },
+  teams: {
+    tool: 'lemlist',
+    reason: `Email plan lists unlimited users and email senders, and Multichannel (${lemMulti.monthly}/mo, priced by number of users) adds LinkedIn, SMS and calls to one sequence. Instantly is email-first.`,
+  },
+};
 ---
 <ArticleLayout
   title="Instantly vs lemlist: Pricing, Features & Which Is Better (2026)"
@@ -64,20 +79,8 @@ const faqs = [
   datePublished="2026-12-05"
   dateModified="2026-12-05"
   faqs={faqs}
+  verdict={verdict}
 >
-  <section aria-labelledby="verdict-h" class="my-6 rounded-xl border-l-4 border-brand-600 bg-brand-50 p-4">
-    <h2 id="verdict-h" class="!mt-0">Quick verdict</h2>
-    <ul>
-      <li><strong>Choose Instantly</strong> if you want an email-only sending stack with {instantly.mailboxes.toLowerCase()} at a lower entry sending price ({instGrowth.name} is {instGrowth.monthly}/month for {instGrowthEmails} and {instGrowthContacts}), and you are fine buying lead credits separately or bringing your own lists.</li>
-      <li><strong>Choose lemlist</strong> if you want a 650M+ lead database and {lemEmailVolume} on the Email plan ({lemEmail.monthly}/month), or you need LinkedIn, SMS and calls in one sequence (Multichannel from {lemMulti.monthly}/month, priced by the number of users).</li>
-    </ul>
-    <p class="text-sm text-slate-600">How we researched this: we compared the vendors’ published pricing pages as of <time datetime={CHECKED}>{CHECKED}</time>. We have not run campaigns on either tool for this page, so verdicts reflect published plan limits and features, not deliverability testing.</p>
-    <div class="mt-3 flex flex-wrap gap-2">
-      <AffiliateLink tool="instantly">Try Instantly</AffiliateLink>
-      <AffiliateLink tool="lemlist">Try lemlist</AffiliateLink>
-    </div>
-  </section>
-
   <h2>Instantly vs lemlist at a glance</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
     <table class="w-full min-w-[32rem] text-left text-sm">

@@ -1,0 +1,70 @@
+# Social recaps
+
+Purpose: one condensed, copy-paste-ready recap (about 250 words) per published article, for optional posting on LinkedIn, Medium or similar. Each recap uses only figures that are on the article page (read from vendors' official pricing pages and dated), says who should pick which tool, and links back to the full page.
+
+Rules:
+- Every new article gets a recap appended here in the same format, in the same publish run.
+- No invented figures. If the article flags a number as unconfirmed, the recap says so.
+- Keep the disclosure line at the end of each recap when posting; the pages carry affiliate links.
+- Plain text only, so it pastes cleanly.
+
+Disclosure line to paste with each recap: Disclosure: We may earn a commission if you purchase through our links at no extra cost to you.
+
+---
+
+## Instantly vs Smartlead (published 2026-12-05)
+Full comparison: https://cold-email-compare.pages.dev/instantly-vs-smartlead/
+
+Instantly vs Smartlead: what the official pricing pages actually say (checked December 5, 2026)
+
+Smartlead is cheaper at the entry level. Its Base plan is $39 a month ($32 a month billed yearly) and lists 6,000 email sends a month and 2,000 contacts. Instantly's Growth plan is $47 a month on monthly billing and lists 5,000 emails a month and 1,000 uploaded contacts. Both advertise unlimited email accounts, and Instantly adds unlimited warmup.
+
+Higher tiers, billed monthly: Instantly Hypergrowth is $107 for 125,000 emails and 25,000 contacts, and Light Speed is $358 for 500,000 emails. Smartlead Pro is $94 for 90,000 sends and 30,000 contacts, Unlimited Smart is $174 for 150,000 sends, and Unlimited Prime is $379 for 500,000 sends.
+
+Lead data works differently. Instantly sells its 450M+ lead database on a separate Credits subscription (Growth Credits is $47 a month for 1,500 credits). On Smartlead, verified prospect emails are a paid add-on on Base and Pro and are listed as included on the Unlimited tiers.
+
+Agencies: Smartlead lists client workspaces at $29 per client per month from Pro, with 3 included on Unlimited Prime. Instantly's Agency bundle is $555 a month.
+
+Trials: Smartlead shows a free trial with no card required and 50% off the first month. Instantly's pricing page mentions no trial.
+
+Caveat: Instantly's yearly prices could not be confirmed in the browser, so we don't rely on them.
+
+Who should pick which: Smartlead if you want the lowest entry price or run outreach for several clients. Instantly if you want sending, leads and AI under one login and accept paying for credits separately.
+
+---
+
+## Instantly vs lemlist (published 2026-12-05)
+Full comparison: https://cold-email-compare.pages.dev/instantly-vs-lemlist/
+
+Instantly vs lemlist: the entry price isn't the whole story (prices checked December 5, 2026)
+
+On sticker price, Instantly is cheaper. Growth is $47 a month billed monthly and lists 5,000 emails a month and 1,000 uploaded contacts, with unlimited email accounts and warmup. lemlist's Email plan is $69 a month ($62 a month billed quarterly, $55 a month billed yearly).
+
+What the lemlist plan includes is the catch. Email lists 50,000 emails a month, unlimited users and email senders, a 650M+ leads database, and email warm-up on one subscription. Instantly's 450M+ lead database sits on a separate Credits subscription, so lead data is an extra cost there.
+
+Going bigger on Instantly, billed monthly: Hypergrowth is $107 for 125,000 emails and 25,000 contacts, and Light Speed is $358 for 500,000 emails. lemlist's Multichannel plan is $109 a month ($99 quarterly, $87 yearly), lists 5 senders per user, and adds LinkedIn and SMS automation plus calls and VoIP. It is priced by the number of users.
+
+Trials: lemlist offers a 14-day free trial, and its pricing page does not state whether a card is required. Instantly's pricing page mentions no trial.
+
+Caveat: Instantly's yearly prices could not be confirmed in the browser.
+
+Who should pick which: Instantly if you mainly send cold email, want unlimited accounts and warmup, and bring your own lists or will buy credits. lemlist if you want leads and sending in one plan, or your sequences include LinkedIn, SMS or calls.
+
+---
+
+## Smartlead vs lemlist (published 2026-12-05)
+Full comparison: https://cold-email-compare.pages.dev/smartlead-vs-lemlist/
+
+Smartlead vs lemlist: pricing and limits from the official pages (checked December 5, 2026)
+
+Smartlead has the lower entry price. Base is $39 a month ($32 billed yearly) and lists 6,000 email sends a month and 2,000 contacts, with unlimited email accounts and no lock-in contract. lemlist's Email plan is $69 a month ($62 billed quarterly, $55 billed yearly).
+
+The plans are built differently. lemlist Email lists 50,000 emails a month, unlimited users and email senders, a 650M+ leads database and email warm-up. Smartlead scales by send volume: Pro is $94 for 90,000 sends and 30,000 contacts, Unlimited Smart is $174 for 150,000 sends, and Unlimited Prime is $379 for 500,000 sends. Verified prospect emails are a paid add-on on Base and Pro.
+
+Multichannel: lemlist's Multichannel plan is $109 a month ($99 quarterly, $87 yearly), lists 5 senders per user, and adds LinkedIn and SMS automation plus calls. It is priced by the number of users. Smartlead is email-focused.
+
+Agencies: Smartlead lists client workspaces at $29 per client per month from Pro, with 3 included on Unlimited Prime.
+
+Trials: Smartlead shows a free trial with no card required and 50% off the first month. lemlist offers a 14-day free trial, and its pricing page does not state whether a card is required.
+
+Who should pick which: Smartlead for email-only outreach, the lowest entry price, high volume, or multi-client work. lemlist if you want leads and sending in one plan, or your outreach mixes email with LinkedIn, SMS or calls.
