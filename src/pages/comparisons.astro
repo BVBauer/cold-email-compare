@@ -1,18 +1,14 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Disclosure from '../components/Disclosure.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { LIVE_ARTICLES } from '../data/articles';
+import IndexPage from '../components/IndexPage.astro';
 ---
-<BaseLayout title="All Cold Email Software Comparisons (2026)" description="Every cold email software comparison, alternatives roundup and review on the site.">
-  <Disclosure slot="top" />
-  <main class="mx-auto max-w-5xl px-4 py-8">
-    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Comparisons', href: '/comparisons/' }]} />
-    <h1 class="mt-4 text-3xl font-extrabold text-slate-900">All comparisons</h1>
-    <ul class="mt-6 space-y-4">
-      {LIVE_ARTICLES.map((a) => (
-        <li><a class="font-semibold text-brand-600 hover:underline" href={`/${a.slug}/`}>{a.title}</a><p class="text-sm text-slate-600">{a.description}</p></li>
-      ))}
-    </ul>
-  </main>
-</BaseLayout>
+<IndexPage
+  types={['vs']}
+  path="/comparisons/"
+  crumb="Comparisons"
+  h1="All cold email software comparisons"
+  title="All Cold Email Software Comparisons (2026)"
+  description="Every head-to-head cold email software comparison on the site, with pricing read from each vendor’s official pricing page."
+  intro="Head-to-head comparisons of cold email platforms, with plan prices and limits read from each vendor’s official pricing page."
+  emptyTitle="First comparisons coming soon"
+  emptyText="We publish new head-to-head comparisons regularly."
+/>

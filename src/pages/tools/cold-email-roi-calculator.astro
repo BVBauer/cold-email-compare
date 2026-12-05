@@ -1,0 +1,114 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import RecommendedTools from '../../components/RecommendedTools.astro';
+import { ROI_DEFAULTS as D, calcRoi, fmtCount, fmtUsd, fmtPct } from '../../lib/calculators';
+
+const r = calcRoi(D);
+const fields = [
+  { id: 'listSize', label: 'List size (prospects emailed)', min: 1, step: 1, value: D.listSize, hint: 'Example assumption.' },
+  { id: 'replyRate', label: 'Reply rate (%)', min: 0, step: 0.1, value: D.replyRate, hint: 'Share of emailed prospects who reply. Example assumption.' },
+  { id: 'positiveRate', label: 'Positive replies (% of replies)', min: 0, step: 1, value: D.positiveRate, hint: 'Replies that show interest. Example assumption.' },
+  { id: 'meetingRate', label: 'Meetings booked (% of positive replies)', min: 0, step: 1, value: D.meetingRate, hint: 'Example assumption.' },
+  { id: 'closeRate', label: 'Close rate (% of meetings)', min: 0, step: 1, value: D.closeRate, hint: 'Meetings that become deals. Example assumption.' },
+  { id: 'dealValue', label: 'Average deal value ($)', min: 0, step: 50, value: D.dealValue, hint: 'Example assumption.' },
+  { id: 'monthlyCost', label: 'Monthly tool cost ($)', min: 0, step: 1, value: D.monthlyCost, hint: 'Sending tool, data, domains and mailboxes, if you want them counted.' },
+  { id: 'months', label: 'Months the campaign runs', min: 1, step: 1, value: D.months, hint: 'Tool cost is multiplied by this.' },
+];
+const outputs = [
+  { id: 'replies', label: 'Expected replies', v: fmtCount(r.replies) },
+  { id: 'positive', label: 'Positive replies', v: fmtCount(r.positive) },
+  { id: 'meetings', label: 'Meetings booked', v: fmtCount(r.meetings) },
+  { id: 'deals', label: 'Deals closed', v: fmtCount(r.deals) },
+  { id: 'pipeline', label: 'Pipeline value (meetings × deal value)', v: fmtUsd(r.pipeline) },
+  { id: 'revenue', label: 'Revenue (deals × deal value)', v: fmtUsd(r.revenue) },
+  { id: 'cost', label: 'Total tool cost', v: fmtUsd(r.cost) },
+  { id: 'roi', label: 'ROI ((revenue − cost) ÷ cost)', v: fmtPct(r.roiPct) },
+];
+const faqs = [
+  { q: 'How is cold email ROI calculated here?', a: 'Expected replies = list size × reply rate. Positive replies = replies × positive share. Meetings = positive replies × meeting rate. Deals = meetings × close rate. Revenue = deals × average deal value. ROI = (revenue − tool cost) ÷ tool cost.' },
+  { q: 'Are the default rates benchmarks?', a: 'No. Every default is an example assumption so the calculator shows something on first load. This page does not cite a reply-rate benchmark. Use your own campaign history or conservative numbers you can defend.' },
+  { q: 'What is the difference between pipeline value and revenue?', a: 'Pipeline value counts every booked meeting at the average deal value, as if each could close. Revenue counts only the deals you expect to close using your close rate.' },
+  { q: 'What costs does the tool-cost field include?', a: 'Whatever you enter. It is only the monthly cost you type, multiplied by the campaign months. Salaries, copywriting time, data purchases and domains are not added unless you include them in that number.' },
+  { q: 'Does this calculator store or send my numbers?', a: 'No. It is plain JavaScript that runs in your browser with no server and no tracking of what you enter.' },
+  { q: 'Which cold email tool should I use to run the campaign?', a: 'That depends on volume, team and budget. The recommended tools below are taken from our pricing data; see the comparisons for plan-by-plan details.' },
+];
+---
+<ToolLayout
+  title="Cold Email Campaign ROI & Reply-Rate Calculator (Free)"
+  description="Free calculator: turn list size, reply rate and close rate into expected replies, meetings, deals, pipeline value and ROI."
+  h1="Cold Email Campaign ROI & Reply-Rate Calculator"
+  slug="tools/cold-email-roi-calculator"
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+  featureList={['Expected replies, positive replies, meetings and deals', 'Pipeline value, revenue and ROI', 'Editable assumptions', 'Runs in the browser with no data collection']}
+>
+  <p>Estimate what a cold email campaign could return before you send it. Enter your list size and your funnel rates, and the calculator walks the numbers from replies to meetings to deals, then compares revenue with what you spend on tools.</p>
+  <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>Example assumptions, not benchmarks.</strong> The starting values are placeholders for illustration. Replace them with your own numbers. Results are estimates, not predictions.</p>
+
+  <form id="roi-form" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
+    {fields.map((f) => (
+      <div>
+        <label for={f.id} class="block text-sm font-semibold text-slate-900">{f.label}</label>
+        <input id={f.id} name={f.id} type="number" inputmode="decimal" min={f.min} step={f.step} value={f.value} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby={`${f.id}-h`} />
+        <p id={`${f.id}-h`} class="mt-1 text-xs text-slate-500">{f.hint}</p>
+      </div>
+    ))}
+  </form>
+
+  <section aria-labelledby="roi-results-h" class="mt-8 min-h-[24rem]">
+    <h2 id="roi-results-h">Your results</h2>
+    <p id="roi-error" role="alert" class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"></p>
+    <div id="roi-results" aria-live="polite">
+      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {outputs.map((o) => (
+          <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">{o.label}</dt><dd id={`out-${o.id}`} class="mt-1 text-2xl font-extrabold text-slate-900">{o.v}</dd></div>
+        ))}
+      </dl>
+      <p id="out-cpm" class="mt-3 text-sm text-slate-600">Cost per booked meeting: {r.costPerMeeting === null ? 'n/a' : fmtUsd(r.costPerMeeting)}</p>
+    </div>
+    <noscript><p class="mt-2 text-sm text-slate-600">Turn on JavaScript to change the numbers. The results above use the example assumptions.</p></noscript>
+  </section>
+
+  <RecommendedTools tools={['smartlead', 'instantly', 'woodpecker']} intro="ROI depends partly on what you pay for tools. These three list unlimited email accounts and entry plans from $39 to $47 a month (per each vendor’s pricing page when we checked)." />
+
+  <h2>How the math works</h2>
+  <ul>
+    <li><strong>Replies</strong> = list size × reply rate.</li>
+    <li><strong>Positive replies</strong> = replies × positive share; <strong>meetings</strong> = positive replies × meeting rate.</li>
+    <li><strong>Deals</strong> = meetings × close rate; <strong>revenue</strong> = deals × average deal value.</li>
+    <li><strong>ROI</strong> = (revenue − total tool cost) ÷ total tool cost.</li>
+  </ul>
+  <p>Need to know how many mailboxes and domains a campaign this size takes? Try the <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a>, or compare tools in our <a href="/comparisons/">software comparisons</a>.</p>
+</ToolLayout>
+
+<script>
+  import { calcRoi, fmtCount, fmtUsd, fmtPct } from '../../lib/calculators';
+  const form = document.getElementById('roi-form') as HTMLFormElement;
+  const val = (id: string) => { const v = (document.getElementById(id) as HTMLInputElement).value; return v.trim() === '' ? NaN : Number(v); };
+  const set = (id: string, text: string) => { (document.getElementById(id) as HTMLElement).textContent = text; };
+  const err = document.getElementById('roi-error') as HTMLElement;
+  const pct = ['replyRate', 'positiveRate', 'meetingRate', 'closeRate'];
+  function update() {
+    const i = { listSize: val('listSize'), replyRate: val('replyRate'), positiveRate: val('positiveRate'), meetingRate: val('meetingRate'), closeRate: val('closeRate'), dealValue: val('dealValue'), monthlyCost: val('monthlyCost'), months: val('months') };
+    let msg = '';
+    if (Object.values(i).some((n) => !Number.isFinite(n) || n < 0)) msg = 'Enter a number of 0 or more in every field.';
+    else if (pct.some((k) => (i as Record<string, number>)[k] > 100)) msg = 'Percentages cannot be more than 100.';
+    else if (i.listSize < 1 || i.months < 1) msg = 'List size and campaign months must be at least 1.';
+    err.textContent = msg;
+    err.classList.toggle('hidden', !msg);
+    if (msg) return;
+    const r = calcRoi(i);
+    set('out-replies', fmtCount(r.replies));
+    set('out-positive', fmtCount(r.positive));
+    set('out-meetings', fmtCount(r.meetings));
+    set('out-deals', fmtCount(r.deals));
+    set('out-pipeline', fmtUsd(r.pipeline));
+    set('out-revenue', fmtUsd(r.revenue));
+    set('out-cost', fmtUsd(r.cost));
+    set('out-roi', fmtPct(r.roiPct));
+    set('out-cpm', `Cost per booked meeting: ${r.costPerMeeting === null ? 'n/a' : fmtUsd(r.costPerMeeting)}`);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('submit', (e) => e.preventDefault());
+</script>

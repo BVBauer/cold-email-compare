@@ -15,7 +15,10 @@ Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22
 - `src/layouts/ArticleLayout.astro` — reusable template (top disclosure, breadcrumbs, sticky CTA sidebar + mobile bar, JSON-LD: Article, BreadcrumbList, ItemList/SoftwareApplication+Offer, FAQPage, optional Review).
 - `src/components/` — ProsCons, PricingTable, ComparisonMatrix, FAQ, StickyCTA, AffiliateLink, Disclosure, Header, Footer.
 - `src/pages/instantly-vs-smartlead.astro` — sample article built from the template. Copy it for new pages and add to `src/data/articles.ts`.
-- `docs/KEYWORD_PLAN.md` — the 20-page plan.
+- `src/data/articles.ts` — registry of LIVE pages (`type`: vs | alt | review | guide | tool, `tools`: tool ids). Feeds the homepage, `/comparisons/`, `/alternatives/`, `/reviews/`, the Free Tools nav and the automatic "Related Comparisons & Reviews" block (shared tools first, then same type; never unpublished pages). New page = one entry here.
+- `src/layouts/ToolLayout.astro`, `src/lib/calculators.ts`, `src/pages/tools/` — the free static calculators (vanilla JS, no backend).
+- `docs/KEYWORD_PLAN.md` — the page plan (Phase 1: 20 pages, Phase 2: 12, Phase 3: pricing audit).
+- `scripts/indexnow.mjs` — IndexNow pinger (see below).
 
 ## Before launch
 1. Set your domain in `astro.config.mjs` (`site`), `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`.
@@ -27,3 +30,12 @@ Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22
 - Cloudflare Pages / Netlify: build command `npm run build`, output directory `dist`, Node 22+.
 - Netlify CLI: `npx netlify deploy --prod --dir=dist`. Cloudflare: `npx wrangler pages deploy dist`.
 - Then submit `https://YOURDOMAIN/sitemap-index.xml` in Google Search Console.
+
+## IndexNow (instant indexing)
+The key file is `public/01f8c43eb7344b37910978bd33d6a493.txt`. After a push has deployed (wait ~60 s for Cloudflare Pages), ping the new URLs:
+
+    npm run indexnow -- https://cold-email-compare.pages.dev/new-page/ https://cold-email-compare.pages.dev/other-page/
+    npm run build && npm run indexnow -- --all      # every URL in dist/sitemap-0.xml
+
+It POSTs JSON to `https://api.indexnow.org/indexnow` and prints the HTTP status (200 or 202 = accepted).
+Publishing routine step: `git push origin main` → wait 60 s → `npm run indexnow -- <URLs of the newly published pages>`.

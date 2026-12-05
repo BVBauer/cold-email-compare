@@ -1,22 +1,68 @@
-export interface ArticleMeta { slug: string; title: string; description: string; date: string }
-// Only LIVE articles belong here (they feed /comparisons/ and the homepage). The full 20-page plan is in docs/KEYWORD_PLAN.md.
+/**
+ * Registry of LIVE pages. Only published pages belong here — it feeds the homepage, /comparisons/,
+ * /alternatives/, /reviews/, llms-style lists and the automatic "Related Comparisons & Reviews" section.
+ * The full plan lives in docs/KEYWORD_PLAN.md.
+ *
+ * Adding a page = add one entry here. `type` decides which index page lists it; `tools` (tool ids from
+ * src/data/tools.ts) drives related-page matching. Slugs may contain a folder, e.g. 'tools/domain-warmup-calculator'.
+ */
+export type ArticleType = 'vs' | 'alt' | 'review' | 'guide' | 'tool';
+export interface ArticleMeta { slug: string; title: string; description: string; date: string; type: ArticleType; tools: string[] }
+
 export const LIVE_ARTICLES: ArticleMeta[] = [
   {
     slug: 'instantly-vs-smartlead',
     title: 'Instantly vs Smartlead: Pricing, Features & Which Is Better (2026)',
     description: 'Instantly and Smartlead plan prices, send limits and agency features compared, using figures read from each vendor’s official pricing page.',
     date: '2026-12-05',
+    type: 'vs',
+    tools: ['instantly', 'smartlead'],
   },
   {
     slug: 'instantly-vs-lemlist',
     title: 'Instantly vs lemlist: Pricing, Features & Which Is Better (2026)',
     description: 'Instantly and lemlist plan prices, send limits and multichannel features compared, using figures read from each vendor’s official pricing page.',
     date: '2026-12-05',
+    type: 'vs',
+    tools: ['instantly', 'lemlist'],
   },
   {
     slug: 'smartlead-vs-lemlist',
     title: 'Smartlead vs lemlist: Pricing, Features & Which Is Better (2026)',
     description: 'Smartlead and lemlist plan prices, send limits and multichannel features compared, using figures read from each vendor’s official pricing page.',
     date: '2026-12-05',
+    type: 'vs',
+    tools: ['smartlead', 'lemlist'],
+  },
+  {
+    slug: 'tools/domain-warmup-calculator',
+    title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
+    description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',
+    date: '2026-12-05',
+    type: 'tool',
+    tools: [],
+  },
+  {
+    slug: 'tools/cold-email-roi-calculator',
+    title: 'Cold Email Campaign ROI & Reply-Rate Calculator (Free)',
+    description: 'Free calculator: turn list size, reply rate and close rate into expected replies, meetings, deals, pipeline value and ROI.',
+    date: '2026-12-05',
+    type: 'tool',
+    tools: [],
   },
 ];
+
+export const articlesOfType = (...types: ArticleType[]) =>
+  LIVE_ARTICLES.filter((a) => types.includes(a.type)).sort((a, b) => b.date.localeCompare(a.date));
+
+/**
+ * 3–4 closely related LIVE pages: score = shared tools (10 each) + same type (3) + guide/review/vs/alt adjacency (1).
+ * Never returns the page itself, tool pages, or anything not listed in LIVE_ARTICLES.
+ */
+export function relatedArticles(slug: string, type: ArticleType, tools: string[], max = 4): ArticleMeta[] {
+  const scored = LIVE_ARTICLES
+    .filter((a) => a.slug !== slug && a.type !== 'tool')
+    .map((a) => ({ a, score: a.tools.filter((t) => tools.includes(t)).length * 10 + (a.type === type ? 3 : 0) + 1 }))
+    .sort((x, y) => y.score - x.score || y.a.date.localeCompare(x.a.date) || x.a.slug.localeCompare(y.a.slug));
+  return scored.slice(0, max).map((s) => s.a);
+}

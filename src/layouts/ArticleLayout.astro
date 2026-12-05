@@ -9,6 +9,7 @@ import Disclosure from '../components/Disclosure.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import StickyCTA from '../components/StickyCTA.astro';
 import FAQ from '../components/FAQ.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
 import { SITE } from '../config/site';
 import { toolById } from '../data/tools';
 
@@ -28,9 +29,15 @@ const url = new URL(`/${slug}/`, Astro.site).href;
 const siteUrl = SITE.url;
 const toolObjs = tools.map(toolById);
 
+const section = {
+  comparison: { name: 'Comparisons', href: '/comparisons/', meta: 'vs' as const },
+  alternatives: { name: 'Alternatives', href: '/alternatives/', meta: 'alt' as const },
+  review: { name: 'Reviews', href: '/reviews/', meta: 'review' as const },
+}[type];
+
 const crumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Comparisons', href: '/comparisons/' },
+  { name: section.name, href: section.href },
   { name: title.split(':')[0], href: `/${slug}/` },
 ];
 
@@ -106,6 +113,7 @@ if (faqs.length) {
       <div class="prose-article">
         <slot />
         {faqs.length > 0 && <FAQ items={faqs} />}
+        <RelatedArticles slug={slug} type={section.meta} tools={tools} />
       </div>
     </article>
     <StickyCTA tools={tools} variant="sidebar" />

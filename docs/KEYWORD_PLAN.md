@@ -40,8 +40,8 @@ Use-case buyer guides and free calculators. Publish 2 per day in table order. Ve
 | 28 | guide | Best Cold Email Software for Commercial Cleaning & Local B2B Services (2026) | P2 |
 | 29 | guide | Best Cold Email Software for E-commerce Brands (2026) | P2 |
 | 30 | guide | Best Cold Email Software for Consultants & Coaches (2026) | P2 |
-| 31 | calculator | Cold Email Sending Volume & Domain Warmup Calculator (free, static vanilla JS) | P2 |
-| 32 | calculator | Cold Email Campaign ROI & Reply-Rate Calculator (free, static vanilla JS) | P2 |
+| 31 | calculator | Cold Email Sending Volume & Domain Warmup Calculator (free, static vanilla JS) — LIVE at /tools/domain-warmup-calculator/ | P2 |
+| 32 | calculator | Cold Email Campaign ROI & Reply-Rate Calculator (free, static vanilla JS) — LIVE at /tools/cold-email-roi-calculator/ | P2 |
 
 # Phase 3 (after all 32 pages are LIVE): ongoing pricing audit
 Each day, audit 3 vendor pricing pages in rotation in the browser. When a price or limit changed, update src/data/tools.ts, refresh `updatedDate` on every page that covers that vendor, and update its comparison tables. Log each audit in docs/PRICING_AUDIT_LOG.md.

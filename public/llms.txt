@@ -7,4 +7,8 @@
 - [Instantly vs Smartlead](https://cold-email-compare.pages.dev/instantly-vs-smartlead/)
 - [Instantly vs lemlist](https://cold-email-compare.pages.dev/instantly-vs-lemlist/)
 - [Smartlead vs lemlist](https://cold-email-compare.pages.dev/smartlead-vs-lemlist/)
+- [Alternatives roundups](https://cold-email-compare.pages.dev/alternatives/)
+- [Reviews](https://cold-email-compare.pages.dev/reviews/)
+- [Cold Email Sending Volume & Domain Warmup Calculator (free)](https://cold-email-compare.pages.dev/tools/domain-warmup-calculator/)
+- [Cold Email Campaign ROI & Reply-Rate Calculator (free)](https://cold-email-compare.pages.dev/tools/cold-email-roi-calculator/)
 - [Affiliate disclosure](https://cold-email-compare.pages.dev/affiliate-disclosure/)

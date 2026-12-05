@@ -1,0 +1,117 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import RecommendedTools from '../../components/RecommendedTools.astro';
+import { WARMUP_DEFAULTS as D, calcWarmup, warmupRowsHtml, fmt } from '../../lib/calculators';
+
+const initial = calcWarmup(D);
+const faqs = [
+  { q: 'How many secondary domains do I need for my cold email volume?', a: 'Divide your daily volume by the emails each mailbox sends per day to get the mailbox count, then divide the mailboxes by how many you put on each domain. With the example numbers (500 emails a day, 30 per mailbox, 3 mailboxes per domain) that is 17 mailboxes across 6 domains. Change the inputs to match your own plan.' },
+  { q: 'Are the default numbers industry benchmarks?', a: 'No. The defaults are example assumptions so the calculator has something to show. This page does not cite a benchmark for safe sending volume. Set the numbers to what your email provider, your sending tool and your own deliverability results support.' },
+  { q: 'Why use secondary domains instead of my main domain?', a: 'Many senders run cold outreach from separate domains so that any deliverability problem does not land on the domain they use for everyday business email. Whether that makes sense for you is your call; this calculator only does the arithmetic.' },
+  { q: 'How does the warmup ramp work?', a: 'The ramp is a straight line from your starting emails per mailbox per day up to your target per mailbox per day, reaching the target in the last warmup week. Weekly totals assume 5 sending days per week. It is a planning aid, not a guarantee of inbox placement.' },
+  { q: 'Does this calculator store or send my numbers?', a: 'No. It is plain JavaScript that runs in your browser. There is no server, no form submission and no tracking of what you enter.' },
+  { q: 'Which cold email tools can handle many mailboxes?', a: 'Several tools list unlimited email accounts on their plans. See the recommended tools below, which use the mailbox facts from each vendor’s official pricing page as we last checked it.' },
+];
+---
+<ToolLayout
+  title="Cold Email Domain Warmup & Sending Volume Calculator (Free)"
+  description="Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need."
+  h1="Cold Email Sending Volume & Domain Warmup Calculator"
+  slug="tools/domain-warmup-calculator"
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+  featureList={['Calculates required mailboxes', 'Calculates required secondary domains', 'Week-by-week warmup ramp table', 'Runs in the browser with no data collection']}
+>
+  <p>Planning a cold email launch? Enter the volume you want to send each day and how many emails each mailbox will send, and this calculator works out the mailboxes and secondary domains you need plus a week-by-week ramp to get there.</p>
+  <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><strong>Example assumptions, not benchmarks.</strong> The starting values below are placeholders for illustration. Replace them with limits that your email provider and sending tool actually support.</p>
+
+  <form id="warmup-form" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
+    <div>
+      <label for="dailyVolume" class="block text-sm font-semibold text-slate-900">Daily email volume target</label>
+      <input id="dailyVolume" name="dailyVolume" type="number" inputmode="numeric" min="1" step="1" value={D.dailyVolume} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="dailyVolume-h" />
+      <p id="dailyVolume-h" class="mt-1 text-xs text-slate-500">Total cold emails per sending day, all mailboxes combined.</p>
+    </div>
+    <div>
+      <label for="perMailbox" class="block text-sm font-semibold text-slate-900">Emails per mailbox per day</label>
+      <input id="perMailbox" name="perMailbox" type="number" inputmode="numeric" min="1" step="1" value={D.perMailbox} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="perMailbox-h" />
+      <p id="perMailbox-h" class="mt-1 text-xs text-slate-500">Example assumption. Use your own per-mailbox limit.</p>
+    </div>
+    <div>
+      <label for="mailboxesPerDomain" class="block text-sm font-semibold text-slate-900">Mailboxes per domain</label>
+      <input id="mailboxesPerDomain" name="mailboxesPerDomain" type="number" inputmode="numeric" min="1" step="1" value={D.mailboxesPerDomain} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="mailboxesPerDomain-h" />
+      <p id="mailboxesPerDomain-h" class="mt-1 text-xs text-slate-500">Example assumption.</p>
+    </div>
+    <div>
+      <label for="weeks" class="block text-sm font-semibold text-slate-900">Warmup length (weeks)</label>
+      <input id="weeks" name="weeks" type="number" inputmode="numeric" min="1" max="12" step="1" value={D.weeks} class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" aria-describedby="weeks-h" />
+      <p id="weeks-h" class="mt-1 text-xs text-slate-500">1 to 12 weeks. Example assumption.</p>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="startPerMailbox" class="block text-sm font-semibold text-slate-900">Starting emails per mailbox per day (week 1 ramp)</label>
+      <input id="startPerMailbox" name="startPerMailbox" type="number" inputmode="numeric" min="0" step="1" value={D.startPerMailbox} class="mt-1 w-full max-w-xs rounded-lg border border-slate-300 px-3 py-2" aria-describedby="start-h" />
+      <p id="start-h" class="mt-1 text-xs text-slate-500">The ramp rises in a straight line from week 1 up to your per-mailbox target. Example assumption.</p>
+    </div>
+  </form>
+
+  <section aria-labelledby="warmup-results-h" class="mt-8 min-h-[22rem]">
+    <h2 id="warmup-results-h">Your results</h2>
+    <p id="warmup-error" role="alert" class="hidden rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"></p>
+    <div id="warmup-results" aria-live="polite">
+      <dl class="grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Mailboxes needed</dt><dd id="out-mailboxes" class="mt-1 text-3xl font-extrabold text-slate-900">{fmt(initial.mailboxes)}</dd></div>
+        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Secondary domains needed</dt><dd id="out-domains" class="mt-1 text-3xl font-extrabold text-slate-900">{fmt(initial.domains)}</dd></div>
+        <div class="rounded-xl border border-slate-200 p-4"><dt class="text-sm text-slate-600">Weekly volume at full ramp (5 days)</dt><dd id="out-weekly" class="mt-1 text-3xl font-extrabold text-slate-900">{fmt(initial.fullWeeklyVolume)}</dd></div>
+      </dl>
+      <h3>Week-by-week warmup ramp</h3>
+      <div class="overflow-x-auto rounded-lg border border-slate-200">
+        <table class="w-full min-w-[28rem] text-sm">
+          <caption class="sr-only">Warmup ramp by week</caption>
+          <thead class="bg-slate-50 text-slate-700"><tr><th scope="col" class="px-3 py-2 text-left">Week</th><th scope="col" class="px-3 py-2 text-right">Emails per mailbox per day</th><th scope="col" class="px-3 py-2 text-right">Total emails per day</th><th scope="col" class="px-3 py-2 text-right">Total emails per week (5 days)</th></tr></thead>
+          <tbody id="out-rows" class="divide-y divide-slate-200" set:html={warmupRowsHtml(initial.rows)} />
+        </table>
+      </div>
+      <p id="out-note" class="mt-2 text-sm text-slate-600">After week {D.weeks} you are at your full target of {fmt(D.dailyVolume)} emails per day.</p>
+    </div>
+    <noscript><p class="mt-2 text-sm text-slate-600">Turn on JavaScript to change the numbers. The results above use the example assumptions.</p></noscript>
+  </section>
+
+  <RecommendedTools tools={['smartlead', 'instantly', 'woodpecker']} intro="Once you know how many mailboxes you need, you need a sending tool that does not charge per mailbox. All three list unlimited email accounts on their plans (per each vendor’s pricing page when we checked)." />
+
+  <h2>How to use this calculator</h2>
+  <ul>
+    <li><strong>Mailboxes needed</strong> = daily volume ÷ emails per mailbox per day, rounded up.</li>
+    <li><strong>Secondary domains needed</strong> = mailboxes ÷ mailboxes per domain, rounded up.</li>
+    <li><strong>Warmup ramp</strong> = a straight-line climb from your starting level to your per-mailbox target across the warmup weeks.</li>
+  </ul>
+  <p>Looking for a tool? See our <a href="/comparisons/">cold email software comparisons</a>, or the <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> to estimate what a campaign could return.</p>
+</ToolLayout>
+
+<script>
+  import { calcWarmup, warmupRowsHtml, fmt } from '../../lib/calculators';
+  const form = document.getElementById('warmup-form') as HTMLFormElement;
+  const val = (id: string) => Number((document.getElementById(id) as HTMLInputElement).value);
+  const set = (id: string, text: string) => { (document.getElementById(id) as HTMLElement).textContent = text; };
+  const err = document.getElementById('warmup-error') as HTMLElement;
+  function update() {
+    const i = { dailyVolume: val('dailyVolume'), perMailbox: val('perMailbox'), mailboxesPerDomain: val('mailboxesPerDomain'), weeks: Math.round(val('weeks')), startPerMailbox: val('startPerMailbox') };
+    let msg = '';
+    if (!(i.dailyVolume >= 1)) msg = 'Enter a daily email volume of at least 1.';
+    else if (!(i.perMailbox >= 1)) msg = 'Emails per mailbox per day must be at least 1.';
+    else if (!(i.mailboxesPerDomain >= 1)) msg = 'Mailboxes per domain must be at least 1.';
+    else if (!(i.weeks >= 1 && i.weeks <= 12)) msg = 'Warmup length must be between 1 and 12 weeks.';
+    else if (!(i.startPerMailbox >= 0)) msg = 'Starting emails per mailbox cannot be negative.';
+    err.textContent = msg;
+    err.classList.toggle('hidden', !msg);
+    if (msg) return;
+    i.dailyVolume = Math.round(i.dailyVolume); i.perMailbox = Math.round(i.perMailbox); i.mailboxesPerDomain = Math.round(i.mailboxesPerDomain); i.startPerMailbox = Math.round(i.startPerMailbox);
+    const r = calcWarmup(i);
+    set('out-mailboxes', fmt(r.mailboxes));
+    set('out-domains', fmt(r.domains));
+    set('out-weekly', fmt(r.fullWeeklyVolume));
+    (document.getElementById('out-rows') as HTMLElement).innerHTML = warmupRowsHtml(r.rows);
+    set('out-note', `After week ${i.weeks} you are at your full target of ${fmt(i.dailyVolume)} emails per day.`);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('submit', (e) => e.preventDefault());
+</script>
