@@ -16,10 +16,12 @@ import { SITE } from '../config/site';
       {SITE.name} is reader-supported. Some links on this site are affiliate links, marked with <code>rel="sponsored nofollow"</code>. If you click one and buy a product or start a paid plan, we may earn a commission at no extra cost to you. Commissions never change the price you pay, and we do not accept payment for favorable ratings. Pricing and feature information is compiled from each vendor’s official pages on the date shown on each page and can change — always confirm on the vendor’s site before buying.
       See our <a class="underline" href="/affiliate-disclosure/">full affiliate disclosure</a>.
     </p>
-    <p class="flex items-center gap-2 text-xs font-medium text-slate-700">
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5 shrink-0 text-terra-500" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z" /></svg>
-      <span>Proudly Veteran-Owned • Independent U.S. Software Research</span>
-    </p>
-    <p class="text-xs text-slate-500">© {new Date().getFullYear()} {SITE.name}. All product names are trademarks of their respective owners.</p>
+    <div class="flex flex-col gap-x-6 gap-y-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <p class="text-xs text-slate-500">© {new Date().getFullYear()} {SITE.name}. All product names are trademarks of their respective owners.</p>
+      <p class="flex items-center gap-2 text-xs font-medium text-slate-700">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5 shrink-0 text-terra-500" fill="currentColor"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z" /></svg>
+        <span>Proudly Veteran-Owned • Independent U.S. Software Research</span>
+      </p>
+    </div>
   </div>
 </footer>
