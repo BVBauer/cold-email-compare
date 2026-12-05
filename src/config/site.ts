@@ -5,7 +5,7 @@ export const SITE = {
   description:
     'Compare cold email platforms — Instantly, Smartlead, lemlist, Woodpecker and Saleshandy — with real pricing checked on each vendor’s official pricing page.',
   // Keep in sync with `site` in astro.config.mjs
-  url: 'https://example.com',
+  url: 'https://cold-email-compare.pages.dev',
   contactEmail: 'hello@example.com', // placeholder
 };
 

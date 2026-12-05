@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace example.com with your real domain
-Sitemap: https://example.com/sitemap-index.xml
+Sitemap: https://cold-email-compare.pages.dev/sitemap-index.xml

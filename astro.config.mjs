@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // TODO: replace with your real domain before deploying (also update public/robots.txt).
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://cold-email-compare.pages.dev',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
