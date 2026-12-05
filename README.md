@@ -14,6 +14,7 @@ Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22
 - `src/data/tools.ts` — tool/pricing data with `status: 'verified' | 'verify'`, source URLs, check date.
 - `src/layouts/ArticleLayout.astro` — reusable template (top disclosure, breadcrumbs, sticky CTA sidebar + mobile bar, JSON-LD: Article, BreadcrumbList, ItemList/SoftwareApplication+Offer, FAQPage, optional Review).
 - `src/components/` — ProsCons, PricingTable, ComparisonMatrix, FAQ, StickyCTA, AffiliateLink, Disclosure, Header, Footer.
+- Visual style: see "Visual style" in AGENTS.md (tokens in `src/styles/global.css`).
 - `src/pages/instantly-vs-smartlead.astro` — sample article built from the template. Copy it for new pages and add to `src/data/articles.ts`.
 - `src/data/articles.ts` — registry of LIVE pages (`type`: vs | alt | review | guide | tool, `tools`: tool ids). Feeds the homepage, `/comparisons/`, `/alternatives/`, `/reviews/`, `/guides/`, the Free Tools nav and the automatic "Related Comparisons & Reviews" block (shared tools first, then same type; never unpublished pages). New page = one entry here.
 - `src/layouts/ToolLayout.astro`, `src/lib/calculators.ts`, `src/pages/tools/` — the free static calculators (vanilla JS, no backend).

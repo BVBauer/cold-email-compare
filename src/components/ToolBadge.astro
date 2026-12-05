@@ -1,0 +1,14 @@
+---
+/** Tool name with a colored initial badge. Pass a tool id or exact tool name. Unknown names render as plain text. */
+import { findTool, toolColor, initialOf } from '../lib/toolStyle';
+interface Props { tool: string; size?: 'sm' | 'md'; class?: string }
+const { tool, size = 'md', class: className = '' } = Astro.props;
+const t = findTool(tool);
+const dim = size === 'sm' ? 'size-5 text-[11px]' : 'size-7 text-sm';
+---
+{t ? (
+  <span class:list={['inline-flex items-center gap-2', className]}>
+    <span aria-hidden="true" class:list={['inline-grid shrink-0 place-items-center rounded-full font-bold leading-none text-white', dim]} style={`background:${toolColor(t.id)}`}>{initialOf(t.name)}</span>
+    <span><slot>{t.name}</slot></span>
+  </span>
+) : (<span class={className}><slot>{tool}</slot></span>)}

@@ -1,4 +1,5 @@
 ---
+import ToolBadge from './ToolBadge.astro';
 import type { Tool } from '../data/tools';
 import { CHECKED } from '../data/tools';
 interface Props { tool: Tool; checked?: string }
@@ -6,11 +7,11 @@ const { tool, checked = CHECKED } = Astro.props;
 const anyVerify = tool.plans.some((p) => p.status === 'verify');
 ---
 <section class="my-6" aria-label={`${tool.name} pricing breakdown`}>
-  <h3 class="!mt-0 mb-2 text-lg font-semibold text-slate-900">{tool.name} pricing breakdown</h3>
-  <div class="overflow-x-auto rounded-lg border border-slate-200">
+  <h3 class="!mt-0 mb-2 text-lg font-semibold text-slate-900"><ToolBadge tool={tool.id} /> pricing breakdown</h3>
+  <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-warm">
     <table class="w-full min-w-[34rem] text-left text-sm">
       <caption class="sr-only">{tool.name} plans and prices (USD per month), checked {checked}</caption>
-      <thead class="bg-slate-100 text-slate-700">
+      <thead class="bg-oat text-slate-900">
         <tr>
           <th scope="col" class="px-3 py-2">Plan</th>
           <th scope="col" class="px-3 py-2">Billed monthly</th>
@@ -20,7 +21,7 @@ const anyVerify = tool.plans.some((p) => p.status === 'verify');
       </thead>
       <tbody class="divide-y divide-slate-200">
         {tool.plans.map((p) => (
-          <tr class={p.status === 'verify' ? 'bg-amber-50' : ''}>
+          <tr class={p.status === 'verify' ? 'bg-amber-50' : 'even:bg-rowtint'}>
             <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{p.name}</th>
             <td class="px-3 py-2">{p.monthly}{p.status === 'verify' && <span class="ml-1 rounded bg-amber-200 px-1.5 py-0.5 text-xs font-semibold text-amber-900">verify</span>}</td>
             <td class="px-3 py-2">{p.yearly ?? '—'}</td>

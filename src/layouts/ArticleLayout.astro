@@ -12,7 +12,8 @@ import FAQ from '../components/FAQ.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import QuickVerdict, { type Verdict } from '../components/QuickVerdict.astro';
 import { SITE } from '../config/site';
-import { toolById } from '../data/tools';
+import { toolById, TOOLS } from '../data/tools';
+import { badgeHtml } from '../lib/toolStyle';
 
 interface Props {
   title: string;          // also the <h1> — use one of the three approved title formats
@@ -31,6 +32,14 @@ if (!verdict && (type === 'comparison' || type === 'alternatives')) throw new Er
 const url = new URL(`/${slug}/`, Astro.site).href;
 const siteUrl = SITE.url;
 const toolObjs = tools.map(toolById);
+
+// Build-time style pass: any table column header that is exactly a tool name gets that tool's colored initial badge,
+// so hand-written article tables inherit the look without per-page markup. Text content is unchanged.
+let bodyHtml = await Astro.slots.render('default');
+for (const t of TOOLS) {
+  const esc = t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  bodyHtml = bodyHtml.replace(new RegExp(`(<th\\b[^>]*\\bscope="col"[^>]*>)\\s*${esc}\\s*(</th>)`, 'g'), `$1${badgeHtml(t.name, t.id)}$2`);
+}
 
 const section = {
   comparison: { name: 'Comparisons', href: '/comparisons/', meta: 'vs' as const },
@@ -116,7 +125,7 @@ if (faqs.length) {
       </header>
       {verdict && <QuickVerdict verdict={verdict} />}
       <div class="prose-article">
-        <slot />
+        <Fragment set:html={bodyHtml} />
         {faqs.length > 0 && <FAQ items={faqs} />}
         <RelatedArticles slug={slug} type={section.meta} tools={tools} />
       </div>
