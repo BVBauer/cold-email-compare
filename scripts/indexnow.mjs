@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * IndexNow pinger (no dependencies). Usage:
- *   node scripts/indexnow.mjs https://cold-email-compare.pages.dev/page-a/ https://cold-email-compare.pages.dev/page-b/
+ *   node scripts/indexnow.mjs https://plainsightreviews.com/page-a/ https://plainsightreviews.com/page-b/
  *   node scripts/indexnow.mjs --all        # every URL in dist/sitemap-0.xml (or the children of dist/sitemap-index.xml)
  * Run `npm run build` first for --all. Prints the HTTP status; 200 or 202 = accepted.
  */
@@ -9,7 +9,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HOST = 'cold-email-compare.pages.dev';
+const HOST = 'plainsightreviews.com';
 const KEY = '01f8c43eb7344b37910978bd33d6a493';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const ENDPOINT = 'https://api.indexnow.org/indexnow';

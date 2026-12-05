@@ -1,4 +1,4 @@
-# ColdEmailCompare (placeholder name) — Astro + Tailwind affiliate comparison site
+# PlainSight Reviews — Astro + Tailwind affiliate comparison site (https://plainsightreviews.com)
 
 Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22.
 
@@ -22,11 +22,14 @@ Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22
 - `scripts/validate-schema.mjs` — `npm run validate:schema` checks built FAQPage JSON-LD against the visible FAQs.
 - `docs/SOCIAL_RECAPS.md` — copy-paste recaps for LinkedIn/Medium, one per article.
 
-## Before launch
-1. Set your domain in `astro.config.mjs` (`site`), `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`.
-2. Rename the brand; replace `public/og-default.png` with a real 1200x630 image.
-3. Apply to each affiliate program, paste tracked links into `src/config/affiliate.ts`.
-4. Resolve every `verify` price in a browser (see src/data/tools.ts) and update CHECKED date.
+## Brand and domain
+- Brand: **PlainSight Reviews** — "Honest, data-backed comparisons of B2B cold email software". Live at https://plainsightreviews.com (Cloudflare Pages project `cold-email-compare`; the old `cold-email-compare.pages.dev` URL still serves but is not canonical).
+- Domain and brand are set in `astro.config.mjs` (`site`), `src/config/site.ts`, `public/robots.txt`, `public/llms.txt`, `scripts/indexnow.mjs`. Contact/disclosure email: celtbauer@gmail.com (`SITE.contactEmail`).
+- `public/og-default.png` is the 1200x630 social image carrying the brand name.
+
+## Before relying on affiliate income
+1. Apply to each affiliate program, paste tracked links into `src/config/affiliate.ts`.
+2. Resolve every `verify` price in a browser (see src/data/tools.ts) and update CHECKED date.
 
 ## Deploy
 - Cloudflare Pages / Netlify: build command `npm run build`, output directory `dist`, Node 22+.
@@ -36,7 +39,7 @@ Static site (Astro 7, Tailwind CSS 4) comparing cold email platforms. Node >= 22
 ## IndexNow (instant indexing)
 The key file is `public/01f8c43eb7344b37910978bd33d6a493.txt`. After a push has deployed (wait ~60 s for Cloudflare Pages), ping the new URLs:
 
-    npm run indexnow -- https://cold-email-compare.pages.dev/new-page/ https://cold-email-compare.pages.dev/other-page/
+    npm run indexnow -- https://plainsightreviews.com/new-page/ https://plainsightreviews.com/other-page/
     npm run build && npm run indexnow -- --all      # every URL in dist/sitemap-0.xml
 
 It POSTs JSON to `https://api.indexnow.org/indexnow` and prints the HTTP status (200 or 202 = accepted).

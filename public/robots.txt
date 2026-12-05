@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cold-email-compare.pages.dev/sitemap-index.xml
+Sitemap: https://plainsightreviews.com/sitemap-index.xml

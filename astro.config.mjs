@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// TODO: replace with your real domain before deploying (also update public/robots.txt).
+// Production domain. Keep in sync with src/config/site.ts, public/robots.txt, public/llms.txt, scripts/indexnow.mjs.
 export default defineConfig({
-  site: 'https://cold-email-compare.pages.dev',
+  site: 'https://plainsightreviews.com',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

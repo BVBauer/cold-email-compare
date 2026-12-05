@@ -1,15 +1,15 @@
-# ColdEmailCompare
-> Independent cold email software comparisons (Instantly, Smartlead, lemlist, Woodpecker, Saleshandy). Pricing is read from vendors' official pages and dated on every page. Affiliate links are marked rel="sponsored nofollow".
+# PlainSight Reviews
+> Honest, data-backed comparisons of B2B cold email software (Instantly, Smartlead, lemlist, Woodpecker, Saleshandy). Pricing is read from vendors' official pages and dated on every page. Affiliate links are marked rel="sponsored nofollow".
 
 ## Key pages
-- [Home / comparison matrix](https://cold-email-compare.pages.dev/)
-- [All comparisons](https://cold-email-compare.pages.dev/comparisons/)
-- [Instantly vs Smartlead](https://cold-email-compare.pages.dev/instantly-vs-smartlead/)
-- [Instantly vs lemlist](https://cold-email-compare.pages.dev/instantly-vs-lemlist/)
-- [Smartlead vs lemlist](https://cold-email-compare.pages.dev/smartlead-vs-lemlist/)
-- [Alternatives roundups](https://cold-email-compare.pages.dev/alternatives/)
-- [Reviews](https://cold-email-compare.pages.dev/reviews/)
-- [Buyer guides by use case](https://cold-email-compare.pages.dev/guides/)
-- [Cold Email Sending Volume & Domain Warmup Calculator (free)](https://cold-email-compare.pages.dev/tools/domain-warmup-calculator/)
-- [Cold Email Campaign ROI & Reply-Rate Calculator (free)](https://cold-email-compare.pages.dev/tools/cold-email-roi-calculator/)
-- [Affiliate disclosure](https://cold-email-compare.pages.dev/affiliate-disclosure/)
+- [Home / comparison matrix](https://plainsightreviews.com/)
+- [All comparisons](https://plainsightreviews.com/comparisons/)
+- [Instantly vs Smartlead](https://plainsightreviews.com/instantly-vs-smartlead/)
+- [Instantly vs lemlist](https://plainsightreviews.com/instantly-vs-lemlist/)
+- [Smartlead vs lemlist](https://plainsightreviews.com/smartlead-vs-lemlist/)
+- [Alternatives roundups](https://plainsightreviews.com/alternatives/)
+- [Reviews](https://plainsightreviews.com/reviews/)
+- [Buyer guides by use case](https://plainsightreviews.com/guides/)
+- [Cold Email Sending Volume & Domain Warmup Calculator (free)](https://plainsightreviews.com/tools/domain-warmup-calculator/)
+- [Cold Email Campaign ROI & Reply-Rate Calculator (free)](https://plainsightreviews.com/tools/cold-email-roi-calculator/)
+- [Affiliate disclosure](https://plainsightreviews.com/affiliate-disclosure/)

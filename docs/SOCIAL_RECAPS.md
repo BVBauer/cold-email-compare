@@ -13,7 +13,7 @@ Disclosure line to paste with each recap: Disclosure: We may earn a commission i
 ---
 
 ## Instantly vs Smartlead (published 2026-12-05)
-Full comparison: https://cold-email-compare.pages.dev/instantly-vs-smartlead/
+Full comparison: https://plainsightreviews.com/instantly-vs-smartlead/
 
 Instantly vs Smartlead: what the official pricing pages actually say (checked December 5, 2026)
 
@@ -34,7 +34,7 @@ Who should pick which: Smartlead if you want the lowest entry price or run outre
 ---
 
 ## Instantly vs lemlist (published 2026-12-05)
-Full comparison: https://cold-email-compare.pages.dev/instantly-vs-lemlist/
+Full comparison: https://plainsightreviews.com/instantly-vs-lemlist/
 
 Instantly vs lemlist: the entry price isn't the whole story (prices checked December 5, 2026)
 
@@ -53,7 +53,7 @@ Who should pick which: Instantly if you mainly send cold email, want unlimited a
 ---
 
 ## Smartlead vs lemlist (published 2026-12-05)
-Full comparison: https://cold-email-compare.pages.dev/smartlead-vs-lemlist/
+Full comparison: https://plainsightreviews.com/smartlead-vs-lemlist/
 
 Smartlead vs lemlist: pricing and limits from the official pages (checked December 5, 2026)
 
