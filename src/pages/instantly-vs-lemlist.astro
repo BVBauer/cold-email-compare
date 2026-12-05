@@ -1,0 +1,159 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  return p.includes.find((item) => pattern.test(item)) ?? '';
+}
+
+const instantly = toolById('instantly');
+const lemlist = toolById('lemlist');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instLight = plan(instantly, 'Light Speed');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contact/i);
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contact/i);
+const instLightEmails = includeMatching(instLight, /emails/i);
+const instLightContacts = includeMatching(instLight, /contact/i);
+const lemEmailVolume = includeMatching(lemEmail, /emails/i);
+const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+
+const faqs = [
+  {
+    q: 'Is Instantly or lemlist cheaper?',
+    a: `Instantly’s sending plan is cheaper at entry: Growth is ${instGrowth.monthly}/month when billed monthly, versus lemlist Email at ${lemEmail.monthly}/month (${lemEmail.yearly}/month billed yearly, or ${lemEmail.quarterly}/month billed quarterly). That headline comparison is incomplete. Instantly Growth lists ${instGrowthEmails} and ${instGrowthContacts}; lead data and AI run on a separate Credits subscription. lemlist Email lists ${lemEmailVolume}, unlimited users and email senders, and a 650M+ lead database on the same plan. Instantly yearly prices are not browser-confirmed (the yearly toggle would not switch); an earlier official-page figure of ${instGrowth.yearly}/month billed yearly is shown only as a note. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do Instantly and lemlist charge per mailbox?',
+    a: `Instantly’s official pricing page advertises ${instantly.mailboxes.toLowerCase()} on the Outreach plans rather than a per-inbox sending fee. lemlist’s Email plan lists ${lemlist.mailboxes.toLowerCase()}. lemlist Multichannel is priced based on the number of users and lists 5 senders per user (Enterprise lists 5+ senders per user).`,
+  },
+  {
+    q: 'Which tool includes a lead database?',
+    a: `lemlist includes a 650M+ leads database on the Email plan. Instantly’s 450M+ lead database sits on a separate Credits subscription: ${creditsNote} If you only buy Instantly Outreach, you bring your own lists or pay for credits on top of the sending plan.`,
+  },
+  {
+    q: 'Which is better for LinkedIn or multichannel outreach?',
+    a: `lemlist. Its Multichannel plan (${lemMulti.monthly}/month billed monthly, ${lemMulti.quarterly}/month billed quarterly, or ${lemMulti.yearly}/month billed yearly) lists LinkedIn and SMS automation plus calls and VoIP integrations, with WhatsApp available as an add-on. Instantly is email-first: its official pricing page lists sending, warmup, a built-in CRM on Hypergrowth and up, and a separate lead-credits plan — it does not list LinkedIn, SMS, or calling as plan features.`,
+  },
+  {
+    q: 'Do Instantly or lemlist offer a free trial?',
+    a: `${instantly.name}: ${instantly.trial}. ${lemlist.name}: ${lemlist.trial}.`,
+  },
+];
+---
+<ArticleLayout
+  title="Instantly vs lemlist: Pricing, Features & Which Is Better (2026)"
+  description="Instantly vs lemlist plan prices, send limits and multichannel features, compared using figures read from each vendor’s official pricing page."
+  slug="instantly-vs-lemlist"
+  type="comparison"
+  tools={['instantly', 'lemlist']}
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+>
+  <section aria-labelledby="verdict-h" class="my-6 rounded-xl border-l-4 border-brand-600 bg-brand-50 p-4">
+    <h2 id="verdict-h" class="!mt-0">Quick verdict</h2>
+    <ul>
+      <li><strong>Choose Instantly</strong> if you want an email-only sending stack with {instantly.mailboxes.toLowerCase()} at a lower entry sending price ({instGrowth.name} is {instGrowth.monthly}/month for {instGrowthEmails} and {instGrowthContacts}), and you are fine buying lead credits separately or bringing your own lists.</li>
+      <li><strong>Choose lemlist</strong> if you want a 650M+ lead database and {lemEmailVolume} on the Email plan ({lemEmail.monthly}/month), or you need LinkedIn, SMS and calls in one sequence (Multichannel from {lemMulti.monthly}/month, priced by the number of users).</li>
+    </ul>
+    <p class="text-sm text-slate-600">How we researched this: we compared the vendors’ published pricing pages as of <time datetime={CHECKED}>{CHECKED}</time>. We have not run campaigns on either tool for this page, so verdicts reflect published plan limits and features, not deliverability testing.</p>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <AffiliateLink tool="instantly">Try Instantly</AffiliateLink>
+      <AffiliateLink tool="lemlist">Try lemlist</AffiliateLink>
+    </div>
+  </section>
+
+  <h2>Instantly vs lemlist at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Instantly and lemlist, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">lemlist</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{instGrowth.name} — {instGrowth.monthly}/mo</td><td class="px-3 py-2">{lemEmail.name} — {lemEmail.monthly}/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{instGrowth.yearly} (fetched from official page HTML; yearly toggle not browser-confirmed)</td><td class="px-3 py-2">{lemEmail.yearly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (quarterly billing, per month)</th><td class="px-3 py-2">Not listed on the official pricing page</td><td class="px-3 py-2">{lemEmail.quarterly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">{instGrowthEmails}</td><td class="px-3 py-2">{lemEmailVolume}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan contacts / users</th><td class="px-3 py-2">{instGrowthContacts}</td><td class="px-3 py-2">{includeMatching(lemEmail, /Unlimited users/i)}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts / senders</th><td class="px-3 py-2">{instantly.mailboxes}</td><td class="px-3 py-2">{lemlist.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Warmup</th><td class="px-3 py-2">Unlimited email warmup</td><td class="px-3 py-2">Email warm-up and deliverability hub (official FAQ: included on all plans)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead database</th><td class="px-3 py-2">{instantly.leadData}</td><td class="px-3 py-2">{lemlist.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{instantly.multichannel}</td><td class="px-3 py-2">{lemlist.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Mid-tier plan (monthly billing)</th><td class="px-3 py-2">{instHyper.name} — {instHyper.monthly}/mo ({instHyperEmails}, {instHyperContacts})</td><td class="px-3 py-2">{lemMulti.name} — {lemMulti.monthly}/mo ({includeMatching(lemMulti, /Unlimited emails/i)}; priced by users)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">High-volume plan (monthly billing)</th><td class="px-3 py-2">{instLight.name} — {instLight.monthly}/mo ({instLightEmails}, {instLightContacts}, SISR)</td><td class="px-3 py-2">Enterprise — custom (5+ senders per user)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial / discount</th><td class="px-3 py-2">{instantly.trial}</td><td class="px-3 py-2">{lemlist.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on {CHECKED}. Yearly Instantly figures (except Hypergrowth, which is omitted) come from earlier official-page HTML because the yearly toggle would not switch in the browser. lemlist monthly, quarterly and yearly prices were browser-confirmed on the same date.</p>
+  <p>The important pricing difference is not only the headline: Instantly Growth undercuts lemlist Email by list price, but lemlist Email includes a much higher listed send volume ({lemEmailVolume} versus {instGrowthEmails}) and a lead database on the same plan. Instantly’s volume steps up on {instHyper.name} ({instHyper.monthly}/month for {instHyperEmails}) and {instLight.name} ({instLight.monthly}/month for {instLightEmails}). lemlist Multichannel ({lemMulti.monthly}/month, or {lemMulti.yearly}/month billed yearly) sits near Instantly Hypergrowth on list price, but it is priced by the number of users and adds LinkedIn, SMS and calling rather than a higher Instantly-style email cap.</p>
+  <PricingTable tool={instantly} />
+  <PricingTable tool={lemlist} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Instantly"
+    pros={[
+      `${instantly.mailboxes} on the Outreach plans listed.`,
+      `Lower entry sending price: ${instGrowth.name} is ${instGrowth.monthly}/month for ${instGrowthEmails}.`,
+      `Higher-volume Outreach plans: ${instHyper.name} at ${instHyper.monthly}/month (${instHyperEmails}) and ${instLight.name} at ${instLight.monthly}/month (${instLightEmails}, with SISR).`,
+      'Optional 450M+ B2B lead database and AI features through a separate Credits plan, so you can buy sending without lead credits if you already have lists.',
+    ]}
+    cons={[
+      `Lead data and AI run on a separate subscription, so the real monthly cost is higher than the ${instGrowth.monthly} Outreach headline if you use the database.`,
+      `Entry plan includes only ${instGrowthContacts} and ${instGrowthEmails} — well below the ${lemEmailVolume} listed on lemlist Email.`,
+      'Email-first: the official pricing page does not list LinkedIn, SMS, or calling as plan features.',
+      `Yearly Outreach prices could not be confirmed in the browser (the yearly toggle would not switch on ${CHECKED}).`,
+      instantly.trial + '.',
+    ]}
+  />
+  <ProsCons
+    title="lemlist"
+    pros={[
+      `Email plan includes ${lemEmailVolume}, ${includeMatching(lemEmail, /Unlimited users/i).toLowerCase()}, a 650M+ lead database, and email warm-up on one subscription.`,
+      `Multichannel plan adds LinkedIn and SMS automation plus calls and VoIP (${lemMulti.monthly}/month billed monthly; ${lemMulti.yearly}/month billed yearly).`,
+      `Yearly (20% off) and quarterly (10% off) billing are published: Email is ${lemEmail.yearly}/month yearly or ${lemEmail.quarterly}/month quarterly.`,
+      lemlist.trial + '.',
+    ]}
+    cons={[
+      `Higher entry price than Instantly Growth: Email is ${lemEmail.monthly}/month (${lemEmail.yearly}/month billed yearly).`,
+      'Multichannel pricing is based on the number of users, so team cost can rise faster than a flat workspace fee.',
+      `The Multichannel plan lists 5 senders per user, which is tighter than Instantly’s unlimited email accounts if you run a large inbox rotation on one seat.`,
+      'Data enrichment credits and WhatsApp are add-ons, so heavy data use costs extra on top of the plan price.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Instantly if…</h3>
+  <p>You mainly send cold email, you want unlimited connected accounts and warmup under one Outreach subscription, and you either bring your own lead lists or are willing to pay for Instantly Credits separately. It is also the clearer published path to very high email volume ({instHyperEmails} on {instHyper.name}, {instLightEmails} on {instLight.name}) without buying a per-user multichannel seat.</p>
+  <h3>Pick lemlist if…</h3>
+  <p>You want finding leads and sending from one plan — Email already includes the 650M+ database and {lemEmailVolume} — or your outbound mix includes LinkedIn, SMS, or calls. Sales teams that work a sequence across channels will get more from Multichannel than from Instantly’s email-first stack.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>lemlist pricing: <a href={lemlist.pricingUrl} rel="nofollow noopener">{lemlist.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time.</li>
+  </ul>
+</ArticleLayout>

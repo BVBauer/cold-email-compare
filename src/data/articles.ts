@@ -7,4 +7,16 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     description: 'Instantly and Smartlead plan prices, send limits and agency features compared, using figures read from each vendor’s official pricing page.',
     date: '2026-12-05',
   },
+  {
+    slug: 'instantly-vs-lemlist',
+    title: 'Instantly vs lemlist: Pricing, Features & Which Is Better (2026)',
+    description: 'Instantly and lemlist plan prices, send limits and multichannel features compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-05',
+  },
+  {
+    slug: 'smartlead-vs-lemlist',
+    title: 'Smartlead vs lemlist: Pricing, Features & Which Is Better (2026)',
+    description: 'Smartlead and lemlist plan prices, send limits and multichannel features compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-05',
+  },
 ];

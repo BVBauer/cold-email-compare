@@ -5,4 +5,6 @@
 - [Home / comparison matrix](https://cold-email-compare.pages.dev/)
 - [All comparisons](https://cold-email-compare.pages.dev/comparisons/)
 - [Instantly vs Smartlead](https://cold-email-compare.pages.dev/instantly-vs-smartlead/)
+- [Instantly vs lemlist](https://cold-email-compare.pages.dev/instantly-vs-lemlist/)
+- [Smartlead vs lemlist](https://cold-email-compare.pages.dev/smartlead-vs-lemlist/)
 - [Affiliate disclosure](https://cold-email-compare.pages.dev/affiliate-disclosure/)

@@ -2,7 +2,8 @@
  * Tool + pricing data. Every price was read from the vendor's official pricing page on CHECKED.
  * status 'verified' = figure confirmed on the official page (browser-confirmed or fetched from official page HTML).
  * status 'verify'   = figure ambiguous/inconsistent/not rendered — needs a human browser check before publishing.
- * Instantly Outreach monthly and Woodpecker plans were browser-confirmed on 2026-12-05.
+ * Instantly Outreach monthly, lemlist, Smartlead, Saleshandy, and Woodpecker were browser-confirmed on 2026-12-05.
+ * Instantly yearly prices are not browser-confirmed (the yearly toggle would not switch on 2026-12-05).
  */
 export const CHECKED = '2026-12-05';
 export type Status = 'verified' | 'verify';
@@ -11,6 +12,7 @@ export interface Plan {
   name: string;
   monthly: string;        // price when billed monthly
   yearly?: string;        // effective monthly price when billed yearly
+  quarterly?: string;     // effective monthly price when billed quarterly
   includes: string[];
   status: Status;
   note?: string;
@@ -85,9 +87,10 @@ export const TOOLS: Tool[] = [
       },
     ],
     pricingNotes: [
-      'Outreach monthly prices were browser-confirmed on https://instantly.ai/pricing on 2026-12-05. The yearly billing toggle would not switch in the browser, so yearly Instantly prices are not browser-confirmed. Growth $37.60 and Light Speed $286.30 yearly (per month) are earlier figures from the official page HTML; Hypergrowth yearly is omitted.',
+      'Outreach monthly prices and limits were browser-confirmed again on https://instantly.ai/pricing on 2026-12-05 (Growth $47 with 1,000 contacts / 5,000 emails; Hypergrowth $107 with 25,000 / 125,000; Light Speed $358 with 100,000 / 500,000). The yearly billing toggle would not switch in the browser, so yearly Instantly prices are not browser-confirmed. Growth $37.60 and Light Speed $286.30 yearly (per month) are earlier figures from the official page HTML; Hypergrowth yearly is omitted.',
       'Lead data and AI run on a separate “Credits” subscription: Growth Credits $47/mo for 1,500 credits and a 450M+ B2B lead database.',
       'The pricing page also sells bundles (Outreach + Credits): Starter $94, Scale $194, Agency $555 per month when billed monthly.',
+      'No free trial is stated on the official pricing page.',
     ],
   },
   {
@@ -101,7 +104,7 @@ export const TOOLS: Tool[] = [
     entryYearly: '$32',
     entryStatus: 'verified',
     mailboxes: 'Unlimited email accounts (all plans)',
-    leadData: 'Verified prospect emails: add-on on Base/Pro, listed as included on Smart/Prime',
+    leadData: 'Verified prospect emails: 2,000 on Base and 30,000 on Pro; 50,000 included on Unlimited Smart and 170,000 on Unlimited Prime',
     multichannel: 'Email-focused; CRM access by plan',
     trial: 'Free trial, no card required; 50% off first month shown on page',
     schemaPrice: 39,
@@ -110,14 +113,14 @@ export const TOOLS: Tool[] = [
         name: 'Base',
         monthly: '$39',
         yearly: '$32',
-        includes: ['2,000 contacts', '6,000 email sends/month', 'Unlimited email accounts'],
+        includes: ['2,000 contacts', '6,000 email sends/month', 'Unlimited email accounts', '2,000 verified prospect emails'],
         status: 'verified',
       },
       {
         name: 'Pro',
         monthly: '$94',
         yearly: '$78',
-        includes: ['30,000 contacts', '90,000 email sends/month', 'Client workspaces available ($29/client/month)'],
+        includes: ['30,000 contacts', '90,000 email sends/month', 'Client workspaces available ($29/client/month)', '30,000 verified prospect emails'],
         status: 'verified',
       },
       {
@@ -136,7 +139,9 @@ export const TOOLS: Tool[] = [
       },
     ],
     pricingNotes: [
-      'Smartlead states annual billing saves 17% and there is no lock-in contract; cancel anytime.',
+      'Prices, send limits, and contact limits were browser-confirmed on https://www.smartlead.ai/pricing on 2026-12-05. Annual billing saves 17%. There is no lock-in contract; cancel anytime.',
+      'The official pricing page lists 2,000 verified prospect emails on Base and 30,000 on Pro, and lists 50,000 as included on Unlimited Smart and 170,000 on Unlimited Prime.',
+      'A free trial (no card required) and a 50% off first month offer were shown on the pricing page.',
       'Whitelabeling: $29/month per client workspace (from Pro); Unlimited Prime includes 3.',
       'Optional marketplace mailboxes are priced separately (listed from $3.99 to $9 per mailbox per month).',
     ],
@@ -152,30 +157,36 @@ export const TOOLS: Tool[] = [
     entryYearly: '$55',
     entryStatus: 'verified',
     mailboxes: 'Unlimited users & email senders (Email plan)',
-    leadData: '650M+ leads database; data credits add-on from $16–$20/mo',
+    leadData: '650M+ leads database; data enrichment add-on $20/mo monthly, $18/mo quarterly, or $16/mo yearly for 2,000 credits',
     multichannel: 'Yes — LinkedIn, SMS, calls (Multichannel plan); WhatsApp add-on',
-    trial: '14-day free trial (Multichannel features + 200 credits)',
+    trial: '14-day free trial (Multichannel features except in-app calls, plus 200 credits); card requirement not stated on the official pricing page',
     schemaPrice: 69,
     plans: [
       {
         name: 'Email',
         monthly: '$69',
         yearly: '$55',
-        includes: ['Unlimited users & email senders', 'Email & phone number finder', '650M+ leads database', 'Email warm-up & deliverability hub', 'CRM integrations & API'],
+        quarterly: '$62',
+        includes: ['50,000 emails/mo', 'Unlimited users & email senders', 'Email & phone number finder', '650M+ leads database', 'Email warm-up & deliverability hub', 'CRM integrations & API'],
         status: 'verified',
-        note: 'Entry price shown as “from”; email volume is selectable on the vendor page.',
+        note: 'Quarterly billing is $62/month. Yearly billing is $55/month (20% off). The official pricing page lists 50,000 emails/mo on the Email plan.',
       },
       {
         name: 'Multichannel',
         monthly: '$109',
         yearly: '$87',
+        quarterly: '$99',
         includes: ['Everything in Email', '5 senders per user', 'Unlimited emails & messages', 'LinkedIn and SMS automation', 'Calls & VoIP integrations'],
         status: 'verified',
-        note: 'The vendor page says pricing is based on the number of users.',
+        note: 'The vendor page says pricing is based on the number of users. Quarterly billing is $99/month. Yearly billing is $87/month (20% off).',
       },
-      { name: 'Enterprise', monthly: 'Custom', includes: ['Everything in Multichannel', 'SSO/SAML, custom roles', 'Dedicated account manager'], status: 'verified' },
+      { name: 'Enterprise', monthly: 'Custom', includes: ['Everything in Multichannel', '5+ senders per user', 'SSO/SAML, custom roles', 'Dedicated account manager'], status: 'verified' },
     ],
-    pricingNotes: ['Yearly billing shows 20% off; quarterly 10% off (per page toggle).'],
+    pricingNotes: [
+      'Prices and plan limits were browser-confirmed on https://www.lemlist.com/pricing on 2026-12-05.',
+      'Yearly billing shows 20% off; quarterly billing shows 10% off (per the page toggle). Email is $62/month and Multichannel is $99/month when billed quarterly.',
+      'Data enrichment add-on: $20/month billed monthly, $18/month billed quarterly, or $16/month billed yearly, for 2,000 credits.',
+    ],
   },
   {
     id: 'woodpecker',
@@ -263,17 +274,21 @@ export const TOOLS: Tool[] = [
     entryMonthly: '$41',
     entryYearly: '$34',
     entryStatus: 'verified',
-    mailboxes: 'No per-inbox fees; sender rotation up to 10 / 100 accounts by plan (verify)',
-    leadData: '852M+ contacts; 1,500–8,000 lead credits/month by plan',
+    mailboxes: 'Unlimited email accounts connected; sender rotation up to 10 (Starter) / 100 (Pro) / 1,000 (Scale) accounts',
+    leadData: '852M+ contacts; 1,500 (Starter) / 4,000 (Pro) / 8,000 (Scale) lead credits/month',
     multichannel: 'Email, calls, LinkedIn, WhatsApp, manual tasks',
-    trial: 'Not stated on fetched page — verify',
+    trial: '7-day free trial, no credit card required',
     schemaPrice: 41,
     plans: [
-      { name: 'Starter', monthly: '$41', yearly: '$34', includes: ['Single seat', 'Unlimited sequences', 'Unified inbox'], status: 'verified' },
-      { name: 'Pro', monthly: '$99', yearly: '$76', includes: ['Team of ten users', 'Lead credits scale by plan (1,500–8,000/month across tiers)'], status: 'verified' },
-      { name: 'Scale', monthly: '$189', yearly: '$149', includes: ['No seat limit', 'Unlimited clients', 'Highest lead-credit tier (8,000/month)'], status: 'verified' },
+      { name: 'Starter', monthly: '$41', yearly: '$34', includes: ['Single seat', 'Unlimited sequences', 'Unified inbox', '2,000 active prospects', '1,500 lead credits/month'], status: 'verified' },
+      { name: 'Pro', monthly: '$99', yearly: '$76', includes: ['Team of ten users', '30,000 active prospects', '4,000 lead credits/month'], status: 'verified' },
+      { name: 'Scale', monthly: '$189', yearly: '$149', includes: ['No seat limit', 'Unlimited clients', 'Unlimited active prospects', '8,000 lead credits/month'], status: 'verified' },
     ],
-    pricingNotes: ['Annual plans are billed upfront (e.g. Starter $408/yr, Pro $912/yr, Scale $1,788/yr).'],
+    pricingNotes: [
+      'Prices, sender-rotation limits, active-prospect caps, lead credits, and the 7-day free trial were browser-confirmed on https://www.saleshandy.com/pricing on 2026-12-05 (Compare Plans table).',
+      'Annual plans are billed upfront (e.g. Starter $408/yr, Pro $912/yr, Scale $1,788/yr).',
+      'A monthly email volume row on the official page was ambiguous, so email volume limits are not listed here.',
+    ],
   },
 ];
 

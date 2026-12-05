@@ -1,0 +1,168 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  return p.includes.find((item) => pattern.test(item)) ?? '';
+}
+
+const smartlead = toolById('smartlead');
+const lemlist = toolById('lemlist');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slSmart = plan(smartlead, 'Unlimited Smart');
+const slPrime = plan(smartlead, 'Unlimited Prime');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+
+const slBaseSends = includeMatching(slBase, /sends/i);
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slBaseVerified = includeMatching(slBase, /verified/i);
+const slProSends = includeMatching(slPro, /sends/i);
+const slProContacts = includeMatching(slPro, /contacts/i);
+const slProVerified = includeMatching(slPro, /verified/i);
+const slSmartSends = includeMatching(slSmart, /sends/i);
+const slSmartVerified = includeMatching(slSmart, /verified/i);
+const slPrimeSends = includeMatching(slPrime, /sends/i);
+const slPrimeVerified = includeMatching(slPrime, /verified/i);
+const slProWorkspaces = includeMatching(slPro, /workspace/i);
+const lemEmailVolume = includeMatching(lemEmail, /emails/i);
+
+const faqs = [
+  {
+    q: 'Is Smartlead or lemlist cheaper?',
+    a: `Smartlead is cheaper at entry: Base is ${slBase.monthly}/month (${slBase.yearly}/month billed yearly, a published 17% annual discount) versus lemlist Email at ${lemEmail.monthly}/month (${lemEmail.yearly}/month billed yearly, or ${lemEmail.quarterly}/month billed quarterly). The plans are not equivalent. Smartlead Base lists ${slBaseSends} and ${slBaseContacts}; lemlist Email lists ${lemEmailVolume}, unlimited users and email senders, and a 650M+ lead database on the same plan. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do Smartlead and lemlist charge per mailbox?',
+    a: `Smartlead’s official pricing page states ${smartlead.mailboxes.toLowerCase()} rather than a per-inbox sending fee. Optional marketplace mailboxes are priced separately (listed from $3.99 to $9 per mailbox per month). lemlist’s Email plan lists ${lemlist.mailboxes.toLowerCase()}. lemlist Multichannel is priced based on the number of users and lists 5 senders per user.`,
+  },
+  {
+    q: 'Which is better for agencies?',
+    a: `Smartlead is the more agency-oriented of the two on the published pricing pages. Client workspaces are listed at $29 per client per month from the Pro plan, and Unlimited Prime includes 3 client workspaces (and 3 SmartServers). lemlist does not list client-workspace or whitelabel pricing on its public pricing page; Multichannel is priced by the number of users.`,
+  },
+  {
+    q: 'Do I need to buy lead data separately?',
+    a: `On Smartlead, the official pricing page lists ${slBaseVerified} on Base and ${slProVerified} on Pro, and lists ${slSmartVerified} as included on Unlimited Smart and ${slPrimeVerified} on Unlimited Prime. On lemlist, a 650M+ leads database is included on the Email plan; a data enrichment add-on is listed at $20/month billed monthly, $18/month billed quarterly, or $16/month billed yearly, for 2,000 credits.`,
+  },
+  {
+    q: 'Which supports LinkedIn and other channels?',
+    a: `lemlist. Its Multichannel plan (${lemMulti.monthly}/month billed monthly, ${lemMulti.quarterly}/month billed quarterly, or ${lemMulti.yearly}/month billed yearly) lists LinkedIn and SMS automation plus calls and VoIP integrations, with WhatsApp available as an add-on. Smartlead is email-focused: its official pricing page lists sending volume, unlimited email accounts, verified prospect emails, CRM access by plan, and client workspaces — it does not list LinkedIn, SMS, or WhatsApp as plan features.`,
+  },
+  {
+    q: 'What trials and discounts are available?',
+    a: `${smartlead.name}: ${smartlead.trial}. Annual billing is published as 17% off, with no lock-in contract. ${lemlist.name}: ${lemlist.trial}. Yearly billing is published as 20% off and quarterly as 10% off.`,
+  },
+];
+---
+<ArticleLayout
+  title="Smartlead vs lemlist: Pricing, Features & Which Is Better (2026)"
+  description="Smartlead vs lemlist plan prices, send limits and multichannel features, compared using figures read from each vendor’s official pricing page."
+  slug="smartlead-vs-lemlist"
+  type="comparison"
+  tools={['smartlead', 'lemlist']}
+  datePublished="2026-12-05"
+  dateModified="2026-12-05"
+  faqs={faqs}
+>
+  <section aria-labelledby="verdict-h" class="my-6 rounded-xl border-l-4 border-brand-600 bg-brand-50 p-4">
+    <h2 id="verdict-h" class="!mt-0">Quick verdict</h2>
+    <ul>
+      <li><strong>Choose Smartlead</strong> if you want the lowest entry price (Base is {slBase.monthly}/month for {slBaseSends} and {slBaseContacts}), agency-style client workspaces from Pro, or high email volume on the Unlimited plans ({slSmartSends} on Unlimited Smart, {slPrimeSends} on Unlimited Prime).</li>
+      <li><strong>Choose lemlist</strong> if you want a 650M+ lead database and {lemEmailVolume} on the Email plan ({lemEmail.monthly}/month), or you need LinkedIn, SMS and calls in one sequence (Multichannel from {lemMulti.monthly}/month, priced by the number of users).</li>
+    </ul>
+    <p class="text-sm text-slate-600">How we researched this: we compared the vendors’ published pricing pages as of <time datetime={CHECKED}>{CHECKED}</time>. We have not run campaigns on either tool for this page, so verdicts reflect published plan limits and features, not deliverability testing.</p>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <AffiliateLink tool="smartlead">Try Smartlead</AffiliateLink>
+      <AffiliateLink tool="lemlist">Try lemlist</AffiliateLink>
+    </div>
+  </section>
+
+  <h2>Smartlead vs lemlist at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Smartlead and lemlist, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Smartlead</th><th scope="col" class="px-3 py-2">lemlist</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{slBase.name} — {slBase.monthly}/mo</td><td class="px-3 py-2">{lemEmail.name} — {lemEmail.monthly}/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{slBase.yearly} (17% off annual billing)</td><td class="px-3 py-2">{lemEmail.yearly} (20% off annual billing)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (quarterly billing, per month)</th><td class="px-3 py-2">Not listed on the official pricing page</td><td class="px-3 py-2">{lemEmail.quarterly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">{slBaseSends}</td><td class="px-3 py-2">{lemEmailVolume}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan contacts / users</th><td class="px-3 py-2">{slBaseContacts}</td><td class="px-3 py-2">{includeMatching(lemEmail, /Unlimited users/i)}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts / senders</th><td class="px-3 py-2">{smartlead.mailboxes}</td><td class="px-3 py-2">{lemlist.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead / prospect data</th><td class="px-3 py-2">{smartlead.leadData}</td><td class="px-3 py-2">{lemlist.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{smartlead.multichannel}</td><td class="px-3 py-2">{lemlist.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Agency / client workspaces</th><td class="px-3 py-2">{slProWorkspaces}; 3 included on Unlimited Prime</td><td class="px-3 py-2">Not listed on the official pricing page</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Mid / high-volume plans (monthly billing)</th><td class="px-3 py-2">{slPro.name} {slPro.monthly}/mo ({slProSends}); {slSmart.name} {slSmart.monthly}/mo ({slSmartSends}); {slPrime.name} {slPrime.monthly}/mo ({slPrimeSends})</td><td class="px-3 py-2">{lemMulti.name} {lemMulti.monthly}/mo (priced by users; {includeMatching(lemMulti, /Unlimited emails/i)}); Enterprise custom</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Contract</th><td class="px-3 py-2">No lock-in; cancel anytime</td><td class="px-3 py-2">Not stated on the official pricing page</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial / discount</th><td class="px-3 py-2">{smartlead.trial}</td><td class="px-3 py-2">{lemlist.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page. Smartlead and lemlist prices and listed limits were browser-confirmed on {CHECKED}.</p>
+  <p>Smartlead wins on entry list price — Base is {slBase.monthly}/month, or {slBase.yearly}/month billed yearly — but that plan only lists {slBaseSends} and {slBaseContacts}. lemlist Email costs more ({lemEmail.monthly}/month, or {lemEmail.yearly}/month billed yearly) and lists {lemEmailVolume} plus a 650M+ lead database. If your need is volume rather than a built-in database, Smartlead’s next steps are Pro at {slPro.monthly}/month ({slProSends}, {slProContacts}), Unlimited Smart at {slSmart.monthly}/month ({slSmartSends}, unlimited contacts), and Unlimited Prime at {slPrime.monthly}/month ({slPrimeSends}). lemlist Multichannel ({lemMulti.monthly}/month, or {lemMulti.yearly}/month billed yearly) is a different product bet: it is priced by the number of users and adds LinkedIn, SMS and calling rather than a Smartlead-style send-volume ladder.</p>
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={lemlist} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Lower entry price: Base is ${slBase.monthly}/month (or ${slBase.yearly}/month billed yearly, a published 17% annual discount).`,
+      `${smartlead.mailboxes}, with no lock-in contract.`,
+      `Volume ladder: ${slProSends} on Pro (${slPro.monthly}/month), ${slSmartSends} on Unlimited Smart (${slSmart.monthly}/month), and ${slPrimeSends} on Unlimited Prime (${slPrime.monthly}/month).`,
+      `${slProWorkspaces}; 3 included on Unlimited Prime.`,
+      smartlead.trial + '.',
+    ]}
+    cons={[
+      `Base lists only ${slBaseSends} and ${slBaseContacts} — well below the ${lemEmailVolume} listed on lemlist Email.`,
+      'Email-focused: the official pricing page does not list LinkedIn, SMS, or WhatsApp as plan features.',
+      'Optional marketplace mailboxes and extra client workspaces (beyond what a plan includes) are billed separately.',
+      'There is no built-in 650M-scale lead database on the Email-plan model lemlist uses; prospect emails are listed as plan allotments or as included on the Unlimited tiers.',
+    ]}
+  />
+  <ProsCons
+    title="lemlist"
+    pros={[
+      `Email plan includes ${lemEmailVolume}, ${includeMatching(lemEmail, /Unlimited users/i).toLowerCase()}, a 650M+ lead database, and email warm-up on one subscription.`,
+      `Multichannel plan adds LinkedIn and SMS automation plus calls and VoIP (${lemMulti.monthly}/month billed monthly; ${lemMulti.yearly}/month billed yearly).`,
+      `Yearly (20% off) and quarterly (10% off) billing are published: Email is ${lemEmail.yearly}/month yearly or ${lemEmail.quarterly}/month quarterly.`,
+      lemlist.trial + '.',
+    ]}
+    cons={[
+      `Higher entry price than Smartlead Base: Email is ${lemEmail.monthly}/month (${lemEmail.yearly}/month billed yearly).`,
+      'Multichannel pricing is based on the number of users, so team cost can rise faster than Smartlead’s workspace add-on model.',
+      `The Multichannel plan lists 5 senders per user, which is tighter than Smartlead’s unlimited email accounts if you run a large inbox rotation on one seat.`,
+      'No client-workspace or whitelabel pricing is listed on the public pricing page, which matters if you run outreach for multiple clients.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Smartlead if…</h3>
+  <p>You run email-only outreach, you want the lowest published entry price, or you manage work for several clients and need workspaces (from Pro, with three included on Unlimited Prime). It is also the clearer published path to very high monthly send volume — {slSmartSends} or {slPrimeSends} — without buying a per-user multichannel seat. Smartlead’s free trial (no card required) and the 50% off first month offer shown on the pricing page make it straightforward to test before you commit.</p>
+  <h3>Pick lemlist if…</h3>
+  <p>You want finding leads and sending from one plan — Email already includes the 650M+ database and {lemEmailVolume} — or your outbound mix includes LinkedIn, SMS, or calls. Sales teams that work a sequence across channels will get more from Multichannel than from Smartlead’s email-focused plans.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>lemlist pricing: <a href={lemlist.pricingUrl} rel="nofollow noopener">{lemlist.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time.</li>
+  </ul>
+</ArticleLayout>

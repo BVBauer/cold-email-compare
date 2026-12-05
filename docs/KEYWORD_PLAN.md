@@ -5,8 +5,8 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | # | Format | Title | Priority |
 |---|---|---|---|
 | 1 | vs | Instantly vs Smartlead: Pricing, Features & Which Is Better (2026) — LIVE sample | P1 |
-| 2 | vs | Instantly vs lemlist: Pricing, Features & Which Is Better (2026) | P1 |
-| 3 | vs | Smartlead vs lemlist: Pricing, Features & Which Is Better (2026) | P1 |
+| 2 | vs | Instantly vs lemlist: Pricing, Features & Which Is Better (2026) — LIVE | P1 |
+| 3 | vs | Smartlead vs lemlist: Pricing, Features & Which Is Better (2026) — LIVE | P1 |
 | 4 | vs | Instantly vs Woodpecker: Pricing, Features & Which Is Better (2026) | P1 |
 | 5 | vs | Smartlead vs Woodpecker: Pricing, Features & Which Is Better (2026) | P1 |
 | 6 | vs | lemlist vs Woodpecker: Pricing, Features & Which Is Better (2026) | P1 |
