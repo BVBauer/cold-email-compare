@@ -21,8 +21,8 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     applyUrl: 'https://instantly.ai/affiliate',
   },
   smartlead: {
-    url: 'https://www.smartlead.ai/', // REPLACE with your Smartlead partner link
-    placeholder: true,
+    url: 'https://smartlead.ai?via=bv', // live referral link
+    placeholder: false,
     program: 'Smartlead Affiliate Program',
     applyUrl: 'https://www.smartlead.ai/affiliate-partners',
   },
@@ -33,8 +33,8 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     applyUrl: 'https://www.lemlist.com/affiliates',
   },
   woodpecker: {
-    url: 'https://woodpecker.co/', // REPLACE with your Woodpecker partner link
-    placeholder: true,
+    url: 'https://woodpecker.co/?red=coldem29e02a', // live referral link
+    placeholder: false,
     program: 'Woodpecker Referral Partner Program',
     applyUrl: 'https://woodpecker.co/partner-program/referral/',
   },
