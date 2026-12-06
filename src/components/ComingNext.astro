@@ -1,0 +1,16 @@
+---
+/** Plain-text queue from docs/KEYWORD_PLAN.md. No links and no promised publish dates. */
+import { upcomingOf, type PlanFormat } from '../data/keywordPlan';
+interface Props { format: PlanFormat }
+const { format } = Astro.props;
+const upcoming = upcomingOf(format);
+---
+{upcoming.length > 0 && (
+  <section aria-labelledby="coming-next-h" class="mt-10">
+    <h2 id="coming-next-h" class="text-2xl font-bold text-slate-900">Coming next</h2>
+    <p class="mt-2 max-w-3xl text-sm text-slate-600">These titles are next in our publishing plan, in planned order. The list can change, and we do not set publish dates here.</p>
+    <ol class="mt-4 list-decimal space-y-2 pl-6 text-slate-800">
+      {upcoming.map((i) => <li>{i.title}</li>)}
+    </ol>
+  </section>
+)}

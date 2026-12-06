@@ -9,6 +9,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 const links = [
   { href: '/#matrix', label: 'Compare' },
   { href: '/comparisons/', label: 'All comparisons' },
+  { href: '/alternatives/', label: 'Alternatives' },
+  { href: '/reviews/', label: 'Reviews' },
   { href: '/guides/', label: 'Guides' },
 ];
 const linkCls = (href: string) => isActive(href) ? 'text-brand-600 font-semibold underline decoration-2 underline-offset-8' : 'hover:text-brand-600';
