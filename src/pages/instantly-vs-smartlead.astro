@@ -11,7 +11,7 @@ const smartlead = toolById('smartlead');
 const faqs = [
   {
     q: 'Is Instantly or Smartlead cheaper?',
-    a: `At entry level Smartlead is cheaper: Base is $39/month ($32/month billed yearly) versus Instantly Growth at $47/month (monthly billing, browser-confirmed). Smartlead Base lists 6,000 sends a month versus 5,000 emails on Instantly Growth. Instantly yearly prices are not browser-confirmed (the yearly toggle would not switch); an earlier official-page figure of $37.60/month billed yearly is shown only as a note. Prices were checked on ${CHECKED}.`,
+    a: `At entry level Smartlead is cheaper: Base is $39/month ($32/month billed yearly) versus Instantly Growth at $47/month (monthly billing, browser-confirmed). Smartlead Base lists 6,000 sends a month versus 5,000 emails on Instantly Growth. Billed yearly, Instantly Growth is $37.60/month (browser-confirmed on the yearly toggle). Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'Do Instantly and Smartlead charge per mailbox?',
@@ -56,7 +56,7 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'smartlead']}
   datePublished="2026-12-05"
-  dateModified="2026-12-05"
+  dateModified="2026-12-06"
   faqs={faqs}
   verdict={verdict}
 >
@@ -67,7 +67,7 @@ const verdict = {
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Smartlead</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
         <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">Growth — $47/mo</td><td class="px-3 py-2">Base — $39/mo</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">$37.60 (fetched from official page HTML; yearly toggle not browser-confirmed)</td><td class="px-3 py-2">$32</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">$37.60</td><td class="px-3 py-2">$32</td></tr>
         <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">5,000 emails/month</td><td class="px-3 py-2">6,000 email sends/month</td></tr>
         <tr><th scope="row" class="px-3 py-2">Entry plan contacts</th><td class="px-3 py-2">1,000 uploaded contacts</td><td class="px-3 py-2">2,000 contacts</td></tr>
         <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">Unlimited (all plans)</td></tr>
@@ -81,7 +81,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on 2026-12-05. Yearly Instantly figures (except Hypergrowth, which is omitted) come from earlier official-page HTML because the yearly toggle would not switch in the browser.</p>
+  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on 2026-12-05, and Instantly yearly prices (Growth $37.60, Hypergrowth $85.58, Light Speed $286.30 per month) were browser-confirmed on the yearly toggle on 2026-12-06.</p>
   <PricingTable tool={instantly} />
   <PricingTable tool={smartlead} />
 
@@ -96,7 +96,6 @@ const verdict = {
     cons={[
       'Lead data and AI run on a separate subscription, so the real monthly cost is higher than the $47 headline.',
       'Entry plan includes only 1,000 uploaded contacts.',
-      'Yearly Outreach prices could not be confirmed in the browser (the yearly toggle would not switch on 2026-12-05).',
     ]}
   />
   <ProsCons

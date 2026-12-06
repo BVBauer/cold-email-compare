@@ -1,0 +1,164 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  return p.includes.find((item) => pattern.test(item)) ?? '';
+}
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slSmart = plan(smartlead, 'Unlimited Smart');
+const slPrime = plan(smartlead, 'Unlimited Prime');
+const slBaseSends = includeMatching(slBase, /sends/i);
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slProSends = includeMatching(slPro, /sends/i);
+const slProContacts = includeMatching(slPro, /contacts/i);
+const slSmartSends = includeMatching(slSmart, /sends/i);
+const slPrimeSends = includeMatching(slPrime, /sends/i);
+const slProWorkspaces = includeMatching(slPro, /workspace/i);
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp50k = plan(woodpecker, 'Email (50,000 emails/mo)');
+const wp100k = plan(woodpecker, 'Email (100,000 emails/mo)');
+const wp250k = plan(woodpecker, 'Email (250,000 emails/mo)');
+const wp500k = plan(woodpecker, 'Email (500,000 emails/mo)');
+const wp1m = plan(woodpecker, 'Email (1,000,000 emails/mo)');
+const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+const wpLinkedIn = plan(woodpecker, 'LinkedIn');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+
+const faqs = [
+  {
+    q: 'Is Smartlead or Woodpecker cheaper?',
+    a: `Both entry plans are ${slBase.monthly}/month billed monthly. Billed yearly, Woodpecker is lower (${wp5k.yearly}/month versus ${slBase.yearly}/month for Smartlead Base). Smartlead Base lists ${slBaseSends} and ${slBaseContacts}; Woodpecker’s entry Email plan lists ${wp5kEmails} with unlimited contacts. At higher volume Smartlead is usually cheaper: Pro is ${slPro.monthly}/month for ${slProSends} (Woodpecker: ${wp50k.monthly} for 50,000 or ${wp100k.monthly} for 100,000), and Unlimited Prime is ${slPrime.monthly}/month for ${slPrimeSends} versus ${wp500k.monthly}/month on Woodpecker’s 500,000 tier. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do Smartlead and Woodpecker charge per mailbox or per seat?',
+    a: `Neither charges a per-inbox sending fee on its official pricing page. Smartlead lists ${smartlead.mailboxes.toLowerCase()}; optional marketplace mailboxes are priced separately. Woodpecker lists ${woodpecker.mailboxes.toLowerCase()}, with 3 warm-ups on the entry Email plan and extra warm-ups sold as an add-on.`,
+  },
+  {
+    q: 'Which is better for agencies?',
+    a: `Smartlead lists client workspaces at $29 per client per month from Pro, and Unlimited Prime includes 3 client workspaces. Woodpecker sells an agency panel as a separately priced add-on and lists unlimited team members on its Email plan. Agencies sending large volumes across many clients will usually find Smartlead’s ladder cheaper.`,
+  },
+  {
+    q: 'Which supports LinkedIn outreach?',
+    a: `Woodpecker. Its Multichannel plan (${wpMulti.monthly}/month billed monthly, ${wpMulti.yearly}/month billed yearly) combines email and LinkedIn in one campaign with 5,000 emails and 1 LinkedIn account, and a standalone LinkedIn plan is ${wpLinkedIn.monthly}/month. Smartlead is email-focused and does not list LinkedIn automation as a plan feature.`,
+  },
+  {
+    q: 'What trials are available?',
+    a: `${smartlead.name}: ${smartlead.trial}. ${woodpecker.name}: ${woodpecker.trial}.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'smartlead',
+    reason: `Best value as volume grows: ${slProSends} on Pro (${slPro.monthly}/mo) and ${slPrimeSends} on Unlimited Prime (${slPrime.monthly}/mo), with unlimited email accounts and no lock-in. Woodpecker wins if you stay small or want LinkedIn.`,
+  },
+  starter: {
+    tool: 'woodpecker',
+    reason: `Same ${wp5k.monthly}/mo monthly entry price, but ${wp5k.yearly}/mo billed yearly (vs ${slBase.yearly}) and unlimited contacts instead of ${slBaseContacts}. ${woodpecker.trial}.`,
+  },
+  teams: {
+    tool: 'woodpecker',
+    reason: `Unlimited team members and email accounts on every Email plan, plus email + LinkedIn in one Multichannel plan (${wpMulti.monthly}/mo). Agencies running many client workspaces should pick Smartlead ($29/client from Pro).`,
+  },
+};
+---
+<ArticleLayout
+  title="Smartlead vs Woodpecker: Pricing, Features & Which Is Better (2026)"
+  description="Smartlead vs Woodpecker plan prices, send and contact limits, agency features, LinkedIn support and trials, compared using figures read from each vendor’s official pricing page."
+  slug="smartlead-vs-woodpecker"
+  type="comparison"
+  tools={['smartlead', 'woodpecker']}
+  datePublished="2026-12-06"
+  dateModified="2026-12-06"
+  faqs={faqs}
+  verdict={verdict}
+>
+  <h2>Smartlead vs Woodpecker at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Smartlead and Woodpecker, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Smartlead</th><th scope="col" class="px-3 py-2">Woodpecker</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{slBase.name} — {slBase.monthly}/mo</td><td class="px-3 py-2">Email (5,000 emails) — {wp5k.monthly}/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{slBase.yearly}</td><td class="px-3 py-2">{wp5k.yearly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">{slBaseSends}</td><td class="px-3 py-2">{wp5kEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan contacts</th><td class="px-3 py-2">{slBaseContacts}</td><td class="px-3 py-2">Unlimited contacts</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts / seats</th><td class="px-3 py-2">{smartlead.mailboxes}</td><td class="px-3 py-2">{woodpecker.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{smartlead.leadData}</td><td class="px-3 py-2">{woodpecker.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{smartlead.multichannel}</td><td class="px-3 py-2">{woodpecker.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Agency features</th><td class="px-3 py-2">{slProWorkspaces}; 3 included on Unlimited Prime</td><td class="px-3 py-2">Agency panel available as a paid add-on</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Higher-volume plans (monthly billing)</th><td class="px-3 py-2">{slPro.name} {slPro.monthly}/mo ({slProSends}); {slSmart.name} {slSmart.monthly}/mo ({slSmartSends}); {slPrime.name} {slPrime.monthly}/mo ({slPrimeSends})</td><td class="px-3 py-2">{wp50k.monthly}/mo (50,000 emails); {wp100k.monthly}/mo (100,000); {wp250k.monthly}/mo (250,000); {wp500k.monthly}/mo (500,000); {wp1m.monthly}/mo (1,000,000)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{smartlead.trial}</td><td class="px-3 py-2">{woodpecker.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page. Smartlead and Woodpecker prices and listed limits were browser-confirmed on {CHECKED}.</p>
+  <p>The entry plans cost the same on monthly billing ({slBase.monthly}), but they are built differently. Smartlead Base lists {slBaseSends} with {slBaseContacts}; Woodpecker lists {wp5kEmails} with unlimited contacts and is cheaper billed yearly ({wp5k.yearly}/month versus {slBase.yearly}/month). Past the entry tier, Smartlead pulls ahead on price per email: Pro is {slPro.monthly}/month for {slProSends} and {slProContacts}, Unlimited Smart is {slSmart.monthly}/month for {slSmartSends}, and Unlimited Prime is {slPrime.monthly}/month for {slPrimeSends}. Woodpecker charges {wp50k.monthly} for 50,000, {wp100k.monthly} for 100,000, {wp250k.monthly} for 250,000 and {wp500k.monthly} for 500,000 emails a month (billed monthly; {wp50k.yearly}, {wp100k.yearly}, {wp250k.yearly} and {wp500k.yearly} per month billed yearly).</p>
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={woodpecker} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Cheaper at volume: ${slProSends} for ${slPro.monthly}/month and ${slPrimeSends} for ${slPrime.monthly}/month.`,
+      `${smartlead.mailboxes}, with no lock-in contract.`,
+      `${slProWorkspaces}; 3 included on Unlimited Prime.`,
+      'Verified prospect emails included on every plan (2,000 on Base up to 170,000 on Unlimited Prime).',
+      smartlead.trial + '.',
+    ]}
+    cons={[
+      `Base caps contacts at ${slBaseContacts.replace(/ contacts$/, '')}, where Woodpecker lists unlimited contacts.`,
+      `Higher yearly entry price than Woodpecker (${slBase.yearly} vs ${wp5k.yearly} per month).`,
+      'Email-focused: LinkedIn automation is not listed as a plan feature.',
+    ]}
+  />
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `Lowest yearly entry price here: ${wp5k.yearly}/month for ${wp5kEmails}.`,
+      'Unlimited contacts, email verification, team members and email accounts listed on the Email plan.',
+      `Email + LinkedIn Multichannel plan (${wpMulti.monthly}/month) and a standalone LinkedIn plan (${wpLinkedIn.monthly}/month).`,
+      woodpecker.trial + '.',
+    ]}
+    cons={[
+      `More expensive at high volume: ${wp500k.monthly}/month for 500,000 emails versus ${slPrime.monthly}/month on Smartlead Unlimited Prime (monthly billing).`,
+      'Only 3 warm-ups and 100 Lead Finder credits on the entry Email plan; extras are paid add-ons.',
+      'Agency panel is a separately priced add-on rather than included workspaces.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Smartlead if…</h3>
+  <p>You expect to send tens of thousands of emails a month or more, run outreach for several clients, or want verified prospect emails bundled into the plan. Its volume ladder ({slProSends} on Pro, {slPrimeSends} on Unlimited Prime) costs less than Woodpecker’s comparable tiers, and client workspaces are priced openly.</p>
+  <h3>Pick Woodpecker if…</h3>
+  <p>You send around 5,000 emails a month, want unlimited contacts and team members on a small budget, or want LinkedIn in the same campaigns. Billed yearly, its entry plan is the cheapest on this page, and the 14-day free trial needs no card.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="woodpecker">See Woodpecker plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Woodpecker pricing: <a href={woodpecker.pricingUrl} rel="nofollow noopener">{woodpecker.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time.</li>
+  </ul>
+</ArticleLayout>

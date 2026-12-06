@@ -1,0 +1,164 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  return p.includes.find((item) => pattern.test(item)) ?? '';
+}
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instLight = plan(instantly, 'Light Speed');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contact/i);
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contact/i);
+const instLightEmails = includeMatching(instLight, /emails/i);
+const instLightContacts = includeMatching(instLight, /contact/i);
+const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp50k = plan(woodpecker, 'Email (50,000 emails/mo)');
+const wp100k = plan(woodpecker, 'Email (100,000 emails/mo)');
+const wp250k = plan(woodpecker, 'Email (250,000 emails/mo)');
+const wp500k = plan(woodpecker, 'Email (500,000 emails/mo)');
+const wp1m = plan(woodpecker, 'Email (1,000,000 emails/mo)');
+const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+const wpLinkedIn = plan(woodpecker, 'LinkedIn');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+
+const faqs = [
+  {
+    q: 'Is Instantly or Woodpecker cheaper?',
+    a: `At entry, Woodpecker: its 5,000-email Email plan is ${wp5k.monthly}/month billed monthly (${wp5k.yearly}/month billed yearly) versus Instantly Growth at ${instGrowth.monthly}/month billed monthly. Both entry plans list 5,000 emails a month, but Instantly Growth caps uploaded contacts (${instGrowthContacts}) while Woodpecker lists unlimited contacts. At higher volume the picture flips: Instantly Hypergrowth is ${instHyper.monthly}/month for ${instHyperEmails}, while Woodpecker charges ${wp100k.monthly}/month for 100,000 emails; Instantly Light Speed is ${instLight.monthly}/month for ${instLightEmails} versus ${wp500k.monthly}/month for Woodpecker’s 500,000-email tier. Billed yearly, Instantly is ${instGrowth.yearly} (Growth), ${instHyper.yearly} (Hypergrowth) and ${instLight.yearly} (Light Speed) per month. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do Instantly and Woodpecker charge per mailbox?',
+    a: `Neither charges a per-inbox sending fee on its official pricing page. Instantly advertises ${instantly.mailboxes.toLowerCase()} on its Outreach plans. Woodpecker lists ${woodpecker.mailboxes.toLowerCase()}; its entry Email plan includes 3 warm-ups, and extra warm-ups are a separately priced add-on.`,
+  },
+  {
+    q: 'Which tool includes lead data?',
+    a: `Woodpecker’s entry Email plan includes 100 Lead Finder credits, with more credits sold as an add-on. Instantly’s 450M+ lead database sits on a separate Credits subscription: ${creditsNote}`,
+  },
+  {
+    q: 'Which is better for LinkedIn outreach?',
+    a: `Woodpecker. It sells a Multichannel plan (${wpMulti.monthly}/month billed monthly, ${wpMulti.yearly}/month billed yearly) that combines email and LinkedIn in one campaign with 5,000 emails and 1 LinkedIn account, plus a standalone LinkedIn plan at ${wpLinkedIn.monthly}/month. Instantly is email-first; its official pricing page does not list LinkedIn automation as a plan feature.`,
+  },
+  {
+    q: 'Do Instantly or Woodpecker offer a free trial?',
+    a: `${woodpecker.name}: ${woodpecker.trial}. ${instantly.name}: ${instantly.trial}.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'woodpecker',
+    reason: `For most small and mid-size senders: ${wp5k.monthly}/mo (${wp5k.yearly}/mo billed yearly) for ${wp5kEmails} with unlimited contacts, email accounts and team members, versus Instantly Growth at ${instGrowth.monthly}/mo with ${instGrowthContacts}. Above about 100,000 emails a month, Instantly’s monthly prices are lower.`,
+  },
+  starter: {
+    tool: 'woodpecker',
+    reason: `Lowest entry price and the only trial of the two: ${woodpecker.trial}. Instantly’s pricing page lists no trial.`,
+  },
+  teams: {
+    tool: 'woodpecker',
+    reason: `Lists unlimited team members and email accounts on every Email plan, plus an email + LinkedIn Multichannel plan (${wpMulti.monthly}/mo). High-volume email-only teams should still price Instantly Hypergrowth (${instHyper.monthly}/mo for ${instHyperEmails}).`,
+  },
+};
+---
+<ArticleLayout
+  title="Instantly vs Woodpecker: Pricing, Features & Which Is Better (2026)"
+  description="Instantly vs Woodpecker plan prices, send and contact limits, LinkedIn support and trials, compared using figures read from each vendor’s official pricing page."
+  slug="instantly-vs-woodpecker"
+  type="comparison"
+  tools={['instantly', 'woodpecker']}
+  datePublished="2026-12-06"
+  dateModified="2026-12-06"
+  faqs={faqs}
+  verdict={verdict}
+>
+  <h2>Instantly vs Woodpecker at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Instantly and Woodpecker, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Woodpecker</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{instGrowth.name} — {instGrowth.monthly}/mo</td><td class="px-3 py-2">Email (5,000 emails) — {wp5k.monthly}/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{instGrowth.yearly}</td><td class="px-3 py-2">{wp5k.yearly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">{instGrowthEmails}</td><td class="px-3 py-2">{wp5kEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan contacts</th><td class="px-3 py-2">{instGrowthContacts}</td><td class="px-3 py-2">Unlimited contacts</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts / seats</th><td class="px-3 py-2">{instantly.mailboxes}</td><td class="px-3 py-2">{woodpecker.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Warmup</th><td class="px-3 py-2">Unlimited email warmup</td><td class="px-3 py-2">3 warm-ups on the entry Email plan; more as a paid add-on</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{instantly.leadData}</td><td class="px-3 py-2">{woodpecker.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{instantly.multichannel}</td><td class="px-3 py-2">{woodpecker.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">~100k+ emails/month (monthly billing)</th><td class="px-3 py-2">{instHyper.name} {instHyper.monthly}/mo ({instHyperEmails}); {instLight.name} {instLight.monthly}/mo ({instLightEmails})</td><td class="px-3 py-2">{wp100k.monthly}/mo (100,000 emails); {wp250k.monthly}/mo (250,000); {wp500k.monthly}/mo (500,000); {wp1m.monthly}/mo (1,000,000)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{instantly.trial}</td><td class="px-3 py-2">{woodpecker.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Monthly and yearly prices for both vendors were browser-confirmed on that date.</p>
+  <p>Woodpecker prices its Email plan by monthly send volume: {wp5k.monthly} for 5,000 emails, {wp50k.monthly} for 50,000, {wp100k.monthly} for 100,000, {wp250k.monthly} for 250,000, {wp500k.monthly} for 500,000 and {wp1m.monthly} for 1,000,000 (billed monthly; yearly billing brings these to {wp5k.yearly}, {wp50k.yearly}, {wp100k.yearly}, {wp250k.yearly}, {wp500k.yearly} and {wp1m.yearly} per month). Instantly uses fewer, bigger steps: Growth {instGrowth.monthly} ({instGrowthEmails}, {instGrowthContacts}), Hypergrowth {instHyper.monthly} ({instHyperEmails}, {instHyperContacts}) and Light Speed {instLight.monthly} ({instLightEmails}, {instLightContacts}). Woodpecker is cheaper at 5,000 and 50,000 emails a month; Instantly is cheaper per email from roughly 100,000 a month upward, but caps uploaded contacts where Woodpecker lists unlimited contacts.</p>
+  <PricingTable tool={instantly} />
+  <PricingTable tool={woodpecker} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Instantly"
+    pros={[
+      `${instantly.mailboxes} on every Outreach plan.`,
+      `Strong high-volume pricing: ${instHyperEmails} for ${instHyper.monthly}/month and ${instLightEmails} for ${instLight.monthly}/month (billed monthly).`,
+      'Built-in CRM integrated with Unibox on Hypergrowth and up.',
+      'Optional 450M+ lead database via a separate Credits plan, so sending and lead data can live in one app.',
+    ]}
+    cons={[
+      `Higher entry price than Woodpecker: Growth is ${instGrowth.monthly}/month for the same 5,000 emails, with ${instGrowthContacts}.`,
+      'No free trial is stated on the official pricing page.',
+      'Lead data costs extra (separate Credits subscription).',
+      'Email-first: LinkedIn automation is not listed as a plan feature.',
+    ]}
+  />
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `Lowest entry price here: ${wp5k.monthly}/month or ${wp5k.yearly}/month billed yearly for ${wp5kEmails}.`,
+      'Unlimited contacts, email verification, team members and email accounts listed on the Email plan.',
+      `Email + LinkedIn Multichannel plan (${wpMulti.monthly}/month) and a standalone LinkedIn plan (${wpLinkedIn.monthly}/month).`,
+      woodpecker.trial + '.',
+      'Fine-grained volume tiers, so you pay closer to what you actually send.',
+    ]}
+    cons={[
+      `Gets expensive at very high volume: ${wp500k.monthly}/month for 500,000 emails versus ${instLight.monthly}/month on Instantly Light Speed (monthly billing).`,
+      'Only 3 warm-ups on the entry Email plan; extra warm-ups, domains and Lead Finder credits are paid add-ons.',
+      'Only 100 Lead Finder credits included on the entry plan — not a full built-in lead database.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Woodpecker if…</h3>
+  <p>You send up to around 50,000 emails a month, want unlimited contacts and team members without per-seat pricing, or plan to add LinkedIn to your sequences. Its 14-day free trial with no card required makes it the easier one to test, and the yearly price ({wp5k.yearly}/month) is the lowest entry figure on this page.</p>
+  <h3>Pick Instantly if…</h3>
+  <p>You run email-only outreach at 100,000+ emails a month, want unlimited inboxes and unlimited warmup on one plan, or want to buy a lead database from the same vendor. Hypergrowth ({instHyper.monthly}/month for {instHyperEmails}) is the better-value volume step if your contact list fits within {instHyperContacts}.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="woodpecker">See Woodpecker plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Woodpecker pricing: <a href={woodpecker.pricingUrl} rel="nofollow noopener">{woodpecker.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time.</li>
+  </ul>
+</ArticleLayout>

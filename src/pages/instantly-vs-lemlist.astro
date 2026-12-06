@@ -35,7 +35,7 @@ const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
 const faqs = [
   {
     q: 'Is Instantly or lemlist cheaper?',
-    a: `Instantly’s sending plan is cheaper at entry: Growth is ${instGrowth.monthly}/month when billed monthly, versus lemlist Email at ${lemEmail.monthly}/month (${lemEmail.yearly}/month billed yearly, or ${lemEmail.quarterly}/month billed quarterly). That headline comparison is incomplete. Instantly Growth lists ${instGrowthEmails} and ${instGrowthContacts}; lead data and AI run on a separate Credits subscription. lemlist Email lists ${lemEmailVolume}, unlimited users and email senders, and a 650M+ lead database on the same plan. Instantly yearly prices are not browser-confirmed (the yearly toggle would not switch); an earlier official-page figure of ${instGrowth.yearly}/month billed yearly is shown only as a note. Prices were checked on ${CHECKED}.`,
+    a: `Instantly’s sending plan is cheaper at entry: Growth is ${instGrowth.monthly}/month when billed monthly, versus lemlist Email at ${lemEmail.monthly}/month (${lemEmail.yearly}/month billed yearly, or ${lemEmail.quarterly}/month billed quarterly). That headline comparison is incomplete. Instantly Growth lists ${instGrowthEmails} and ${instGrowthContacts}; lead data and AI run on a separate Credits subscription. lemlist Email lists ${lemEmailVolume}, unlimited users and email senders, and a 650M+ lead database on the same plan. Billed yearly, Instantly Growth is ${instGrowth.yearly}/month. Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'Do Instantly and lemlist charge per mailbox?',
@@ -77,7 +77,7 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'lemlist']}
   datePublished="2026-12-05"
-  dateModified="2026-12-05"
+  dateModified="2026-12-06"
   faqs={faqs}
   verdict={verdict}
 >
@@ -88,7 +88,7 @@ const verdict = {
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">lemlist</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
         <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{instGrowth.name} — {instGrowth.monthly}/mo</td><td class="px-3 py-2">{lemEmail.name} — {lemEmail.monthly}/mo</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{instGrowth.yearly} (fetched from official page HTML; yearly toggle not browser-confirmed)</td><td class="px-3 py-2">{lemEmail.yearly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{instGrowth.yearly}</td><td class="px-3 py-2">{lemEmail.yearly}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Entry plan (quarterly billing, per month)</th><td class="px-3 py-2">Not listed on the official pricing page</td><td class="px-3 py-2">{lemEmail.quarterly}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">{instGrowthEmails}</td><td class="px-3 py-2">{lemEmailVolume}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Entry plan contacts / users</th><td class="px-3 py-2">{instGrowthContacts}</td><td class="px-3 py-2">{includeMatching(lemEmail, /Unlimited users/i)}</td></tr>
@@ -104,7 +104,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on {CHECKED}. Yearly Instantly figures (except Hypergrowth, which is omitted) come from earlier official-page HTML because the yearly toggle would not switch in the browser. lemlist monthly, quarterly and yearly prices were browser-confirmed on the same date.</p>
+  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on {CHECKED}. Instantly yearly prices were browser-confirmed on the yearly toggle on {CHECKED}. lemlist monthly, quarterly and yearly prices were browser-confirmed on the same date.</p>
   <p>The important pricing difference is not only the headline: Instantly Growth undercuts lemlist Email by list price, but lemlist Email includes a much higher listed send volume ({lemEmailVolume} versus {instGrowthEmails}) and a lead database on the same plan. Instantly’s volume steps up on {instHyper.name} ({instHyper.monthly}/month for {instHyperEmails}) and {instLight.name} ({instLight.monthly}/month for {instLightEmails}). lemlist Multichannel ({lemMulti.monthly}/month, or {lemMulti.yearly}/month billed yearly) sits near Instantly Hypergrowth on list price, but it is priced by the number of users and adds LinkedIn, SMS and calling rather than a higher Instantly-style email cap.</p>
   <PricingTable tool={instantly} />
   <PricingTable tool={lemlist} />
@@ -122,7 +122,6 @@ const verdict = {
       `Lead data and AI run on a separate subscription, so the real monthly cost is higher than the ${instGrowth.monthly} Outreach headline if you use the database.`,
       `Entry plan includes only ${instGrowthContacts} and ${instGrowthEmails} — well below the ${lemEmailVolume} listed on lemlist Email.`,
       'Email-first: the official pricing page does not list LinkedIn, SMS, or calling as plan features.',
-      `Yearly Outreach prices could not be confirmed in the browser (the yearly toggle would not switch on ${CHECKED}).`,
       instantly.trial + '.',
     ]}
   />

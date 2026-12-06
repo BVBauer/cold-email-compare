@@ -68,3 +68,43 @@ Agencies: Smartlead lists client workspaces at $29 per client per month from Pro
 Trials: Smartlead shows a free trial with no card required and 50% off the first month. lemlist offers a 14-day free trial, and its pricing page does not state whether a card is required.
 
 Who should pick which: Smartlead for email-only outreach, the lowest entry price, high volume, or multi-client work. lemlist if you want leads and sending in one plan, or your outreach mixes email with LinkedIn, SMS or calls.
+
+---
+
+## Instantly vs Woodpecker (published 2026-12-06)
+Full comparison: https://plainsightreviews.com/instantly-vs-woodpecker/
+
+Instantly vs Woodpecker: cheaper at the start vs cheaper at scale (prices checked December 6, 2026)
+
+Woodpecker has the lower entry price. Its Email plan starts at $39 a month for 5,000 emails ($26 a month billed yearly) and lists unlimited contacts, unlimited team members and unlimited email accounts, with 3 warm-ups and 100 Lead Finder credits. Instantly Growth is $47 a month ($37.60 billed yearly) for the same 5,000 emails, but caps uploaded contacts at 1,000. It does include unlimited email accounts and unlimited warmup.
+
+The order flips as volume grows. Instantly Hypergrowth is $107 a month ($85.58 yearly) for 125,000 emails and 25,000 contacts, while Woodpecker charges $119 for 100,000 emails. Instantly Light Speed is $358 a month for 500,000 emails; Woodpecker's 500,000-email tier is $499.
+
+Channels: Woodpecker sells an email + LinkedIn Multichannel plan at $68 a month ($55 yearly) and a standalone LinkedIn plan at $29. Instantly is email-first, and its 450M+ lead database is a separate Credits subscription.
+
+Trials: Woodpecker offers 14 days or 500 cold emails, whichever comes first, with no credit card. Instantly's pricing page lists no trial.
+
+Who should pick which: Woodpecker if you send up to around 50,000 emails a month, want unlimited contacts and seats, or want LinkedIn in your campaigns. Instantly if you send 100,000+ emails a month, want unlimited inboxes and warmup, or want to buy leads from the same vendor.
+
+https://plainsightreviews.com/instantly-vs-woodpecker/
+
+---
+
+## Smartlead vs Woodpecker (published 2026-12-06)
+Full comparison: https://plainsightreviews.com/smartlead-vs-woodpecker/
+
+Smartlead vs Woodpecker: same entry price, very different scaling (prices checked December 6, 2026)
+
+Both start at $39 a month on monthly billing. Billed yearly, Woodpecker is cheaper: $26 a month versus $32 for Smartlead Base. The plans differ underneath. Smartlead Base lists 6,000 email sends a month and 2,000 contacts. Woodpecker's entry Email plan lists 5,000 emails a month with unlimited contacts, team members and email accounts.
+
+Past the entry tier, Smartlead is usually cheaper per email. Pro is $94 a month ($78 yearly) for 90,000 sends and 30,000 contacts, Unlimited Smart is $174 for 150,000 sends, and Unlimited Prime is $379 for 500,000 sends. Woodpecker charges $79 for 50,000 emails, $119 for 100,000, $219 for 250,000 and $499 for 500,000 a month (monthly billing).
+
+Agencies: Smartlead lists client workspaces at $29 per client per month from Pro, with 3 included on Unlimited Prime. Woodpecker sells an agency panel as a paid add-on.
+
+LinkedIn: Woodpecker's Multichannel plan is $68 a month for 5,000 emails plus 1 LinkedIn account. Smartlead is email-focused.
+
+Trials: Smartlead shows a free trial with no card and 50% off the first month. Woodpecker offers 14 days or 500 emails, no card.
+
+Who should pick which: Smartlead for higher volume, agencies and bundled verified prospect emails. Woodpecker for small senders who want unlimited contacts and seats, the lowest yearly entry price, or LinkedIn.
+
+https://plainsightreviews.com/smartlead-vs-woodpecker/

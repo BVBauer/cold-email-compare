@@ -35,6 +35,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['smartlead', 'lemlist'],
   },
   {
+    slug: 'instantly-vs-woodpecker',
+    title: 'Instantly vs Woodpecker: Pricing, Features & Which Is Better (2026)',
+    description: 'Instantly and Woodpecker plan prices, send and contact limits, LinkedIn support and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-06',
+    type: 'vs',
+    tools: ['instantly', 'woodpecker'],
+  },
+  {
+    slug: 'smartlead-vs-woodpecker',
+    title: 'Smartlead vs Woodpecker: Pricing, Features & Which Is Better (2026)',
+    description: 'Smartlead and Woodpecker plan prices, send and contact limits, agency features and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-06',
+    type: 'vs',
+    tools: ['smartlead', 'woodpecker'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',
