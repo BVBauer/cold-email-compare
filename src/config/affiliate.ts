@@ -15,7 +15,7 @@ export interface AffiliateLink {
 
 export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
   instantly: {
-    url: 'https://instantly.ai/', // REPLACE with your PartnerStack link
+    url: 'https://instantly.ai/', // plain vendor homepage — PartnerStack application declined Dec 7, 2026
     placeholder: true,
     program: 'Instantly Affiliate (PartnerStack)',
     applyUrl: 'https://instantly.ai/affiliate',
@@ -39,8 +39,8 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     applyUrl: 'https://woodpecker.co/partner-program/referral/',
   },
   saleshandy: {
-    url: 'https://www.saleshandy.com/', // REPLACE with your Saleshandy affiliate link
-    placeholder: true,
+    url: 'https://www.saleshandy.com/?via=bv', // live referral link
+    placeholder: false,
     program: 'Saleshandy Affiliate Program',
     applyUrl: 'https://www.saleshandy.com/affiliate-program',
   },
