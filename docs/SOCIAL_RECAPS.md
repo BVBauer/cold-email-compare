@@ -108,3 +108,43 @@ Trials: Smartlead shows a free trial with no card and 50% off the first month. W
 Who should pick which: Smartlead for higher volume, agencies and bundled verified prospect emails. Woodpecker for small senders who want unlimited contacts and seats, the lowest yearly entry price, or LinkedIn.
 
 https://plainsightreviews.com/smartlead-vs-woodpecker/
+
+---
+
+## lemlist vs Woodpecker (published 2026-12-07)
+Full comparison: https://plainsightreviews.com/lemlist-vs-woodpecker/
+
+lemlist vs Woodpecker: cheaper to start vs more included at volume (prices checked December 7, 2026)
+
+Woodpecker has the lower entry price. Its Email plan is $39 a month for 5,000 emails and lists unlimited contacts, team members and email accounts, with 3 warm-ups and 100 Lead Finder credits. Billed yearly it is $23.33 a month right now, but that is a limited-time year-end offer (40% off annual plans) with no stated end date; the regular annual price was $26.
+
+lemlist Email is $69 a month ($62 quarterly, $55 yearly) and lists 50,000 emails a month, unlimited users and email senders, and a 650M+ leads database. At that volume it beats Woodpecker on monthly billing: Woodpecker's 50,000-email tier is $79 a month ($47.33 yearly during the offer) with 10 warm-ups and 250 Lead Finder credits.
+
+Multichannel: Woodpecker's email + LinkedIn plan is $68 a month for 5,000 emails and 1 LinkedIn account, plus a $29 LinkedIn-only plan. lemlist Multichannel is $109 a month per user ($87 yearly) and adds LinkedIn, SMS and calls.
+
+Trials: Woodpecker offers a 14-day free trial with all features and no card (its FAQ says 14 days or 500 cold emails, whichever comes first). lemlist offers a 14-day trial; its pricing page does not say whether a card is needed.
+
+Who should pick which: Woodpecker if you send around 5,000 emails a month, want unlimited seats and contacts cheaply, or want low-cost email + LinkedIn. lemlist if you send tens of thousands of emails, want a lead database included, or need SMS and calls too.
+
+https://plainsightreviews.com/lemlist-vs-woodpecker/
+
+---
+
+## Saleshandy vs Instantly (published 2026-12-07)
+Full comparison: https://plainsightreviews.com/saleshandy-vs-instantly/
+
+Saleshandy vs Instantly: lead credits included vs clearly listed send volume (prices checked December 7, 2026)
+
+Saleshandy has the lower entry price. Starter is $41 a month ($34 billed yearly, $408 a year upfront) and includes 1,500 lead credits a month and 2,000 active prospects from an 852M+ contact database. Instantly Growth is $47 a month ($37.60 yearly) for 5,000 emails and 1,000 uploaded contacts, and its 450M+ lead database is a separate Credits plan from $47 a month.
+
+Higher up, Saleshandy Pro is $99 a month ($76 yearly) for a team of ten users, 30,000 active prospects and 4,000 lead credits; Scale is $189 ($149 yearly) with no seat limit. Instantly Hypergrowth is $107 a month ($85.58 yearly) for 125,000 emails and 25,000 contacts, and Light Speed is $358 for 500,000 emails.
+
+One caution: Saleshandy's official page did not clearly list monthly email volume, and on December 7 it showed annual billed totals with no billing toggle, so confirm monthly-billing prices on its site.
+
+Channels: Saleshandy sequences cover email, calls, LinkedIn, WhatsApp and manual tasks. Instantly is email-first, with unlimited email accounts and warmup and a built-in CRM from Hypergrowth.
+
+Trials: Saleshandy offers a 7-day free trial with no card (up to 100 emails). Instantly's pricing page lists no trial.
+
+Who should pick which: Saleshandy if you want leads and sending in one budget plan, small-team seats, or multichannel steps. Instantly if you run email-only outreach at high volume and want the send limits spelled out.
+
+https://plainsightreviews.com/saleshandy-vs-instantly/

@@ -37,11 +37,12 @@ const wp1m = plan(woodpecker, 'Email (1,000,000 emails/mo)');
 const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
 const wpLinkedIn = plan(woodpecker, 'LinkedIn');
 const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wpPromo = woodpecker.promo ?? '';
 
 const faqs = [
   {
     q: 'Is Smartlead or Woodpecker cheaper?',
-    a: `Both entry plans are ${slBase.monthly}/month billed monthly. Billed yearly, Woodpecker is lower (${wp5k.yearly}/month versus ${slBase.yearly}/month for Smartlead Base). Smartlead Base lists ${slBaseSends} and ${slBaseContacts}; Woodpecker’s entry Email plan lists ${wp5kEmails} with unlimited contacts. At higher volume Smartlead is usually cheaper: Pro is ${slPro.monthly}/month for ${slProSends} (Woodpecker: ${wp50k.monthly} for 50,000 or ${wp100k.monthly} for 100,000), and Unlimited Prime is ${slPrime.monthly}/month for ${slPrimeSends} versus ${wp500k.monthly}/month on Woodpecker’s 500,000 tier. Prices were checked on ${CHECKED}.`,
+    a: `Both entry plans are ${slBase.monthly}/month billed monthly. Billed yearly, Woodpecker is lower (${wp5k.yearly}/month under a limited-time year-end offer versus ${slBase.yearly}/month for Smartlead Base). Smartlead Base lists ${slBaseSends} and ${slBaseContacts}; Woodpecker’s entry Email plan lists ${wp5kEmails} with unlimited contacts. At higher volume Smartlead is usually cheaper: Pro is ${slPro.monthly}/month for ${slProSends} (Woodpecker: ${wp50k.monthly} for 50,000 or ${wp100k.monthly} for 100,000), and Unlimited Prime is ${slPrime.monthly}/month for ${slPrimeSends} versus ${wp500k.monthly}/month on Woodpecker’s 500,000 tier. Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'Do Smartlead and Woodpecker charge per mailbox or per seat?',
@@ -68,7 +69,7 @@ const verdict = {
   },
   starter: {
     tool: 'woodpecker',
-    reason: `Same ${wp5k.monthly}/mo monthly entry price, but ${wp5k.yearly}/mo billed yearly (vs ${slBase.yearly}) and unlimited contacts instead of ${slBaseContacts}. ${woodpecker.trial}.`,
+    reason: `Same ${wp5k.monthly}/mo monthly entry price, but ${wp5k.yearly}/mo billed yearly during its year-end offer (vs ${slBase.yearly}) and unlimited contacts instead of ${slBaseContacts}. ${woodpecker.trial}.`,
   },
   teams: {
     tool: 'woodpecker',
@@ -83,7 +84,7 @@ const verdict = {
   type="comparison"
   tools={['smartlead', 'woodpecker']}
   datePublished="2026-12-06"
-  dateModified="2026-12-06"
+  dateModified="2026-12-07"
   faqs={faqs}
   verdict={verdict}
 >
@@ -108,9 +109,10 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page. Smartlead and Woodpecker prices and listed limits were browser-confirmed on {CHECKED}.</p>
+  <p>Below are the plans as published on each vendor’s pricing page. Smartlead and Woodpecker prices and listed limits were browser-confirmed on {CHECKED}. Woodpecker’s yearly prices currently reflect a limited-time year-end offer.</p>
   <p>The entry plans cost the same on monthly billing ({slBase.monthly}), but they are built differently. Smartlead Base lists {slBaseSends} with {slBaseContacts}; Woodpecker lists {wp5kEmails} with unlimited contacts and is cheaper billed yearly ({wp5k.yearly}/month versus {slBase.yearly}/month). Past the entry tier, Smartlead pulls ahead on price per email: Pro is {slPro.monthly}/month for {slProSends} and {slProContacts}, Unlimited Smart is {slSmart.monthly}/month for {slSmartSends}, and Unlimited Prime is {slPrime.monthly}/month for {slPrimeSends}. Woodpecker charges {wp50k.monthly} for 50,000, {wp100k.monthly} for 100,000, {wp250k.monthly} for 250,000 and {wp500k.monthly} for 500,000 emails a month (billed monthly; {wp50k.yearly}, {wp100k.yearly}, {wp250k.yearly} and {wp500k.yearly} per month billed yearly).</p>
   <PricingTable tool={smartlead} />
+  {wpPromo && <p class="rounded-lg border-l-4 border-amber-400 bg-amber-50 p-3 text-sm"><strong>Woodpecker yearly pricing:</strong> {wpPromo}</p>}
   <PricingTable tool={woodpecker} />
 
   <h2>Pros and cons</h2>
@@ -132,14 +134,14 @@ const verdict = {
   <ProsCons
     title="Woodpecker"
     pros={[
-      `Lowest yearly entry price here: ${wp5k.yearly}/month for ${wp5kEmails}.`,
+      `Lowest yearly entry price here: ${wp5k.yearly}/month (limited-time year-end offer) for ${wp5kEmails}.`,
       'Unlimited contacts, email verification, team members and email accounts listed on the Email plan.',
       `Email + LinkedIn Multichannel plan (${wpMulti.monthly}/month) and a standalone LinkedIn plan (${wpLinkedIn.monthly}/month).`,
       woodpecker.trial + '.',
     ]}
     cons={[
       `More expensive at high volume: ${wp500k.monthly}/month for 500,000 emails versus ${slPrime.monthly}/month on Smartlead Unlimited Prime (monthly billing).`,
-      'Only 3 warm-ups and 100 Lead Finder credits on the entry Email plan; extras are paid add-ons.',
+      'Only 3 warm-ups and 100 Lead Finder credits on the entry Email plan (more on higher tiers); extras are paid add-ons.',
       'Agency panel is a separately priced add-on rather than included workspaces.',
     ]}
   />
@@ -148,7 +150,7 @@ const verdict = {
   <h3>Pick Smartlead if…</h3>
   <p>You expect to send tens of thousands of emails a month or more, run outreach for several clients, or want verified prospect emails bundled into the plan. Its volume ladder ({slProSends} on Pro, {slPrimeSends} on Unlimited Prime) costs less than Woodpecker’s comparable tiers, and client workspaces are priced openly.</p>
   <h3>Pick Woodpecker if…</h3>
-  <p>You send around 5,000 emails a month, want unlimited contacts and team members on a small budget, or want LinkedIn in the same campaigns. Billed yearly, its entry plan is the cheapest on this page, and the 14-day free trial needs no card.</p>
+  <p>You send around 5,000 emails a month, want unlimited contacts and team members on a small budget, or want LinkedIn in the same campaigns. Billed yearly, its entry plan is the cheapest on this page (currently under a limited-time year-end offer), and the 14-day free trial needs no card.</p>
   <p>Not sure yet? Check each vendor’s published plans directly:</p>
   <div class="flex flex-wrap gap-2">
     <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>

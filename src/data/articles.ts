@@ -51,6 +51,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['smartlead', 'woodpecker'],
   },
   {
+    slug: 'lemlist-vs-woodpecker',
+    title: 'lemlist vs Woodpecker: Pricing, Features & Which Is Better (2026)',
+    description: 'lemlist and Woodpecker plan prices, send limits, lead data, LinkedIn and multichannel support and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-07',
+    type: 'vs',
+    tools: ['lemlist', 'woodpecker'],
+  },
+  {
+    slug: 'saleshandy-vs-instantly',
+    title: 'Saleshandy vs Instantly: Pricing, Features & Which Is Better (2026)',
+    description: 'Saleshandy and Instantly plan prices, prospect and send limits, lead credits, seats and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-07',
+    type: 'vs',
+    tools: ['saleshandy', 'instantly'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',

@@ -36,11 +36,12 @@ const wp1m = plan(woodpecker, 'Email (1,000,000 emails/mo)');
 const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
 const wpLinkedIn = plan(woodpecker, 'LinkedIn');
 const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wpPromo = woodpecker.promo ?? '';
 
 const faqs = [
   {
     q: 'Is Instantly or Woodpecker cheaper?',
-    a: `At entry, Woodpecker: its 5,000-email Email plan is ${wp5k.monthly}/month billed monthly (${wp5k.yearly}/month billed yearly) versus Instantly Growth at ${instGrowth.monthly}/month billed monthly. Both entry plans list 5,000 emails a month, but Instantly Growth caps uploaded contacts (${instGrowthContacts}) while Woodpecker lists unlimited contacts. At higher volume the picture flips: Instantly Hypergrowth is ${instHyper.monthly}/month for ${instHyperEmails}, while Woodpecker charges ${wp100k.monthly}/month for 100,000 emails; Instantly Light Speed is ${instLight.monthly}/month for ${instLightEmails} versus ${wp500k.monthly}/month for Woodpecker’s 500,000-email tier. Billed yearly, Instantly is ${instGrowth.yearly} (Growth), ${instHyper.yearly} (Hypergrowth) and ${instLight.yearly} (Light Speed) per month. Prices were checked on ${CHECKED}.`,
+    a: `At entry, Woodpecker: its 5,000-email Email plan is ${wp5k.monthly}/month billed monthly (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) versus Instantly Growth at ${instGrowth.monthly}/month billed monthly. Both entry plans list 5,000 emails a month, but Instantly Growth caps uploaded contacts (${instGrowthContacts}) while Woodpecker lists unlimited contacts. At higher volume the picture flips: Instantly Hypergrowth is ${instHyper.monthly}/month for ${instHyperEmails}, while Woodpecker charges ${wp100k.monthly}/month for 100,000 emails; Instantly Light Speed is ${instLight.monthly}/month for ${instLightEmails} versus ${wp500k.monthly}/month for Woodpecker’s 500,000-email tier. Billed yearly, Instantly is ${instGrowth.yearly} (Growth), ${instHyper.yearly} (Hypergrowth) and ${instLight.yearly} (Light Speed) per month. Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'Do Instantly and Woodpecker charge per mailbox?',
@@ -63,7 +64,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'woodpecker',
-    reason: `For most small and mid-size senders: ${wp5k.monthly}/mo (${wp5k.yearly}/mo billed yearly) for ${wp5kEmails} with unlimited contacts, email accounts and team members, versus Instantly Growth at ${instGrowth.monthly}/mo with ${instGrowthContacts}. Above about 100,000 emails a month, Instantly’s monthly prices are lower.`,
+    reason: `For most small and mid-size senders: ${wp5k.monthly}/mo (${wp5k.yearly}/mo billed yearly, year-end offer) for ${wp5kEmails} with unlimited contacts, email accounts and team members, versus Instantly Growth at ${instGrowth.monthly}/mo with ${instGrowthContacts}. Above about 100,000 emails a month, Instantly’s monthly prices are lower.`,
   },
   starter: {
     tool: 'woodpecker',
@@ -82,7 +83,7 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'woodpecker']}
   datePublished="2026-12-06"
-  dateModified="2026-12-06"
+  dateModified="2026-12-07"
   faqs={faqs}
   verdict={verdict}
 >
@@ -107,9 +108,10 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Monthly and yearly prices for both vendors were browser-confirmed on that date.</p>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Monthly and yearly prices for both vendors were browser-confirmed on that date. Woodpecker’s yearly prices currently reflect a limited-time year-end offer.</p>
   <p>Woodpecker prices its Email plan by monthly send volume: {wp5k.monthly} for 5,000 emails, {wp50k.monthly} for 50,000, {wp100k.monthly} for 100,000, {wp250k.monthly} for 250,000, {wp500k.monthly} for 500,000 and {wp1m.monthly} for 1,000,000 (billed monthly; yearly billing brings these to {wp5k.yearly}, {wp50k.yearly}, {wp100k.yearly}, {wp250k.yearly}, {wp500k.yearly} and {wp1m.yearly} per month). Instantly uses fewer, bigger steps: Growth {instGrowth.monthly} ({instGrowthEmails}, {instGrowthContacts}), Hypergrowth {instHyper.monthly} ({instHyperEmails}, {instHyperContacts}) and Light Speed {instLight.monthly} ({instLightEmails}, {instLightContacts}). Woodpecker is cheaper at 5,000 and 50,000 emails a month; Instantly is cheaper per email from roughly 100,000 a month upward, but caps uploaded contacts where Woodpecker lists unlimited contacts.</p>
   <PricingTable tool={instantly} />
+  {wpPromo && <p class="rounded-lg border-l-4 border-amber-400 bg-amber-50 p-3 text-sm"><strong>Woodpecker yearly pricing:</strong> {wpPromo}</p>}
   <PricingTable tool={woodpecker} />
 
   <h2>Pros and cons</h2>
@@ -131,7 +133,7 @@ const verdict = {
   <ProsCons
     title="Woodpecker"
     pros={[
-      `Lowest entry price here: ${wp5k.monthly}/month or ${wp5k.yearly}/month billed yearly for ${wp5kEmails}.`,
+      `Lowest entry price here: ${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly (limited-time year-end offer), for ${wp5kEmails}.`,
       'Unlimited contacts, email verification, team members and email accounts listed on the Email plan.',
       `Email + LinkedIn Multichannel plan (${wpMulti.monthly}/month) and a standalone LinkedIn plan (${wpLinkedIn.monthly}/month).`,
       woodpecker.trial + '.',
@@ -146,7 +148,7 @@ const verdict = {
 
   <h2>Who should pick which?</h2>
   <h3>Pick Woodpecker if…</h3>
-  <p>You send up to around 50,000 emails a month, want unlimited contacts and team members without per-seat pricing, or plan to add LinkedIn to your sequences. Its 14-day free trial with no card required makes it the easier one to test, and the yearly price ({wp5k.yearly}/month) is the lowest entry figure on this page.</p>
+  <p>You send up to around 50,000 emails a month, want unlimited contacts and team members without per-seat pricing, or plan to add LinkedIn to your sequences. Its 14-day free trial with no card required makes it the easier one to test, and the yearly price ({wp5k.yearly}/month under the current year-end offer) is the lowest entry figure on this page.</p>
   <h3>Pick Instantly if…</h3>
   <p>You run email-only outreach at 100,000+ emails a month, want unlimited inboxes and unlimited warmup on one plan, or want to buy a lead database from the same vendor. Hypergrowth ({instHyper.monthly}/month for {instHyperEmails}) is the better-value volume step if your contact list fits within {instHyperContacts}.</p>
   <p>Not sure yet? Check each vendor’s published plans directly:</p>

@@ -1,0 +1,159 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  return p.includes.find((item) => pattern.test(item)) ?? '';
+}
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shScale = plan(saleshandy, 'Scale');
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+const shProSeats = includeMatching(shPro, /users/i);
+const shProProspects = includeMatching(shPro, /prospects/i);
+const shProCredits = includeMatching(shPro, /lead credits/i);
+const shScaleCredits = includeMatching(shScale, /lead credits/i);
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instLight = plan(instantly, 'Light Speed');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contact/i);
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contact/i);
+const instLightEmails = includeMatching(instLight, /emails/i);
+const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+
+const faqs = [
+  {
+    q: 'Is Saleshandy or Instantly cheaper?',
+    a: `At entry, Saleshandy: Starter is ${shStarter.monthly}/month billed monthly (${shStarter.yearly}/month billed yearly, $408 a year upfront) versus Instantly Growth at ${instGrowth.monthly}/month (${instGrowth.yearly}/month billed yearly). Saleshandy Starter also includes ${shStarterCredits}, while Instantly sells lead data on a separate Credits plan. Saleshandy’s official page did not list a clear monthly email volume, so a per-email comparison is not possible; Instantly lists ${instGrowthEmails} on Growth and ${instHyperEmails} on Hypergrowth (${instHyper.monthly}/month). Prices were checked on ${CHECKED}; on that date Saleshandy’s page showed annual billed totals and no billing toggle, so confirm monthly-billing prices on its site.`,
+  },
+  {
+    q: 'Do Saleshandy and Instantly limit email accounts?',
+    a: `Instantly advertises ${instantly.mailboxes.toLowerCase()} on its Outreach plans. Saleshandy lists ${saleshandy.mailboxes.toLowerCase()}.`,
+  },
+  {
+    q: 'Which includes lead data?',
+    a: `Saleshandy includes lead credits on every plan (${shStarterCredits} on Starter, ${shProCredits} on Pro, ${shScaleCredits} on Scale) against an 852M+ contact database. Instantly’s 450M+ lead database is a separate Credits subscription: ${creditsNote}`,
+  },
+  {
+    q: 'Which is better for teams and multichannel outreach?',
+    a: `Saleshandy lists seats openly: Starter is a single seat, Pro is a ${shProSeats.toLowerCase()} and Scale has no seat limit, and its sequences cover ${saleshandy.multichannel.toLowerCase()}. Instantly is email-first, with a built-in CRM on Hypergrowth and up; its pricing page does not list LinkedIn or calling as plan features.`,
+  },
+  {
+    q: 'Do Saleshandy or Instantly offer a free trial?',
+    a: `${saleshandy.name}: ${saleshandy.trial}. ${instantly.name}: ${instantly.trial}.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'saleshandy',
+    reason: `More included for less: Starter is ${shStarter.monthly}/mo with ${shStarterCredits} and ${shStarterProspects}, versus Instantly Growth at ${instGrowth.monthly}/mo with ${instGrowthContacts} and no lead data. Instantly is the better pick if you need clearly listed high send volumes.`,
+  },
+  starter: {
+    tool: 'saleshandy',
+    reason: `Lowest entry price (${shStarter.monthly}/mo, ${shStarter.yearly}/mo billed yearly) and the only trial of the two: ${saleshandy.trial}. Instantly’s pricing page lists no trial.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Pro (${shPro.monthly}/mo) is a ${shProSeats.toLowerCase()} with ${shProProspects} and ${shProCredits}; Scale has no seat limit. High-volume email-only teams should still price Instantly Hypergrowth (${instHyper.monthly}/mo for ${instHyperEmails}).`,
+  },
+};
+---
+<ArticleLayout
+  title="Saleshandy vs Instantly: Pricing, Features & Which Is Better (2026)"
+  description="Saleshandy vs Instantly plan prices, prospect and send limits, lead credits, seats and trials, compared using figures read from each vendor’s official pricing page."
+  slug="saleshandy-vs-instantly"
+  type="comparison"
+  tools={['saleshandy', 'instantly']}
+  datePublished="2026-12-07"
+  dateModified="2026-12-07"
+  faqs={faqs}
+  verdict={verdict}
+>
+  <h2>Saleshandy vs Instantly at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Saleshandy and Instantly, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Saleshandy</th><th scope="col" class="px-3 py-2">Instantly</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{shStarter.name} — {shStarter.monthly}/mo</td><td class="px-3 py-2">{instGrowth.name} — {instGrowth.monthly}/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{shStarter.yearly} ($408/yr billed upfront)</td><td class="px-3 py-2">{instGrowth.yearly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan limits</th><td class="px-3 py-2">{shStarterProspects}; monthly email volume not clearly listed (verify)</td><td class="px-3 py-2">{instGrowthEmails}; {instGrowthContacts}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">{saleshandy.mailboxes}</td><td class="px-3 py-2">{instantly.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Seats</th><td class="px-3 py-2">Starter single seat; Pro {shProSeats.toLowerCase()}; Scale no seat limit</td><td class="px-3 py-2">Not listed as a plan limit on the pricing page</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{saleshandy.leadData}</td><td class="px-3 py-2">{instantly.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{saleshandy.multichannel}</td><td class="px-3 py-2">{instantly.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Higher plans (monthly billing)</th><td class="px-3 py-2">{shPro.name} {shPro.monthly}/mo; {shScale.name} {shScale.monthly}/mo</td><td class="px-3 py-2">{instHyper.name} {instHyper.monthly}/mo ({instHyperEmails}); {instLight.name} {instLight.monthly}/mo ({instLightEmails})</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{saleshandy.trial}</td><td class="px-3 py-2">{instantly.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. On that date Saleshandy’s page showed annual billed totals ($408, $912 and $1,788 a year for Starter, Pro and Scale) with no monthly/annual toggle visible, so check monthly-billing prices on its site before buying.</p>
+  <p>The two vendors meter different things. Saleshandy prices by seats, active prospects and lead credits: Starter {shStarter.monthly} ({shStarterProspects}, {shStarterCredits}), Pro {shPro.monthly} ({shProProspects}, {shProCredits}) and Scale {shScale.monthly} (unlimited active prospects, {shScaleCredits}). Instantly prices by send volume and uploaded contacts: Growth {instGrowth.monthly} ({instGrowthEmails}, {instGrowthContacts}), Hypergrowth {instHyper.monthly} ({instHyperEmails}, {instHyperContacts}) and Light Speed {instLight.monthly} ({instLightEmails}). Saleshandy is cheaper at every listed step and includes lead credits; Instantly is the one that publishes clear monthly send volumes.</p>
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={instantly} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `Lowest entry price here: ${shStarter.monthly}/month, or ${shStarter.yearly}/month billed yearly.`,
+      `Lead credits included on every plan (${shStarterCredits} on Starter up to ${shScaleCredits} on Scale) from an 852M+ contact database.`,
+      `Multichannel sequences: ${saleshandy.multichannel.toLowerCase()}.`,
+      saleshandy.trial + '.',
+    ]}
+    cons={[
+      'Monthly email volume limits were not clearly listed on the official page.',
+      'Starter is a single seat, and sender rotation is capped by plan (10 / 100 / 1,000 accounts).',
+      'The trial is short (7 days) and capped at 100 emails per the pricing FAQ.',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      `${instantly.mailboxes} on every Outreach plan.`,
+      `Clearly listed volumes: ${instGrowthEmails} on Growth, ${instHyperEmails} on Hypergrowth and ${instLightEmails} on Light Speed.`,
+      'Built-in CRM integrated with Unibox on Hypergrowth and up.',
+    ]}
+    cons={[
+      `Higher entry price (${instGrowth.monthly} vs ${shStarter.monthly} a month) with ${instGrowthContacts} on Growth.`,
+      'Lead data costs extra (separate Credits subscription).',
+      'No free trial is stated on the official pricing page; email-first, with no LinkedIn or calling listed.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Saleshandy if…</h3>
+  <p>You want sending and lead data in one subscription on a tight budget, need a small team with clearly priced seats (Pro is a {shProSeats.toLowerCase()} at {shPro.monthly}/month), or want calls, LinkedIn and WhatsApp steps in your sequences. Its 7-day trial needs no card, so you can test it before paying.</p>
+  <h3>Pick Instantly if…</h3>
+  <p>You run email-only outreach at scale and want the send limits spelled out: Hypergrowth lists {instHyperEmails} for {instHyper.monthly}/month and Light Speed {instLightEmails} for {instLight.monthly}/month, with unlimited email accounts and warmup. You bring your own lists or are happy to add Instantly’s Credits plan.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Saleshandy pricing: <a href={saleshandy.pricingUrl} rel="nofollow noopener">{saleshandy.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time.</li>
+  </ul>
+</ArticleLayout>
