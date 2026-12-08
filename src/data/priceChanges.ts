@@ -1,0 +1,47 @@
+/**
+ * Public price change log (/price-changes/). Built ONLY from changes recorded in src/data/tools.ts and its git history.
+ * Add an entry whenever a pricing audit changes a figure in tools.ts (same commit). Never add an entry you did not record.
+ */
+export interface PriceChange {
+  date: string;      // ISO date the change was recorded (vendor page read that day)
+  toolId: string;    // id in tools.ts
+  kind: 'change' | 'added' | 'clarified';
+  summary: string;
+  rows?: { plan: string; field: string; before: string; after: string }[];
+  source: string;    // official vendor page
+  commit: string;    // short git hash where it was recorded
+}
+
+export const PRICE_CHANGES: PriceChange[] = [
+  {
+    date: '2026-12-08', toolId: 'snov', kind: 'added', commit: 'c60f8aa', source: 'https://snov.io/pricing',
+    summary: 'Started tracking Snov.io: Trial $0; Starter $39/mo ($29.25 billed yearly); Pro S $99 ($74.25); Pro M $189 ($141.75); Pro L $369 ($276.75); Ultra $738 ($553.50); Custom Ultra custom pricing.',
+  },
+  {
+    date: '2026-12-08', toolId: 'apollo', kind: 'clarified', commit: 'c60f8aa', source: 'https://www.apollo.io/pricing',
+    summary: 'Organization plan: still no published price. The monthly-billing view says “Custom Pricing, Annual Only” (the annual view says “billed annually”); no seat minimum stated. Previously marked “verify”.',
+  },
+  {
+    date: '2026-12-08', toolId: 'apollo', kind: 'added', commit: '6960178', source: 'https://www.apollo.io/pricing',
+    summary: 'Started tracking Apollo: Free $0; Basic $65/seat/mo ($49 billed yearly); Professional $99/seat/mo ($79 billed yearly); Organization custom pricing, billed annually.',
+  },
+  {
+    date: '2026-12-07', toolId: 'woodpecker', kind: 'change', commit: 'a32dab0', source: 'https://woodpecker.co/pricing/',
+    summary: 'Yearly prices dropped under a limited-time “Year-End Offer: 40% off annual plans” (end date not stated). Monthly prices did not change.',
+    rows: [
+      { plan: 'Email (5,000 emails/mo)', field: 'Yearly, per month', before: '$26', after: '$23.33' },
+      { plan: 'Email (50,000 emails/mo)', field: 'Yearly, per month', before: '$52.66', after: '$47.33' },
+      { plan: 'Email (100,000 emails/mo)', field: 'Yearly, per month', before: '$79.33', after: '$71.33' },
+      { plan: 'Email (250,000 emails/mo)', field: 'Yearly, per month', before: '$146', after: '$131.33' },
+      { plan: 'Email (500,000 emails/mo)', field: 'Yearly, per month', before: '$332.66', after: '$299.33' },
+      { plan: 'Email (1,000,000 emails/mo)', field: 'Yearly, per month', before: '$666', after: '$599.33' },
+      { plan: 'Multichannel (5,000 emails + 1 LinkedIn account)', field: 'Yearly, per month', before: '$55', after: '$52.33' },
+    ],
+  },
+];
+
+/** Re-checks that found no price change (from the CHECKED notes in tools.ts). */
+export const NO_CHANGE_CHECKS: { date: string; text: string }[] = [
+  { date: '2026-12-08', text: 'Instantly, Smartlead, lemlist, Woodpecker and Saleshandy re-checked in the browser: every price matched 2026-12-07 (Woodpecker’s year-end offer still shown).' },
+  { date: '2026-12-07', text: 'Instantly, Smartlead, lemlist and Saleshandy matched the 2026-12-06 figures exactly.' },
+];

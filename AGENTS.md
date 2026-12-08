@@ -62,3 +62,4 @@ Tokens live in `src/styles/global.css` (`@theme`). Use tokens/utilities, never r
 - CSS helpers in `global.css`: `.lift` (card hover lift), `.stretched` (whole-card link; card needs `relative`), `.badge-verified`, `.chip` (`aria-pressed` = selected). Respect `prefers-reduced-motion` (already global).
 - `BaseLayout` provides a skip link to `#main`, og:image width/height/alt, og:locale, twitter:image:alt and theme-color. `public/_redirects` sends `/sitemap.xml` to `/sitemap-index.xml`. Cloudflare Pages serves `dist/404.html` with a real 404 status.
 - Strictly no invented figures in UI copy: homepage stats are computed counts (`TOOLS.length`, live comparisons, calculators).
+- Price change log: when a pricing audit changes a figure in `tools.ts`, add an entry to `src/data/priceChanges.ts` in the same commit (before/after, date, source, commit). It renders at `/price-changes/` (linked in the footer). Never log a change that was not recorded.
