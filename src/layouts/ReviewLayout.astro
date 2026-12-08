@@ -1,0 +1,109 @@
+---
+/**
+ * Single-product review template. Renders a ReviewEntry (src/data/reviews.ts):
+ * verdict box (no rating), who it's for, pricing (dated), key features, pros/cons, alternatives (linked to our live
+ * comparisons), how we tested, sources, affiliate disclosure for this page, then FAQ + related pages via ArticleLayout.
+ * Schema (via ArticleLayout): Article, BreadcrumbList, Review (author = the site, itemReviewed = SoftwareApplication; NO rating,
+ * NO aggregateRating, NO review count), FAQPage. Draft entries render noindex.
+ */
+import ArticleLayout from './ArticleLayout.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import PricingTable from '../components/PricingTable.astro';
+import ProsCons from '../components/ProsCons.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, TOOLS } from '../data/tools';
+import { LIVE_ARTICLES } from '../data/articles';
+import { AFFILIATE_LINKS } from '../config/affiliate';
+import { SITE } from '../config/site';
+import type { ReviewEntry } from '../data/reviews';
+
+interface Props { entry: ReviewEntry }
+const { entry } = Astro.props;
+const tool = toolById(entry.toolId);
+const isAffiliate = !AFFILIATE_LINKS[entry.toolId]?.placeholder;
+const draft = entry.status !== 'live';
+
+// Alternatives = the other tools we track; link to our live comparison with this tool when there is one.
+const comparisonWith = (otherId: string) => LIVE_ARTICLES.find((a) => a.type === 'vs' && a.tools.includes(entry.toolId) && a.tools.includes(otherId));
+const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t, cmp: comparisonWith(t.id) }));
+---
+<ArticleLayout
+  title={entry.title}
+  description={entry.description}
+  slug={`reviews/${entry.slug}`}
+  type="review"
+  tools={[entry.toolId]}
+  datePublished={entry.datePublished}
+  dateModified={entry.dateModified}
+  faqs={entry.faqs}
+  review={{ toolId: entry.toolId, summary: entry.verdict.summary }}
+  noindex={draft}
+>
+  {draft && <p class="rounded-lg border border-dashed border-slate-300 bg-rowtint px-3 py-2 text-sm text-slate-600"><strong>Draft:</strong> not published. This page is noindex and is not in the sitemap.</p>}
+
+  <section aria-labelledby="rv-h" class="my-6 rounded-xl border border-edge border-l-4 border-l-terra-500 bg-oat p-4 shadow-warm sm:p-5">
+    <h2 id="rv-h" class="!mt-0 text-xl font-bold text-slate-900">Our verdict</h2>
+    <p class="mt-2 text-slate-700">{entry.verdict.summary}</p>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <div class="rounded-lg border border-sage-100 bg-white p-3.5">
+        <h3 class="!mt-0 text-sm font-semibold text-sage-700">Best for</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-900">{entry.verdict.bestFor.map((b) => <li>{b}</li>)}</ul>
+      </div>
+      <div class="rounded-lg border border-terra-200 bg-white p-3.5">
+        <h3 class="!mt-0 text-sm font-semibold text-terra-700">Less ideal for</h3>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-900">{entry.verdict.lessIdealFor.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    </div>
+    <p class="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-600">
+      <span>From <strong class="text-slate-900">{tool.entryMonthly}/mo</strong> ({tool.entryYearly}/mo billed yearly). Checked <time datetime={entry.checked}>{entry.checked}</time>.</span>
+      <AffiliateLink tool={entry.toolId}>See {tool.name} plans</AffiliateLink>
+    </p>
+    <p class="mt-2 text-xs text-slate-500">We do not give star ratings or scores; the verdict is an editorial summary of published plans and features. {isAffiliate ? 'The button above is an affiliate link.' : 'The button above is a plain link.'}</p>
+  </section>
+
+  <h2>Who {tool.name} is for</h2>
+  {entry.whoItsFor.map((w) => (<><h3>{w.heading}</h3><p>{w.text}</p></>))}
+
+  <h2>{tool.name} pricing</h2>
+  <PricingTable tool={tool} checked={entry.checked} />
+  {entry.pricingNotes && <ul>{entry.pricingNotes.map((n) => <li>{n}</li>)}</ul>}
+
+  <h2>Key features</h2>
+  <ul>{entry.features.map((f) => <li><strong>{f.name}:</strong> {f.detail}</li>)}</ul>
+
+  <h2>Pros and cons</h2>
+  <ProsCons title={tool.name} pros={entry.pros} cons={entry.cons} />
+
+  <h2>{tool.name} alternatives</h2>
+  <p>Entry prices below come from each vendor’s pricing page as recorded in our comparison pages. Where we have a head-to-head comparison, it is linked.</p>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[30rem] text-left text-sm">
+      <caption class="sr-only">{tool.name} alternatives with entry prices</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Alternative</th><th scope="col" class="px-3 py-2">Entry price (monthly billing)</th><th scope="col" class="px-3 py-2">Best for (our summary)</th><th scope="col" class="px-3 py-2">Our comparison</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {alternatives.map(({ t, cmp }) => (
+          <tr>
+            <th scope="row" class="px-3 py-2"><ToolBadge tool={t.id} size="sm" /></th>
+            <td class="px-3 py-2">{t.entryMonthly}/mo</td>
+            <td class="px-3 py-2">{t.bestFor}</td>
+            <td class="px-3 py-2">{cmp ? <a href={`/${cmp.slug}/`}>{cmp.title.split(':')[0]}</a> : 'Not yet published'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How we reviewed it</h2>
+  <p>{entry.testing}</p>
+
+  <h2>Disclosure for this page</h2>
+  <p>{isAffiliate
+    ? `${SITE.name} uses an affiliate (referral) link for ${tool.name}. If you buy through it we may earn a commission at no extra cost to you. Commissions do not change prices, limits or what we write.`
+    : `${SITE.name} does not currently have an affiliate relationship with ${tool.name}; links to it are plain links.`} See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    {entry.sources.map((s) => <li><a href={s.url} rel="nofollow noopener">{s.label}</a> — checked {entry.checked}.</li>)}
+    <li>Prices are USD list prices and can change at any time; confirm on the vendor’s site before buying.</li>
+  </ul>
+</ArticleLayout>

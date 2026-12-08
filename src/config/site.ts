@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'PlainSight Reviews',
-  tagline: 'Honest, data-backed comparisons of B2B cold email software',
+  tagline: 'Independent B2B software reviews with real, dated pricing',
   description:
-    'Honest, data-backed comparisons of B2B cold email software. Compare platforms — Instantly, Smartlead, lemlist, Woodpecker and Saleshandy — with real pricing checked on each vendor’s official pricing page.',
+    'Independent B2B software reviews and comparisons with real, dated pricing: cold email and sales engagement tools, plus the platforms businesses use to sell digital products.',
   // Keep in sync with `site` in astro.config.mjs
   url: 'https://plainsightreviews.com',
   contactEmail: 'celtbauer@gmail.com'

@@ -6,7 +6,7 @@
  * Adding a page = add one entry here. `type` decides which index page lists it; `tools` (tool ids from
  * src/data/tools.ts) drives related-page matching. Slugs may contain a folder, e.g. 'tools/domain-warmup-calculator'.
  */
-export type ArticleType = 'vs' | 'alt' | 'review' | 'guide' | 'tool';
+export type ArticleType = 'vs' | 'alt' | 'review' | 'guide' | 'tool' | 'platform';
 export interface ArticleMeta { slug: string; title: string; description: string; date: string; type: ArticleType; tools: string[] }
 
 export const LIVE_ARTICLES: ArticleMeta[] = [
@@ -67,6 +67,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['saleshandy', 'instantly'],
   },
   {
+    slug: 'gumroad-vs-etsy',
+    title: 'Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026)',
+    description: 'Gumroad vs Etsy for businesses selling digital products: fees per sale at $7, $17 and $27, payouts, sales-tax handling, audience and seller tools, from each platform’s official pages.',
+    date: '2026-12-08',
+    type: 'platform',
+    tools: ['gumroad', 'etsy'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',
@@ -93,7 +101,7 @@ export const articlesOfType = (...types: ArticleType[]) =>
  */
 export function relatedArticles(slug: string, type: ArticleType, tools: string[], max = 4): ArticleMeta[] {
   const scored = LIVE_ARTICLES
-    .filter((a) => a.slug !== slug && a.type !== 'tool')
+    .filter((a) => a.slug !== slug && a.type !== 'tool' && (a.type === 'platform') === (type === 'platform'))
     .map((a) => ({ a, score: a.tools.filter((t) => tools.includes(t)).length * 10 + (a.type === type ? 3 : 0) + 1 }))
     .sort((x, y) => y.score - x.score || y.a.date.localeCompare(x.a.date) || x.a.slug.localeCompare(y.a.slug));
   return scored.slice(0, max).map((s) => s.a);

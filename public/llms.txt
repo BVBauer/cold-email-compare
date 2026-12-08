@@ -1,5 +1,5 @@
 # PlainSight Reviews
-> Honest, data-backed comparisons of B2B cold email software (Instantly, Smartlead, lemlist, Woodpecker, Saleshandy). Pricing is read from vendors' official pages and dated on every page. Affiliate links are marked rel="sponsored nofollow".
+> Independent B2B software reviews and comparisons: cold email and sales engagement tools (Instantly, Smartlead, lemlist, Woodpecker, Saleshandy) plus platforms for selling digital products. Pricing is read from vendors' official pages and dated on every page. Affiliate links are marked rel="sponsored nofollow".
 
 ## Key pages
 - [Home / comparison matrix](https://plainsightreviews.com/)
@@ -16,4 +16,7 @@
 - [Buyer guides by use case](https://plainsightreviews.com/guides/)
 - [Cold Email Sending Volume & Domain Warmup Calculator (free)](https://plainsightreviews.com/tools/domain-warmup-calculator/)
 - [Cold Email Campaign ROI & Reply-Rate Calculator (free)](https://plainsightreviews.com/tools/cold-email-roi-calculator/)
+- [Seller platform comparisons (selling digital products)](https://plainsightreviews.com/seller-platforms/)
+- [Gumroad vs Etsy](https://plainsightreviews.com/gumroad-vs-etsy/)
+- [About PlainSight Reviews](https://plainsightreviews.com/about/)
 - [Affiliate disclosure](https://plainsightreviews.com/affiliate-disclosure/)

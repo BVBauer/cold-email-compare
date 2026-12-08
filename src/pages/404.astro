@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+const links = [
+  { href: '/comparisons/', label: 'Comparisons' },
+  { href: '/alternatives/', label: 'Alternatives' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/seller-platforms/', label: 'Seller platforms' },
+  { href: '/tools/domain-warmup-calculator/', label: 'Domain warmup calculator' },
+  { href: '/tools/cold-email-roi-calculator/', label: 'ROI calculator' },
+];
+---
+<BaseLayout title={`Page not found | ${SITE.name}`} description="The page you requested could not be found." noindex>
+  <main class="mx-auto max-w-3xl px-4 py-16 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wide text-terra-700">404</p>
+    <h1 class="mt-2 text-3xl font-extrabold text-slate-900">Page not found</h1>
+    <p class="mt-3 text-slate-600">The page you are looking for does not exist or has moved. Try one of these sections instead.</p>
+    <ul class="mt-8 flex list-none flex-wrap justify-center gap-3 p-0">
+      {links.map((l) => <li><a class="inline-flex rounded-lg border border-edge bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-warm hover:bg-brand-50" href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <p class="mt-6"><a class="font-semibold text-brand-600 underline" href="/">Back to the homepage</a></p>
+  </main>
+</BaseLayout>

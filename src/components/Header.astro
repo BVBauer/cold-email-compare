@@ -12,21 +12,23 @@ const links = [
   { href: '/alternatives/', label: 'Alternatives' },
   { href: '/reviews/', label: 'Reviews' },
   { href: '/guides/', label: 'Guides' },
+  { href: '/seller-platforms/', label: 'Seller platforms' },
+  { href: '/about/', label: 'About' },
 ];
 const linkCls = (href: string) => isActive(href) ? 'text-brand-600 font-semibold underline decoration-2 underline-offset-8' : 'hover:text-brand-600';
 const toolsActive = path.startsWith('/tools/');
 ---
 <header class="sticky top-0 z-50 border-b border-edge bg-linen/80 backdrop-blur">
   <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-    <a href="/" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-brand-900">
+    <a href="/" class="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-extrabold tracking-tight text-brand-900">
       <Emblem class="size-8 shrink-0" />
-      <span>{SITE.name}</span>
+      <span class="whitespace-nowrap">{SITE.name}</span>
     </a>
-    <nav aria-label="Main" class="hidden items-center gap-x-6 text-sm font-medium text-slate-600 md:flex">
-      {links.map((l) => <a href={l.href} aria-current={isActive(l.href) && l.href !== '/#matrix' ? 'page' : undefined} class={linkCls(l.href === '/#matrix' ? '/__none' : l.href)}>{l.label}</a>)}
+    <nav aria-label="Main" class="hidden items-center gap-x-4 text-sm font-medium text-slate-600 md:flex lg:gap-x-6">
+      {links.map((l) => <a href={l.href} aria-current={isActive(l.href) && l.href !== '/#matrix' ? 'page' : undefined} class:list={[linkCls(l.href === '/#matrix' ? '/__none' : l.href), 'whitespace-nowrap']}>{l.label}</a>)}
       {calculators.length > 0 && (
         <details class="relative">
-          <summary class:list={['cursor-pointer list-none [&::-webkit-details-marker]:hidden', toolsActive ? 'font-semibold text-brand-600 underline decoration-2 underline-offset-8' : 'hover:text-brand-600']}>Free Tools <span aria-hidden="true">▾</span></summary>
+          <summary class:list={['cursor-pointer whitespace-nowrap list-none [&::-webkit-details-marker]:hidden', toolsActive ? 'font-semibold text-brand-600 underline decoration-2 underline-offset-8' : 'hover:text-brand-600']}>Free Tools <span aria-hidden="true">▾</span></summary>
           <ul class="absolute right-0 z-50 mt-3 w-72 rounded-xl border border-edge bg-white p-2 shadow-warm">
             {calculators.map((a) => (
               <li><a href={`/${a.slug}/`} class="block rounded-lg px-3 py-2 hover:bg-brand-50 hover:text-brand-600">{short(a.title)}</a></li>

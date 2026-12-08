@@ -12,31 +12,39 @@ import FAQ from '../components/FAQ.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import QuickVerdict, { type Verdict } from '../components/QuickVerdict.astro';
 import { SITE } from '../config/site';
+import { AFFILIATE_LINKS } from '../config/affiliate';
 import { toolById, TOOLS } from '../data/tools';
+import { anyToolById, ALL_NAMED } from '../lib/registry';
+import { SELLER_CHECKED } from '../data/sellerPlatforms';
 import { badgeHtml } from '../lib/toolStyle';
 
 interface Props {
   title: string;          // also the <h1> — use one of the three approved title formats
   description: string;
   slug: string;           // e.g. "instantly-vs-smartlead"
-  type: 'comparison' | 'alternatives' | 'review' | 'guide';
+  type: 'comparison' | 'alternatives' | 'review' | 'guide' | 'platform';
   tools: string[];        // tool ids featured (drives sticky CTAs + schema)
   datePublished: string;  // ISO date
   dateModified: string;   // ISO date
   faqs?: { q: string; a: string }[];
-  verdict?: Verdict;      // Quick Verdict picks — REQUIRED for comparison and alternatives pages
+  verdict?: Verdict;      // Quick Verdict picks — REQUIRED for comparison, alternatives and platform pages
+  verdictChecked?: string; // date shown in the Quick Verdict footnote (defaults to tools.ts CHECKED)
+  verdictNote?: string;    // optional replacement for the Quick Verdict footnote text
+  noindex?: boolean;       // drafts: render <meta robots noindex>
   review?: { toolId: string; rating?: number; summary: string }; // rating only if you have a real basis
 }
-const { title, description, slug, type, tools, datePublished, dateModified, faqs = [], review, verdict } = Astro.props;
-if (!verdict && (type === 'comparison' || type === 'alternatives')) throw new Error(`ArticleLayout: "${slug}" needs a verdict prop (Quick Verdict picks).`);
+const { title, description, slug, type, tools, datePublished, dateModified, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false } = Astro.props;
+if (!verdict && (type === 'comparison' || type === 'alternatives' || type === 'platform')) throw new Error(`ArticleLayout: "${slug}" needs a verdict prop (Quick Verdict picks).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
 const siteUrl = SITE.url;
-const toolObjs = tools.map(toolById);
+const toolObjs = tools.map(anyToolById);
+// true when at least one featured tool has a real (non-placeholder) affiliate link; otherwise the page says its links are plain.
+const hasAffiliate = tools.some((id) => AFFILIATE_LINKS[id] && !AFFILIATE_LINKS[id].placeholder);
 
 // Build-time style pass: any table column header that is exactly a tool name gets that tool's colored initial badge,
 // so hand-written article tables inherit the look without per-page markup. Text content is unchanged.
 let bodyHtml = await Astro.slots.render('default');
-for (const t of TOOLS) {
+for (const t of ALL_NAMED) {
   const esc = t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   bodyHtml = bodyHtml.replace(new RegExp(`(<th\\b[^>]*\\bscope="col"[^>]*>)\\s*${esc}\\s*(</th>)`, 'g'), `$1${badgeHtml(t.name, t.id)}$2`);
 }
@@ -46,6 +54,7 @@ const section = {
   alternatives: { name: 'Alternatives', href: '/alternatives/', meta: 'alt' as const },
   review: { name: 'Reviews', href: '/reviews/', meta: 'review' as const },
   guide: { name: 'Guides', href: '/guides/', meta: 'guide' as const },
+  platform: { name: 'Seller platforms', href: '/seller-platforms/', meta: 'platform' as const },
 }[type];
 
 const crumbs = [
@@ -55,7 +64,7 @@ const crumbs = [
 ];
 
 const publisher = { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: SITE.name, url: siteUrl };
-const softwareApp = (t: ReturnType<typeof toolById>) => ({
+const softwareApp = (t: ReturnType<typeof anyToolById>) => ({
   '@type': 'SoftwareApplication',
   name: t.name,
   url: t.url,
@@ -91,7 +100,7 @@ if (type !== 'review') {
   });
 }
 if (review) {
-  const t = toolById(review.toolId);
+  const t = anyToolById(review.toolId);
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'Review',
@@ -111,8 +120,8 @@ if (faqs.length) {
   });
 }
 ---
-<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
-  <Disclosure slot="top" />
+<BaseLayout title={title} description={description} ogType="article" noindex={noindex} jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
+  <Disclosure slot="top" plain={!hasAffiliate} />
   <div class="mx-auto grid max-w-5xl gap-8 px-4 py-6 pb-24 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-6">
     <article class="min-w-0">
       <Breadcrumbs items={crumbs} />
@@ -123,7 +132,7 @@ if (faqs.length) {
           By the {SITE.name} editorial team · Published <time datetime={datePublished}>{datePublished}</time> · Updated <time datetime={dateModified}>{dateModified}</time>
         </p>
       </header>
-      {verdict && <QuickVerdict verdict={verdict} />}
+      {verdict && <QuickVerdict verdict={verdict} checked={verdictChecked} note={verdictNote} affiliate={hasAffiliate} />}
       <div class="prose-article">
         <Fragment set:html={bodyHtml} />
         {faqs.length > 0 && <FAQ items={faqs} />}

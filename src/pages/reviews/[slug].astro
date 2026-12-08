@@ -1,0 +1,9 @@
+---
+import ReviewLayout from '../../layouts/ReviewLayout.astro';
+import { REVIEWS } from '../../data/reviews';
+export function getStaticPaths() {
+  return REVIEWS.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<ReviewLayout entry={entry} />

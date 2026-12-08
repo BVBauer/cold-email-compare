@@ -45,3 +45,15 @@ Use-case buyer guides and free calculators. Publish 2 per day in table order. Ve
 
 # Phase 3 (after all 32 pages are LIVE): ongoing pricing audit
 Each day, audit 3 vendor pricing pages in rotation in the browser. When a price or limit changed, update src/data/tools.ts, refresh `updatedDate` on every page that covers that vendor, and update its comparison tables. Log each audit in docs/PRICING_AUDIT_LOG.md.
+
+# Separate track: Seller platforms (platforms businesses use to sell digital products) — NOT part of the daily cold-email #-order
+This track is independent of Phases 1–3 above. The daily cold-email routine keeps following the numbered rows (#1–#32) unchanged. Rows here use C-numbers so they are never picked by that routine's order. Publish from this track only when the site owner approves.
+
+| Track | Format | Title | Status |
+|---|---|---|---|
+| C0 | platform | Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026) | DRAFT — built locally on branch creator-tools-draft, not published |
+| C1 | platform | Gumroad vs Payhip | queued |
+| C2 | platform | Etsy vs Payhip | queued |
+| C3 | platform | Gumroad vs Lemon Squeezy | queued |
+| C4 | platform | Stan Store vs Gumroad | queued |
+| C5 | platform | Best platform to sell digital downloads | queued |

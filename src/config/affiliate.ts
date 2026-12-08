@@ -44,6 +44,31 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     program: 'Saleshandy Affiliate Program',
     applyUrl: 'https://www.saleshandy.com/affiliate-program',
   },
+  // Seller platforms (docs/PLATFORM_RESEARCH_2026-12-07.md). Links stay plain until an official affiliate link exists.
+  gumroad: {
+    url: 'https://gumroad.com/', // plain link — no Gumroad program for referring sellers found
+    placeholder: true,
+    program: 'None found (Gumroad Affiliates pays 10% on sales of other sellers\' Discover products, not on seller sign-ups)',
+    applyUrl: 'https://gumroad.com/help/article/333-affiliates-on-gumroad',
+  },
+  etsy: {
+    url: 'https://www.etsy.com/', // plain link — Etsy Affiliates (Rakuten) is for referring shoppers; commission % not stated on Etsy Help
+    placeholder: true,
+    program: 'Etsy Affiliates Program (Rakuten) — not a seller-referral program',
+    applyUrl: 'https://help.etsy.com/hc/en-us/articles/360000335987',
+  },
+  payhip: {
+    url: 'https://payhip.com/', // TODO: replace with the tracked link after approval to the Payhip Partner Program (50% recurring, $50 payout threshold, PayPal)
+    placeholder: true,
+    program: 'Payhip Partner Program (50% recurring)',
+    applyUrl: 'https://payhip.com/partner-program',
+  },
+  stan: {
+    url: 'https://stan.store/', // TODO: replace with referral link — Stan Referral Program (20% recurring) needs an active Stan subscription
+    placeholder: true,
+    program: 'Stan Referral Program (20% recurring; requires an active Stan subscription)',
+    applyUrl: 'https://help.stan.store/article/89-what-is-stans-referral-program',
+  },
 };
 
 export function affiliateUrl(id: string): string {

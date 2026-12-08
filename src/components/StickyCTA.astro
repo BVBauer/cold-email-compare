@@ -1,19 +1,21 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
-import { toolById } from '../data/tools';
+import { anyToolById as toolById } from '../lib/registry';
+import { AFFILIATE_LINKS } from '../config/affiliate';
 interface Props { tools: string[]; variant: 'sidebar' | 'bar' }
 const { tools, variant } = Astro.props;
 const list = tools.map(toolById);
+const hasAffiliate = tools.some((id) => AFFILIATE_LINKS[id] && !AFFILIATE_LINKS[id].placeholder);
 ---
 {variant === 'sidebar' ? (
   <aside aria-label="Try these tools" class="hidden lg:block lg:sticky lg:top-20 self-start rounded-xl border border-edge bg-white p-4 shadow-warm">
     <p class="mb-3 text-sm font-semibold text-brand-900">Ready to try one?</p>
     <div class="flex flex-col gap-2">
       {list.map((t) => (
-        <AffiliateLink tool={t.id} class="w-full">Try {t.name} — from {t.entryMonthly}/mo</AffiliateLink>
+        <AffiliateLink tool={t.id} class="w-full">{t.ctaLabel ?? `Try ${t.name} — from ${t.entryMonthly}/mo`}</AffiliateLink>
       ))}
     </div>
-    <p class="mt-3 text-xs text-slate-500">Affiliate links. See disclosure above.</p>
+    <p class="mt-3 text-xs text-slate-500">{hasAffiliate ? 'Affiliate links. See disclosure above.' : 'Plain links (no affiliate relationship). See disclosure above.'}</p>
   </aside>
 ) : (
   <div role="complementary" aria-label="Sticky call to action" class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-linen/95 p-2 shadow-[0_-4px_12px_rgba(0,0,0,.08)] backdrop-blur lg:hidden">

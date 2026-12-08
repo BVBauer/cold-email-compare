@@ -1,0 +1,212 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { SITE } from '../config/site';
+import { sellerPlatformById, SELLER_CHECKED } from '../data/sellerPlatforms';
+
+const gumroad = sellerPlatformById('gumroad')!;
+const etsy = sellerPlatformById('etsy')!;
+const payhip = sellerPlatformById('payhip')!;
+const stan = sellerPlatformById('stan')!;
+
+// Verified fee parameters (see docs/PLATFORM_RESEARCH_2026-12-07.md)
+const G_PCT = 0.10, G_FLAT = 0.50;          // Gumroad direct platform fee
+const G_CARD_PCT = 0.029, G_CARD_FLAT = 0.30; // card processing, extra on direct sales (Gumroad help center)
+const G_DISCOVER = 0.30;                     // Discover marketplace, includes processing
+const E_TXN = 0.065, E_PROC = 0.03, E_PROC_FLAT = 0.25; // Etsy transaction + US payment processing
+const E_LISTING = 0.20;                      // listing fee, if the sale renews the listing
+const E_OFFSITE = 0.15;                      // Offsite Ads, only if an Offsite Ad led to the sale
+
+const round = (n: number) => Math.round((n + 1e-9) * 100) / 100;
+const usd = (n: number) => `$${n.toFixed(2)}`;
+const prices = [7, 17, 27];
+const STAN_MONTHLY = 29;                     // Stan Creator plan, $/month (Stan help center)
+const PAYHIP_PLUS = 29, PAYHIP_FREE_PCT = 0.05, PAYHIP_PLUS_PCT = 0.02; // Payhip pricing page
+const rows = prices.map((p) => {
+  const gPlatform = round(p * G_PCT + G_FLAT);
+  const gCard = round(p * G_CARD_PCT + G_CARD_FLAT);
+  const gTotal = round(gPlatform + gCard);
+  const gDiscover = round(p * G_DISCOVER);
+  const eSale = round(p * E_TXN + p * E_PROC + E_PROC_FLAT);
+  const eListing = round(eSale + E_LISTING);
+  const eOffsite = round(eListing + p * E_OFFSITE);
+  return { p, gPlatform, gCard, gTotal, gDiscover, eSale, eListing, eOffsite, gNet: round(p - gTotal), eNet: round(p - eListing) };
+});
+
+const stanBreakEven = prices.map((p) => ({ p, perSale: round(p * G_PCT + G_FLAT), sales: round(STAN_MONTHLY / (p * G_PCT + G_FLAT)) }));
+const payhipPlusBreakEven = round(PAYHIP_PLUS / (PAYHIP_FREE_PCT - PAYHIP_PLUS_PCT));
+const payhipFree = prices.map((p) => ({ p, fee: round(p * PAYHIP_FREE_PCT) }));
+
+const faqs = [
+  { q: 'Is Gumroad or Etsy cheaper for a $7 digital download?', a: `On the verified fees, Etsy. Etsy’s sale fees on $7 are ${usd(rows[0].eSale)} (6.5% transaction fee + 3% + $0.25 US processing), or ${usd(rows[0].eListing)} if the $0.20 listing fee is counted. Gumroad’s direct-sale fee is ${usd(rows[0].gPlatform)} (10% + $0.50), or ${usd(rows[0].gTotal)} once card processing (2.9% + $0.30) is added. Fees were checked on December 8, 2026.` },
+  { q: 'Does Gumroad charge payment processing on top of its 10% + $0.50?', a: 'Gumroad’s help center says its 10% + $0.50 fee does not include credit card processing (2.9% + $0.30) or PayPal fees. Its pricing page shows 10% + $0.50 without mentioning processing, so we show both figures. Discover marketplace sales are a flat 30% that includes processing.' },
+  { q: 'What is Etsy’s $0.20 listing fee?', a: 'Etsy charges $0.20 per listing whether or not it sells, and a listing expires after 4 months. If you sell multiple quantities of a listing in one transaction, Etsy charges $0.20 for each additional quantity, so for a digital download listed with stock above 1 it can behave like a per-sale cost.' },
+  { q: 'What are Etsy Offsite Ads fees?', a: 'If a buyer clicks an Etsy Offsite Ad and buys from your shop within 30 days, Etsy charges 15% of the order if your shop has always made under $10,000 in any 365-day period, or 12% once it has made $10,000 or more. The fee never exceeds $100 per order. Shops under $10,000 can opt out; at $10,000 participation becomes required for the life of the shop (Etsy Help and Fees & Payments Policy).' },
+  { q: 'Which platform handles sales tax?', a: 'Gumroad is the merchant of record and says it handles sales tax, VAT and GST collection and remittance worldwide. Etsy automatically calculates, collects and remits US sales tax in the states where it is required to, including many digital orders, and sellers handle tax obligations that Etsy does not collect; Etsy says it cannot give tax advice.' },
+  { q: 'Do Gumroad or Etsy have an affiliate program for referring new sellers?', a: 'We found no Gumroad program that pays for referring new sellers; Gumroad Affiliates pays a fixed 10% on other sellers’ Discover products. Etsy’s Affiliates Program and Creator Collective, run through Rakuten, pay commission on qualifying sales that result from links to products on Etsy, not on seller sign-ups. Of the alternatives we looked at, Payhip runs a Partner Program (50% recurring commission) and Stan Store runs a Referral Program (20% recurring commission).' },
+  { q: 'Does PlainSight Reviews earn money from this page?', a: 'Not from Gumroad or Etsy: we have no affiliate relationship with either, and our links to them are plain links. We have not joined Payhip’s or Stan’s referral programs either, so those links are plain too. If that changes, we will mark the affected links as affiliate links and update this page.' },
+];
+
+const verdict = {
+  overall: {
+    tool: 'etsy',
+    reason: `Lower fees per sale in every worked example below, including Etsy’s $0.20 listing fee: ${usd(rows[0].eListing)}, ${usd(rows[1].eListing)} and ${usd(rows[2].eListing)}, versus Gumroad direct with card processing at ${usd(rows[0].gTotal)}, ${usd(rows[1].gTotal)} and ${usd(rows[2].gTotal)}. Etsy is a marketplace and requires digital items to be made or designed by the seller; choose Gumroad if your buyers come from your own links and you want the platform to handle tax as merchant of record.`,
+  },
+  starter: {
+    tool: 'gumroad',
+    reason: 'No monthly fee, no listing fee and no shop set-up fee are stated on Gumroad’s pricing page. Etsy charges $0.20 per listing and a one-time shop set-up fee that varies by location (the US amount is not published on the pages we read).',
+  },
+  teams: {
+    tool: null,
+    reason: 'Neither platform’s fee and help pages we read describe team or multi-user selling features, so we make no pick here.',
+  },
+};
+---
+<ArticleLayout
+  title="Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026)"
+  description="Gumroad vs Etsy for businesses selling digital products: fees per sale at $7, $17 and $27, payouts, sales-tax handling, audience and seller tools, from each platform’s official pages (checked December 8, 2026)."
+  slug="gumroad-vs-etsy"
+  type="platform"
+  tools={['gumroad', 'etsy']}
+  datePublished="2026-12-08"
+  dateModified="2026-12-08"
+  faqs={faqs}
+  verdict={verdict}
+  verdictChecked={SELLER_CHECKED}
+  verdictNote="Based on each platform’s official pricing, fee and help pages; we have not sold on either platform for this page. We have no affiliate relationship with Gumroad or Etsy."
+>
+  <p>This is a neutral comparison for businesses that sell digital products such as templates, reports, software add-ons, training or e-books, and need to know what each sale costs, when the money arrives, who handles sales tax and how buyers find the product. Every figure comes from Gumroad’s and Etsy’s own pricing, fee and help pages, checked on <time datetime={SELLER_CHECKED}>December 8, 2026</time>. We did not make up any number; where a page does not state something, we say so.</p>
+
+  <aside class="my-6 rounded-xl border border-edge bg-oat p-4 text-sm" aria-label="Affiliate disclosure for this page">
+    <p class="!my-0"><strong>Disclosure for this page:</strong> {SITE.name} has no affiliate relationship with Gumroad or Etsy, and the links to them below are plain links that earn us nothing. We have not joined the Payhip Partner Program or the Stan Store Referral Program either, so those links are plain too. If we join a program later, we will mark those links as affiliate links and update this note. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </aside>
+
+  <h2>Gumroad vs Etsy at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Fee and feature comparison of Gumroad and Etsy, checked {SELLER_CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Item</th><th scope="col" class="px-3 py-2">Gumroad</th><th scope="col" class="px-3 py-2">Etsy</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Monthly fee</th><td class="px-3 py-2">{gumroad.monthlyFee}</td><td class="px-3 py-2">{etsy.monthlyFee}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Platform / transaction fee</th><td class="px-3 py-2">{gumroad.platformFee}</td><td class="px-3 py-2">{etsy.platformFee}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Payment processing</th><td class="px-3 py-2">{gumroad.processing}</td><td class="px-3 py-2">{etsy.processing}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Marketplace / ads fees</th><td class="px-3 py-2">{gumroad.marketplaceFee}</td><td class="px-3 py-2">{etsy.marketplaceFee}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Payouts</th><td class="px-3 py-2">{gumroad.payouts}</td><td class="px-3 py-2">{etsy.payouts}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">What you can sell</th><td class="px-3 py-2">{gumroad.downloads}</td><td class="px-3 py-2">{etsy.downloads}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Affiliate tools for sellers</th><td class="px-3 py-2">{gumroad.sellerAffiliates}</td><td class="px-3 py-2">{etsy.sellerAffiliates}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Sales tax / VAT</th><td class="px-3 py-2">{gumroad.tax}</td><td class="px-3 py-2">{etsy.tax}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Fee per sale: worked examples at $7, $17 and $27</h2>
+  <p>Assumptions: US seller, fee calculated on the item price only, no sales tax included, one item per order. Each total is rounded to the nearest cent. Formulas: Gumroad direct = 10% × price + $0.50; card processing = 2.9% × price + $0.30; Gumroad Discover = 30% × price; Etsy sale fees = 6.5% × price + 3% × price + $0.25; Etsy listing fee = $0.20; Etsy Offsite Ads = 15% × price (only if an Offsite Ad led to the sale).</p>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Estimated fees per sale on Gumroad and Etsy at $7, $17 and $27</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Price</th><th scope="col" class="px-3 py-2">Gumroad direct (platform fee)</th><th scope="col" class="px-3 py-2">Gumroad direct + card processing</th><th scope="col" class="px-3 py-2">Gumroad Discover</th><th scope="col" class="px-3 py-2">Etsy sale fees</th><th scope="col" class="px-3 py-2">Etsy + $0.20 listing</th><th scope="col" class="px-3 py-2">Etsy + Offsite Ads</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" class="px-3 py-2 font-semibold">{usd(r.p)}</th>
+            <td class="px-3 py-2">{usd(r.gPlatform)}</td>
+            <td class="px-3 py-2">{usd(r.gTotal)}</td>
+            <td class="px-3 py-2">{usd(r.gDiscover)}</td>
+            <td class="px-3 py-2">{usd(r.eSale)}</td>
+            <td class="px-3 py-2">{usd(r.eListing)}</td>
+            <td class="px-3 py-2">{usd(r.eOffsite)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h3>The math</h3>
+  <ul>
+    {rows.map((r) => (
+      <li>
+        <strong>{usd(r.p)}:</strong> Gumroad direct = 10% × {usd(r.p)} + $0.50 = {usd(r.gPlatform)}; card processing = 2.9% × {usd(r.p)} + $0.30 = {usd(r.gCard)}; total {usd(r.gTotal)} (you keep about {usd(r.gNet)}). Gumroad Discover = 30% × {usd(r.p)} = {usd(r.gDiscover)}. Etsy = 6.5% × {usd(r.p)} + 3% × {usd(r.p)} + $0.25 = {usd(r.eSale)}; with the $0.20 listing fee {usd(r.eListing)} (you keep about {usd(r.eNet)}); with Offsite Ads 15% × {usd(r.p)} added, {usd(r.eOffsite)}.
+      </li>
+    ))}
+  </ul>
+  <p class="text-sm text-slate-600">Not included: Etsy’s one-time shop set-up fee (varies by location; US amount not published on the pages we read), Etsy Ads, currency conversion, refunds, and payout fees. Gumroad charges nothing monthly; Etsy lists no monthly fee on the pages we read. After $20,000 of paid sales in a calendar month, Gumroad’s direct-sale rate drops to 5% + $0.50 for the rest of that month.</p>
+
+  <h2>Payouts and cash flow</h2>
+  <ul>
+    <li><strong>Gumroad:</strong> payouts go to a bank account or PayPal. You need a $100 balance to receive a payout, and on the weekly, monthly and quarterly schedules each sale has a 7-day holding period. Daily payouts are for US users with eligible bank accounts and at least 4 prior payouts. US instant payouts (up to $10K) carry a 3% fee and have eligibility requirements (Gumroad Help: Getting paid).</li>
+    <li><strong>Etsy:</strong> new sellers are paid by bank deposit weekly, every Monday by default; you can switch to daily, biweekly or monthly. The daily deposit minimum is USD 25. Instant transfer is a limited US beta (Etsy Help: deposits).</li>
+  </ul>
+
+  <h2>Sales tax and VAT</h2>
+  <p>Gumroad has been the merchant of record since January 1, 2025 and says it handles sales tax, VAT and GST collection and remittance worldwide. Etsy automatically calculates, collects and remits US sales tax where it is registered or required to, and says this covers both instant and made-to-order digital downloads in many states; sellers cannot opt out of that collection. Where Etsy does not collect, you may need to set your own rate, and Etsy states it cannot provide tax advice. Check with your own tax adviser either way.</p>
+
+  <h2>Audience and how buyers find you</h2>
+  <ul>
+    <li><strong>Gumroad</strong> separates sales into your own traffic (your profile or direct links, 10% + $0.50) and its Discover marketplace (30%, charged when new customers find and buy from you there). If you already have an email list, content or customers, you can send them to your own links.</li>
+    <li><strong>Etsy</strong> is a marketplace: buyers search Etsy, and Etsy buys offsite advertising for listings that can result in the 15% (or 12%) Offsite Ads fee. Shops that have always made under $10,000 in any 365 days can opt out; shops at or above $10,000 cannot.</li>
+  </ul>
+
+  <h2>Product rules and seller tools</h2>
+  <ul>
+    <li><strong>Etsy</strong> instant-download listings take up to 5 files of up to 20 MB each, digital items cannot have variations, and digital items must be made or designed by you, the seller (Etsy Help: Manage your digital listings).</li>
+    <li><strong>Gumroad</strong> sells digital products, e-books, courses, tutorials and memberships, and lets you set up your own affiliates at 1%–75% commission (30-day cookie). Gumroad Affiliates is a separate program that pays a fixed 10% on Discover products (7-day cookie).</li>
+    <li>We found no built-in seller affiliate tool on Etsy.</li>
+  </ul>
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Gumroad"
+    pros={[
+      'No monthly fee.',
+      'Merchant of record: handles sales tax, VAT and GST worldwide.',
+      'Built-in affiliate tools for sellers (own affiliates 1%–75%).',
+    ]}
+    cons={[
+      'Direct-sale fee is 10% + $0.50, and card processing (2.9% + $0.30) is extra per the help center.',
+      'Discover marketplace sales cost 30%.',
+      'Payouts need a $100 balance and, on regular schedules, a 7-day holding period.',
+    ]}
+  />
+  <ProsCons
+    title="Etsy"
+    pros={[
+      'Lower per-sale fees than Gumroad in our worked examples at $7, $17 and $27.',
+      'Marketplace with its own buyer search traffic.',
+      'Collects and remits US sales tax in the states where it is required to.',
+    ]}
+    cons={[
+      '$0.20 listing fee per listing, renewed every 4 months.',
+      'Offsite Ads can add 15% (12% at $10,000+) on attributed orders, and cannot be avoided once the shop reaches $10,000.',
+      'Digital items must be made or designed by the seller; one-time shop set-up fee varies by location.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Etsy if…</h3>
+  <p>You make the digital product yourself, want marketplace discovery and the lower per-sale fees in the examples above, and accept listing fees and possible Offsite Ads fees.</p>
+  <h3>Pick Gumroad if…</h3>
+  <p>You already bring your own audience through links, email or content, want no monthly fee or listing fee, and want the platform to handle sales tax as merchant of record.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="gumroad">Visit Gumroad</AffiliateLink>
+    <AffiliateLink tool="etsy">Visit Etsy</AffiliateLink>
+  </div>
+
+  <h2>Two other platforms worth a look</h2>
+  <p>If neither fee model fits, two other platforms publish their fees in a way that is easy to check. Fees below were read on <time datetime={SELLER_CHECKED}>December 8, 2026</time>.</p>
+  <h3>Payhip</h3>
+  <p>{payhip.name} has a Free Forever plan ($0/mo) with a {`${PAYHIP_FREE_PCT * 100}%`} transaction fee, Plus at $29/mo with {`${PAYHIP_PLUS_PCT * 100}%`}, and Pro at $99/mo with no transaction fee, and every plan has all features. PayPal and Stripe still charge their standard rates on top, and Payhip does not state those rates, so we cannot total a per-sale cost. Payhip’s own fee on the Free plan is {usd(payhipFree[0].fee)} on $7, {usd(payhipFree[1].fee)} on $17 and {usd(payhipFree[2].fee)} on $27. Plus costs less than Free once monthly sales pass about {usd(payhipPlusBreakEven)} ($29 ÷ (5% − 2%)). Payhip collects, reports and remits digital EU/UK VAT and US/Canadian sales tax for you.</p>
+  <h3>Stan Store</h3>
+  <p>{stan.name} charges no transaction fee of its own but has no free plan: Creator is $29/mo ($300/yr) and Creator Pro is $99/mo ($948/yr), with a 14-day free trial. Stan’s help center lists US Stripe processing at 2.9% + $0.30 per transaction, the same rate Gumroad’s help center lists for cards. Comparing only the platform fee, Gumroad’s direct-sale fee reaches Stan’s $29 at about {stanBreakEven[0].sales.toFixed(1)} sales a month at $7, {stanBreakEven[1].sales.toFixed(1)} at $17 and {stanBreakEven[2].sales.toFixed(1)} at $27 ($29 ÷ Gumroad’s per-sale platform fee of {usd(stanBreakEven[0].perSale)}, {usd(stanBreakEven[1].perSale)} and {usd(stanBreakEven[2].perSale)}). Stan is not the merchant of record: you stay responsible for registering and remitting sales tax.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="payhip" variant="secondary">See Payhip pricing</AffiliateLink>
+    <AffiliateLink tool="stan" variant="secondary">See Stan Store plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Gumroad: <a href="https://gumroad.com/pricing" rel="nofollow noopener">pricing</a>, <a href="https://gumroad.com/help/article/66-gumroads-fees" rel="nofollow noopener">fees</a>, <a href="https://gumroad.com/help/article/13-getting-paid" rel="nofollow noopener">getting paid</a>, <a href="https://gumroad.com/help/article/333-affiliates-on-gumroad" rel="nofollow noopener">affiliates</a> — checked {SELLER_CHECKED}.</li>
+    <li>Etsy: <a href="https://help.etsy.com/hc/en-us/articles/115014483627" rel="nofollow noopener">fees and taxes</a>, <a href="https://help.etsy.com/hc/en-us/articles/115015628847" rel="nofollow noopener">payment processing fees</a>, <a href="https://help.etsy.com/hc/en-us/articles/360000338367" rel="nofollow noopener">Offsite Ads</a>, <a href="https://help.etsy.com/hc/en-us/articles/360046998234" rel="nofollow noopener">deposits</a>, <a href="https://help.etsy.com/hc/en-us/articles/115015628347" rel="nofollow noopener">digital listings</a>, <a href="https://help.etsy.com/hc/en-us/articles/360000343968" rel="nofollow noopener">US sales tax</a>, <a href="https://www.etsy.com/legal/fees/" rel="nofollow noopener">Fees &amp; Payments Policy</a> — checked {SELLER_CHECKED}.</li>
+    <li>Payhip: <a href="https://payhip.com/pricing" rel="nofollow noopener">pricing</a>. Stan Store: <a href="https://help.stan.store/article/31-creator-vs-creator-pro" rel="nofollow noopener">plans</a> and <a href="https://help.stan.store/article/83-stan-stripes-transaction-fees" rel="nofollow noopener">transaction fees</a> — checked {SELLER_CHECKED}.</li>
+    <li>Platform pages can change; confirm on the platform’s site before you sell.</li>
+  </ul>
+</ArticleLayout>

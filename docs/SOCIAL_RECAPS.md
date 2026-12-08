@@ -148,3 +148,16 @@ Trials: Saleshandy offers a 7-day free trial with no card (up to 100 emails). In
 Who should pick which: Saleshandy if you want leads and sending in one budget plan, small-team seats, or multichannel steps. Instantly if you run email-only outreach at high volume and want the send limits spelled out.
 
 https://plainsightreviews.com/saleshandy-vs-instantly/
+
+## Gumroad vs Etsy (DRAFT — on local branch creator-tools-draft, not published)
+Full comparison (once published): https://plainsightreviews.com/gumroad-vs-etsy/
+
+Gumroad vs Etsy: which takes less out of a digital product sale? (fees checked December 8, 2026)
+
+Etsy charges lower fees per sale in our worked examples: 6.5% transaction fee + 3% + $0.25 US processing, plus a $0.20 listing fee. On a $7 guide that's $1.12, on $17 it's $2.07, and on $27 it's $3.02.
+
+Gumroad charges 10% + $0.50 on direct sales, and its help center says credit card processing (2.9% + $0.30) is on top of that. That's $1.70 on $7, $2.99 on $17 and $4.28 on $27. Sales through Gumroad's Discover marketplace cost 30% (processing included).
+
+Who should pick which: Etsy if you want marketplace shoppers and the lowest per-sale fees. Gumroad if your buyers come from your own links and you want no monthly fee, no listing fee, and sales tax/VAT handled as merchant of record.
+
+Caveats: Etsy Offsite Ads take 15% of attributed orders, and Etsy's one-time shop set-up fee varies by location (US amount not confirmed).

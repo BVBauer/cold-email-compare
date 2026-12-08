@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Disclosure from '../components/Disclosure.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+const url = new URL('/about/', Astro.site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${SITE.name}`,
+    url,
+    isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'About', item: url },
+    ],
+  },
+];
+---
+<BaseLayout title={`About ${SITE.name}`} description={`Who runs ${SITE.name}, what we cover and how we verify B2B software pricing.`} jsonLd={jsonLd}>
+  <Disclosure slot="top" />
+  <main class="prose-article mx-auto max-w-3xl px-4 py-8">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold text-slate-900">About {SITE.name}</h1>
+    <p>{SITE.name} is independently owned and operated by a U.S. military veteran (Air Force security forces) committed to transparent, fact-checked software pricing.</p>
+
+    <h2>What we cover</h2>
+    <p>{SITE.name} is a B2B software review site. We compare the tools businesses buy to run outreach and sell online: cold email and sales engagement software today, and the platforms businesses use to sell digital products. Every page shows the plans, limits and fees as published by the vendor, with the date we checked them.</p>
+
+    <h2>How we verify prices</h2>
+    <ul>
+      <li>Every price and limit comes from the vendor’s own pricing, fee or help pages, and each page shows the date it was checked.</li>
+      <li>When a figure is unclear, inconsistent, or could not be confirmed, we label it instead of guessing.</li>
+      <li>Fee examples show their math, so you can check every number.</li>
+      <li>Unless a page says otherwise, we have not run campaigns or sold on the products ourselves; our verdicts reflect published plans, limits and features.</li>
+    </ul>
+
+    <h2>How we make money</h2>
+    <p>Some links on this site are affiliate links: if you buy through one, the vendor may pay us a commission at no extra cost to you. We do not accept payment for favorable rankings, and commissions never change the price you pay. Each page says which of its links, if any, are affiliate links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or corrections? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  </main>
+</BaseLayout>

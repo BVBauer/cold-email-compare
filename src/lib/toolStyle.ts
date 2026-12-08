@@ -1,4 +1,4 @@
-import { TOOLS } from '../data/tools';
+import { ALL_NAMED } from './registry';
 /** Muted per-tool badge colors (white initial on each color is >= 4.5:1). New tools fall back to a rotating palette. */
 const COLORS: Record<string, string> = {
   instantly: '#4A6FA5',
@@ -6,11 +6,15 @@ const COLORS: Record<string, string> = {
   lemlist: '#8A6D1F',
   woodpecker: '#3F7F8C',
   saleshandy: '#8A4F6A',
+  gumroad: '#5E7A4E',
+  etsy: '#9A5B3A',
+  payhip: '#4F6D7A',
+  stan: '#6F5A3D',
 };
 const FALLBACK = ['#5E7A4E', '#9A5B3A', '#6B6F8F', '#7B6A58'];
 export function findTool(idOrName: string) {
   const k = idOrName.trim().toLowerCase();
-  return TOOLS.find((t) => t.id === k || t.name.toLowerCase() === k);
+  return ALL_NAMED.find((t) => t.id === k || t.name.toLowerCase() === k);
 }
 export function toolColor(id: string): string {
   if (COLORS[id]) return COLORS[id];

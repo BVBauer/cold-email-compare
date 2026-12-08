@@ -6,11 +6,13 @@
  */
 import AffiliateLink from './AffiliateLink.astro';
 import ToolBadge from './ToolBadge.astro';
-import { toolById, CHECKED } from '../data/tools';
+import { CHECKED as TOOLS_CHECKED } from '../data/tools';
+import { anyToolById as toolById } from '../lib/registry';
 export interface Pick { tool: string | null; reason: string }
 export interface Verdict { overall: Pick; starter: Pick; teams: Pick }
-interface Props { verdict: Verdict }
-const { verdict } = Astro.props;
+interface Props { verdict: Verdict; checked?: string; note?: string; affiliate?: boolean }
+const DEFAULT_NOTE = 'We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and features, not deliverability testing.';
+const { verdict, checked = TOOLS_CHECKED, note = DEFAULT_NOTE, affiliate = true } = Astro.props;
 const slots = [
   { key: 'overall', label: 'Best Overall', pick: verdict.overall },
   { key: 'starter', label: 'Best Free / Starter Value', pick: verdict.starter },
@@ -32,5 +34,5 @@ const slots = [
       );
     })}
   </ul>
-  <p class="mt-3 text-xs text-slate-500">Picks are editorial calls based on each vendor’s published pricing page as of <time datetime={CHECKED}>{CHECKED}</time>. We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and features, not deliverability testing. Affiliate links.</p>
+  <p class="mt-3 text-xs text-slate-500">Picks are editorial calls based on each vendor’s published pricing page as of <time datetime={checked}>{checked}</time>. {note}{affiliate ? ' Affiliate links.' : ''}</p>
 </section>

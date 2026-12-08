@@ -1,5 +1,5 @@
 ---
-import { affiliateUrl } from '../config/affiliate';
+import { affiliateUrl, AFFILIATE_LINKS } from '../config/affiliate';
 interface Props { tool: string; class?: string; variant?: 'primary' | 'secondary' | 'text' }
 const { tool, class: className = '', variant = 'primary' } = Astro.props;
 const styles = {
@@ -8,6 +8,6 @@ const styles = {
   text: 'btn font-semibold text-brand-600 underline',
 };
 ---
-<a href={affiliateUrl(tool)} rel="sponsored nofollow noopener" target="_blank" class:list={[styles[variant], className]}>
+<a href={affiliateUrl(tool)} rel={AFFILIATE_LINKS[tool]?.placeholder ? 'nofollow noopener' : 'sponsored nofollow noopener'} target="_blank" class:list={[styles[variant], className]}>
   <slot />
 </a>

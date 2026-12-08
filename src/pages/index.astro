@@ -3,11 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import ComparisonMatrix from '../components/ComparisonMatrix.astro';
 import TrustStrip from '../components/TrustStrip.astro';
+import ToolBadge from '../components/ToolBadge.astro';
 import { TOOLS, CHECKED } from '../data/tools';
 import { articlesOfType } from '../data/articles';
 import { SITE } from '../config/site';
 
-const title = `Best Cold Email Software Compared (2026) | ${SITE.name}`;
+const title = `B2B Software Reviews & Comparisons (2026) | ${SITE.name}`;
+const coldEmail = articlesOfType('vs', 'alt', 'guide');
+const platforms = articlesOfType('platform');
+const reviews = articlesOfType('review');
+const calculators = articlesOfType('tool');
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -43,40 +48,84 @@ const jsonLd = [
   <Disclosure slot="top" />
   <main class="mx-auto max-w-5xl px-4 py-10">
     <section class="mb-10 rounded-2xl border border-edge bg-gradient-to-b from-oat to-linen p-5 sm:p-10">
-      <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">Cold email software, compared with real pricing</h1>
-      <p class="mt-4 max-w-3xl text-lg text-slate-600">{SITE.tagline}. Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">Independent B2B software reviews, with real pricing</h1>
+      <p class="mt-4 max-w-3xl text-lg text-slate-600">We compare the software businesses use to find customers and sell online. Every price is read from the vendor’s official page and dated, and every fee example shows its math. Today that means cold email and sales engagement tools, plus the platforms businesses use to sell digital products.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#cold-email" class="btn inline-flex items-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-brand-700">Compare cold email tools</a>
+        <a href="/seller-platforms/" class="btn inline-flex items-center rounded-lg border border-brand-600 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50">Seller platforms</a>
+        <a href="/reviews/" class="btn inline-flex items-center rounded-lg border border-brand-600 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50">Product reviews</a>
+      </div>
       <TrustStrip />
     </section>
 
-    <ComparisonMatrix tools={TOOLS} />
+    <section id="cold-email" class="scroll-mt-20" aria-labelledby="cold-h">
+      <h2 id="cold-h" class="text-3xl font-extrabold text-slate-900">Cold email &amp; sales engagement software</h2>
+      <p class="mt-2 max-w-3xl text-slate-600">Entry prices, send limits, lead data and trials for the five platforms we track: {TOOLS.map((t, i) => <><ToolBadge tool={t.id} size="sm" />{i < TOOLS.length - 1 ? ', ' : '.'}</>)} Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
+    </section>
+    <div class="mt-6"><ComparisonMatrix tools={TOOLS} /></div>
 
     <section class="mt-12" aria-labelledby="latest-h">
-      <h2 id="latest-h" class="text-2xl font-bold text-slate-900">Latest comparisons</h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-        {articlesOfType('vs', 'alt', 'review', 'guide').map((a) => (
+      <h3 id="latest-h" class="text-2xl font-bold text-slate-900">Featured comparisons</h3>
+      <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2">
+        {coldEmail.map((a) => (
           <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-warm hover:border-brand-600">
-            <h3 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h3>
+            <h4 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h4>
+            <p class="mt-1 text-sm text-slate-600">{a.description}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm"><a class="font-semibold text-brand-600 hover:underline" href="/comparisons/">All comparisons</a> · <a class="font-semibold text-brand-600 hover:underline" href="/alternatives/">Alternatives</a> · <a class="font-semibold text-brand-600 hover:underline" href="/guides/">Buyer guides</a></p>
+    </section>
+
+    <section class="mt-14" aria-labelledby="platforms-h">
+      <h2 id="platforms-h" class="text-3xl font-extrabold text-slate-900">Seller platforms for digital products</h2>
+      <p class="mt-2 max-w-3xl text-slate-600">Businesses that sell templates, reports, software add-ons or training need to know what each sale costs, when payouts arrive and who handles sales tax. We compare the platforms the same way, from their official fee pages.</p>
+      <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2">
+        {platforms.map((a) => (
+          <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-warm hover:border-brand-600">
+            <h4 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h4>
+            <p class="mt-1 text-sm text-slate-600">{a.description}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm"><a class="font-semibold text-brand-600 hover:underline" href="/seller-platforms/">All seller platform comparisons</a></p>
+    </section>
+
+    <section class="mt-14" aria-labelledby="reviews-h">
+      <h2 id="reviews-h" class="text-3xl font-extrabold text-slate-900">Single-product reviews</h2>
+      {reviews.length > 0 ? (
+        <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2">
+          {reviews.map((a) => (
+            <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-warm hover:border-brand-600">
+              <h4 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h4>
+              <p class="mt-1 text-sm text-slate-600">{a.description}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6">
+          <p class="font-semibold text-slate-900">Product reviews are in progress.</p>
+          <p class="mt-1 text-slate-600">Each review will cover who the product is for, dated pricing, key features, pros and cons, and alternatives, without star ratings we cannot back up. In the meantime, the comparisons above cover the same pricing in head-to-head form.</p>
+        </div>
+      )}
+      <p class="mt-4 text-sm"><a class="font-semibold text-brand-600 hover:underline" href="/reviews/">All reviews</a></p>
+    </section>
+
+    <section class="mt-14" aria-labelledby="tools-h">
+      <h2 id="tools-h" class="text-3xl font-extrabold text-slate-900">Free calculators</h2>
+      <ul class="mt-4 grid list-none gap-4 p-0 sm:grid-cols-2">
+        {calculators.map((a) => (
+          <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-warm hover:border-brand-600">
+            <h4 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h4>
             <p class="mt-1 text-sm text-slate-600">{a.description}</p>
           </li>
         ))}
       </ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="tools-h">
-      <h2 id="tools-h" class="text-2xl font-bold text-slate-900">Free cold email calculators</h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-        {articlesOfType('tool').map((a) => (
-          <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-warm hover:border-brand-600">
-            <h3 class="font-semibold text-slate-900"><a href={`/${a.slug}/`} class="hover:text-brand-600">{a.title}</a></h3>
-            <p class="mt-1 text-sm text-slate-600">{a.description}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="mt-12" aria-labelledby="how-h">
-      <h2 id="how-h" class="text-2xl font-bold text-slate-900">How we check pricing</h2>
-      <p class="mt-2 text-slate-700">Every dollar figure comes from the vendor’s official pricing page, with the source URL and check date shown next to it. Where a page renders prices dynamically or shows conflicting numbers, we flag the figure as <strong>verify</strong> instead of guessing.</p>
+    <section class="mt-14" aria-labelledby="how-h">
+      <h2 id="how-h" class="text-3xl font-extrabold text-slate-900">How we check pricing</h2>
+      <p class="mt-2 max-w-3xl text-slate-700">Every dollar figure comes from the vendor’s official pricing, fee or help page, with the source and check date shown next to it. Where a page renders prices dynamically, shows conflicting numbers or does not state a figure, we flag it as <strong>verify</strong> or say it is unconfirmed instead of guessing. We do not accept payment for rankings. <a class="font-semibold text-brand-600 hover:underline" href="/about/">About us</a> · <a class="font-semibold text-brand-600 hover:underline" href="/affiliate-disclosure/">Affiliate disclosure</a></p>
     </section>
   </main>
 </BaseLayout>

@@ -42,3 +42,14 @@ Tokens live in `src/styles/global.css` (`@theme`). Use tokens/utilities, never r
 - Article tables: write plain `<table>` inside `overflow-x-auto rounded-lg border border-slate-200` wrappers. `.prose-article` CSS adds white card, shadow, oat header and alternating rows automatically, and `ArticleLayout` adds the tool initial badge to any column header (`<th scope="col">`) whose text is exactly a tool name. Don't add per-page colors.
 - Keep `public/favicon.svg` and `public/og-default.png` in this palette. New tools: add a color to `COLORS` in `src/lib/toolStyle.ts` (white initial must stay >= 4.5:1).
 - Hub pages (`/comparisons/`, `/alternatives/`, `/reviews/`, `/guides/`): list live pages of that type from `articles.ts`, then a "Coming next" section of unpublished titles from `docs/KEYWORD_PLAN.md` in plan order (plain text, no links, no promised dates). The list updates automatically when a plan row is marked LIVE and the page is added to `articles.ts`. Use the plan’s exact titles; do not invent or reverse names.
+
+## Seller platforms track (draft, branch creator-tools-draft — NOT published)
+- PlainSight is strictly B2B software reviews. It must stay fully separate from any other business or brand: no other business names, pen names, shop links or product mentions anywhere on the site, docs or code.
+- Seller-platform comparisons (platforms businesses use to sell digital products: Gumroad, Etsy, …) are a SEPARATE track from cold email. Data lives in `src/data/sellerPlatforms.ts` (not `tools.ts`, so the homepage matrix is untouched). `src/lib/registry.ts` (`anyToolById`) resolves ids across both for ArticleLayout, StickyCTA, QuickVerdict and ToolBadge.
+- Pages use `<ArticleLayout type="platform" ...>`; breadcrumb goes to the `/seller-platforms/` hub. `articles.ts` type `platform` lists there. Related links never mix platform pages with cold-email pages.
+- Plan rows use C-numbers in `docs/KEYWORD_PLAN.md` under "Separate track" so the daily cold-email routine's #-order is unchanged.
+- Research notes: `docs/PLATFORM_RESEARCH_2026-12-07.md`. `src/pages/404.astro` is noindex.
+
+## Single-product reviews (draft template)
+- Data: `src/data/reviews.ts`; layout: `src/layouts/ReviewLayout.astro`; route: `src/pages/reviews/[slug].astro` -> `/reviews/<product>/`. See `docs/REVIEW_TEMPLATE.md` for the field list and the publish checklist. Entries with `status: 'draft'` render noindex and are excluded from the sitemap; publishing = set `status: 'live'` AND add the page to `LIVE_ARTICLES` in `articles.ts`.
+- Review schema never includes a rating or review count unless a real basis exists (there is none today).
