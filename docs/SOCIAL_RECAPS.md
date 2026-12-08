@@ -149,8 +149,8 @@ Who should pick which: Saleshandy if you want leads and sending in one budget pl
 
 https://plainsightreviews.com/saleshandy-vs-instantly/
 
-## Gumroad vs Etsy (DRAFT — on local branch creator-tools-draft, not published)
-Full comparison (once published): https://plainsightreviews.com/gumroad-vs-etsy/
+## Gumroad vs Etsy (published 2026-12-08)
+Full comparison: https://plainsightreviews.com/gumroad-vs-etsy/
 
 Gumroad vs Etsy: which takes less out of a digital product sale? (fees checked December 8, 2026)
 
@@ -197,3 +197,22 @@ A five-seat Apollo Professional team pays $495 a month billed monthly (our arith
 Who should pick which: Instantly if your main job is sending cold email at volume from many inboxes and you already have lists. Apollo if you need B2B contact data first, want to start free, or need data for every rep on a sales team.
 
 https://plainsightreviews.com/instantly-vs-apollo/
+
+## Snov.io vs Apollo (published 2026-12-08)
+Full comparison: https://plainsightreviews.com/snov-io-vs-apollo/
+
+Snov.io vs Apollo: unlimited seats vs per-seat pricing (prices checked December 8, 2026)
+
+The biggest difference is how you pay. Snov.io lists unlimited team seats on every plan, so the plan price stays the same however many people use it. Starter is $39 a month ($29.25 billed yearly) with 1,000 credits, 5,000 recipients and 3 warm-up slots. Pro S is $99 a month ($74.25 yearly) with 5,000 credits, 25,000 recipients and unlimited warm-ups.
+
+Apollo charges per seat. Basic is $65 per seat a month ($49 billed yearly) and Professional is $99 per seat ($79 yearly). Free and Basic cap sending at 250 emails a day with one mailbox per user; Professional lists unlimited daily sends. Apollo's top plan, Organization, has no published price: the page says custom pricing, annual only.
+
+Worked example (our arithmetic): a five-person team pays $39 a month on Snov.io Starter, versus $325 a month on Apollo Basic billed monthly.
+
+Free options: Snov.io's Trial plan renews monthly (50 credits, 100 recipients). Apollo's Free plan has 900 credits per seat per year, granted monthly, plus a 14-day Professional trial.
+
+The two define credits differently, so compare features as well as numbers. Snov.io sells LinkedIn account slots separately ($69 a month, or $55 on annual).
+
+Who should pick which: Snov.io if several people share outreach and you want email finding, verification and sending in one plan. Apollo if a B2B contact database and deal management for a few reps matter most.
+
+https://plainsightreviews.com/snov-io-vs-apollo/

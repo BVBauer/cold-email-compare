@@ -25,6 +25,11 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 19 | review | lemlist Review: Honest Pros, Cons & Real Pricing | P1 |
 | 20 | review | Instantly Review: Honest Pros, Cons & Real Pricing | P1 |
 
+# Added outside the original plan (already published; not part of the daily #-order)
+| # | Format | Title | Priority |
+|---|---|---|---|
+| 33 | vs | Snov.io vs Apollo: Pricing, Features & Which Is Better (2026) — LIVE (published 2026-12-08) | P1 |
+
 # Phase 2 (starts after all 20 Phase 1 pages are LIVE)
 Use-case buyer guides and free calculators. Publish 2 per day in table order. Verify vendor pricing in the browser before every publish.
 

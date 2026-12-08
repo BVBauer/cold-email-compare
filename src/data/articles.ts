@@ -83,6 +83,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['instantly', 'apollo'],
   },
   {
+    slug: 'snov-io-vs-apollo',
+    title: 'Snov.io vs Apollo: Pricing, Features & Which Is Better (2026)',
+    description: 'Snov.io and Apollo plan prices, unlimited-seat vs per-seat pricing, credits, recipients and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-08',
+    type: 'vs',
+    tools: ['snov', 'apollo'],
+  },
+  {
     slug: 'reviews/smartlead',
     title: 'Smartlead Review: Honest Pros, Cons & Real Pricing (2026)',
     description: 'Smartlead plans, prices, send limits, add-ons, pros and cons, read from Smartlead’s official pricing page on December 8, 2026, with alternatives and our published comparisons.',
