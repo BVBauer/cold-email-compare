@@ -91,3 +91,8 @@ input[type="number"]:focus { border-color: var(--color-sage-600); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Pages with the fixed bottom CTA bar (below lg): keep the last footer line clear of the bar. */
+@media (max-width: 1023.98px) {
+  body:has([aria-label="Sticky call to action"]) footer { padding-bottom: 5rem; }
+}
