@@ -19,11 +19,11 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 13 | alt | Best Woodpecker Alternatives for High-Volume Sending (2026) | P1 |
 | 14 | alt | Best Apollo Alternatives for Cold Email Outreach (2026) | P2 |
 | 15 | alt | Best Mailshake Alternatives for Multichannel Outreach (2026) | P2 |
-| 16 | review | Instantly Review: Honest Pros, Cons & Real Pricing | P1 |
-| 17 | review | Smartlead Review: Honest Pros, Cons & Real Pricing | P1 |
-| 18 | review | lemlist Review: Honest Pros, Cons & Real Pricing | P1 |
-| 19 | review | Woodpecker Review: Honest Pros, Cons & Real Pricing | P1 |
-| 20 | review | Saleshandy Review: Honest Pros, Cons & Real Pricing | P1 |
+| 16 | review | Smartlead Review: Honest Pros, Cons & Real Pricing — LIVE at /reviews/smartlead/ (pricing checked 2026-12-08) | P1 |
+| 17 | review | Woodpecker Review: Honest Pros, Cons & Real Pricing | P1 |
+| 18 | review | Saleshandy Review: Honest Pros, Cons & Real Pricing | P1 |
+| 19 | review | lemlist Review: Honest Pros, Cons & Real Pricing | P1 |
+| 20 | review | Instantly Review: Honest Pros, Cons & Real Pricing | P1 |
 
 # Phase 2 (starts after all 20 Phase 1 pages are LIVE)
 Use-case buyer guides and free calculators. Publish 2 per day in table order. Verify vendor pricing in the browser before every publish.
@@ -51,7 +51,7 @@ This track is independent of Phases 1–3 above. The daily cold-email routine ke
 
 | Track | Format | Title | Status |
 |---|---|---|---|
-| C0 | platform | Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026) | DRAFT — built locally on branch creator-tools-draft, not published |
+| C0 | platform | Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026) | approved to publish 2026-12-08 |
 | C1 | platform | Gumroad vs Payhip | queued |
 | C2 | platform | Etsy vs Payhip | queued |
 | C3 | platform | Gumroad vs Lemon Squeezy | queued |

@@ -67,6 +67,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['saleshandy', 'instantly'],
   },
   {
+    slug: 'reviews/smartlead',
+    title: 'Smartlead Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Smartlead plans, prices, send limits, add-ons, pros and cons, read from Smartlead’s official pricing page on December 8, 2026, with alternatives and our published comparisons.',
+    date: '2026-12-08',
+    type: 'review',
+    tools: ['smartlead'],
+  },
+  {
     slug: 'gumroad-vs-etsy',
     title: 'Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026)',
     description: 'Gumroad vs Etsy for businesses selling digital products: fees per sale at $7, $17 and $27, payouts, sales-tax handling, audience and seller tools, from each platform’s official pages.',
