@@ -50,6 +50,12 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     program: 'Apollo.io affiliate program – not yet applied',
     applyUrl: 'https://www.apollo.io/partners/affiliates', // "Affiliate Partner Program" page, HTTP 200 via plain fetch on 2026-12-08
   },
+  snov: {
+    url: 'https://snov.io?fp_ref=bryan-34065f', // live referral link (Snov.io affiliate program approved)
+    placeholder: false,
+    program: 'Snov.io Affiliate Program',
+    applyUrl: 'https://snov.io/affiliate-program',
+  },
   // Seller platforms (docs/PLATFORM_RESEARCH_2026-12-07.md). Links stay plain until an official affiliate link exists.
   gumroad: {
     url: 'https://gumroad.com/', // plain link — no Gumroad program for referring sellers found

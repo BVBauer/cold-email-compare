@@ -7,6 +7,7 @@
  * 2026-12-07 to a limited-time "Year-End Offer: 40% off annual plans" (monthly prices unchanged); see Woodpecker `promo`.
  * 2026-12-08: all five re-checked in the browser; every price matched 2026-12-07 (Woodpecker's year-end offer still shown).
  * Apollo added 2026-12-08 (browser-read https://www.apollo.io/pricing); Saleshandy's Compare Plans email volumes added.
+ * Snov.io added 2026-12-08 (read https://snov.io/pricing: page HTML + headless-browser render of Monthly and Annual views).
  */
 export const CHECKED = '2026-12-08';
 export type Status = 'verified' | 'verify';
@@ -358,8 +359,8 @@ export const TOOLS: Tool[] = [
         monthly: 'Custom',
         yearly: 'Custom (billed annually)',
         includes: ['Custom credits', 'Unlimited Google/Microsoft mailboxes + 15 SMTP mailboxes per user', 'Unlimited daily sends', '500 workflows per team'],
-        status: 'verify',
-        note: 'The page says “Custom Pricing, billed annually”; the monthly-billing view of this plan was not confirmed.',
+        status: 'verified',
+        note: 'No published price. The annual-billing view says “Custom Pricing, billed annually”; the monthly-billing view says “Custom Pricing, Annual Only”. No seat minimum is stated on the page. Source: https://www.apollo.io/pricing, checked 2026-12-08.',
       },
     ],
     pricingNotes: [
@@ -368,6 +369,80 @@ export const TOOLS: Tool[] = [
       'Free and Basic cap sending at 250 emails/day with 1 mailbox per user (Free connects Gmail only). The page states no monthly email cap on paid plans and no contact cap.',
       'Add-ons (per team per month): Inbound Essentials $119 annual / $149 monthly, Inbound Max $639 / $799; Advanced Dialer $119 / $149.',
       'Whether a credit card is needed for the trial or free plan was not confirmed.',
+    ],
+  },
+  {
+    id: 'snov',
+    name: 'Snov.io',
+    url: 'https://snov.io',
+    pricingUrl: 'https://snov.io/pricing',
+    tagline: 'Email finder, email verifier and multichannel (email + LinkedIn) outreach, priced by credits and recipients, with unlimited team seats.',
+    bestFor: 'Teams that want lead finding, verification and outreach in one plan with unlimited seats',
+    entryMonthly: 'Free Trial plan; Starter $39',
+    entryYearly: 'Starter $29.25',
+    entryStatus: 'verified',
+    mailboxes: 'Unlimited sender account slots (all plans); warm-up slots: 3 on Starter, unlimited on Pro and up',
+    leadData: 'Credits for prospect search, email search and verification: 1,000 on Starter; 5,000 (Pro S), 20,000 (Pro M), 50,000 (Pro L), 100,000 (Ultra)',
+    multichannel: 'Email + LinkedIn multichannel campaigns; LinkedIn account slots sold separately ($69/mo monthly, $55/mo annual)',
+    trial: 'Free Trial plan that renews every month (50 credits, 100 recipients, 25 enrichment tokens, 1 warm-up slot); some premium features not available',
+    schemaPrice: 39,
+    plans: [
+      {
+        name: 'Trial',
+        monthly: '$0',
+        yearly: '$0',
+        includes: ['50 credits', '100 recipients', '25 enrichment tokens', '1 email warm-up slot', 'Unlimited senders'],
+        status: 'verified',
+        note: 'Renews every month. Integrations, bulk search, bulk verification, teamwork, email A/B testing, API & webhooks and export are not available in Trial.',
+      },
+      {
+        name: 'Starter',
+        monthly: '$39',
+        yearly: '$29.25',
+        includes: ['1,000 credits', '5,000 recipients', '75 enrichment tokens', '3 email warm-ups', 'Unlimited monthly emails', 'Unlimited team seats'],
+        status: 'verified',
+      },
+      {
+        name: 'Pro S',
+        monthly: '$99',
+        yearly: '$74.25',
+        includes: ['5,000 credits', '25,000 recipients', '150 enrichment tokens', 'Unlimited warm-ups', 'Unlimited monthly emails', 'Unlimited team seats'],
+        status: 'verified',
+      },
+      {
+        name: 'Pro M',
+        monthly: '$189',
+        yearly: '$141.75',
+        includes: ['20,000 credits', '50,000 recipients', '300 enrichment tokens', 'Unlimited warm-ups', 'Unlimited team seats'],
+        status: 'verified',
+      },
+      {
+        name: 'Pro L',
+        monthly: '$369',
+        yearly: '$276.75',
+        includes: ['50,000 credits', '100,000 recipients', '500 enrichment tokens', 'Unlimited warm-ups', 'Unlimited team seats'],
+        status: 'verified',
+      },
+      {
+        name: 'Ultra',
+        monthly: '$738',
+        yearly: '$553.50',
+        includes: ['100,000 credits', '200,000 recipients', '750 enrichment tokens', 'Unlimited warm-ups', 'Unlimited team seats'],
+        status: 'verified',
+      },
+      {
+        name: 'Custom Ultra',
+        monthly: 'Custom',
+        includes: ['From 200,000 credits', 'From 400,000 recipients', '750 enrichment tokens', 'Unused credits rollover'],
+        status: 'verified',
+      },
+    ],
+    pricingNotes: [
+      'Prices and limits were read from https://snov.io/pricing on 2026-12-08 (page HTML plus a headless-browser render of the Monthly and Annual views). The page opens on the Annual view; the toggle offers Monthly, 3-months (-5%) and Annual (“Save 25%”). Yearly figures are effective monthly prices when billed annually.',
+      'Credits are spent on prospect search, email search and email verification (1 credit each). Recipients are leads you contact: 1 recipient is charged on first contact by email or LinkedIn, and follow-ups to that recipient in the same billing period are free.',
+      'Unused credits expire every 30 days but can roll over on an annual plan or with plan renewal enabled; unused recipients expire after 30 days and do not roll over.',
+      'LinkedIn account slots are not included in the price and are purchased separately at $69/mo per slot (monthly) or $55/mo per slot (annual).',
+      'All Sales Suite plans list unlimited team seats, unlimited sender slots, unlimited follow-ups and unlimited campaigns.',
     ],
   },
 ];
