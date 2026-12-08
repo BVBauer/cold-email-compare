@@ -1,0 +1,178 @@
+---
+// DRAFT (branch draft/snov-comparison) — not published. Rendered noindex and left out of articles.ts / llms.txt.
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+const num = (s: string) => Number(s.replace(/[^0-9.]/g, ''));
+
+const snov = toolById('snov');
+const snTrial = plan(snov, 'Trial');
+const snStarter = plan(snov, 'Starter');
+const snProS = plan(snov, 'Pro S');
+const snTrialCredits = includeMatching(snTrial, /credits/i);
+const snTrialRecipients = includeMatching(snTrial, /recipients/i);
+const snStarterCredits = includeMatching(snStarter, /credits/i);
+const snStarterRecipients = includeMatching(snStarter, /recipients/i);
+const snStarterWarmups = includeMatching(snStarter, /warm-ups/i);
+const snProSCredits = includeMatching(snProS, /credits/i);
+const snProSRecipients = includeMatching(snProS, /recipients/i);
+
+const apollo = toolById('apollo');
+const apFree = plan(apollo, 'Free');
+const apBasic = plan(apollo, 'Basic');
+const apPro = plan(apollo, 'Professional');
+const apOrg = plan(apollo, 'Organization');
+const apFreeCredits = includeMatching(apFree, /credits/i);
+const apFreeDaily = includeMatching(apFree, /emails\/day/i);
+const apFreeMailbox = includeMatching(apFree, /mailbox/i);
+const apBasicCredits = includeMatching(apBasic, /credits/i);
+const apProCredits = includeMatching(apPro, /credits/i);
+const apProMailboxes = includeMatching(apPro, /mailboxes/i);
+
+// Worked example (our arithmetic from the listed per-seat prices): 5 seats.
+const SEATS = 5;
+const apBasic5Monthly = `$${(num(apBasic.monthly) * SEATS).toLocaleString('en-US')}`;
+const apBasic5Yearly = `$${(num(apBasic.yearly ?? '0') * SEATS).toLocaleString('en-US')}`;
+const apPro5Monthly = `$${(num(apPro.monthly) * SEATS).toLocaleString('en-US')}`;
+const apPro5Yearly = `$${(num(apPro.yearly ?? '0') * SEATS).toLocaleString('en-US')}`;
+
+const faqs = [
+  {
+    q: 'Is Snov.io or Apollo cheaper?',
+    a: `It depends on team size. Snov.io lists unlimited team seats on its Sales Suite plans, so Starter is ${snStarter.monthly}/month (${snStarter.yearly} billed yearly) whether one person or several use it. Apollo is priced per seat: Basic ${apBasic.monthly}/seat/month (${apBasic.yearly} billed yearly) and Professional ${apPro.monthly}/seat/month (${apPro.yearly} billed yearly). Both have a free option: Snov.io’s Trial plan and Apollo’s Free plan. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do Snov.io and Apollo charge per seat?',
+    a: `Apollo does: its prices are per seat per month, and all seats on an account must be on the same plan. Snov.io’s pricing page says every plan “Includes unlimited team seats”, so the plan price does not change with the number of users. Snov.io’s limits are credits and recipients instead.`,
+  },
+  {
+    q: 'What is the difference between Snov.io credits and Apollo credits?',
+    a: `Snov.io credits are spent on prospect search, email search and email verification (1 credit each); contacting leads in campaigns uses a separate “recipients” allowance. Apollo credits cover emails, phone numbers, email warmup, domains and mailboxes, AI-researched data and more, and are pooled across the team. Because the two vendors define credits differently, the credit numbers on each plan are not directly comparable.`,
+  },
+  {
+    q: 'Is there a free Snov.io or Apollo plan?',
+    a: `Snov.io: ${snov.trial}. Apollo: a Free plan (${apFreeCredits}, ${apFreeDaily}, ${apFreeMailbox}) with no time limit, plus a 14-day Professional trial with 75 credits.`,
+  },
+  {
+    q: 'How much does Apollo Organization cost?',
+    a: `Apollo does not publish a price for ${apOrg.name}. On ${CHECKED} the pricing page showed “Custom Pricing, billed annually” in the annual-billing view and “Custom Pricing, Annual Only” in the monthly-billing view. No seat minimum was stated. You have to talk to Apollo’s sales team for a quote.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: null,
+    reason: `No single winner: the two price differently. Snov.io charges per plan with unlimited team seats (Starter ${snStarter.monthly}/mo, ${snStarter.yearly} billed yearly); Apollo charges per seat (Basic ${apBasic.monthly}/seat/mo) and is built around its contact database. Pick by team size and whether you need data or outreach features first.`,
+  },
+  starter: {
+    tool: 'apollo',
+    reason: `Both have a free option that renews. Apollo’s Free plan is ${apFree.monthly} with no time limit (${apFreeCredits} per seat per year, granted monthly) but caps sending at 250 emails a day on 1 mailbox (Gmail only). Snov.io’s free Trial plan renews monthly with ${snTrialCredits} and ${snTrialRecipients}, and leaves out integrations, bulk search, bulk verification, teamwork, A/B testing, API and export. For trying contact data at no cost, Apollo’s free plan lists the larger credit allowance; the credits are defined differently, so compare features too.`,
+  },
+  teams: {
+    tool: 'snov',
+    reason: `Unlimited team seats mean a ${SEATS}-person team pays the same plan price. On Apollo Basic that same team pays ${apBasic5Monthly}/month billed monthly (${apBasic5Yearly} billed yearly), our arithmetic from the per-seat price. Pick Apollo instead if every rep needs its contact data and CRM-style features.`,
+  },
+};
+---
+<ArticleLayout
+  title="Snov.io vs Apollo: Pricing, Features & Which Is Better (2026)"
+  description="Snov.io vs Apollo plan prices, per-seat vs unlimited-seat pricing, credits, recipients and trials, compared using figures read from each vendor’s official pricing page."
+  slug="snov-io-vs-apollo"
+  type="comparison"
+  tools={['snov', 'apollo']}
+  datePublished="2026-12-08"
+  dateModified="2026-12-08"
+  faqs={faqs}
+  verdict={verdict}
+  noindex={true}
+>
+  <p class="rounded-lg border border-dashed border-slate-300 bg-rowtint px-3 py-2 text-sm text-slate-600"><strong>Draft:</strong> not published. This page is noindex and is not listed on the homepage or hub pages.</p>
+
+  <p>Both tools help B2B teams find prospects and email them, but they are priced very differently. Snov.io bundles email finding, email verification and outreach, charges by credits and recipients, and lists unlimited team seats on every plan. Apollo is a sales intelligence platform priced per seat, built around its B2B contact database, with email sequences included. The better fit depends mostly on how many people will use it and whether contact data or outreach is the priority.</p>
+
+  <h2>Snov.io vs Apollo at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Snov.io and Apollo, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Snov.io</th><th scope="col" class="px-3 py-2">Apollo</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Pricing model</th><td class="px-3 py-2">Per plan, by credits and recipients; unlimited team seats</td><td class="px-3 py-2">Per seat, with credits for contact data</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Free option</th><td class="px-3 py-2">{snTrial.name} plan ({snTrial.monthly}): {snTrialCredits}; {snTrialRecipients}; renews monthly</td><td class="px-3 py-2">{apFree.name} plan ({apFree.monthly}): {apFreeCredits} per seat per year, granted monthly; {apFreeDaily}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry paid plan (monthly billing)</th><td class="px-3 py-2">{snStarter.name} — {snStarter.monthly}/mo</td><td class="px-3 py-2">{apBasic.name} — {apBasic.monthly}/seat/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry paid plan (yearly billing, per month)</th><td class="px-3 py-2">{snStarter.yearly}</td><td class="px-3 py-2">{apBasic.yearly}/seat</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Team seats</th><td class="px-3 py-2">Unlimited on every plan</td><td class="px-3 py-2">Priced per seat; all seats on an account must be on the same plan</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Senders / mailboxes</th><td class="px-3 py-2">{snov.mailboxes}</td><td class="px-3 py-2">{apollo.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{snov.leadData}</td><td class="px-3 py-2">{apollo.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{snov.multichannel}</td><td class="px-3 py-2">{apollo.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Top plan</th><td class="px-3 py-2">Custom Ultra — custom pricing</td><td class="px-3 py-2">{apOrg.name} — custom pricing, annual only</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{snov.trial}</td><td class="px-3 py-2">{apollo.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Snov.io’s yearly figures are effective monthly prices when billed annually (the page says “Save 25%” for annual). Apollo’s prices are per seat per month (annual billing is marked “Save 24%” and is a 12-month commitment).</p>
+  <p>Worked example (our arithmetic from the listed prices): a {SEATS}-person team on Snov.io Starter pays {snStarter.monthly}/month billed monthly, because team seats are unlimited. The same team on Apollo Basic pays {apBasic5Monthly}/month billed monthly ({apBasic5Yearly} billed yearly); on Apollo Professional it pays {apPro5Monthly}/month billed monthly ({apPro5Yearly} billed yearly). The plans include different credit and recipient allowances, so compare those as well as the price.</p>
+  <PricingTable tool={snov} />
+  <PricingTable tool={apollo} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Snov.io"
+    pros={[
+      'Unlimited team seats on every plan, so cost does not grow with each user.',
+      `Free Trial plan that renews every month (${snTrialCredits}, ${snTrialRecipients}).`,
+      'Email finder, 7-tier email verification, warm-up and outreach in one plan; unlimited sender slots, follow-ups and campaigns.',
+    ]}
+    cons={[
+      `Starter includes ${snStarterWarmups}; Pro S and up list unlimited warm-ups.`,
+      'LinkedIn account slots for LinkedIn automation are sold separately.',
+      'Two allowances to track: credits (finding and verifying emails) and recipients (leads contacted); unused recipients expire after 30 days.',
+    ]}
+  />
+  <ProsCons
+    title="Apollo"
+    pros={[
+      `Free plan with no time limit (${apFreeCredits}), plus a 14-day Professional trial with 75 credits.`,
+      'Contact data credits built into every plan and pooled across the team.',
+      `Professional lists unlimited daily sends and ${apProMailboxes.replace('Unlimited', 'unlimited')}.`,
+    ]}
+    cons={[
+      'Per-seat pricing: costs grow with every rep, and all seats must be on the same plan.',
+      'Free and Basic cap sending at 250 emails a day with 1 mailbox per user (Free connects Gmail only).',
+      `${apOrg.name} has no published price (custom pricing, annual only).`,
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Snov.io if…</h3>
+  <p>You want email finding, verification and cold email outreach in one plan, and especially if several people will share the account: seats are unlimited, so Starter stays {snStarter.monthly}/month ({snStarter.yearly} billed yearly) with {snStarterCredits} and {snStarterRecipients}. Pro S is {snProS.monthly}/month ({snProS.yearly} billed yearly) with {snProSCredits} and {snProSRecipients}.</p>
+  <h3>Pick Apollo if…</h3>
+  <p>Your priority is a B2B contact database with CRM-style deal management, and you have one or a few users so per-seat pricing stays manageable. Start on the free plan ({apFreeCredits}); Basic is {apBasic.monthly}/seat/month ({apBasic.yearly} billed yearly) with {apBasicCredits}. Professional ({apPro.monthly}/seat/month, {apPro.yearly} billed yearly) lists unlimited daily sends.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="snov">See Snov.io plans</AffiliateLink>
+    <AffiliateLink tool="apollo">See Apollo plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Snov.io pricing: <a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Apollo pricing: <a href={apollo.pricingUrl} rel="nofollow noopener">{apollo.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. We have not run campaigns on either tool for this page.</li>
+  </ul>
+</ArticleLayout>
