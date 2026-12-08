@@ -16,6 +16,10 @@ interface Props {
 const { title, description, ogType = 'website', jsonLd = [], noindex = false, publishedTime, modifiedTime } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og-default.png', Astro.site).href;
+const ogImageAlt = `${SITE.name}: independent B2B software reviews with real, dated pricing`;
+// SEO guardrails: warn (never fail) at build time when a title or description runs long for search results.
+if (title.length > 60) console.warn(`[seo] <title> is ${title.length} chars (aim for <= 60): ${Astro.url.pathname}`);
+if (description.length > 160) console.warn(`[seo] meta description is ${description.length} chars (aim for <= 155): ${Astro.url.pathname}`);
 ---
 <!doctype html>
 <html lang="en">
@@ -27,25 +31,34 @@ const ogImage = new URL('/og-default.png', Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#FAF8F5" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
   <body class="min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand-700 focus:shadow-warm">Skip to content</a>
     <slot name="top" />
     <Header />
-    <slot />
+    <div id="main" tabindex="-1" class="outline-none"><slot /></div>
     <Footer />
   </body>
 </html>

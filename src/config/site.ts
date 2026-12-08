@@ -2,7 +2,7 @@ export const SITE = {
   name: 'PlainSight Reviews',
   tagline: 'Independent B2B software reviews with real, dated pricing',
   description:
-    'Independent B2B software reviews and comparisons with real, dated pricing: cold email and sales engagement tools, plus the platforms businesses use to sell digital products.',
+    'Independent B2B software reviews with real, dated pricing: cold email and sales engagement tools, plus platforms for selling digital products.',
   // Keep in sync with `site` in astro.config.mjs
   url: 'https://plainsightreviews.com',
   contactEmail: 'celtbauer@gmail.com'

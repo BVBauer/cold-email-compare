@@ -42,7 +42,7 @@ export const REVIEWS: ReviewEntry[] = [
     toolId: 'smartlead',
     status: 'live',
     title: 'Smartlead Review: Honest Pros, Cons & Real Pricing (2026)',
-    description: 'Smartlead plans, prices, send limits, add-ons, pros and cons, read from Smartlead’s official pricing page on December 8, 2026, with alternatives and our published comparisons.',
+    description: 'Smartlead review: plans, prices, send limits, add-ons, pros and cons, read from Smartlead’s official pricing page, with alternatives compared.',
     datePublished: '2026-12-08',
     dateModified: '2026-12-08',
     checked: '2026-12-08',
