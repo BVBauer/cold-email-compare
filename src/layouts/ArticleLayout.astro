@@ -13,7 +13,8 @@ import RelatedArticles from '../components/RelatedArticles.astro';
 import QuickVerdict, { type Verdict } from '../components/QuickVerdict.astro';
 import { SITE } from '../config/site';
 import { AFFILIATE_LINKS } from '../config/affiliate';
-import { toolById, TOOLS } from '../data/tools';
+import { toolById, TOOLS, CHECKED as TOOLS_CHECKED } from '../data/tools';
+import { LIVE_ARTICLES } from '../data/articles';
 import { anyToolById, ALL_NAMED } from '../lib/registry';
 import { SELLER_CHECKED } from '../data/sellerPlatforms';
 import { badgeHtml } from '../lib/toolStyle';
@@ -37,6 +38,9 @@ interface Props {
 const { title, seoTitle, description, slug, type, tools, datePublished, dateModified, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false } = Astro.props;
 if (!verdict && (type === 'comparison' || type === 'alternatives' || type === 'platform')) throw new Error(`ArticleLayout: "${slug}" needs a verdict prop (Quick Verdict picks).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
+// <title> for search results: an explicit seoTitle wins; otherwise the long comparison format is shortened to stay ~60 chars.
+const autoSeoTitle = title.replace(': Pricing, Features & Which Is Better (2026)', ': Pricing & Features Compared (2026)');
+const pageTitle = seoTitle ?? autoSeoTitle;
 const siteUrl = SITE.url;
 const toolObjs = tools.map(anyToolById);
 // true when at least one featured tool has a real (non-placeholder) affiliate link; otherwise the page says its links are plain.
@@ -49,6 +53,26 @@ for (const t of ALL_NAMED) {
   const esc = t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   bodyHtml = bodyHtml.replace(new RegExp(`(<th\\b[^>]*\\bscope="col"[^>]*>)\\s*${esc}\\s*(</th>)`, 'g'), `$1${badgeHtml(t.name, t.id)}$2`);
 }
+
+// Table of contents from the article's own <h2>s (ids added at build time) + reading time from the word count.
+const slugify = (t: string) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const toc: { id: string; text: string }[] = [];
+bodyHtml = bodyHtml.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (m, attrs = '', inner) => {
+  if (/\sid=/.test(attrs)) return m;
+  const text = inner.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, '’').trim();
+  let id = slugify(text) || `section-${toc.length + 1}`;
+  while (toc.some((t) => t.id === id)) id += '-2';
+  toc.push({ id, text });
+  return `<h2${attrs} id="${id}">${inner}</h2>`;
+});
+if (faqs.length) toc.push({ id: 'faq-h', text: 'Frequently asked questions' });
+const words = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length + faqs.reduce((n, f) => n + f.a.split(/\s+/).length, 0);
+const readMinutes = Math.max(1, Math.round(words / 230));
+const checkedDate = verdictChecked ?? (type === 'platform' ? SELLER_CHECKED : TOOLS_CHECKED);
+const calculators = LIVE_ARTICLES.filter((a) => a.type === 'tool');
+// Internal linking: full reviews of the tools on this page, and every other live head-to-head (descriptive anchors).
+const toolReviews = type === 'review' ? [] : LIVE_ARTICLES.filter((a) => a.type === 'review' && a.tools.some((t) => tools.includes(t)));
+const otherVs = type === 'comparison' ? LIVE_ARTICLES.filter((a) => a.type === 'vs' && a.slug !== slug) : [];
 
 const section = {
   comparison: { name: 'Comparisons', href: '/comparisons/', meta: 'vs' as const },
@@ -121,7 +145,7 @@ if (faqs.length) {
   });
 }
 ---
-<BaseLayout title={seoTitle ?? title} description={description} ogType="article" noindex={noindex} jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
+<BaseLayout title={pageTitle} description={description} ogType="article" noindex={noindex} jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
   <Disclosure slot="top" plain={!hasAffiliate} />
   <div class="mx-auto grid max-w-5xl gap-8 px-4 py-6 pb-24 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-6">
     <article class="min-w-0">
@@ -129,15 +153,48 @@ if (faqs.length) {
       <header class="mt-4">
         <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">{title}</h1>
         <p class="mt-3 text-lg text-slate-600">{description}</p>
-        <p class="mt-3 text-sm text-slate-500">
-          By the {SITE.name} editorial team · Published <time datetime={datePublished}>{datePublished}</time> · Updated <time datetime={dateModified}>{dateModified}</time>
+        <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-500">
+          <span class="badge-verified"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Prices last verified <time datetime={checkedDate}>{checkedDate}</time></span>
+          <span>By the {SITE.name} editorial team · Published <time datetime={datePublished}>{datePublished}</time> · Updated <time datetime={dateModified}>{dateModified}</time> · {readMinutes} min read</span>
         </p>
       </header>
       {verdict && <QuickVerdict verdict={verdict} checked={verdictChecked} note={verdictNote} affiliate={hasAffiliate} />}
+      {toc.length >= 3 && (
+        <nav aria-label="On this page" class="card my-6 p-4 sm:p-5">
+          <p class="text-sm font-bold uppercase tracking-wide text-slate-500">On this page</p>
+          <ol class="mt-2 grid list-decimal gap-x-8 gap-y-1 pl-5 text-sm sm:grid-cols-2">
+            {toc.map((t) => <li><a href={`#${t.id}`} class="text-brand-600 underline-offset-2 hover:underline">{t.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
       <div class="prose-article">
         <Fragment set:html={bodyHtml} />
         {faqs.length > 0 && <FAQ items={faqs} />}
+        {toolReviews.length > 0 && (
+          <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm">Want the deep dive? {toolReviews.map((r, i) => <>{i > 0 && ' · '}<a href={`/${r.slug}/`}>{r.title.split(':')[0]}</a></>)}: pros, cons and every plan in one place.</p>
+        )}
         <RelatedArticles slug={slug} type={section.meta} tools={tools} />
+        {otherVs.length > 0 && (
+          <nav aria-labelledby="all-vs-h" class="mt-8">
+            <h2 id="all-vs-h" class="!mt-0 !mb-3 text-lg font-bold text-slate-900">Every head-to-head we’ve published</h2>
+            <ul class="!my-0 flex !list-none flex-wrap gap-2 !pl-0">
+              {otherVs.map((a) => <li><a href={`/${a.slug}/`} class="chip !no-underline">{a.title.split(':')[0]}</a></li>)}
+            </ul>
+          </nav>
+        )}
+        {type !== 'platform' && calculators.length > 0 && (
+          <aside aria-labelledby="free-tools-h" class="not-prose mt-8 rounded-xl border border-edge bg-oat p-4 sm:p-5">
+            <h2 id="free-tools-h" class="!mt-0 !mb-2 text-lg font-bold text-slate-900">Plan your outreach with our free calculators</h2>
+            <ul class="!my-0 grid !list-none gap-3 !pl-0 sm:grid-cols-2">
+              {calculators.map((c) => (
+                <li class="lift relative rounded-lg border border-edge bg-white p-3">
+                  <a href={`/${c.slug}/`} class="stretched font-semibold !no-underline">{c.title.replace(/ \(Free\)$/, '')}</a>
+                  <p class="!my-1 text-sm text-slate-600">{c.description}</p>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </div>
     </article>
     <StickyCTA tools={tools} variant="sidebar" />

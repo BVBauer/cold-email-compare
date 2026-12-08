@@ -1,46 +1,109 @@
 ---
+/**
+ * Homepage comparison matrix + "Find your tool" filter. Facts come from src/data/tools.ts; filter flags from
+ * src/data/toolFacets.ts. CTAs only via AffiliateLink. The filter is progressive enhancement (~1 KB inline JS):
+ * without JS the panel stays hidden and the full table shows.
+ */
 import type { Tool } from '../data/tools';
 import { CHECKED } from '../data/tools';
+import { TOOL_FACETS, FACET_LABELS, paidEntryPrice } from '../data/toolFacets';
 import AffiliateLink from './AffiliateLink.astro';
 import ToolBadge from './ToolBadge.astro';
 
-const price = (s: string) => { const m = s.match(/\$(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : Infinity; };
-interface Props { tools: Tool[]; id?: string }
-const { tools, id = 'matrix' } = Astro.props;
-const lowest = Math.min(...tools.map((t) => price(t.entryMonthly)));
+interface Props { tools: Tool[]; id?: string; filter?: boolean }
+const { tools, id = 'matrix', filter = true } = Astro.props;
+const lowest = Math.min(...tools.map((t) => paidEntryPrice(t.entryMonthly)));
 ---
-<section id={id} aria-labelledby={`${id}-h`} class="scroll-mt-20">
-  <h2 id={`${id}-h`} class="text-2xl font-bold text-slate-900">Cold email software comparison matrix</h2>
-  <p class="mt-1 text-sm text-slate-600">Entry-level plan prices in USD, read from each vendor’s official pricing page on <time datetime={CHECKED}>{CHECKED}</time>. “verify” = needs a browser check.</p>
-  <div class="mt-4 overflow-x-auto rounded-xl border border-edge bg-white shadow-warm">
-    <table class="w-full min-w-[56rem] text-left text-sm">
+<section id={id} aria-labelledby={`${id}-h`} class="scroll-mt-20" data-matrix>
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <h2 id={`${id}-h`} class="text-2xl font-bold text-slate-900">Cold email software comparison matrix</h2>
+    <span class="badge-verified"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Prices last verified <time datetime={CHECKED}>{CHECKED}</time></span>
+  </div>
+  <p class="mt-1 text-sm text-slate-600">Entry-level plan prices in USD, read from each vendor’s official pricing page. “verify” = needs a browser check.</p>
+
+  {filter && (
+    <div class="card mt-4 p-4 sm:p-5" data-filter hidden>
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <p class="font-bold text-slate-900">Find your tool in 30 seconds</p>
+        <p class="text-sm text-slate-500" aria-live="polite" data-count></p>
+      </div>
+      <p class="mt-1 text-sm text-slate-600">Tap what you need. The table keeps only tools whose official pricing page lists all of it.</p>
+      <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Must have">
+        {FACET_LABELS.map((f) => <button type="button" class="chip" aria-pressed="false" data-facet={f.key}>{f.label}</button>)}
+        <label class="ml-auto flex items-center gap-2 text-sm text-slate-600">Sort
+          <select data-sort class="rounded-lg border border-edge bg-white px-2 py-1.5 text-sm text-slate-900">
+            <option value="default">Our default order</option>
+            <option value="price">Lowest paid entry price</option>
+          </select>
+        </label>
+      </div>
+      <p class="mt-3 hidden rounded-lg bg-rowtint px-3 py-2 text-sm text-slate-600" data-empty>No tool we track matches every choice. Remove a filter to see more.</p>
+    </div>
+  )}
+
+  <div class="mt-4 overflow-auto rounded-xl border border-edge bg-white shadow-warm lg:max-h-[75vh]">
+    <table class="w-full min-w-[74rem] text-left text-sm">
       <caption class="sr-only">Comparison of {tools.map((t) => t.name).join(", ")}</caption>
-      <thead class="bg-oat text-slate-900">
+      <thead class="sticky top-0 z-10 bg-oat text-slate-900 shadow-[0_1px_0_var(--color-edge)]">
         <tr>
-          <th scope="col" class="sticky left-0 bg-oat px-3 py-3">Tool</th>
-          <th scope="col" class="px-3 py-3">Entry price (monthly)</th>
-          <th scope="col" class="px-3 py-3">Entry price (yearly, per mo)</th>
-          <th scope="col" class="px-3 py-3">Mailboxes</th>
-          <th scope="col" class="px-3 py-3">Lead data</th>
-          <th scope="col" class="px-3 py-3">Multichannel</th>
-          <th scope="col" class="px-3 py-3">Best for</th>
+          <th scope="col" class="sticky left-0 z-20 min-w-[9rem] bg-oat px-3 py-3">Tool</th>
+          <th scope="col" class="min-w-[9rem] px-3 py-3">Entry price (monthly)</th>
+          <th scope="col" class="min-w-[8rem] px-3 py-3">Entry price (yearly, per mo)</th>
+          <th scope="col" class="min-w-[11rem] px-3 py-3">Mailboxes</th>
+          <th scope="col" class="min-w-[11rem] px-3 py-3">Lead data</th>
+          <th scope="col" class="min-w-[11rem] px-3 py-3">Multichannel</th>
+          <th scope="col" class="min-w-[11rem] px-3 py-3">Best for</th>
           <th scope="col" class="px-3 py-3"><span class="sr-only">Visit</span></th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-slate-200 align-top">
-        {tools.map((t) => (
-          <tr class="odd:bg-white even:bg-rowtint">
-            <th scope="row" class="sticky left-0 bg-inherit px-3 py-3 font-semibold text-slate-900"><ToolBadge tool={t.id} /></th>
-            <td class="px-3 py-3 font-medium">{t.entryMonthly}{price(t.entryMonthly) === lowest && <span class="pill-winner mt-1.5 flex w-fit whitespace-nowrap">Lowest entry price</span>}{t.entryStatus === 'verify' && !t.entryMonthly.includes('verify') && <span class="ml-1 rounded bg-amber-200 px-1.5 text-xs">verify</span>}</td>
-            <td class="px-3 py-3">{t.entryYearly}</td>
-            <td class="px-3 py-3">{t.mailboxes}</td>
-            <td class="px-3 py-3">{t.leadData}</td>
-            <td class="px-3 py-3">{t.multichannel}</td>
-            <td class="px-3 py-3">{t.bestFor}</td>
-            <td class="px-3 py-3"><AffiliateLink tool={t.id} variant="secondary">Try {t.name}</AffiliateLink></td>
-          </tr>
-        ))}
+      <tbody class="divide-y divide-slate-200 align-top" data-rows>
+        {tools.map((t, i) => {
+          const f = TOOL_FACETS[t.id];
+          const facetAttrs = Object.fromEntries(FACET_LABELS.map((x) => [`data-${x.key.toLowerCase()}`, f?.[x.key] ? '1' : '0']));
+          const p = paidEntryPrice(t.entryMonthly);
+          return (
+            <tr class="bg-white transition-colors hover:bg-sage-50" data-row data-order={i} data-price={Number.isFinite(p) ? p : 99999} {...facetAttrs}>
+              <th scope="row" class="sticky left-0 bg-inherit px-3 py-3 font-semibold text-slate-900"><ToolBadge tool={t.id} /></th>
+              <td class="px-3 py-3 font-medium">{t.entryMonthly}{p === lowest && <span class="pill-winner mt-1.5 flex w-fit whitespace-nowrap">Lowest paid entry price</span>}{t.entryStatus === 'verify' && !t.entryMonthly.includes('verify') && <span class="ml-1 rounded bg-amber-200 px-1.5 text-xs">verify</span>}</td>
+              <td class="px-3 py-3">{t.entryYearly}</td>
+              <td class="px-3 py-3">{t.mailboxes}</td>
+              <td class="px-3 py-3">{t.leadData}</td>
+              <td class="px-3 py-3">{t.multichannel}</td>
+              <td class="px-3 py-3">{t.bestFor}</td>
+              <td class="px-3 py-3"><AffiliateLink tool={t.id} variant="secondary" class="whitespace-nowrap">Try {t.name}</AffiliateLink></td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   </div>
 </section>
+{filter && (
+  <script is:inline>
+    (() => {
+      const root = document.currentScript.previousElementSibling;
+      const panel = root.querySelector('[data-filter]');
+      if (!panel) return;
+      panel.hidden = false;
+      const body = root.querySelector('[data-rows]');
+      const rows = [...body.querySelectorAll('[data-row]')];
+      const chips = [...panel.querySelectorAll('[data-facet]')];
+      const sort = panel.querySelector('[data-sort]');
+      const count = panel.querySelector('[data-count]');
+      const empty = panel.querySelector('[data-empty]');
+      const apply = () => {
+        const need = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.facet.toLowerCase());
+        let shown = 0;
+        rows.forEach((r) => { const ok = need.every((k) => r.dataset[k] === '1'); r.hidden = !ok; if (ok) shown++; });
+        const key = sort.value === 'price' ? 'price' : 'order';
+        rows.slice().sort((a, b) => Number(a.dataset[key]) - Number(b.dataset[key]) || Number(a.dataset.order) - Number(b.dataset.order)).forEach((r) => body.appendChild(r));
+        rows.filter((r) => !r.hidden).forEach((r, i) => r.style.background = i % 2 ? 'var(--color-rowtint)' : '');
+        count.textContent = `Showing ${shown} of ${rows.length} tools`;
+        empty.classList.toggle('hidden', shown > 0);
+      };
+      chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); apply(); }));
+      sort.addEventListener('change', apply);
+      apply();
+    })();
+  </script>
+)}

@@ -71,3 +71,23 @@ input[type="number"]:focus { border-color: var(--color-sage-600); }
   .card { @apply rounded-xl border border-edge bg-white shadow-warm; }
   .pill-winner { @apply inline-flex items-center gap-1 rounded-full border border-terra-200 bg-terra-50 px-2.5 py-0.5 text-xs font-semibold text-terra-700; }
 }
+
+/* ---- Interaction layer (2026-12-08): tasteful hover/focus states, shared by cards, chips and badges ---- */
+@layer components {
+  /* Cards that link somewhere: gentle lift + sage edge on hover/focus-within. */
+  .lift { @apply transition duration-200 ease-out; }
+  .lift:hover, .lift:focus-within { @apply -translate-y-0.5 border-brand-600; box-shadow: 0 2px 4px rgb(120 100 70 / 0.08), 0 10px 24px rgb(120 100 70 / 0.12); }
+  /* Whole-card link: put .stretched on the card's main <a>; the card needs `relative`. */
+  .stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  /* "Last verified" badge (sage tint, AA text). */
+  .badge-verified { @apply inline-flex items-center gap-1.5 rounded-full border border-sage-100 bg-sage-50 px-2.5 py-0.5 text-xs font-semibold text-sage-700; }
+  /* Filter chips (matrix filter / quick picker). aria-pressed drives the selected state. */
+  .chip { @apply inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border border-edge bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-600 hover:text-brand-700; }
+  .chip[aria-pressed="true"] { @apply border-brand-600 bg-brand-600 text-white; }
+  /* Primary buttons get a subtle press. */
+  .btn { @apply transition duration-150 active:translate-y-px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
