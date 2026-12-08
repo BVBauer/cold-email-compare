@@ -7,9 +7,11 @@ import ComingNext from './ComingNext.astro';
 import TrustStrip from './TrustStrip.astro';
 import { articlesOfType, type ArticleType } from '../data/articles';
 import { SITE } from '../config/site';
-interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string }
-const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText } = Astro.props;
+interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string; relatedTypes?: ArticleType[]; relatedHeading?: string }
+const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText, relatedTypes, relatedHeading } = Astro.props;
 const items = articlesOfType(...types);
+// When a hub has no pages of its own yet, list existing relevant pages instead of an empty-state box.
+const related = items.length === 0 && relatedTypes ? articlesOfType(...relatedTypes) : [];
 const comingFormat = types.length === 1 && ['vs', 'alt', 'review', 'guide'].includes(types[0]) ? types[0] : undefined;
 const pageUrl = new URL(path, Astro.site).href;
 const crumbs = [{ name: 'Home', href: '/' }, { name: crumb, href: path }];
@@ -37,7 +39,14 @@ const jsonLd = [
     <h1 class="mt-4 text-3xl font-extrabold text-slate-900">{h1}</h1>
     <p class="mt-2 max-w-3xl text-slate-600">{intro}</p>
     <TrustStrip compact />
-    <ArticleCards items={items} emptyTitle={emptyTitle} emptyText={emptyText} />
-    {comingFormat && <ComingNext format={comingFormat} />}
+    {related.length > 0 ? (
+      <>
+        {relatedHeading && <h2 class="mt-8 text-xl font-bold text-slate-900">{relatedHeading}</h2>}
+        <ArticleCards items={related} emptyTitle={emptyTitle} emptyText={emptyText} />
+      </>
+    ) : (
+      <ArticleCards items={items} emptyTitle={emptyTitle} emptyText={emptyText} />
+    )}
+    {comingFormat && related.length === 0 && <ComingNext format={comingFormat} />}
   </main>
 </BaseLayout>
