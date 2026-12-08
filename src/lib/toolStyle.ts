@@ -6,6 +6,7 @@ const COLORS: Record<string, string> = {
   lemlist: '#8A6D1F',
   woodpecker: '#3F7F8C',
   saleshandy: '#8A4F6A',
+  apollo: '#5B5F7E',
   gumroad: '#5E7A4E',
   etsy: '#9A5B3A',
   payhip: '#4F6D7A',

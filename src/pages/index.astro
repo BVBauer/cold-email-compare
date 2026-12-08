@@ -60,7 +60,7 @@ const jsonLd = [
 
     <section id="cold-email" class="scroll-mt-20" aria-labelledby="cold-h">
       <h2 id="cold-h" class="text-3xl font-extrabold text-slate-900">Cold email &amp; sales engagement software</h2>
-      <p class="mt-2 max-w-3xl text-slate-600">Entry prices, send limits, lead data and trials for the five platforms we track: {TOOLS.map((t, i) => <><ToolBadge tool={t.id} size="sm" />{i < TOOLS.length - 1 ? ', ' : '.'}</>)} Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
+      <p class="mt-2 max-w-3xl text-slate-600">Entry prices, send limits, lead data and trials for the {TOOLS.length} platforms we track: {TOOLS.map((t, i) => <><ToolBadge tool={t.id} size="sm" />{i < TOOLS.length - 1 ? ', ' : '.'}</>)} Last pricing check: <time datetime={CHECKED}>{CHECKED}</time>.</p>
     </section>
     <div class="mt-6"><ComparisonMatrix tools={TOOLS} /></div>
 

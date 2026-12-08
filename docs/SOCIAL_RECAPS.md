@@ -161,3 +161,39 @@ Gumroad charges 10% + $0.50 on direct sales, and its help center says credit car
 Who should pick which: Etsy if you want marketplace shoppers and the lowest per-sale fees. Gumroad if your buyers come from your own links and you want no monthly fee, no listing fee, and sales tax/VAT handled as merchant of record.
 
 Caveats: Etsy Offsite Ads take 15% of attributed orders, and Etsy's one-time shop set-up fee varies by location (US amount not confirmed).
+
+## Saleshandy vs Smartlead (published 2026-12-08)
+Full comparison: https://plainsightreviews.com/saleshandy-vs-smartlead/
+
+Saleshandy vs Smartlead: more included vs more volume (prices checked December 8, 2026)
+
+At entry the two are almost level. Smartlead Base is $39 a month ($32 billed yearly) for 6,000 email sends and 2,000 contacts. Saleshandy Starter is $41 a month ($34 billed yearly, $408 a year upfront) for 6,000 emails sent and 2,000 active prospects, and it adds 1,500 lead-finder credits a month from an 852M+ contact database.
+
+One step up, Saleshandy Pro is $99 a month ($76 yearly) for 100,000 emails, 30,000 active prospects, 4,000 lead credits and a team of ten users. Smartlead Pro is $94 a month ($78 yearly) for 90,000 sends and 30,000 contacts.
+
+At the top, Smartlead goes further: Unlimited Smart is $174 a month for 150,000 sends and Unlimited Prime is $379 for 500,000, with unlimited contacts. Saleshandy Scale is $189 ($149 yearly) for 200,000 emails, no seat limit and 8,000 lead credits. Both include unlimited email accounts.
+
+Channels: Saleshandy sequences cover email, calls, LinkedIn, WhatsApp and manual tasks. Smartlead is email-focused and sells client workspaces for agencies.
+
+Trials: Saleshandy offers 7 days with no card (up to 100 emails). Smartlead offers a free trial with no card plus 50% off the first month.
+
+Who should pick which: Saleshandy if you want lead data, multichannel steps and clearly priced seats for a small team. Smartlead if you want the lowest entry price, very high send volume, or agency client workspaces.
+
+https://plainsightreviews.com/saleshandy-vs-smartlead/
+
+## Instantly vs Apollo (published 2026-12-08)
+Full comparison: https://plainsightreviews.com/instantly-vs-apollo/
+
+Instantly vs Apollo: a cold email sender vs a sales data platform (prices checked December 8, 2026)
+
+These are different kinds of tool. Instantly prices by send volume: Growth is $47 a month ($37.60 billed yearly) for 5,000 emails and 1,000 uploaded contacts, with unlimited email accounts and warmup. Hypergrowth is $107 a month for 125,000 emails and Light Speed is $358 for 500,000. Its 450M+ lead database is a separate Credits plan.
+
+Apollo is a sales-intelligence platform priced per seat, with contact-data credits and email sequences built in. It has a free plan with 900 credits, but Free and Basic cap sending at 250 emails a day with one mailbox per user. Basic is $65 per seat a month ($49 billed yearly). Professional is $99 per seat ($79 yearly) and lists unlimited daily sends and unlimited Google/Microsoft mailboxes plus 5 SMTP per user. Credits are pooled across the team and don't roll over, and all seats must be on the same plan.
+
+Trials: Apollo Professional has a 14-day trial with 75 credits, and you can drop to the free plan afterwards. Instantly's pricing page lists no trial.
+
+A five-seat Apollo Professional team pays $495 a month billed monthly (our arithmetic from the listed per-seat price).
+
+Who should pick which: Instantly if your main job is sending cold email at volume from many inboxes and you already have lists. Apollo if you need B2B contact data first, want to start free, or need data for every rep on a sales team.
+
+https://plainsightreviews.com/instantly-vs-apollo/

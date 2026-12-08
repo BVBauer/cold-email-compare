@@ -44,6 +44,12 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     program: 'Saleshandy Affiliate Program',
     applyUrl: 'https://www.saleshandy.com/affiliate-program',
   },
+  apollo: {
+    url: 'https://www.apollo.io/', // plain vendor homepage — not yet applied to the Apollo affiliate program
+    placeholder: true,
+    program: 'Apollo.io affiliate program – not yet applied',
+    applyUrl: 'https://www.apollo.io/partners/affiliates', // "Affiliate Partner Program" page, HTTP 200 via plain fetch on 2026-12-08
+  },
   // Seller platforms (docs/PLATFORM_RESEARCH_2026-12-07.md). Links stay plain until an official affiliate link exists.
   gumroad: {
     url: 'https://gumroad.com/', // plain link — no Gumroad program for referring sellers found

@@ -14,7 +14,7 @@ const lowest = Math.min(...tools.map((t) => price(t.entryMonthly)));
   <p class="mt-1 text-sm text-slate-600">Entry-level plan prices in USD, read from each vendor’s official pricing page on <time datetime={CHECKED}>{CHECKED}</time>. “verify” = needs a browser check.</p>
   <div class="mt-4 overflow-x-auto rounded-xl border border-edge bg-white shadow-warm">
     <table class="w-full min-w-[56rem] text-left text-sm">
-      <caption class="sr-only">Comparison of Instantly, Smartlead, lemlist, Woodpecker and Saleshandy</caption>
+      <caption class="sr-only">Comparison of {tools.map((t) => t.name).join(", ")}</caption>
       <thead class="bg-oat text-slate-900">
         <tr>
           <th scope="col" class="sticky left-0 bg-oat px-3 py-3">Tool</th>

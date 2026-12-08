@@ -25,6 +25,9 @@ const shProSeats = includeMatching(shPro, /users/i);
 const shProProspects = includeMatching(shPro, /prospects/i);
 const shProCredits = includeMatching(shPro, /lead credits/i);
 const shScaleCredits = includeMatching(shScale, /lead credits/i);
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shScaleEmails = includeMatching(shScale, /emails sent/i);
 const instantly = toolById('instantly');
 const instGrowth = plan(instantly, 'Growth');
 const instHyper = plan(instantly, 'Hypergrowth');
@@ -39,7 +42,7 @@ const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
 const faqs = [
   {
     q: 'Is Saleshandy or Instantly cheaper?',
-    a: `At entry, Saleshandy: Starter is ${shStarter.monthly}/month billed monthly (${shStarter.yearly}/month billed yearly, $408 a year upfront) versus Instantly Growth at ${instGrowth.monthly}/month (${instGrowth.yearly}/month billed yearly). Saleshandy Starter also includes ${shStarterCredits}, while Instantly sells lead data on a separate Credits plan. Saleshandy’s official page did not list a clear monthly email volume, so a per-email comparison is not possible; Instantly lists ${instGrowthEmails} on Growth and ${instHyperEmails} on Hypergrowth (${instHyper.monthly}/month). Prices were checked on ${CHECKED}; on that date Saleshandy’s page showed annual billed totals and no billing toggle, so confirm monthly-billing prices on its site.`,
+    a: `At entry, Saleshandy: Starter is ${shStarter.monthly}/month billed monthly (${shStarter.yearly}/month billed yearly, $408 a year upfront) versus Instantly Growth at ${instGrowth.monthly}/month (${instGrowth.yearly}/month billed yearly). Saleshandy Starter also includes ${shStarterCredits}, while Instantly sells lead data on a separate Credits plan. On send volume, Saleshandy’s Compare Plans table lists ${shStarterEmails} on Starter and ${shProEmails} on Pro; Instantly lists ${instGrowthEmails} on Growth and ${instHyperEmails} on Hypergrowth (${instHyper.monthly}/month). Prices were checked on ${CHECKED}, when Saleshandy’s page showed monthly-billing and annual prices side by side.`,
   },
   {
     q: 'Do Saleshandy and Instantly limit email accounts?',
@@ -62,7 +65,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'saleshandy',
-    reason: `More included for less: Starter is ${shStarter.monthly}/mo with ${shStarterCredits} and ${shStarterProspects}, versus Instantly Growth at ${instGrowth.monthly}/mo with ${instGrowthContacts} and no lead data. Instantly is the better pick if you need clearly listed high send volumes.`,
+    reason: `More included for less: Starter is ${shStarter.monthly}/mo with ${shStarterCredits} and ${shStarterProspects}, versus Instantly Growth at ${instGrowth.monthly}/mo with ${instGrowthContacts} and no lead data. Instantly is the better pick if you need very high send volumes (${instLightEmails} on Light Speed).`,
   },
   starter: {
     tool: 'saleshandy',
@@ -81,7 +84,7 @@ const verdict = {
   type="comparison"
   tools={['saleshandy', 'instantly']}
   datePublished="2026-12-07"
-  dateModified="2026-12-07"
+  dateModified="2026-12-08"
   faqs={faqs}
   verdict={verdict}
 >
@@ -93,20 +96,20 @@ const verdict = {
       <tbody class="divide-y divide-slate-200">
         <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{shStarter.name} — {shStarter.monthly}/mo</td><td class="px-3 py-2">{instGrowth.name} — {instGrowth.monthly}/mo</td></tr>
         <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{shStarter.yearly} ($408/yr billed upfront)</td><td class="px-3 py-2">{instGrowth.yearly}</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Entry plan limits</th><td class="px-3 py-2">{shStarterProspects}; monthly email volume not clearly listed (verify)</td><td class="px-3 py-2">{instGrowthEmails}; {instGrowthContacts}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan limits</th><td class="px-3 py-2">{shStarterProspects}; {shStarterEmails} (Compare Plans table)</td><td class="px-3 py-2">{instGrowthEmails}; {instGrowthContacts}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">{saleshandy.mailboxes}</td><td class="px-3 py-2">{instantly.mailboxes}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Seats</th><td class="px-3 py-2">Starter single seat; Pro {shProSeats.toLowerCase()}; Scale no seat limit</td><td class="px-3 py-2">Not listed as a plan limit on the pricing page</td></tr>
         <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{saleshandy.leadData}</td><td class="px-3 py-2">{instantly.leadData}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{saleshandy.multichannel}</td><td class="px-3 py-2">{instantly.multichannel}</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Higher plans (monthly billing)</th><td class="px-3 py-2">{shPro.name} {shPro.monthly}/mo; {shScale.name} {shScale.monthly}/mo</td><td class="px-3 py-2">{instHyper.name} {instHyper.monthly}/mo ({instHyperEmails}); {instLight.name} {instLight.monthly}/mo ({instLightEmails})</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Higher plans (monthly billing)</th><td class="px-3 py-2">{shPro.name} {shPro.monthly}/mo ({shProEmails}); {shScale.name} {shScale.monthly}/mo ({shScaleEmails})</td><td class="px-3 py-2">{instHyper.name} {instHyper.monthly}/mo ({instHyperEmails}); {instLight.name} {instLight.monthly}/mo ({instLightEmails})</td></tr>
         <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{saleshandy.trial}</td><td class="px-3 py-2">{instantly.trial}</td></tr>
       </tbody>
     </table>
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. On that date Saleshandy’s page showed annual billed totals ($408, $912 and $1,788 a year for Starter, Pro and Scale) with no monthly/annual toggle visible, so check monthly-billing prices on its site before buying.</p>
-  <p>The two vendors meter different things. Saleshandy prices by seats, active prospects and lead credits: Starter {shStarter.monthly} ({shStarterProspects}, {shStarterCredits}), Pro {shPro.monthly} ({shProProspects}, {shProCredits}) and Scale {shScale.monthly} (unlimited active prospects, {shScaleCredits}). Instantly prices by send volume and uploaded contacts: Growth {instGrowth.monthly} ({instGrowthEmails}, {instGrowthContacts}), Hypergrowth {instHyper.monthly} ({instHyperEmails}, {instHyperContacts}) and Light Speed {instLight.monthly} ({instLightEmails}). Saleshandy is cheaper at every listed step and includes lead credits; Instantly is the one that publishes clear monthly send volumes.</p>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. On that date Saleshandy’s page showed monthly-billing prices next to the annual billed totals ($408, $912 and $1,788 a year for Starter, Pro and Scale).</p>
+  <p>The two vendors meter different things. Saleshandy prices by seats, active prospects and lead credits: Starter {shStarter.monthly} ({shStarterProspects}, {shStarterCredits}), Pro {shPro.monthly} ({shProProspects}, {shProCredits}) and Scale {shScale.monthly} (unlimited active prospects, {shScaleCredits}). Instantly prices by send volume and uploaded contacts: Growth {instGrowth.monthly} ({instGrowthEmails}, {instGrowthContacts}), Hypergrowth {instHyper.monthly} ({instHyperEmails}, {instHyperContacts}) and Light Speed {instLight.monthly} ({instLightEmails}). Saleshandy’s Compare Plans table lists {shStarterEmails}, {shProEmails} and {shScaleEmails} for Starter, Pro and Scale. Saleshandy is cheaper at every listed step and includes lead credits; Instantly reaches higher send volumes ({instLightEmails} on Light Speed).</p>
   <PricingTable tool={saleshandy} />
   <PricingTable tool={instantly} />
 
@@ -120,7 +123,7 @@ const verdict = {
       saleshandy.trial + '.',
     ]}
     cons={[
-      'Monthly email volume limits were not clearly listed on the official page.',
+      `Send volume tops out at ${shScaleEmails} on Scale in the Compare Plans table (the top pricing table shows higher volumes we could not map to plans).`,
       'Starter is a single seat, and sender rotation is capped by plan (10 / 100 / 1,000 accounts).',
       'The trial is short (7 days) and capped at 100 emails per the pricing FAQ.',
     ]}

@@ -1,0 +1,168 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shScale = plan(saleshandy, 'Scale');
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+const shProSeats = includeMatching(shPro, /users/i);
+const shProProspects = includeMatching(shPro, /prospects/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shProCredits = includeMatching(shPro, /lead credits/i);
+const shScaleEmails = includeMatching(shScale, /emails sent/i);
+const shScaleCredits = includeMatching(shScale, /lead credits/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slSmart = plan(smartlead, 'Unlimited Smart');
+const slPrime = plan(smartlead, 'Unlimited Prime');
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseVerified = includeMatching(slBase, /verified/i);
+const slProContacts = includeMatching(slPro, /contacts/i);
+const slProEmails = includeMatching(slPro, /email sends/i);
+const slSmartEmails = includeMatching(slSmart, /email sends/i);
+const slPrimeEmails = includeMatching(slPrime, /email sends/i);
+
+const faqs = [
+  {
+    q: 'Is Saleshandy or Smartlead cheaper?',
+    a: `At entry, Smartlead is slightly cheaper: Base is ${slBase.monthly}/month (${slBase.yearly}/month billed yearly) versus Saleshandy Starter at ${shStarter.monthly}/month (${shStarter.yearly}/month billed yearly, $408 a year upfront). Both entry plans list ${slBaseContacts.toLowerCase()} or ${shStarterProspects.toLowerCase()} and about the same send volume (${slBaseEmails} on Smartlead Base, ${shStarterEmails} on Saleshandy Starter). One step up, Smartlead Pro is ${slPro.monthly}/month for ${slProEmails}, and Saleshandy Pro is ${shPro.monthly}/month for ${shProEmails}. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do Saleshandy and Smartlead limit email accounts?',
+    a: `Smartlead lists ${smartlead.mailboxes.toLowerCase()}. Saleshandy lists ${saleshandy.mailboxes.toLowerCase()}.`,
+  },
+  {
+    q: 'Which includes lead data?',
+    a: `Saleshandy includes lead-finder credits on every plan (${shStarterCredits} on Starter, ${shProCredits} on Pro, ${shScaleCredits} on Scale) against an 852M+ contact database. Smartlead’s pricing page lists verified prospect emails per plan: ${smartlead.leadData}.`,
+  },
+  {
+    q: 'Which is better for agencies and high send volume?',
+    a: `Smartlead goes higher on volume: Unlimited Smart lists ${slSmartEmails} for ${slSmart.monthly}/month and Unlimited Prime ${slPrimeEmails} for ${slPrime.monthly}/month, and it sells client workspaces for agencies. Saleshandy’s Compare Plans table tops out at ${shScaleEmails} on Scale (${shScale.monthly}/month), which also has no seat limit and unlimited clients.`,
+  },
+  {
+    q: 'Do Saleshandy or Smartlead offer a free trial?',
+    a: `${saleshandy.name}: ${saleshandy.trial}. ${smartlead.name}: ${smartlead.trial}.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'saleshandy',
+    reason: `More included at similar prices: Starter (${shStarter.monthly}/mo) adds ${shStarterCredits} and multichannel steps to ${shStarterEmails}, and Pro (${shPro.monthly}/mo) lists ${shProEmails} for a ${shProSeats.toLowerCase()}. Pick Smartlead instead for very high volume or agency client work.`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `Lowest entry price of the two: Base is ${slBase.monthly}/mo (${slBase.yearly}/mo billed yearly) for ${slBaseEmails} and ${slBaseContacts.toLowerCase()}, with a free trial (no card) and 50% off the first month shown on its pricing page.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Seats are listed openly: Pro is a ${shProSeats.toLowerCase()} with ${shProProspects}, and Scale has no seat limit. Smartlead’s per-plan user limits were not shown in the page text we read.`,
+  },
+};
+---
+<ArticleLayout
+  title="Saleshandy vs Smartlead: Pricing, Features & Which Is Better (2026)"
+  description="Saleshandy vs Smartlead plan prices, send and contact limits, lead credits, seats and trials, compared using figures read from each vendor’s official pricing page."
+  slug="saleshandy-vs-smartlead"
+  type="comparison"
+  tools={['saleshandy', 'smartlead']}
+  datePublished="2026-12-08"
+  dateModified="2026-12-08"
+  faqs={faqs}
+  verdict={verdict}
+>
+  <h2>Saleshandy vs Smartlead at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Saleshandy and Smartlead, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Saleshandy</th><th scope="col" class="px-3 py-2">Smartlead</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{shStarter.name} — {shStarter.monthly}/mo</td><td class="px-3 py-2">{slBase.name} — {slBase.monthly}/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{shStarter.yearly} ($408/yr billed upfront)</td><td class="px-3 py-2">{slBase.yearly}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan limits</th><td class="px-3 py-2">{shStarterProspects}; {shStarterEmails}</td><td class="px-3 py-2">{slBaseContacts}; {slBaseEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">{saleshandy.mailboxes}</td><td class="px-3 py-2">{smartlead.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Seats</th><td class="px-3 py-2">Starter single seat; Pro {shProSeats.toLowerCase()}; Scale no seat limit</td><td class="px-3 py-2">Per-plan user limits not shown in the page text we read (verify)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{saleshandy.leadData}</td><td class="px-3 py-2">{smartlead.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{saleshandy.multichannel}</td><td class="px-3 py-2">{smartlead.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Top self-serve volume</th><td class="px-3 py-2">{shScale.name} {shScale.monthly}/mo — {shScaleEmails}</td><td class="px-3 py-2">{slPrime.name} {slPrime.monthly}/mo — {slPrimeEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{saleshandy.trial}</td><td class="px-3 py-2">{smartlead.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Saleshandy showed monthly-billing prices next to annual billed totals ($408, $912 and $1,788 a year for Starter, Pro and Scale). Smartlead has a monthly/yearly toggle; yearly billing is marked 17% off.</p>
+  <p>Step for step the two are close. Entry: Smartlead Base {slBase.monthly} ({slBaseEmails}) vs Saleshandy Starter {shStarter.monthly} ({shStarterEmails}). Mid tier: Smartlead Pro {slPro.monthly} ({slProEmails}, {slProContacts.toLowerCase()}) vs Saleshandy Pro {shPro.monthly} ({shProEmails}, {shProProspects}). Top: Saleshandy Scale {shScale.monthly} ({shScaleEmails}) vs Smartlead Unlimited Smart {slSmart.monthly} ({slSmartEmails}) and Unlimited Prime {slPrime.monthly} ({slPrimeEmails}). Saleshandy’s volumes come from its Compare Plans table; its top pricing table also shows higher volumes that we could not map to specific plans, so confirm on its site if you need more than {shScaleEmails}.</p>
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={smartlead} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `Lead-finder credits on every plan (${shStarterCredits} on Starter up to ${shScaleCredits} on Scale) from an 852M+ contact database.`,
+      `Multichannel sequences: ${saleshandy.multichannel.toLowerCase()}.`,
+      `Seats are clear: Pro is a ${shProSeats.toLowerCase()}, Scale has no seat limit.`,
+      saleshandy.trial + '.',
+    ]}
+    cons={[
+      `Entry price is ${shStarter.monthly} vs Smartlead’s ${slBase.monthly} a month, and Starter is a single seat.`,
+      `Send volume tops out at ${shScaleEmails} on Scale in the Compare Plans table; Smartlead lists up to ${slPrimeEmails}.`,
+      'The trial is short (7 days) and capped at 100 emails per the pricing FAQ.',
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Lowest entry price here: ${slBase.monthly}/month, or ${slBase.yearly}/month billed yearly.`,
+      `${smartlead.mailboxes} and high volume tiers (${slSmartEmails} on Unlimited Smart, ${slPrimeEmails} on Unlimited Prime).`,
+      'Agency features: client workspaces sold per client, and 3 included on Unlimited Prime.',
+      'Free trial with no card required, plus 50% off the first month shown on the pricing page.',
+    ]}
+    cons={[
+      'Email-focused: no LinkedIn, calls or WhatsApp steps listed on its plans.',
+      `Lead data is a verified-email quota (${slBaseVerified} on Base) rather than a searchable lead-finder credit pool.`,
+      'Per-plan user limits and trial length were not stated in the page text we read.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Saleshandy if…</h3>
+  <p>You want sending and lead data in one subscription, need clearly priced seats for a small team (Pro is a {shProSeats.toLowerCase()} at {shPro.monthly}/month), or want calls, LinkedIn and WhatsApp steps in your sequences. For most small teams it includes more at a similar price, which is why it is our overall pick.</p>
+  <h3>Pick Smartlead if…</h3>
+  <p>You want the cheapest way in ({slBase.monthly}/month for {slBaseEmails}), you send at high volume ({slPrimeEmails} on Unlimited Prime), or you are an agency that needs separate client workspaces. Its free trial needs no card.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Saleshandy pricing: <a href={saleshandy.pricingUrl} rel="nofollow noopener">{saleshandy.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. We have not run campaigns on either tool for this page.</li>
+  </ul>
+</ArticleLayout>

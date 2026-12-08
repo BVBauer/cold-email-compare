@@ -11,8 +11,8 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 5 | vs | Smartlead vs Woodpecker: Pricing, Features & Which Is Better (2026) — LIVE | P1 |
 | 6 | vs | lemlist vs Woodpecker: Pricing, Features & Which Is Better (2026) — LIVE | P1 |
 | 7 | vs | Saleshandy vs Instantly: Pricing, Features & Which Is Better (2026) — LIVE | P1 |
-| 8 | vs | Saleshandy vs Smartlead: Pricing, Features & Which Is Better (2026) | P1 |
-| 9 | vs | Instantly vs Apollo: Pricing, Features & Which Is Better (2026) | P2 |
+| 8 | vs | Saleshandy vs Smartlead: Pricing, Features & Which Is Better (2026) — LIVE | P1 |
+| 9 | vs | Instantly vs Apollo: Pricing, Features & Which Is Better (2026) — LIVE | P2 |
 | 10 | alt | Best Instantly Alternatives for Agencies (2026) | P1 |
 | 11 | alt | Best Smartlead Alternatives for Small Teams on a Budget (2026) | P1 |
 | 12 | alt | Best lemlist Alternatives for Email-Only Outreach (2026) | P1 |

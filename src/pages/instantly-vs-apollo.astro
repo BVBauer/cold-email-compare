@@ -1,0 +1,168 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+const num = (s: string) => Number(s.replace(/[^0-9.]/g, ''));
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instLight = plan(instantly, 'Light Speed');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contact/i);
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contact/i);
+const instLightEmails = includeMatching(instLight, /emails/i);
+const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+
+const apollo = toolById('apollo');
+const apFree = plan(apollo, 'Free');
+const apBasic = plan(apollo, 'Basic');
+const apPro = plan(apollo, 'Professional');
+const apFreeCredits = includeMatching(apFree, /credits/i);
+const apFreeDaily = includeMatching(apFree, /emails\/day/i);
+const apFreeMailbox = includeMatching(apFree, /mailbox/i);
+const apBasicCredits = includeMatching(apBasic, /credits/i);
+const apProCredits = includeMatching(apPro, /credits/i);
+const apProMailboxes = includeMatching(apPro, /mailboxes/i);
+// Worked example (our arithmetic from the listed per-seat prices): 5 seats.
+const SEATS = 5;
+const apPro5Monthly = `$${(num(apPro.monthly) * SEATS).toLocaleString('en-US')}`;
+const apPro5Yearly = `$${(num(apPro.yearly ?? '0') * SEATS).toLocaleString('en-US')}`;
+
+const faqs = [
+  {
+    q: 'Is Apollo a cold email tool like Instantly?',
+    a: `Not exactly. Apollo is a sales intelligence platform: its plans are priced per seat and built around B2B contact data on credits, with email sequences included. Instantly is a cold email sender priced by send volume and uploaded contacts, with ${instantly.mailboxes.toLowerCase()}; its lead database is a separate Credits subscription.`,
+  },
+  {
+    q: 'Is Instantly or Apollo cheaper?',
+    a: `Apollo has a free plan (${apFreeCredits}, ${apFreeDaily}, ${apFreeMailbox}). Paid Apollo plans are per seat: Basic ${apBasic.monthly}/seat/month (${apBasic.yearly} billed yearly) and Professional ${apPro.monthly}/seat/month (${apPro.yearly} billed yearly). Instantly Growth is ${instGrowth.monthly}/month (${instGrowth.yearly} billed yearly) for ${instGrowthEmails}; the pricing page does not list it as per seat. For one sender who only needs to send, Instantly Growth costs less than Apollo Basic; Apollo’s price includes contact data credits. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'How many emails can I send on Apollo vs Instantly?',
+    a: `Apollo’s Free and Basic plans cap sending at 250 emails a day with 1 mailbox per user; Professional lists unlimited daily sends and ${apProMailboxes.replace('Unlimited', 'unlimited')}. Instantly lists monthly volumes: ${instGrowthEmails} on Growth, ${instHyperEmails} on Hypergrowth and ${instLightEmails} on Light Speed.`,
+  },
+  {
+    q: 'Which includes lead data?',
+    a: `Apollo includes contact data credits on every plan (Free: ${apFreeCredits}; Basic: ${apBasicCredits}; Professional: ${apProCredits}). Credits are pooled across the team and do not roll over. Instantly’s 450M+ lead database is a separate Credits subscription: ${creditsNote}`,
+  },
+  {
+    q: 'Do Instantly or Apollo offer a free trial?',
+    a: `${apollo.name}: ${apollo.trial}; the free plan has no time limit. ${instantly.name}: ${instantly.trial}.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'instantly',
+    reason: `Best for cold email sending: Growth is ${instGrowth.monthly}/mo for ${instGrowthEmails} with ${instantly.mailboxes.toLowerCase()}, and Hypergrowth lists ${instHyperEmails}. Pick Apollo instead if contact data is what you need most.`,
+  },
+  starter: {
+    tool: 'apollo',
+    reason: `The only free plan of the two: ${apFreeCredits}, 2 sequences and ${apFreeDaily} on ${apFreeMailbox}, with no time limit. Instantly’s pricing page lists no free plan or trial.`,
+  },
+  teams: {
+    tool: 'apollo',
+    reason: `For sales teams that need contact data for every rep: Professional is ${apPro.monthly}/seat/mo (${apPro.yearly} billed yearly) with pooled credits, unlimited daily sends and team workflows. Cost scales per seat; email-only teams sending high volume should price Instantly Hypergrowth (${instHyper.monthly}/mo).`,
+  },
+};
+---
+<ArticleLayout
+  title="Instantly vs Apollo: Pricing, Features & Which Is Better (2026)"
+  description="Instantly vs Apollo plan prices, per-seat costs, credits, mailbox and daily send limits and trials, compared using figures read from each vendor’s official pricing page."
+  slug="instantly-vs-apollo"
+  type="comparison"
+  tools={['instantly', 'apollo']}
+  datePublished="2026-12-08"
+  dateModified="2026-12-08"
+  faqs={faqs}
+  verdict={verdict}
+>
+  <p>These two are different kinds of tool. Instantly is a cold email sender priced by volume. Apollo is a data and sales-intelligence platform with per-seat pricing and credits, and it includes email sequences. Many teams compare them because both can run outbound email; the right choice depends on whether you need the data or the sending more.</p>
+
+  <h2>Instantly vs Apollo at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <caption class="sr-only">Feature comparison of Instantly and Apollo, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Apollo</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Pricing model</th><td class="px-3 py-2">By send volume and uploaded contacts</td><td class="px-3 py-2">Per seat, with credits for contact data</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Free plan</th><td class="px-3 py-2">None listed</td><td class="px-3 py-2">{apFree.monthly}: {apFreeCredits}; {apFreeDaily}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry paid plan (monthly billing)</th><td class="px-3 py-2">{instGrowth.name} — {instGrowth.monthly}/mo</td><td class="px-3 py-2">{apBasic.name} — {apBasic.monthly}/seat/mo</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry paid plan (yearly billing, per month)</th><td class="px-3 py-2">{instGrowth.yearly}</td><td class="px-3 py-2">{apBasic.yearly}/seat</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Send limits</th><td class="px-3 py-2">{instGrowthEmails} (Growth); {instHyperEmails} (Hypergrowth); {instLightEmails} (Light Speed)</td><td class="px-3 py-2">250 emails/day on Free and Basic; unlimited daily sends on Professional</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Mailboxes</th><td class="px-3 py-2">{instantly.mailboxes}</td><td class="px-3 py-2">{apollo.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{instantly.leadData}</td><td class="px-3 py-2">{apollo.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{instantly.multichannel}</td><td class="px-3 py-2">{apollo.multichannel}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{instantly.trial}</td><td class="px-3 py-2">{apollo.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing breakdown</h2>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Apollo’s prices are per seat per month (annual billing is marked “Save 24%” and is a 12-month commitment), and all seats on an account must be on the same plan. Instantly’s Outreach prices are per plan; its pricing page does not list them per seat.</p>
+  <p>Worked example (our arithmetic from the listed prices): a {SEATS}-person team on Apollo Professional pays {apPro5Monthly}/month billed monthly, or {apPro5Yearly}/month billed yearly. A single Instantly Hypergrowth plan is {instHyper.monthly}/month for {instHyperEmails} and {instHyperContacts}, but it includes no contact data; Instantly’s Credits plan is extra.</p>
+  <PricingTable tool={instantly} />
+  <PricingTable tool={apollo} />
+
+  <h2>Pros and cons</h2>
+  <ProsCons
+    title="Instantly"
+    pros={[
+      `${instantly.mailboxes} on every Outreach plan.`,
+      `Clearly listed monthly volumes: ${instGrowthEmails} on Growth, ${instHyperEmails} on Hypergrowth and ${instLightEmails} on Light Speed.`,
+      `Lower entry price for sending: ${instGrowth.monthly}/month (${instGrowth.yearly} billed yearly).`,
+    ]}
+    cons={[
+      'Lead data costs extra (separate Credits subscription).',
+      'No free plan or free trial is stated on the official pricing page.',
+      `Growth caps uploaded contacts at ${instGrowthContacts.replace(' uploaded contacts', '')}.`,
+    ]}
+  />
+  <ProsCons
+    title="Apollo"
+    pros={[
+      `Free plan with no time limit (${apFreeCredits}), plus a 14-day Professional trial with 75 credits.`,
+      'Contact data credits built into every plan and pooled across the team.',
+      `Professional lists unlimited daily sends and ${apProMailboxes.replace('Unlimited', 'unlimited')}.`,
+    ]}
+    cons={[
+      'Per-seat pricing: costs grow with every rep, and all seats must be on the same plan.',
+      'Free and Basic cap sending at 250 emails a day with 1 mailbox per user (Free connects Gmail only).',
+      'Credits reset each cycle and do not roll over; whether a card is needed for the trial was not confirmed.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Instantly if…</h3>
+  <p>Your main job is sending cold email at volume from many inboxes and you already have lists (or are happy to add Instantly’s Credits plan). Growth is {instGrowth.monthly}/month for {instGrowthEmails}; Hypergrowth is {instHyper.monthly}/month for {instHyperEmails}, with unlimited email accounts and warmup. That is why it is our overall pick for cold email.</p>
+  <h3>Pick Apollo if…</h3>
+  <p>You need B2B contact data first and want sequences in the same tool, especially across a sales team where each rep needs data. Start on the free plan to test the data; move to Professional ({apPro.monthly}/seat/month, {apPro.yearly} billed yearly) if you need more than 250 emails a day or more than one mailbox per user.</p>
+  <p>Not sure yet? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="apollo">See Apollo plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Apollo pricing: <a href={apollo.pricingUrl} rel="nofollow noopener">{apollo.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. We have not run campaigns on either tool for this page.</li>
+  </ul>
+</ArticleLayout>

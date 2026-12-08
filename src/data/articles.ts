@@ -67,6 +67,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['saleshandy', 'instantly'],
   },
   {
+    slug: 'saleshandy-vs-smartlead',
+    title: 'Saleshandy vs Smartlead: Pricing, Features & Which Is Better (2026)',
+    description: 'Saleshandy and Smartlead plan prices, send and contact limits, lead credits, seats and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-08',
+    type: 'vs',
+    tools: ['saleshandy', 'smartlead'],
+  },
+  {
+    slug: 'instantly-vs-apollo',
+    title: 'Instantly vs Apollo: Pricing, Features & Which Is Better (2026)',
+    description: 'Instantly and Apollo plan prices, per-seat costs, credits, mailbox and daily send limits and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-08',
+    type: 'vs',
+    tools: ['instantly', 'apollo'],
+  },
+  {
     slug: 'reviews/smartlead',
     title: 'Smartlead Review: Honest Pros, Cons & Real Pricing (2026)',
     description: 'Smartlead plans, prices, send limits, add-ons, pros and cons, read from Smartlead’s official pricing page on December 8, 2026, with alternatives and our published comparisons.',
