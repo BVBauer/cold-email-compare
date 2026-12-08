@@ -20,6 +20,7 @@ import { badgeHtml } from '../lib/toolStyle';
 
 interface Props {
   title: string;          // also the <h1> — use one of the three approved title formats
+  seoTitle?: string;      // optional shorter <title> for search results; the visible <h1> and schema headline stay `title`
   description: string;
   slug: string;           // e.g. "instantly-vs-smartlead"
   type: 'comparison' | 'alternatives' | 'review' | 'guide' | 'platform';
@@ -33,7 +34,7 @@ interface Props {
   noindex?: boolean;       // drafts: render <meta robots noindex>
   review?: { toolId: string; rating?: number; summary: string }; // rating only if you have a real basis
 }
-const { title, description, slug, type, tools, datePublished, dateModified, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false } = Astro.props;
+const { title, seoTitle, description, slug, type, tools, datePublished, dateModified, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false } = Astro.props;
 if (!verdict && (type === 'comparison' || type === 'alternatives' || type === 'platform')) throw new Error(`ArticleLayout: "${slug}" needs a verdict prop (Quick Verdict picks).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
 const siteUrl = SITE.url;
@@ -120,7 +121,7 @@ if (faqs.length) {
   });
 }
 ---
-<BaseLayout title={title} description={description} ogType="article" noindex={noindex} jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
+<BaseLayout title={seoTitle ?? title} description={description} ogType="article" noindex={noindex} jsonLd={jsonLd} publishedTime={datePublished} modifiedTime={dateModified}>
   <Disclosure slot="top" plain={!hasAffiliate} />
   <div class="mx-auto grid max-w-5xl gap-8 px-4 py-6 pb-24 lg:grid-cols-[minmax(0,1fr)_16rem] lg:pb-6">
     <article class="min-w-0">
