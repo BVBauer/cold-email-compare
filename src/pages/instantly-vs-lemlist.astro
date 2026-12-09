@@ -30,7 +30,7 @@ const instHyperContacts = includeMatching(instHyper, /contact/i);
 const instLightEmails = includeMatching(instLight, /emails/i);
 const instLightContacts = includeMatching(instLight, /contact/i);
 const lemEmailVolume = includeMatching(lemEmail, /emails/i);
-const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+const creditsNote = instantly.pricingNotes?.find((n) => n.startsWith("Lead data and AI run on a separate")) ?? instantly.leadData;
 
 const faqs = [
   {
@@ -77,7 +77,7 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'lemlist']}
   datePublished="2026-12-05"
-  dateModified="2026-12-08"
+  dateModified="2026-12-09"
   faqs={faqs}
   verdict={verdict}
 >
@@ -104,7 +104,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on {CHECKED}. Instantly yearly prices were browser-confirmed on the yearly toggle on {CHECKED}. lemlist monthly, quarterly and yearly prices were browser-confirmed on the same date.</p>
+  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on {CHECKED}. Instantly yearly prices were browser-confirmed on the yearly toggle on 2026-12-06 (on {CHECKED} the Yearly toggle did not change the displayed prices). lemlist monthly, quarterly and yearly prices were browser-confirmed on the same date.</p>
   <p>The important pricing difference is not only the headline: Instantly Growth undercuts lemlist Email by list price, but lemlist Email includes a much higher listed send volume ({lemEmailVolume} versus {instGrowthEmails}) and a lead database on the same plan. Instantly’s volume steps up on {instHyper.name} ({instHyper.monthly}/month for {instHyperEmails}) and {instLight.name} ({instLight.monthly}/month for {instLightEmails}). lemlist Multichannel ({lemMulti.monthly}/month, or {lemMulti.yearly}/month billed yearly) sits near Instantly Hypergrowth on list price, but it is priced by the number of users and adds LinkedIn, SMS and calling rather than a higher Instantly-style email cap.</p>
   <PricingTable tool={instantly} />
   <PricingTable tool={lemlist} />

@@ -3,7 +3,7 @@ import ToolBadge from './ToolBadge.astro';
 import type { Tool } from '../data/tools';
 import { CHECKED } from '../data/tools';
 interface Props { tool: Tool; checked?: string }
-const { tool, checked = CHECKED } = Astro.props;
+const { tool, checked = tool.checked ?? CHECKED } = Astro.props;
 const anyVerify = tool.plans.some((p) => p.status === 'verify');
 ---
 <section class="my-6" aria-label={`${tool.name} pricing breakdown`}>

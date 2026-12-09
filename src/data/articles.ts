@@ -91,6 +91,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['snov', 'apollo'],
   },
   {
+    slug: 'instantly-alternatives-for-agencies',
+    title: 'Best Instantly Alternatives for Agencies (2026)',
+    description: 'Smartlead, Saleshandy, Woodpecker and Snov.io compared for agencies: client workspaces, white-label, seats and mailbox limits, from official pricing pages.',
+    date: '2026-12-09',
+    type: 'alt',
+    tools: ['instantly', 'smartlead', 'saleshandy', 'woodpecker', 'snov'],
+  },
+  {
+    slug: 'smartlead-alternatives-for-small-teams',
+    title: 'Best Smartlead Alternatives for Small Teams on a Budget (2026)',
+    description: 'Woodpecker, Snov.io, Saleshandy and Apollo compared for small teams: entry prices, seats, contact limits and free trials, from official pricing pages.',
+    date: '2026-12-09',
+    type: 'alt',
+    tools: ['smartlead', 'woodpecker', 'snov', 'saleshandy', 'apollo'],
+  },
+  {
     slug: 'reviews/smartlead',
     title: 'Smartlead Review: Honest Pros, Cons & Real Pricing (2026)',
     description: 'Smartlead plans, prices, send limits, add-ons, pros and cons, read from Smartlead’s official pricing page on December 8, 2026, with alternatives and our published comparisons.',

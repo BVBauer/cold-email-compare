@@ -216,3 +216,52 @@ The two define credits differently, so compare features as well as numbers. Snov
 Who should pick which: Snov.io if several people share outreach and you want email finding, verification and sending in one plan. Apollo if a B2B contact database and deal management for a few reps matter most.
 
 https://plainsightreviews.com/snov-io-vs-apollo/
+
+## Best Instantly Alternatives for Agencies (published 2026-12-09)
+Full roundup: https://plainsightreviews.com/instantly-alternatives-for-agencies/
+
+Best Instantly alternatives for agencies (prices checked December 9, 2026)
+
+Instantly is a capable sender. Every Outreach plan lists unlimited email accounts and warmup, from Growth at $47 a month (5,000 emails) to Light Speed at $358 (500,000 emails). Its pricing page doesn't price client workspaces or white-label, though, and it lists "Invite team members" without a seat number. An Outreach + Credits Agency bundle ($555 a month) was listed on December 7 but wasn't shown on December 9.
+
+Smartlead is the only tool we track that prices client workspaces: $29 per client per month from Pro ($94 a month, 90,000 sends), with 3 included on Unlimited Prime ($379, 500,000 sends). It lists unlimited email accounts on every plan, and whitelabeling (last confirmed December 7).
+
+Saleshandy Scale is $189 a month ($149 billed yearly). It lists no seat limit, unlimited clients, sender rotation across up to 1,000 email accounts and 200,000 emails a month. Whitelabel sits on its custom-priced Enterprise plan.
+
+Woodpecker starts at $39 a month ($23.33 billed yearly under a limited-time year-end offer). Every plan lists unlimited team members and email accounts, and the 14-day trial needs no card. Its agency panel is an add-on whose price we haven't recorded.
+
+Snov.io lists unlimited seats and sender slots from $39 a month (checked December 8), but no client workspaces.
+
+None of the pricing pages describes a feature for invoicing your clients.
+
+Who should pick which: Smartlead for multi-client agencies, Saleshandy for growing agency teams, Woodpecker for a low-cost start, and Snov.io if lead finding is part of your service.
+
+https://plainsightreviews.com/instantly-alternatives-for-agencies/
+
+## Best Smartlead Alternatives for Small Teams on a Budget (published 2026-12-09)
+Full roundup: https://plainsightreviews.com/smartlead-alternatives-for-small-teams/
+
+Best Smartlead alternatives for small teams on a budget (prices checked December 9, 2026)
+
+Smartlead Base is cheap: $39 a month ($32 billed yearly) for 6,000 sends and 2,000 contacts, with a free trial and 50% off the first month. For a small team the gaps are the 2,000-contact cap and a pricing page that doesn't state seats per plan.
+
+Woodpecker matches the $39 entry price. Its 5,000-email plan lists unlimited contacts, team members and email accounts. Billed yearly it's $23.33 a month under a limited-time year-end offer. The 14-day trial needs no card.
+
+Snov.io has a $0 Trial plan that renews monthly. Starter is $39 a month ($29.25 yearly) with 1,000 credits, 5,000 recipients and unlimited team seats (checked December 8).
+
+Saleshandy Starter is $41 a month ($34 yearly) with 1,500 lead credits, but it's a single seat. Pro is $99 for a team of ten users.
+
+Apollo has a free plan with 900 credits, but Free and Basic cap sending at 250 emails a day, and Basic is $65 per seat (checked December 8).
+
+Here's what a three-person team pays each month (our arithmetic from listed prices):
+- Woodpecker: $39
+- Snov.io: $39
+- lemlist Email: $69 (unlimited users)
+- Saleshandy Pro: $99
+- Apollo Basic: $195
+
+Smartlead and Instantly don't state seat limits, so we couldn't price them for a team.
+
+Who should pick which: Woodpecker for most small teams, Snov.io to start free with lead finding, Saleshandy for a solo sender who wants lead credits, and Apollo if contact data matters more than volume.
+
+https://plainsightreviews.com/smartlead-alternatives-for-small-teams/

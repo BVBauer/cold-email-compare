@@ -3,7 +3,8 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import ProsCons from '../components/ProsCons.astro';
 import PricingTable from '../components/PricingTable.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
-import { toolById, CHECKED } from '../data/tools';
+import { toolById, CHECKED, checkedOf } from '../data/tools';
+const APOLLO_CHECKED = checkedOf('apollo');
 import type { Plan, Tool } from '../data/tools';
 
 function plan(tool: Tool, name: string): Plan {
@@ -27,7 +28,7 @@ const instGrowthContacts = includeMatching(instGrowth, /contact/i);
 const instHyperEmails = includeMatching(instHyper, /emails/i);
 const instHyperContacts = includeMatching(instHyper, /contact/i);
 const instLightEmails = includeMatching(instLight, /emails/i);
-const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+const creditsNote = instantly.pricingNotes?.find((n) => n.startsWith("Lead data and AI run on a separate")) ?? instantly.leadData;
 
 const apollo = toolById('apollo');
 const apFree = plan(apollo, 'Free');
@@ -89,16 +90,17 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'apollo']}
   datePublished="2026-12-08"
-  dateModified="2026-12-08"
+  dateModified="2026-12-09"
   faqs={faqs}
   verdict={verdict}
+  verdictChecked={APOLLO_CHECKED}
 >
   <p>These two are different kinds of tool. Instantly is a cold email sender priced by volume. Apollo is a data and sales-intelligence platform with per-seat pricing and credits, and it includes email sequences. Many teams compare them because both can run outbound email; the right choice depends on whether you need the data or the sending more.</p>
 
   <h2>Instantly vs Apollo at a glance</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
     <table class="w-full min-w-[32rem] text-left text-sm">
-      <caption class="sr-only">Feature comparison of Instantly and Apollo, checked {CHECKED}</caption>
+      <caption class="sr-only">Feature comparison of Instantly and Apollo, checked {CHECKED} (Apollo {APOLLO_CHECKED})</caption>
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Apollo</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
         <tr><th scope="row" class="px-3 py-2">Pricing model</th><td class="px-3 py-2">By send volume and uploaded contacts</td><td class="px-3 py-2">Per seat, with credits for contact data</td></tr>
@@ -115,7 +117,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Apollo’s prices are per seat per month (annual billing is marked “Save 24%” and is a 12-month commitment), and all seats on an account must be on the same plan. Instantly’s Outreach prices are per plan; its pricing page does not list them per seat.</p>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED} (Instantly) and {APOLLO_CHECKED} (Apollo). Apollo’s prices are per seat per month (annual billing is marked “Save 24%” and is a 12-month commitment), and all seats on an account must be on the same plan. Instantly’s Outreach prices are per plan; its pricing page does not list them per seat.</p>
   <p>Worked example (our arithmetic from the listed prices): a {SEATS}-person team on Apollo Professional pays {apPro5Monthly}/month billed monthly, or {apPro5Yearly}/month billed yearly. A single Instantly Hypergrowth plan is {instHyper.monthly}/month for {instHyperEmails} and {instHyperContacts}, but it includes no contact data; Instantly’s Credits plan is extra.</p>
   <PricingTable tool={instantly} />
   <PricingTable tool={apollo} />
@@ -162,7 +164,7 @@ const verdict = {
   <h2>Sources and methodology</h2>
   <ul>
     <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED}.</li>
-    <li>Apollo pricing: <a href={apollo.pricingUrl} rel="nofollow noopener">{apollo.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Apollo pricing: <a href={apollo.pricingUrl} rel="nofollow noopener">{apollo.pricingUrl}</a> — checked {APOLLO_CHECKED}.</li>
     <li>Prices are USD list prices; vendors can change them at any time. We have not run campaigns on either tool for this page.</li>
   </ul>
 </ArticleLayout>

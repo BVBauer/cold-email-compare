@@ -25,7 +25,7 @@ const instHyperEmails = includeMatching(instHyper, /emails/i);
 const instHyperContacts = includeMatching(instHyper, /contact/i);
 const instLightEmails = includeMatching(instLight, /emails/i);
 const instLightContacts = includeMatching(instLight, /contact/i);
-const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+const creditsNote = instantly.pricingNotes?.find((n) => n.startsWith("Lead data and AI run on a separate")) ?? instantly.leadData;
 const woodpecker = toolById('woodpecker');
 const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
 const wp50k = plan(woodpecker, 'Email (50,000 emails/mo)');
@@ -83,7 +83,7 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'woodpecker']}
   datePublished="2026-12-06"
-  dateModified="2026-12-08"
+  dateModified="2026-12-09"
   faqs={faqs}
   verdict={verdict}
 >
@@ -108,7 +108,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Monthly and yearly prices for both vendors were browser-confirmed on that date. Woodpecker’s yearly prices currently reflect a limited-time year-end offer.</p>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. Monthly prices for both vendors and Woodpecker’s yearly prices were browser-confirmed on that date; Instantly’s yearly prices were last confirmed on its Yearly toggle on 2026-12-06. Woodpecker’s yearly prices currently reflect a limited-time year-end offer.</p>
   <p>Woodpecker prices its Email plan by monthly send volume: {wp5k.monthly} for 5,000 emails, {wp50k.monthly} for 50,000, {wp100k.monthly} for 100,000, {wp250k.monthly} for 250,000, {wp500k.monthly} for 500,000 and {wp1m.monthly} for 1,000,000 (billed monthly; yearly billing brings these to {wp5k.yearly}, {wp50k.yearly}, {wp100k.yearly}, {wp250k.yearly}, {wp500k.yearly} and {wp1m.yearly} per month). Instantly uses fewer, bigger steps: Growth {instGrowth.monthly} ({instGrowthEmails}, {instGrowthContacts}), Hypergrowth {instHyper.monthly} ({instHyperEmails}, {instHyperContacts}) and Light Speed {instLight.monthly} ({instLightEmails}, {instLightContacts}). Woodpecker is cheaper at 5,000 and 50,000 emails a month; Instantly is cheaper per email from roughly 100,000 a month upward, but caps uploaded contacts where Woodpecker lists unlimited contacts.</p>
   <PricingTable tool={instantly} />
   {wpPromo && <p class="rounded-lg border-l-4 border-amber-400 bg-amber-50 p-3 text-sm"><strong>Woodpecker yearly pricing:</strong> {wpPromo}</p>}

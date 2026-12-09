@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../config/site';
+import { SITE, DISCLOSURE_SENTENCE } from '../config/site';
 ---
 <footer class="mt-16 border-t border-slate-200 bg-slate-50 text-sm text-slate-600">
   <div class="mx-auto max-w-5xl space-y-3 px-4 py-8">
@@ -15,6 +15,7 @@ import { SITE } from '../config/site';
       <a class="hover:text-brand-600" href="/tools/cold-email-roi-calculator/">ROI calculator</a>
     </nav>
     <p class="font-semibold text-slate-800">FTC Affiliate Disclosure</p>
+    <p class="font-medium text-slate-800">{DISCLOSURE_SENTENCE}</p>
     <p>
       {SITE.name} is reader-supported. Some links on this site are affiliate links, marked with <code>rel="sponsored nofollow"</code>. If you click one and buy a product or start a paid plan, we may earn a commission at no extra cost to you. Commissions never change the price you pay, and we do not accept payment for favorable ratings. Pricing and feature information is compiled from each vendor’s official pages on the date shown on each page and can change — always confirm on the vendor’s site before buying.
       See our <a class="underline" href="/affiliate-disclosure/">full affiliate disclosure</a>.

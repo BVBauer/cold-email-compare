@@ -1,0 +1,263 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+// The subject tool (baseline, not listed as an alternative)
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instLight = plan(instantly, 'Light Speed');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instLightEmails = includeMatching(instLight, /emails/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slPrime = plan(smartlead, 'Unlimited Prime');
+const slProEmails = includeMatching(slPro, /email sends/i);
+const slProWorkspaces = includeMatching(slPro, /workspaces/i);
+const slPrimeEmails = includeMatching(slPrime, /email sends/i);
+const slPrimeIncluded = includeMatching(slPrime, /workspaces/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shScale = plan(saleshandy, 'Scale');
+const shProSeats = includeMatching(shPro, /users/i);
+const shScaleEmails = includeMatching(shScale, /emails sent/i);
+const shScaleClients = includeMatching(shScale, /clients/i);
+const shScaleSeats = includeMatching(shScale, /seat/i);
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp1m = plan(woodpecker, 'Email (1,000,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp1mEmails = includeMatching(wp1m, /emails sent/i);
+const wp5kWarmups = includeMatching(wp5k, /warm-ups/i);
+
+const snov = toolById('snov');
+const snStarter = plan(snov, 'Starter');
+const snProS = plan(snov, 'Pro S');
+const snStarterRecipients = includeMatching(snStarter, /recipients/i);
+const snStarterCredits = includeMatching(snStarter, /credits/i);
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+
+const apollo = toolById('apollo');
+const apBasic = plan(apollo, 'Basic');
+const apPro = plan(apollo, 'Professional');
+
+const faqs = [
+  {
+    q: 'What is the best Instantly alternative for agencies?',
+    a: `Smartlead, on published features. It is the only tool we track whose pricing page prices client workspaces per client: $29 per client workspace per month from the Pro plan (${slPro.monthly}/month, ${slProEmails}), with 3 client workspaces included on Unlimited Prime (${slPrime.monthly}/month, ${slPrimeEmails}). It also lists unlimited email accounts on every plan. Its whitelabeling price was last confirmed on 2026-12-07. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Does Instantly have client workspaces or white-label pricing?',
+    a: `Instantly’s pricing page, as we read it on ${CHECKED}, does not list a per-client workspace price or a white-label plan. Its feature table lists “Invite team members” without a number. An Outreach + Credits “Agency” bundle ($555/month billed monthly) was listed on 2026-12-07 but was not shown on ${CHECKED}. A custom-priced VIP option (done-for-you setup, dedicated account manager, shared Slack channel) is offered by booking a call. Ask Instantly directly if you need multi-client features.`,
+  },
+  {
+    q: 'Which alternative is cheapest for a new agency?',
+    a: `Woodpecker’s entry Email plan is ${wp5k.monthly}/month billed monthly (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) and lists unlimited team members and email accounts, with ${wp5kEmails}. Its agency panel is an add-on whose price we have not recorded. Smartlead Base is also ${slBase.monthly}/month, but client workspaces start on Pro (${slPro.monthly}/month).`,
+  },
+  {
+    q: 'Which tools list unlimited seats for an agency team?',
+    a: `Woodpecker lists unlimited team members on all plans, Snov.io lists unlimited team seats on its Sales Suite plans (Starter ${snStarter.monthly}/month), lemlist Email lists unlimited users (${lemEmail.monthly}/month), and Saleshandy Scale lists no seat limit (${shScale.monthly}/month). Saleshandy Pro is a ${shProSeats.toLowerCase()}. Smartlead’s per-plan seat limits were not shown on the pricing page we read.`,
+  },
+  {
+    q: 'Do any of these tools handle per-client billing?',
+    a: 'None of the pricing pages we read lists a feature for invoicing your clients. Smartlead prices client workspaces per client, which makes it easy to see a per-client tool cost, and Saleshandy Scale lists unlimited clients. How you bill clients is outside what these pages describe, so confirm with the vendor before you rely on it.',
+  },
+  {
+    q: 'Is Apollo a good Instantly alternative for agencies?',
+    a: `Usually not for high-volume sending. Apollo is priced per seat (Basic ${apBasic.monthly}/seat/month, Professional ${apPro.monthly}/seat/month), and Free and Basic cap sending at 250 emails a day with 1 mailbox per user. It is a better fit when B2B contact data is the main need.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'smartlead',
+    reason: `The only tracked tool that prices client workspaces: $29/client/mo from Pro (${slPro.monthly}/mo, ${slProEmails}), 3 included on Unlimited Prime (${slPrime.monthly}/mo), and unlimited email accounts on every plan.`,
+  },
+  starter: {
+    tool: 'woodpecker',
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) with unlimited team members and email accounts, plus a 14-day free trial with no card. Its agency panel is a separately priced add-on.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Scale (${shScale.monthly}/mo, ${shScale.yearly}/mo yearly) lists ${shScaleSeats.toLowerCase()}, ${shScaleClients.toLowerCase()}, sender rotation across up to 1,000 email accounts and ${shScaleEmails}.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Instantly Alternatives for Agencies (2026)"
+  seoTitle="Best Instantly Alternatives for Agencies (2026)"
+  description="Instantly alternatives for agencies: client workspaces, white-label, seats and mailbox limits compared from official pricing pages, checked December 2026."
+  slug="instantly-alternatives-for-agencies"
+  type="alternatives"
+  tools={['smartlead', 'saleshandy', 'woodpecker', 'snov']}
+  datePublished="2026-12-09"
+  dateModified="2026-12-09"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and features, not deliverability testing. Snov.io and Apollo prices were last read on 2026-12-08."
+>
+  <p>Instantly is a strong sender: every Outreach plan lists unlimited email accounts and unlimited warmup, from Growth at {instGrowth.monthly}/month ({instGrowthEmails}) up to Light Speed at {instLight.monthly}/month ({instLightEmails}). Agencies usually need more than sending, though: separate client workspaces, a white-label option, enough seats for the team, and mailbox capacity that grows with each new client. Instantly’s pricing page, as we read it on {CHECKED}, does not price client workspaces or white-label, and does not state a seat number.</p>
+  <p>Below are the alternatives we track, judged only on what each vendor’s official pricing page states. We have not run agency campaigns on these tools for this page.</p>
+
+  <h2>Agency features side by side</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Agency features of Instantly and its alternatives, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Smartlead</th><th scope="col" class="px-3 py-2">Saleshandy</th><th scope="col" class="px-3 py-2">Woodpecker</th><th scope="col" class="px-3 py-2">Snov.io</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Client workspaces</th><td class="px-3 py-2">No per-client price listed</td><td class="px-3 py-2">$29/client/mo from Pro; 3 included on Unlimited Prime</td><td class="px-3 py-2">Scale: {shScaleClients.toLowerCase()}</td><td class="px-3 py-2">Agency panel add-on (price not recorded)</td><td class="px-3 py-2">None listed on its pricing page</td></tr>
+        <tr><th scope="row" class="px-3 py-2">White-label</th><td class="px-3 py-2">Not listed</td><td class="px-3 py-2">Whitelabeling with client workspaces (last confirmed 2026-12-07)</td><td class="px-3 py-2">Listed on Enterprise (custom pricing)</td><td class="px-3 py-2">Not recorded</td><td class="px-3 py-2">Not recorded</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Seats</th><td class="px-3 py-2">“Invite team members”, no number stated</td><td class="px-3 py-2">Not stated on the pricing page (verify)</td><td class="px-3 py-2">Starter single seat; Pro {shProSeats.toLowerCase()}; Scale {shScaleSeats.toLowerCase()}</td><td class="px-3 py-2">Unlimited team members</td><td class="px-3 py-2">Unlimited team seats</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">{instantly.mailboxes}</td><td class="px-3 py-2">{smartlead.mailboxes}</td><td class="px-3 py-2">{saleshandy.mailboxes}</td><td class="px-3 py-2">{woodpecker.mailboxes}; warm-ups by tier ({wp5kWarmups} on 5,000 emails)</td><td class="px-3 py-2">{snov.mailboxes}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Top self-serve volume</th><td class="px-3 py-2">Light Speed {instLight.monthly}/mo, {instLightEmails}</td><td class="px-3 py-2">Unlimited Prime {slPrime.monthly}/mo, {slPrimeEmails}</td><td class="px-3 py-2">Scale {shScale.monthly}/mo, {shScaleEmails}</td><td class="px-3 py-2">{wp1m.monthly}/mo, {wp1mEmails}</td><td class="px-3 py-2">Priced by credits and recipients; unlimited monthly emails listed</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry price (monthly billing)</th><td class="px-3 py-2">{instGrowth.monthly}</td><td class="px-3 py-2">{slBase.monthly}</td><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{snStarter.monthly} (plus a free Trial plan)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead data</th><td class="px-3 py-2">{instantly.leadData}</td><td class="px-3 py-2">{smartlead.leadData}</td><td class="px-3 py-2">{saleshandy.leadData}</td><td class="px-3 py-2">{woodpecker.leadData}</td><td class="px-3 py-2">{snov.leadData}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Trial</th><td class="px-3 py-2">{instantly.trial}</td><td class="px-3 py-2">{smartlead.trial}</td><td class="px-3 py-2">{saleshandy.trial}</td><td class="px-3 py-2">{woodpecker.trial}</td><td class="px-3 py-2">{snov.trial}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">Snov.io prices were read on {snov.checked ?? CHECKED}; the other vendors on {CHECKED}. “Not recorded” means the pricing page we read did not state it, not that the feature is missing. lemlist and Apollo are covered further down.</p>
+
+  <h2>What agencies should check before switching</h2>
+  <ul>
+    <li><strong>Multiple clients:</strong> separate workspaces keep each client’s campaigns, mailboxes and reporting apart. Only Smartlead publishes a per-client price ($29 per client workspace per month from Pro). Saleshandy Scale lists unlimited clients. Woodpecker sells an agency panel as an add-on.</li>
+    <li><strong>White-label:</strong> Smartlead lists whitelabeling with its client workspaces (last confirmed 2026-12-07; on {CHECKED} its add-on rows showed $29 and $39 rates without labels). Saleshandy lists whitelabel on its custom-priced Enterprise plan.</li>
+    <li><strong>Mailbox scale:</strong> every tool here lists unlimited connected email accounts, but warmup and rotation limits differ. Saleshandy caps sender rotation at 1,000 accounts on Scale, and Woodpecker includes warm-ups by tier. Use our free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> to see how many domains and mailboxes a client’s daily volume needs.</li>
+    <li><strong>Per-client billing:</strong> none of the pricing pages we read describes invoicing your clients. Per-client workspace pricing (Smartlead) makes it simple to pass the tool cost through. To check whether a retainer covers the tool cost, try our <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a>.</li>
+  </ul>
+
+  <h2>Pricing breakdown</h2>
+  <p>The plans below come straight from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually. Woodpecker’s yearly prices reflect a limited-time year-end offer (40% off annual plans; end date not stated). Saleshandy shows annual prices as its headline with the monthly-billing price beside them.</p>
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={snov} />
+
+  <h2>The alternatives, one by one</h2>
+  <h3>1. Smartlead: best for multi-client agencies</h3>
+  <p>Smartlead prices client workspaces at $29 per client per month from Pro ({slPro.monthly}/month or {slPro.yearly}/month billed yearly, {slProEmails}). Unlimited Prime ({slPrime.monthly}/month) includes {slPrimeIncluded.replace(/ included$/, '')} and lists {slPrimeEmails}. For mailbox infrastructure it sells SmartSenders add-ons (for example Google or Outlook mailboxes at $4.50 a month each plus $13 per domain per year).</p>
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Per-client workspaces at $29/client/month from Pro; 3 included on Unlimited Prime.`,
+      `${smartlead.mailboxes}, and volume up to ${slPrimeEmails} on Unlimited Prime.`,
+      'Free trial, plus 50% off the first month shown on the pricing page.',
+    ]}
+    cons={[
+      `Client workspaces are not available on Base (${slBase.monthly}/month); they start on Pro.`,
+      'Seat limits per plan are not stated on the pricing page; confirm before adding your team.',
+      'Email-focused: no LinkedIn, call or SMS steps listed on its plans.',
+    ]}
+  />
+
+  <h3>2. Saleshandy: best for agency teams that need seats</h3>
+  <p>Saleshandy Scale ({shScale.monthly}/month, or {shScale.yearly}/month billed yearly at $1,788 a year) lists {shScaleSeats.toLowerCase()}, {shScaleClients.toLowerCase()}, unlimited active prospects, {shScaleEmails} and sender rotation across up to 1,000 email accounts. Whitelabel is on its custom-priced Enterprise plan. Its pricing page also shows higher email volumes (200,000 / 300,000 / 600,000) that we could not map to specific plans (verify).</p>
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `Scale lists ${shScaleSeats.toLowerCase()} and ${shScaleClients.toLowerCase()}.`,
+      'Lead-finder credits on every plan, from an 852M+ contact database.',
+      'Low-cost mailbox add-on: from $2.99 per mailbox per month (annual fixed) plus $14 per domain per year.',
+    ]}
+    cons={[
+      'Whitelabel is only listed on Enterprise (custom pricing).',
+      `Starter is a single seat and Pro is a ${shProSeats.toLowerCase()}; agencies with bigger teams need Scale.`,
+      saleshandy.trial + ', which is short for testing an agency setup.',
+    ]}
+  />
+
+  <h3>3. Woodpecker: best low-cost start for a small agency</h3>
+  <p>Woodpecker lists unlimited team members, unlimited email accounts, unlimited contacts and unlimited email verification on all plans. The Email plan is priced by monthly volume, from {wp5k.monthly}/month ({wp5kEmails}) to {wp1m.monthly}/month ({wp1mEmails}). The agency panel is an optional add-on; we have not recorded its price, so ask Woodpecker before you budget for it.</p>
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      'Unlimited team members and email accounts on every plan.',
+      `Low entry price: ${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly under the limited-time year-end offer.`,
+      'Email + LinkedIn on the Multichannel plan.',
+      '14-day free trial with all features and no card.',
+    ]}
+    cons={[
+      'Agency panel is a separately priced add-on (price not recorded here).',
+      `Warm-ups are capped per tier (${wp5kWarmups} on the 5,000-email plan).`,
+      'Yearly prices depend on a promotion with no stated end date.',
+    ]}
+  />
+
+  <h3>4. Snov.io: best if lead finding is part of the service</h3>
+  <p>Snov.io lists unlimited team seats and unlimited sender slots on its Sales Suite plans. Starter is {snStarter.monthly}/month ({snStarter.yearly} billed yearly) with {snStarterCredits} and {snStarterRecipients}; Pro S is {snProS.monthly}/month with unlimited warm-ups. We found no client-workspace or white-label feature on its pricing page.</p>
+  <ProsCons
+    title="Snov.io"
+    pros={[
+      'Unlimited team seats and sender slots on every Sales Suite plan.',
+      'Email finder, verifier and outreach on one credit pool.',
+      'Free Trial plan that renews every month.',
+    ]}
+    cons={[
+      'No client workspaces or white-label listed on its pricing page.',
+      `Starter caps you at ${snStarterRecipients.toLowerCase()} and 3 warm-up slots.`,
+      'LinkedIn account slots cost extra ($69/month, or $55 on annual).',
+    ]}
+  />
+
+  <h3>Also considered: lemlist and Apollo</h3>
+  <p><strong>lemlist</strong> Email is {lemEmail.monthly}/month ({lemEmail.yearly} billed yearly) with unlimited users and email senders and 50,000 emails a month, and its Multichannel plan adds LinkedIn, SMS and calls. Its pricing page does not list client workspaces or white-label, so it suits agencies selling multichannel outreach more than multi-client email at scale. <strong>Apollo</strong> is priced per seat (Basic {apBasic.monthly}/seat/month) and caps Free and Basic at 250 emails a day with 1 mailbox per user, which is a poor fit for agency-scale sending.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+    <AffiliateLink tool="apollo">See Apollo plans</AffiliateLink>
+  </div>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Smartlead if…</h3>
+  <p>You run outreach for several clients and want each in its own workspace at a published price ($29 per client per month from Pro), with white-label and high volume ({slPrimeEmails} on Unlimited Prime). This is our overall pick for agencies.</p>
+  <h3>Pick Saleshandy if…</h3>
+  <p>Your agency team is growing and you want seats and clients settled in one plan: Scale lists {shScaleSeats.toLowerCase()} and {shScaleClients.toLowerCase()} for {shScale.monthly}/month. This is our pick for teams.</p>
+  <h3>Pick Woodpecker if…</h3>
+  <p>You are a small or new agency and want the lowest entry price with unlimited team members and email accounts ({wp5k.monthly}/month), and you are happy to price the agency panel add-on separately. This is our starter-value pick.</p>
+  <h3>Pick Snov.io if…</h3>
+  <p>Finding and verifying leads is part of what you sell, and you want unlimited seats on one credit-based plan, without client workspaces.</p>
+  <h3>Stay on Instantly if…</h3>
+  <p>You mainly need raw sending capacity (unlimited email accounts and warmup, up to {instLightEmails} on Light Speed at {instLight.monthly}/month) and do not need per-client workspaces or white-label. Hypergrowth ({instHyper.monthly}/month) adds a built-in CRM with Unibox.</p>
+  <p>Ready to compare? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="woodpecker">See Woodpecker plans</AffiliateLink>
+    <AffiliateLink tool="snov">See Snov.io plans</AffiliateLink>
+  </div>
+  <p>Want the details on two tools? Read <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a>, <a href="/saleshandy-vs-instantly/">Saleshandy vs Instantly</a> or <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED} (yearly prices last confirmed 2026-12-06).</li>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Saleshandy pricing: <a href={saleshandy.pricingUrl} rel="nofollow noopener">{saleshandy.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Woodpecker pricing: <a href={woodpecker.pricingUrl} rel="nofollow noopener">{woodpecker.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Snov.io pricing: <a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a> — checked {snov.checked ?? CHECKED}.</li>
+    <li>lemlist pricing: <a href={lemlist.pricingUrl} rel="nofollow noopener">{lemlist.pricingUrl}</a> — checked {CHECKED}. Apollo pricing: <a href={apollo.pricingUrl} rel="nofollow noopener">{apollo.pricingUrl}</a> — checked {apollo.checked ?? CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. We have not run campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

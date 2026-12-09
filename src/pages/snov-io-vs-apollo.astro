@@ -3,7 +3,8 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import ProsCons from '../components/ProsCons.astro';
 import PricingTable from '../components/PricingTable.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
-import { toolById, CHECKED } from '../data/tools';
+import { toolById, checkedOf } from '../data/tools';
+const CHECKED = checkedOf('apollo'); // Snov.io and Apollo were last read 2026-12-08
 import type { Plan, Tool } from '../data/tools';
 
 function plan(tool: Tool, name: string): Plan {
@@ -97,6 +98,7 @@ const verdict = {
   dateModified="2026-12-08"
   faqs={faqs}
   verdict={verdict}
+  verdictChecked={CHECKED}
 >
   <p>Both tools help B2B teams find prospects and email them, but they are priced very differently. Snov.io bundles email finding, email verification and outreach, charges by credits and recipients, and lists unlimited team seats on every plan. Apollo is a sales intelligence platform priced per seat, built around its B2B contact database, with email sequences included. The better fit depends mostly on how many people will use it and whether contact data or outreach is the priority.</p>
 

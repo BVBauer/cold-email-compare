@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: 'Which is better for agencies?',
-    a: 'Smartlead lists client workspaces at $29 per client per month from the Pro plan, with 3 included on Unlimited Prime. Instantly’s pricing page sells an Agency bundle at $555/month (billed monthly) that combines high-volume outreach with 10,000 Instantly credits.',
+    a: 'Smartlead lists client workspaces at $29 per client per month from the Pro plan, with 3 included on Unlimited Prime. Instantly’s pricing page listed an Agency bundle at $555/month (billed monthly, outreach plus 10,000 Instantly credits) on 2026-12-07, but no bundles were shown on 2026-12-09, only separate Outreach, Credits and VIP tabs, so check its page before relying on it.',
   },
   {
     q: 'Do I need to buy lead data separately?',
@@ -45,7 +45,7 @@ const verdict = {
   },
   teams: {
     tool: 'smartlead',
-    reason: `Built for agencies: client workspaces are $29/client/mo from Pro (${slProP.monthly}/mo, ${pick(slProP, /contacts/i)}), and 3 are included on Unlimited Prime. Instantly’s agency route is a $555/mo bundle.`,
+    reason: `Built for agencies: client workspaces are $29/client/mo from Pro (${slProP.monthly}/mo, ${pick(slProP, /contacts/i)}), and 3 are included on Unlimited Prime. Instantly’s pricing page lists no per-client workspace price (its $555/mo Agency bundle seen 2026-12-07 was not shown on 2026-12-09).`,
   },
 };
 ---
@@ -56,7 +56,7 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'smartlead']}
   datePublished="2026-12-05"
-  dateModified="2026-12-08"
+  dateModified="2026-12-09"
   faqs={faqs}
   verdict={verdict}
 >
@@ -73,7 +73,7 @@ const verdict = {
         <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">Unlimited (all plans)</td></tr>
         <tr><th scope="row" class="px-3 py-2">Warmup</th><td class="px-3 py-2">Unlimited email warmup</td><td class="px-3 py-2">Built-in warmup and master inbox</td></tr>
         <tr><th scope="row" class="px-3 py-2">Lead database</th><td class="px-3 py-2">450M+ leads (separate Credits plan)</td><td class="px-3 py-2">Verified prospect emails: add-on on Base/Pro; listed as included on Smart/Prime</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Agency / client workspaces</th><td class="px-3 py-2">Agency bundle $555/mo (monthly billing)</td><td class="px-3 py-2">$29/client/mo from Pro; 3 included on Prime</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Agency / client workspaces</th><td class="px-3 py-2">Agency bundle $555/mo listed 2026-12-07; not shown on 2026-12-09</td><td class="px-3 py-2">$29/client/mo from Pro; 3 included on Prime</td></tr>
         <tr><th scope="row" class="px-3 py-2">Trial / discount</th><td class="px-3 py-2">No free trial mentioned on the official pricing page</td><td class="px-3 py-2">Free trial, no card required; 50% off first month shown</td></tr>
         <tr><th scope="row" class="px-3 py-2">Contract</th><td class="px-3 py-2">Not stated on the pricing page — verify</td><td class="px-3 py-2">No lock-in; cancel anytime</td></tr>
       </tbody>

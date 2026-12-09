@@ -27,7 +27,8 @@ interface Props {
   type: 'comparison' | 'alternatives' | 'review' | 'guide' | 'platform';
   tools: string[];        // tool ids featured (drives sticky CTAs + schema)
   datePublished: string;  // ISO date
-  dateModified: string;   // ISO date
+  dateModified?: string;  // ISO date (schema dateModified + visible "Updated")
+  updatedDate?: string;   // alias for dateModified (backward-compatible); dateModified wins when both are set
   faqs?: { q: string; a: string }[];
   verdict?: Verdict;      // Quick Verdict picks — REQUIRED for comparison, alternatives and platform pages
   verdictChecked?: string; // date shown in the Quick Verdict footnote (defaults to tools.ts CHECKED)
@@ -35,7 +36,8 @@ interface Props {
   noindex?: boolean;       // drafts: render <meta robots noindex>
   review?: { toolId: string; rating?: number; summary: string }; // rating only if you have a real basis
 }
-const { title, seoTitle, description, slug, type, tools, datePublished, dateModified, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false } = Astro.props;
+const { title, seoTitle, description, slug, type, tools, datePublished, dateModified: dateModifiedProp, updatedDate, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false } = Astro.props;
+const dateModified = dateModifiedProp ?? updatedDate ?? datePublished;
 if (!verdict && (type === 'comparison' || type === 'alternatives' || type === 'platform')) throw new Error(`ArticleLayout: "${slug}" needs a verdict prop (Quick Verdict picks).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
 // <title> for search results: an explicit seoTitle wins; otherwise the long comparison format is shortened to stay ~60 chars.

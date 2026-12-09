@@ -37,7 +37,7 @@ const instGrowthContacts = includeMatching(instGrowth, /contact/i);
 const instHyperEmails = includeMatching(instHyper, /emails/i);
 const instHyperContacts = includeMatching(instHyper, /contact/i);
 const instLightEmails = includeMatching(instLight, /emails/i);
-const creditsNote = instantly.pricingNotes?.[1] ?? instantly.leadData;
+const creditsNote = instantly.pricingNotes?.find((n) => n.startsWith("Lead data and AI run on a separate")) ?? instantly.leadData;
 
 const faqs = [
   {
@@ -84,7 +84,7 @@ const verdict = {
   type="comparison"
   tools={['saleshandy', 'instantly']}
   datePublished="2026-12-07"
-  dateModified="2026-12-08"
+  dateModified="2026-12-09"
   faqs={faqs}
   verdict={verdict}
 >
