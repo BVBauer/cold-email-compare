@@ -91,6 +91,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['snov', 'apollo'],
   },
   {
+    slug: 'snov-io-vs-instantly',
+    title: 'Snov.io vs Instantly: Pricing, Features & Which Is Better (2026)',
+    description: 'Snov.io and Instantly entry prices, lead finding vs sending volume, warm-up, team seats and trials compared, using figures read from each vendor’s official pricing page.',
+    date: '2026-12-09',
+    type: 'vs',
+    tools: ['snov', 'instantly'],
+  },
+  {
     slug: 'instantly-alternatives-for-agencies',
     title: 'Best Instantly Alternatives for Agencies (2026)',
     description: 'Smartlead, Saleshandy, Woodpecker and Snov.io compared for agencies: client workspaces, white-label, seats and mailbox limits, from official pricing pages.',
@@ -105,6 +113,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     date: '2026-12-09',
     type: 'alt',
     tools: ['smartlead', 'woodpecker', 'snov', 'saleshandy', 'apollo'],
+  },
+  {
+    slug: 'snov-io-alternatives-for-cold-email-teams',
+    title: 'Best Snov.io Alternatives for Cold Email Teams (2026)',
+    description: 'Woodpecker, Apollo, Saleshandy, Instantly, lemlist and Smartlead compared as Snov.io alternatives: entry prices, lead data, seats and free trials, from official pricing pages.',
+    date: '2026-12-09',
+    type: 'alt',
+    tools: ['snov', 'woodpecker', 'apollo', 'saleshandy', 'instantly', 'lemlist', 'smartlead'],
   },
   {
     slug: 'reviews/smartlead',

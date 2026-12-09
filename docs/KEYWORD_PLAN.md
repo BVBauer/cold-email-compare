@@ -29,6 +29,8 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | # | Format | Title | Priority |
 |---|---|---|---|
 | 33 | vs | Snov.io vs Apollo: Pricing, Features & Which Is Better (2026) — LIVE (published 2026-12-08) | P1 |
+| 34 | vs | Snov.io vs Instantly: Pricing, Features & Which Is Better (2026) — LIVE (published 2026-12-09) | P1 |
+| 35 | alt | Best Snov.io Alternatives for Cold Email Teams (2026) — LIVE (published 2026-12-09) | P1 |
 
 # Phase 2 (starts after all 20 Phase 1 pages are LIVE)
 Use-case buyer guides and free calculators. Publish 2 per day in table order. Verify vendor pricing in the browser before every publish.
