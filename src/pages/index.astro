@@ -21,6 +21,7 @@ const jsonLd = [
     name: SITE.name,
     url: SITE.url,
     description: SITE.description,
+    parentOrganization: { '@type': 'Organization', name: SITE.network },
   },
   {
     '@context': 'https://schema.org',

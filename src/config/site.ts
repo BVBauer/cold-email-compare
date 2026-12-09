@@ -5,7 +5,8 @@ export const SITE = {
     'Independent B2B software reviews with real, dated pricing: cold email and sales engagement tools, plus platforms for selling digital products.',
   // Keep in sync with `site` in astro.config.mjs
   url: 'https://plainsightreviews.com',
-  contactEmail: 'celtbauer@gmail.com'
+  contactEmail: 'celtbauer@gmail.com',
+  network: 'PlainSight Media Network'
 };
 
 // FTC one-sentence disclosure — shown at the TOP of every comparison page.
