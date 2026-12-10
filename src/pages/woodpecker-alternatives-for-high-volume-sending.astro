@@ -1,0 +1,231 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error('Missing plan "' + name + '" on ' + tool.id);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error('No include matching ' + pattern + ' on plan "' + p.name + '"');
+  return found;
+}
+const num = (s: string) => Number(s.replace(/[^0-9.]/g, ''));
+// Our arithmetic: monthly list price divided by thousands of emails included per month.
+const per1k = (price: string, emails: string) => '$' + (num(price) / (num(emails.split(' ')[0]) / 1000)).toFixed(2);
+
+// The subject tool (baseline, not listed as an alternative)
+const woodpecker = toolById('woodpecker');
+const wp100k = plan(woodpecker, 'Email (100,000 emails/mo)');
+const wp250k = plan(woodpecker, 'Email (250,000 emails/mo)');
+const wp500k = plan(woodpecker, 'Email (500,000 emails/mo)');
+const wp1m = plan(woodpecker, 'Email (1,000,000 emails/mo)');
+const wp100kEmails = includeMatching(wp100k, /emails sent/i);
+const wp500kEmails = includeMatching(wp500k, /emails sent/i);
+const wp100kWarmups = includeMatching(wp100k, /warm-ups/i);
+const wp500kWarmups = includeMatching(wp500k, /warm-ups/i);
+
+const instantly = toolById('instantly');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instLight = plan(instantly, 'Light Speed');
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contacts/i);
+const instLightEmails = includeMatching(instLight, /emails/i);
+const instLightContacts = includeMatching(instLight, /contacts/i);
+
+const smartlead = toolById('smartlead');
+const slPro = plan(smartlead, 'Pro');
+const slSmart = plan(smartlead, 'Unlimited Smart');
+const slPrime = plan(smartlead, 'Unlimited Prime');
+const slProEmails = includeMatching(slPro, /email sends/i);
+const slProContacts = includeMatching(slPro, /contacts/i);
+const slSmartEmails = includeMatching(slSmart, /email sends/i);
+const slPrimeEmails = includeMatching(slPrime, /email sends/i);
+
+const saleshandy = toolById('saleshandy');
+const shPro = plan(saleshandy, 'Pro');
+const shScale = plan(saleshandy, 'Scale');
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shProSeats = includeMatching(shPro, /users/i);
+const shProProspects = includeMatching(shPro, /prospects/i);
+const shScaleEmails = includeMatching(shScale, /emails sent/i);
+
+const lemlist = toolById('lemlist');
+const lemMulti = plan(lemlist, 'Multichannel');
+
+const rows = [
+  { label: 'Woodpecker Email 100,000', p: wp100k, emails: wp100kEmails, note: 'yearly is a limited-time offer' },
+  { label: 'Instantly Hypergrowth', p: instHyper, emails: instHyperEmails, note: 'yearly confirmed 2026-12-06' },
+  { label: 'Smartlead Pro', p: slPro, emails: slProEmails, note: '' },
+  { label: 'Saleshandy Pro', p: shPro, emails: shProEmails, note: '' },
+  { label: 'Smartlead Unlimited Smart', p: slSmart, emails: slSmartEmails, note: '' },
+  { label: 'Saleshandy Scale', p: shScale, emails: shScaleEmails, note: '' },
+  { label: 'Woodpecker Email 500,000', p: wp500k, emails: wp500kEmails, note: 'yearly is a limited-time offer' },
+  { label: 'Instantly Light Speed', p: instLight, emails: instLightEmails, note: 'yearly confirmed 2026-12-06' },
+  { label: 'Smartlead Unlimited Prime', p: slPrime, emails: slPrimeEmails, note: '' },
+];
+
+const faqs = [
+  {
+    q: 'What is the best Woodpecker alternative for high-volume sending?',
+    a: `Instantly. Billed monthly, Light Speed is ${instLight.monthly}/month for ${instLightEmails}, versus ${wp500k.monthly} for Woodpecker’s 500,000-email tier, and Hypergrowth is ${instHyper.monthly}/month for ${instHyperEmails}, versus ${wp100k.monthly} for Woodpecker’s 100,000 tier. Every Instantly plan lists unlimited email accounts and warmup. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Is Woodpecker cheaper if I pay yearly?',
+    a: `Often, for now. Woodpecker shows a limited-time year-end offer of 40% off annual plans (end date not stated): ${wp100k.yearly}/month for 100,000 emails and ${wp500k.yearly}/month for 500,000. Instantly’s yearly prices (last confirmed 2026-12-06) are ${instHyper.yearly} for Hypergrowth and ${instLight.yearly} for Light Speed. If the offer ends, Woodpecker’s regular annual prices were previously higher.`,
+  },
+  {
+    q: 'Which tool sends the most emails per dollar?',
+    a: `By our arithmetic from monthly list prices, Instantly Light Speed works out to ${per1k(instLight.monthly, instLightEmails)} per 1,000 emails and Smartlead Unlimited Prime to ${per1k(slPrime.monthly, slPrimeEmails)}, against ${per1k(wp500k.monthly, wp500kEmails)} for Woodpecker’s 500,000 tier. Plan limits are caps, not guarantees of deliverability.`,
+  },
+  {
+    q: 'What about warm-ups at high volume?',
+    a: `Woodpecker counts warm-ups per tier (${wp100kWarmups} at 100,000 emails, ${wp500kWarmups} at 500,000). Instantly lists unlimited email warmup on every plan. Smartlead and Saleshandy list unlimited connected email accounts; check each vendor’s warmup terms before you scale.`,
+  },
+  {
+    q: 'Which alternatives have a free trial?',
+    a: `${smartlead.name}: ${smartlead.trial}. ${saleshandy.name}: ${saleshandy.trial}. Instantly’s pricing page mentions no trial. Woodpecker: ${woodpecker.trial}.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'instantly',
+    reason: `The lowest monthly prices at high volume: Hypergrowth ${instHyper.monthly}/mo for ${instHyperEmails} and Light Speed ${instLight.monthly}/mo for ${instLightEmails}, with unlimited email accounts and warmup.`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `The cheapest step into high volume: Pro is ${slPro.monthly}/mo (${slPro.yearly} yearly) for ${slProEmails}, with unlimited email accounts and a no-card free trial.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Scale lists no seat limit, unlimited clients and ${shScaleEmails} for ${shScale.monthly}/mo; Pro is a ${shProSeats.toLowerCase()} with ${shProEmails}.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Woodpecker Alternatives for High-Volume Sending (2026)"
+  seoTitle="Best Woodpecker Alternatives for High-Volume Sending"
+  description="Woodpecker alternatives for high-volume cold email: Instantly, Smartlead and Saleshandy prices at 100,000 to 500,000 emails a month, from official pages."
+  slug="woodpecker-alternatives-for-high-volume-sending"
+  type="alternatives"
+  tools={['instantly', 'smartlead', 'saleshandy']}
+  datePublished="2026-12-10"
+  dateModified="2026-12-10"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and prices, not deliverability testing. Per-1,000-email figures are our arithmetic from monthly list prices."
+>
+  <p>Woodpecker prices its Email plans by monthly send volume. That is predictable, but it gets expensive as volume grows: billed monthly, the 100,000-email tier is {wp100k.monthly}/month, 250,000 is {wp250k.monthly}, 500,000 is {wp500k.monthly} and 1,000,000 is {wp1m.monthly}. Warm-ups are also counted per tier ({wp100kWarmups} at 100,000 emails).</p>
+  <p>If you send a lot, here is how the high-volume plans of the alternatives we track compare. Every figure comes from the vendor’s official pricing page, checked {CHECKED}. We have not run campaigns on these tools for this page, and a plan’s send limit is a cap, not a deliverability promise.</p>
+
+  <h2>High-volume plans side by side</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">High-volume plans compared by monthly emails and price, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool and plan</th><th scope="col" class="px-3 py-2">Emails per month</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Per 1,000 emails (monthly price, our math)</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {rows.map((r) => (
+          <tr class={r.label.startsWith('Woodpecker') ? 'bg-rowtint' : ''}><th scope="row" class="px-3 py-2">{r.label}</th><td class="px-3 py-2">{r.emails}</td><td class="px-3 py-2">{r.p.monthly}</td><td class="px-3 py-2">{r.p.yearly ?? '—'}{r.note ? ' (' + r.note + ')' : ''}</td><td class="px-3 py-2">{per1k(r.p.monthly, r.emails)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">Woodpecker rows are shaded for reference. Woodpecker’s yearly prices are a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly prices were last confirmed on the Yearly toggle on 2026-12-06. Per-1,000 figures divide the monthly list price by the plan’s monthly email cap.</p>
+  <p>Planning a big ramp? Our free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many domains and mailboxes a daily volume needs, and the <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> shows what the campaign has to return.</p>
+
+  <h2>Pricing breakdown</h2>
+  <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually.</p>
+  <PricingTable tool={instantly} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={woodpecker} />
+
+  <h2>The alternatives, one by one</h2>
+  <h3>1. Instantly: best overall for high volume</h3>
+  <p>Hypergrowth is {instHyper.monthly}/month for {instHyperEmails} and {instHyperContacts}; Light Speed is {instLight.monthly}/month for {instLightEmails} and {instLightContacts}, and adds server and IP sharding and rotation (SISR). Every plan lists unlimited email accounts and unlimited warmup.</p>
+  <ProsCons
+    title="Instantly"
+    pros={[
+      `Light Speed: ${instLightEmails} for ${instLight.monthly}/month, below Woodpecker’s ${wp500k.monthly} for the same volume billed monthly.`,
+      'Unlimited email accounts and warmup on every plan.',
+      'SISR (server and IP sharding and rotation) on Light Speed.',
+    ]}
+    cons={[
+      `Contact uploads are capped (${instHyperContacts} on Hypergrowth).`,
+      'No free trial and no per-plan seat numbers stated on the pricing page.',
+      'Yearly prices were last confirmed on 2026-12-06.',
+    ]}
+  />
+
+  <h3>2. Smartlead: cheapest step into high volume</h3>
+  <p>Smartlead Pro is {slPro.monthly}/month ({slPro.yearly} billed yearly) for {slProEmails} and {slProContacts}. Unlimited Smart ({slSmart.monthly}) lists {slSmartEmails} with unlimited contacts, and Unlimited Prime ({slPrime.monthly}) lists {slPrimeEmails}, unlimited contacts, and 3 SmartServers and 3 client workspaces.</p>
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      'Unlimited email accounts on all plans.',
+      'Unlimited contacts from Unlimited Smart up.',
+      'Free trial without a card, plus 50% off the first month (as shown on the pricing page).',
+    ]}
+    cons={[
+      `Pro caps contacts at ${slProContacts.replace(' contacts', '')}.`,
+      'Per-plan seat limits are not stated on the pricing page.',
+      'Client workspaces beyond the included ones cost extra.',
+    ]}
+  />
+
+  <h3>3. Saleshandy: best for teams</h3>
+  <p>Saleshandy Pro is {shPro.monthly}/month ({shPro.yearly} billed yearly) for a {shProSeats.toLowerCase()}, {shProProspects} and {shProEmails}. Scale is {shScale.monthly}/month ({shScale.yearly} yearly) with no seat limit, unlimited clients, unlimited active prospects and {shScaleEmails}.</p>
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      'Published seat terms: team of ten on Pro, no seat limit on Scale.',
+      'Lead credits included on every plan.',
+      '7-day free trial with no card.',
+    ]}
+    cons={[
+      `Tops out at ${shScaleEmails} on the published plans; higher volumes in the top pricing table are not clearly mapped (verify on the vendor page).`,
+      'Annual plans are billed upfront.',
+      'The trial is capped at 100 emails per the pricing FAQ.',
+    ]}
+  />
+
+  <h3>Also considered: lemlist</h3>
+  <p>lemlist’s Multichannel plan lists unlimited emails and messages at {lemMulti.monthly}/month per user, but with 5 senders per user, so real volume depends on how many senders and users you pay for. It suits multichannel teams more than pure high-volume email.</p>
+  <div class="flex flex-wrap gap-2"><AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink></div>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Instantly if…</h3>
+  <p>You send 100,000+ emails a month across many mailboxes and want the lowest monthly price at that volume with unlimited warmup. This is our overall pick.</p>
+  <h3>Pick Smartlead if…</h3>
+  <p>You are moving into high volume and want the cheapest step up ({slPro.monthly}/month for {slProEmails}) with a no-card trial, or you need unlimited contacts. This is our starter value pick.</p>
+  <h3>Pick Saleshandy if…</h3>
+  <p>A team or agency sends from one account and you want published seat terms (no seat limit on Scale). This is our pick for teams.</p>
+  <h3>Stay on Woodpecker if…</h3>
+  <p>You can lock in its yearly year-end offer, or you value unlimited team members and its LinkedIn add-on more than the lowest monthly price.</p>
+  <p>Ready to compare? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+  </div>
+  <p>Want the details on two tools? Read <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a>, <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a> or <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Woodpecker pricing: <a href={woodpecker.pricingUrl} rel="nofollow noopener">{woodpecker.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED} (yearly prices last confirmed 2026-12-06).</li>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Saleshandy pricing: <a href={saleshandy.pricingUrl} rel="nofollow noopener">{saleshandy.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>lemlist pricing: <a href={lemlist.pricingUrl} rel="nofollow noopener">{lemlist.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. Per-1,000-email figures are our arithmetic. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

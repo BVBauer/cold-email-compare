@@ -305,3 +305,43 @@ Also considered: lemlist Email ($69, unlimited users, 650M+ leads database) and 
 Who should pick which: Woodpecker for a similar all-in-one price with sending priced in emails, Apollo for contact data and a free start, Saleshandy for a solo sender who wants lead credits, Instantly for sending volume, and Snov.io if finding, verifying and emailing in one plan with unlimited seats fits.
 
 https://plainsightreviews.com/snov-io-alternatives-for-cold-email-teams/
+
+## Best lemlist Alternatives for Email-Only Outreach (published 2026-12-10)
+Full roundup: https://plainsightreviews.com/lemlist-alternatives-for-email-only-outreach/
+
+Best lemlist alternatives for email-only outreach (prices checked December 10, 2026)
+
+lemlist is built for multichannel outreach. Its Multichannel plan is $109 a month per user and adds LinkedIn, SMS and calls. If you only send email, lemlist's own Email plan is $69 a month ($55 billed yearly) with 50,000 emails a month, unlimited users and email senders, and a 650M+ leads database.
+
+Instantly Growth is $47 a month for 5,000 emails and 1,000 uploaded contacts, with unlimited email accounts and warmup on every plan. Its lead database is a separate Credits subscription. No free trial is stated.
+
+Smartlead Base is the cheapest entry at $39 a month ($32 yearly) for 6,000 sends and 2,000 contacts, with unlimited email accounts and a no-card free trial.
+
+Woodpecker starts at $39 a month for 5,000 emails with unlimited contacts, team members and email accounts. Its 50,000-email tier is $79 a month, or $47.33 billed yearly under a limited-time year-end offer.
+
+Saleshandy Starter is $41 a month for 6,000 emails and 1,500 lead credits, on a single seat.
+
+An honest caveat: at about 50,000 emails a month, lemlist Email is cheaper billed monthly than the closest plans from Woodpecker ($79), Smartlead Pro ($94), Saleshandy Pro ($99) and Instantly Hypergrowth ($107).
+
+Who should pick which: Instantly for pure sending with unlimited mailboxes, Smartlead for the lowest entry price, Woodpecker for teams, Saleshandy for a solo sender who wants lead credits, and lemlist Email if you send around 50,000 emails with several users.
+
+https://plainsightreviews.com/lemlist-alternatives-for-email-only-outreach/
+
+## Best Woodpecker Alternatives for High-Volume Sending (published 2026-12-10)
+Full roundup: https://plainsightreviews.com/woodpecker-alternatives-for-high-volume-sending/
+
+Best Woodpecker alternatives for high-volume sending (prices checked December 10, 2026)
+
+Woodpecker prices Email plans by monthly volume. Billed monthly, 100,000 emails cost $119, 250,000 cost $219, 500,000 cost $499 and 1,000,000 cost $999. Warm-ups are counted per tier: 15 at 100,000 emails, 65 at 500,000.
+
+Instantly lists 125,000 emails a month on Hypergrowth for $107 and 500,000 on Light Speed for $358, with unlimited email accounts and warmup. By our arithmetic that is about $0.86 and $0.72 per 1,000 emails, versus $1.19 and $1.00 for Woodpecker's 100,000 and 500,000 tiers.
+
+Smartlead Pro is $94 a month for 90,000 sends, Unlimited Smart $174 for 150,000 and Unlimited Prime $379 for 500,000, with unlimited contacts from Smart up and a no-card free trial.
+
+Saleshandy Pro is $99 a month for 100,000 emails and ten users. Scale is $189 for 200,000 emails with unlimited users and clients.
+
+Paying yearly changes the picture for now: Woodpecker's limited-time year-end offer (40% off annual plans, end date not stated) brings 500,000 emails to $299.33 a month, close to Instantly Light Speed's $286.30 yearly figure (last confirmed December 6).
+
+Who should pick which: Instantly for the lowest monthly price at volume, Smartlead for the cheapest step into high volume, Saleshandy for teams that want published seat terms, and Woodpecker if you can lock in its yearly offer.
+
+https://plainsightreviews.com/woodpecker-alternatives-for-high-volume-sending/

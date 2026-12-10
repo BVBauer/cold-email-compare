@@ -15,8 +15,8 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 9 | vs | Instantly vs Apollo: Pricing, Features & Which Is Better (2026) — LIVE | P2 |
 | 10 | alt | Best Instantly Alternatives for Agencies (2026) — LIVE | P1 |
 | 11 | alt | Best Smartlead Alternatives for Small Teams on a Budget (2026) — LIVE | P1 |
-| 12 | alt | Best lemlist Alternatives for Email-Only Outreach (2026) | P1 |
-| 13 | alt | Best Woodpecker Alternatives for High-Volume Sending (2026) | P1 |
+| 12 | alt | Best lemlist Alternatives for Email-Only Outreach (2026) — LIVE (published 2026-12-10) | P1 |
+| 13 | alt | Best Woodpecker Alternatives for High-Volume Sending (2026) — LIVE (published 2026-12-10) | P1 |
 | 14 | alt | Best Apollo Alternatives for Cold Email Outreach (2026) | P2 |
 | 15 | alt | Best Mailshake Alternatives for Multichannel Outreach (2026) | P2 |
 | 16 | review | Smartlead Review: Honest Pros, Cons & Real Pricing — LIVE at /reviews/smartlead/ (pricing checked 2026-12-08) | P1 |

@@ -1,0 +1,248 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+// The subject tool (baseline, not listed as an alternative)
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contacts/i);
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contacts/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slProEmails = includeMatching(slPro, /email sends/i);
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp50k = plan(woodpecker, 'Email (50,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp5kWarmups = includeMatching(wp5k, /warm-ups/i);
+const wp50kEmails = includeMatching(wp50k, /emails sent/i);
+const wp50kWarmups = includeMatching(wp50k, /warm-ups/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shProSeats = includeMatching(shPro, /users/i);
+
+const faqs = [
+  {
+    q: 'What is the best lemlist alternative if I only send email?',
+    a: `Instantly is our overall pick for email-only outreach: it is built around sending, lists unlimited email accounts and unlimited warmup on every plan, and starts at ${instGrowth.monthly}/month for ${instGrowthEmails}. Smartlead (${slBase.monthly}/month) is the cheapest entry, and Woodpecker (${wp5k.monthly}/month) is the best fit for teams. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Do I need lemlist Multichannel for email-only outreach?',
+    a: `No. lemlist’s Multichannel plan (${lemMulti.monthly}/month per user, billed monthly) adds LinkedIn, SMS and calls. If you only send email, lemlist’s own Email plan (${lemEmail.monthly}/month, ${lemEmail.yearly}/month billed yearly) already lists ${lemEmailVolume} and unlimited users and email senders.`,
+  },
+  {
+    q: 'Which lemlist alternative is cheapest?',
+    a: `By entry price, Smartlead Base at ${slBase.monthly}/month (${slBase.yearly} billed yearly) for ${slBaseEmails}, and Woodpecker at ${wp5k.monthly}/month for ${wp5kEmails}. Saleshandy Starter is ${shStarter.monthly} and Instantly Growth ${instGrowth.monthly}. All are below lemlist Email’s ${lemEmail.monthly}, but they also include far fewer emails per month.`,
+  },
+  {
+    q: 'Is lemlist Email good value for high email volume?',
+    a: `At around 50,000 emails a month, yes. lemlist Email lists ${lemEmailVolume} for ${lemEmail.monthly}/month. The closest plans we track cost more billed monthly: Woodpecker ${wp50k.monthly} (${wp50kEmails}), Smartlead Pro ${slPro.monthly} (${slProEmails}), Saleshandy Pro ${shPro.monthly} (${shProEmails}) and Instantly Hypergrowth ${instHyper.monthly} (${instHyperEmails}). Those plans include more emails or other limits, so compare on the volume you will actually send.`,
+  },
+  {
+    q: 'Which alternatives have a free trial?',
+    a: `${smartlead.name}: ${smartlead.trial}. ${woodpecker.name}: ${woodpecker.trial}. ${saleshandy.name}: ${saleshandy.trial}. Instantly’s pricing page mentions no trial. lemlist: ${lemlist.trial}.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'instantly',
+    reason: `Email-first, with unlimited email accounts and warmup on every plan. Growth is ${instGrowth.monthly}/mo for ${instGrowthEmails}; Hypergrowth (${instHyper.monthly}) lists ${instHyperEmails}.`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `The lowest entry price we track: Base is ${slBase.monthly}/mo (${slBase.yearly} yearly) for ${slBaseEmails} with unlimited email accounts and a free trial with no card.`,
+  },
+  teams: {
+    tool: 'woodpecker',
+    reason: `Unlimited team members and email accounts on every plan. ${wp5k.monthly}/mo for ${wp5kEmails}, or ${wp50k.monthly}/mo for ${wp50kEmails}.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best lemlist Alternatives for Email-Only Outreach (2026)"
+  seoTitle="Best lemlist Alternatives for Email-Only Outreach"
+  description="lemlist alternatives for email-only outreach: Instantly, Smartlead, Woodpecker and Saleshandy prices, send limits and trials from official pricing pages."
+  slug="lemlist-alternatives-for-email-only-outreach"
+  type="alternatives"
+  tools={['instantly', 'smartlead', 'woodpecker', 'saleshandy']}
+  datePublished="2026-12-10"
+  dateModified="2026-12-10"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and features, not deliverability testing."
+>
+  <p>lemlist is built for multichannel outreach: its Multichannel plan ({lemMulti.monthly}/month per user, billed monthly) adds LinkedIn, SMS and calls to email. If your outreach is email only, you are paying for features you won’t use on that plan, and even lemlist’s Email plan ({lemEmail.monthly}/month, {lemEmail.yearly}/month billed yearly) bundles a 650M+ leads database you may not need.</p>
+  <p>Here are the email-focused alternatives we track, compared on entry price, send limits, mailboxes and trials. Every figure comes from the vendor’s official pricing page, checked {CHECKED}. We have not run campaigns on these tools for this page. One honest note up front: at around 50,000 emails a month, lemlist Email is cheaper than the closest plans below, so the alternatives win mainly at lower volume, at very high volume, or on mailbox and warmup terms.</p>
+
+  <h2>Entry plans side by side</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[52rem] text-left text-sm">
+      <caption class="sr-only">Entry plans of lemlist alternatives for email-only outreach, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool (entry plan)</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Emails per month</th><th scope="col" class="px-3 py-2">Contacts</th><th scope="col" class="px-3 py-2">Mailboxes</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Instantly (Growth)</th><td class="px-3 py-2">{instGrowth.monthly}</td><td class="px-3 py-2">{instGrowth.yearly} (confirmed 2026-12-06)</td><td class="px-3 py-2">{instGrowthEmails}</td><td class="px-3 py-2">{instGrowthContacts}</td><td class="px-3 py-2">Unlimited email accounts and warmup</td><td class="px-3 py-2">None stated</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Smartlead (Base)</th><td class="px-3 py-2">{slBase.monthly}</td><td class="px-3 py-2">{slBase.yearly}</td><td class="px-3 py-2">{slBaseEmails}</td><td class="px-3 py-2">{slBaseContacts}</td><td class="px-3 py-2">Unlimited email accounts</td><td class="px-3 py-2">Free trial, no card; 50% off first month</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">Unlimited email accounts; {wp5kWarmups}</td><td class="px-3 py-2">14 days, no card</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Saleshandy (Starter)</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">{shStarterEmails}</td><td class="px-3 py-2">{shStarterProspects}</td><td class="px-3 py-2">Unlimited connected; rotation up to 10</td><td class="px-3 py-2">7 days, no card</td></tr>
+        <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">For reference: lemlist (Email)</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly} ({lemEmail.quarterly} quarterly)</td><td class="px-3 py-2">{lemEmailVolume}</td><td class="px-3 py-2">Unlimited (comparison table)</td><td class="px-3 py-2">Unlimited users and email senders</td><td class="px-3 py-2">Free trial</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly prices were last confirmed on the Yearly toggle on 2026-12-06. Saleshandy counts “active prospects”, which is not the same as stored contacts.</p>
+
+  <h2>Closest match to lemlist Email’s volume</h2>
+  <p>lemlist Email lists {lemEmailVolume}. These are the nearest plans by monthly volume, billed monthly:</p>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Plans closest to 50,000 emails per month, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool and plan</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Emails per month</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">lemlist Email</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly}</td><td class="px-3 py-2">{lemEmailVolume}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 50,000</th><td class="px-3 py-2">{wp50k.monthly}</td><td class="px-3 py-2">{wp50k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp50kEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Smartlead Pro</th><td class="px-3 py-2">{slPro.monthly}</td><td class="px-3 py-2">{slPro.yearly}</td><td class="px-3 py-2">{slProEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Saleshandy Pro</th><td class="px-3 py-2">{shPro.monthly}</td><td class="px-3 py-2">{shPro.yearly}</td><td class="px-3 py-2">{shProEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Instantly Hypergrowth</th><td class="px-3 py-2">{instHyper.monthly}</td><td class="px-3 py-2">{instHyper.yearly} (confirmed 2026-12-06)</td><td class="px-3 py-2">{instHyperEmails}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Billed yearly, Woodpecker’s 50,000-email tier ({wp50k.yearly}/month under the limited-time offer) is below lemlist Email’s {lemEmail.yearly}. Before you choose a tier, estimate the volume you need: our free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many domains and mailboxes a daily volume requires, and the <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> shows what a campaign has to return to cover the tool.</p>
+
+  <h2>Pricing breakdown</h2>
+  <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually.</p>
+  <PricingTable tool={instantly} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={saleshandy} />
+
+  <h2>The alternatives, one by one</h2>
+  <h3>1. Instantly: best overall for email-only outreach</h3>
+  <p>Instantly is built around sending. Growth is {instGrowth.monthly}/month for {instGrowthEmails} and {instGrowthContacts}, with unlimited email accounts and unlimited warmup. Hypergrowth ({instHyper.monthly}/month) lists {instHyperContacts} and {instHyperEmails}. Lead data is a separate Credits subscription, so you only pay for it if you want it.</p>
+  <ProsCons
+    title="Instantly"
+    pros={[
+      'Unlimited email accounts and warmup on every Outreach plan.',
+      `Clear volume tiers, from ${instGrowthEmails} up to 500,000 on Light Speed.`,
+      'Lead database is optional (separate Credits plan), not bundled into the price.',
+    ]}
+    cons={[
+      `Growth caps uploads at ${instGrowthContacts}.`,
+      'No free trial and no per-plan seat numbers stated on the pricing page.',
+      'Yearly prices were last confirmed on 2026-12-06; the toggle did not switch on later checks.',
+    ]}
+  />
+
+  <h3>2. Smartlead: best starter value</h3>
+  <p>Smartlead Base is {slBase.monthly}/month ({slBase.yearly} billed yearly) for {slBaseEmails} and {slBaseContacts}, with unlimited email accounts on every plan, a free trial with no card and 50% off the first month shown on its page. Pro ({slPro.monthly}/month) lists {slProEmails}.</p>
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Lowest entry price we track: ${slBase.monthly}/month.`,
+      'Unlimited email accounts on all plans.',
+      'Free trial without a card, plus 50% off the first month (as shown on the pricing page).',
+    ]}
+    cons={[
+      `Base caps contacts at ${slBaseContacts.replace(' contacts', '')}.`,
+      'Per-plan seat limits are not stated on the pricing page.',
+      'Trial length is not stated.',
+    ]}
+  />
+
+  <h3>3. Woodpecker: best for teams</h3>
+  <p>Woodpecker’s Email plans list unlimited team members, unlimited email accounts, unlimited contacts and unlimited email verification. The entry tier is {wp5k.monthly}/month for {wp5kEmails} with {wp5kWarmups}; the 50,000-email tier is {wp50k.monthly}/month with {wp50kWarmups}.</p>
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      'Unlimited team members and email accounts on every plan.',
+      '14-day free trial with all features and no card.',
+      `Low yearly prices under the limited-time offer (${wp5k.yearly}/month on the entry tier).`,
+    ]}
+    cons={[
+      `Warm-ups are counted per tier (${wp5kWarmups} on the entry plan).`,
+      'The low yearly price depends on a promotion with no stated end date.',
+      'The pricing FAQ says the trial lasts 14 days or 500 cold emails, whichever comes first.',
+    ]}
+  />
+
+  <h3>4. Saleshandy: best if you still want lead credits</h3>
+  <p>Saleshandy Starter is {shStarter.monthly}/month ({shStarter.yearly} billed yearly) for {shStarterEmails}, {shStarterProspects} and {shStarterCredits}. It is a single seat; Pro ({shPro.monthly}/month) is a {shProSeats.toLowerCase()} with {shProEmails}. It keeps one thing lemlist users like, a built-in lead finder, at a lower price.</p>
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `${shStarterCredits} included, from an 852M+ contact database.`,
+      'Unlimited email accounts connected, with sender rotation.',
+      '7-day free trial with no card.',
+    ]}
+    cons={[
+      'Starter is a single seat.',
+      'The trial is capped at 100 emails per the pricing FAQ.',
+      'Multichannel steps exist if you need them later, but that is not this page’s focus.',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Instantly if…</h3>
+  <p>Email is your only channel and you want to add mailboxes and warmup without per-account fees. This is our overall pick.</p>
+  <h3>Pick Smartlead if…</h3>
+  <p>You want the cheapest way to start ({slBase.monthly}/month) and a no-card trial. This is our starter value pick.</p>
+  <h3>Pick Woodpecker if…</h3>
+  <p>Several people send, and you want everyone on one plan with unlimited team members. This is our pick for teams.</p>
+  <h3>Pick Saleshandy if…</h3>
+  <p>You are one person sending and still want lead credits built in.</p>
+  <h3>Stay on lemlist Email if…</h3>
+  <p>You send around 50,000 emails a month with several users and value the built-in leads database: {lemEmail.monthly}/month for {lemEmailVolume} and unlimited users is hard to beat at that volume.</p>
+  <p>Ready to compare? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="woodpecker">See Woodpecker plans</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+  </div>
+  <p>Want the details on two tools? Read <a href="/instantly-vs-lemlist/">Instantly vs lemlist</a>, <a href="/smartlead-vs-lemlist/">Smartlead vs lemlist</a> or <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>lemlist pricing: <a href={lemlist.pricingUrl} rel="nofollow noopener">{lemlist.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED} (yearly prices last confirmed 2026-12-06).</li>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Woodpecker pricing: <a href={woodpecker.pricingUrl} rel="nofollow noopener">{woodpecker.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Saleshandy pricing: <a href={saleshandy.pricingUrl} rel="nofollow noopener">{saleshandy.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

@@ -139,6 +139,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['gumroad', 'etsy'],
   },
   {
+    slug: 'lemlist-alternatives-for-email-only-outreach',
+    title: 'Best lemlist Alternatives for Email-Only Outreach (2026)',
+    description: 'Instantly, Smartlead, Woodpecker and Saleshandy compared for email-only outreach: entry prices, send limits, mailboxes and trials, from official pricing pages.',
+    date: '2026-12-10',
+    type: 'alt',
+    tools: ['lemlist', 'instantly', 'smartlead', 'woodpecker', 'saleshandy'],
+  },
+  {
+    slug: 'woodpecker-alternatives-for-high-volume-sending',
+    title: 'Best Woodpecker Alternatives for High-Volume Sending (2026)',
+    description: 'Instantly, Smartlead and Saleshandy compared with Woodpecker at 100,000 to 500,000 emails a month: prices, per-1,000 cost and limits, from official pricing pages.',
+    date: '2026-12-10',
+    type: 'alt',
+    tools: ['woodpecker', 'instantly', 'smartlead', 'saleshandy'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',
