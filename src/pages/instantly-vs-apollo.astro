@@ -3,6 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import ProsCons from '../components/ProsCons.astro';
 import PricingTable from '../components/PricingTable.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
+import RecommendedTools from '../components/RecommendedTools.astro';
 import { toolById, CHECKED, checkedOf } from '../data/tools';
 const APOLLO_CHECKED = checkedOf('apollo');
 import type { Plan, Tool } from '../data/tools';
@@ -161,6 +162,12 @@ const verdict = {
     <AffiliateLink tool="apollo">See Apollo plans</AffiliateLink>
   </div>
   <p>Weighing Instantly against a tool that bundles lead finding? Read <a href="/snov-io-vs-instantly/">Snov.io vs Instantly</a>.</p>
+
+  <RecommendedTools
+    tools={['smartlead', 'woodpecker', 'saleshandy']}
+    heading="Need a sending tool instead? Three alternatives"
+    intro="Apollo is a contact database with sequences built in; Instantly is a sending platform. If sending at volume is the main job, these three list unlimited connected email accounts, with entry plans from $39 to $41 a month billed monthly (per each vendor’s pricing page when we checked). Saleshandy also includes lead finding."
+  />
 
   <h2>Sources and methodology</h2>
   <ul>

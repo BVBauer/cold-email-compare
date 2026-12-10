@@ -3,6 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import ProsCons from '../components/ProsCons.astro';
 import PricingTable from '../components/PricingTable.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
+import RecommendedTools from '../components/RecommendedTools.astro';
 import { toolById, CHECKED } from '../data/tools';
 import type { Plan, Tool } from '../data/tools';
 
@@ -151,6 +152,12 @@ const verdict = {
     <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
     <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
   </div>
+
+  <RecommendedTools
+    tools={['smartlead', 'woodpecker', 'saleshandy']}
+    heading="Not sold on either? Three email-first alternatives"
+    intro="If you mostly send cold email and want many mailboxes without per-inbox fees, these three list unlimited connected email accounts, with entry plans from $39 to $41 a month billed monthly (per each vendor’s pricing page when we checked). We compare them head to head on our comparison pages."
+  />
 
   <h2>Sources and methodology</h2>
   <ul>
