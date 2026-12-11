@@ -27,6 +27,8 @@ export const TOOL_FACETS: Record<string, ToolFacets> = {
   apollo: { freePlan: true, freeTrial: true, leadData: true, linkedin: false, unlimitedUsers: false },
   // Trial plan $0 (renews monthly); credits on every plan; LinkedIn slots sold separately; unlimited team seats
   snov: { freePlan: true, freeTrial: false, leadData: true, linkedin: true, unlimitedUsers: true },
+  // No free plan or trial (FAQ: payment up front); 50 Data Finder credits on Starter; LinkedIn not named (social steps only); 1 email address on Starter
+  mailshake: { freePlan: false, freeTrial: false, leadData: true, linkedin: false, unlimitedUsers: false },
 };
 
 export const FACET_LABELS: { key: keyof ToolFacets; label: string }[] = [

@@ -155,6 +155,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['woodpecker', 'instantly', 'smartlead', 'saleshandy'],
   },
   {
+    slug: 'apollo-alternatives-for-cold-email-outreach',
+    title: 'Best Apollo Alternatives for Cold Email Outreach (2026)',
+    description: 'Saleshandy, Snov.io, lemlist, Instantly, Smartlead and Woodpecker compared as Apollo alternatives for cold email: entry prices, sending limits, seats, lead data and trials, from official pricing pages.',
+    date: '2026-12-11',
+    type: 'alt',
+    tools: ['apollo', 'saleshandy', 'snov', 'lemlist', 'instantly', 'smartlead', 'woodpecker'],
+  },
+  {
+    slug: 'mailshake-alternatives-for-multichannel-outreach',
+    title: 'Best Mailshake Alternatives for Multichannel Outreach (2026)',
+    description: 'lemlist, Woodpecker and Snov.io compared with Mailshake for multichannel outreach (email, LinkedIn, calls): prices, channels, seats and trials, from official pricing pages.',
+    date: '2026-12-11',
+    type: 'alt',
+    tools: ['mailshake', 'lemlist', 'woodpecker', 'snov', 'saleshandy', 'apollo'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',

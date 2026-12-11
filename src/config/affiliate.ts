@@ -56,6 +56,12 @@ export const AFFILIATE_LINKS: Record<string, AffiliateLink> = {
     program: 'Snov.io Affiliate Program',
     applyUrl: 'https://snov.io/affiliate-program',
   },
+  mailshake: {
+    url: 'https://mailshake.com/', // plain vendor homepage — not yet applied to the Mailshake affiliate program
+    placeholder: true,
+    program: 'Mailshake Affiliate Program – not yet applied',
+    applyUrl: 'https://mailshake.com/affiliate-program/', // linked from the Mailshake site footer; HTTP 200 via plain fetch on 2026-12-11
+  },
   // Seller platforms (docs/PLATFORM_RESEARCH_2026-12-07.md). Links stay plain until an official affiliate link exists.
   gumroad: {
     url: 'https://gumroad.com/', // plain link — no Gumroad program for referring sellers found

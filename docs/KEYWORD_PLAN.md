@@ -17,8 +17,8 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 11 | alt | Best Smartlead Alternatives for Small Teams on a Budget (2026) — LIVE | P1 |
 | 12 | alt | Best lemlist Alternatives for Email-Only Outreach (2026) — LIVE (published 2026-12-10) | P1 |
 | 13 | alt | Best Woodpecker Alternatives for High-Volume Sending (2026) — LIVE (published 2026-12-10) | P1 |
-| 14 | alt | Best Apollo Alternatives for Cold Email Outreach (2026) | P2 |
-| 15 | alt | Best Mailshake Alternatives for Multichannel Outreach (2026) | P2 |
+| 14 | alt | Best Apollo Alternatives for Cold Email Outreach (2026) — LIVE (published 2026-12-11) | P2 |
+| 15 | alt | Best Mailshake Alternatives for Multichannel Outreach (2026) — LIVE (published 2026-12-11) | P2 |
 | 16 | review | Smartlead Review: Honest Pros, Cons & Real Pricing — LIVE at /reviews/smartlead/ (pricing checked 2026-12-08) | P1 |
 | 17 | review | Woodpecker Review: Honest Pros, Cons & Real Pricing | P1 |
 | 18 | review | Saleshandy Review: Honest Pros, Cons & Real Pricing | P1 |

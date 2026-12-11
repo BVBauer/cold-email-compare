@@ -15,6 +15,9 @@
  * 2026-12-10: Instantly, Smartlead, lemlist, Woodpecker (all six Email tiers, monthly and annual) and Saleshandy re-checked in the
  * browser; every recorded price and limit matched 2026-12-09. Instantly's Yearly toggle again did not switch (yearly figures stay
  * attributed to 2026-12-06). Apollo and Snov.io were not re-checked.
+ * 2026-12-11: no browser check was possible (box browser down). Mailshake added from the official pricing page HTML
+ * (https://mailshake.com/pricing/, plain HTTP fetch, not a browser render); its own `checked` is 2026-12-11. CHECKED and the
+ * other vendors' figures are unchanged (static-HTML spot checks of their pricing pages showed no clear differences).
  */
 export const CHECKED = '2026-12-10';
 export type Status = 'verified' | 'verify';
@@ -465,6 +468,63 @@ export const TOOLS: Tool[] = [
       'Unused credits expire every 30 days but can roll over on an annual plan or with plan renewal enabled; unused recipients expire after 30 days and do not roll over.',
       'LinkedIn account slots are not included in the price and are purchased separately at $69/mo per slot (monthly) or $55/mo per slot (annual).',
       'All Sales Suite plans list unlimited team seats, unlimited sender slots, unlimited follow-ups and unlimited campaigns.',
+    ],
+  },
+  {
+    id: 'mailshake',
+    name: 'Mailshake',
+    url: 'https://mailshake.com',
+    pricingUrl: 'https://mailshake.com/pricing/',
+    checked: '2026-12-11',
+    tagline: 'Cold email and sales engagement: email sequences, a built-in phone dialer and social steps, with a Data Finder add-on.',
+    bestFor: 'Teams that want cold email plus built-in phone calling in one sequence',
+    entryMonthly: '$29',
+    entryYearly: '$25',
+    entryStatus: 'verified',
+    mailboxes: '1 email address on Starter, 2 on Email Outreach, 10 on Sales Engagement; unlimited on the Agency plan (talk to sales)',
+    leadData: '50 Data Finder credits on Starter and Email Outreach, 2,500 on Sales Engagement; Data Finder add-on $19/mo ($17/mo yearly)',
+    multichannel: 'Phone dialer on Sales Engagement (5 phone numbers, power dialer); site mentions social steps; LinkedIn not named on the pricing page',
+    trial: 'No free trial (pricing FAQ: payment is collected up front)',
+    schemaPrice: 29,
+    plans: [
+      {
+        name: 'Starter',
+        monthly: '$29',
+        yearly: '$25',
+        includes: ['1 email address per account', '1,500 email sends/month', 'Unlimited uploaded contacts', '50 free Data Finder credits', 'Unlimited email warmup', 'Unlimited email verification', 'A/B testing'],
+        status: 'verified',
+        note: 'Read from the official pricing page HTML (plain HTTP fetch, not a browser) on 2026-12-11.',
+      },
+      {
+        name: 'Email Outreach',
+        monthly: '$49',
+        yearly: '$45',
+        includes: ['2 email addresses per account', 'Unlimited email sends/month', 'Unlimited uploaded contacts', '50 free Data Finder credits', 'Email rotation', 'Unified inbox', 'Salesforce / Pipedrive / HubSpot integrations'],
+        status: 'verified',
+        note: 'Marked “Most Popular”. Read from the official pricing page HTML (not a browser) on 2026-12-11.',
+      },
+      {
+        name: 'Sales Engagement',
+        monthly: '$99',
+        yearly: '$85',
+        includes: ['10 email addresses per account', 'Unlimited email sends/month', '2,500 free Data Finder credits', '5 phone numbers', 'Power phone dialer', 'Unlimited free dialer minutes to North American numbers', 'Phone scripts, custom tasks, 1-on-1 onboarding call'],
+        status: 'verified',
+        note: 'Described on the page as “for advanced outreach programs that need a multichannel solution”. Read from the official pricing page HTML (not a browser) on 2026-12-11.',
+      },
+      {
+        name: 'Agency',
+        monthly: 'Custom',
+        includes: ['All of Sales Engagement', 'Unlimited email addresses', 'Talk to sales (no published price)'],
+        status: 'verified',
+      },
+    ],
+    pricingNotes: [
+      'Prices and limits were read from the official pricing page HTML (https://mailshake.com/pricing/) via a plain HTTP fetch on 2026-12-11, not in a browser. The page has a Monthly / Yearly toggle; yearly figures are the per-month prices shown in the Yearly view ($25 / $45 / $85, next to $29 / $49 / $99). Whether yearly plans are billed upfront is not stated.',
+      'Per-user pricing is not stated on the plan cards. The pricing FAQ says billing “is based on how many users you purchase” and that each paid user lets your team connect 1 mail account, so treat the prices as per user and confirm with Mailshake (verify).',
+      'Free trial: none. The pricing FAQ says “No, we collect payment up front” and points to concierge onboarding and support resources instead. Plans can be cancelled before the renewal date.',
+      'Add-ons: Data Finder $19/mo ($17/mo yearly); Ready to Use Mailboxes $12/mo ($11/mo yearly). How many mailboxes or credits each add-on price covers was not stated in the page text.',
+      'Channels: the phone dialer is listed on Sales Engagement. Mailshake’s homepage describes multi-channel outreach “across phone, email, and social” and a Social Automation feature; LinkedIn is not named on the pricing, features or home pages as read on 2026-12-11 (verify which social networks are supported).',
+      'Agencies: the FAQ recommends that each client creates its own team (the client is billed) and adds the agency as a user.',
     ],
   },
 ];

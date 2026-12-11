@@ -1,0 +1,243 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error('Missing plan "' + name + '" on ' + tool.id);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error('No include matching ' + pattern + ' on plan "' + p.name + '"');
+  return found;
+}
+const num = (s: string) => Number(s.replace(/[^0-9.]/g, ''));
+
+// The subject tool (baseline, not listed as an alternative)
+const apollo = toolById('apollo');
+const APOLLO_CHECKED = apollo.checked ?? CHECKED;
+const apFree = plan(apollo, 'Free');
+const apBasic = plan(apollo, 'Basic');
+const apPro = plan(apollo, 'Professional');
+const apFreeCredits = includeMatching(apFree, /credits/i);
+const apDaily = includeMatching(apBasic, /emails\/day/i);
+const apProMailboxes = includeMatching(apPro, /mailboxes/i);
+// Our arithmetic: per-seat monthly price times 3 seats.
+const team3 = (price: string) => '$' + (num(price) * 3).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shProSeats = includeMatching(shPro, /users/i);
+const shProCredits = includeMatching(shPro, /lead credits/i);
+
+const snov = toolById('snov');
+const SNOV_CHECKED = snov.checked ?? CHECKED;
+const snTrial = plan(snov, 'Trial');
+const snStarter = plan(snov, 'Starter');
+const snProS = plan(snov, 'Pro S');
+const snTrialCredits = includeMatching(snTrial, /credits/i);
+const snTrialRecipients = includeMatching(snTrial, /recipients/i);
+const snStarterCredits = includeMatching(snStarter, /credits/i);
+const snStarterRecipients = includeMatching(snStarter, /recipients/i);
+const snStarterWarmups = includeMatching(snStarter, /warm-ups/i);
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+
+const instantly = toolById('instantly');
+const inGrowth = plan(instantly, 'Growth');
+const inGrowthEmails = includeMatching(inGrowth, /emails/i);
+const inGrowthContacts = includeMatching(inGrowth, /contacts/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseVerified = includeMatching(slBase, /verified prospect/i);
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp5kCredits = includeMatching(wp5k, /Lead Finder/i);
+
+const faqs = [
+  {
+    q: 'What is the best Apollo alternative for cold email outreach?',
+    a: `Saleshandy, for most people who mainly want to send cold email with lead data in the same plan. Starter is ${shStarter.monthly}/month (${shStarter.yearly} billed yearly) with ${shStarterEmails} and ${shStarterCredits}, and Saleshandy lists unlimited connected email accounts with sender rotation. Apollo’s Free and Basic plans cap sending at ${apDaily} on 1 mailbox per user. Saleshandy prices were checked on ${CHECKED}; Apollo’s on ${APOLLO_CHECKED}.`,
+  },
+  {
+    q: 'Is there a free alternative to Apollo?',
+    a: `Snov.io has a $0 Trial plan that renews every month (${snTrialCredits}, ${snTrialRecipients}); some features such as bulk search, export and integrations are not available on it. None of the other tools we track lists a free plan. Smartlead, Saleshandy, Woodpecker and lemlist offer free trials instead. Apollo itself has a $0 Free plan with ${apFreeCredits}.`,
+  },
+  {
+    q: 'Why look for an Apollo alternative for cold email?',
+    a: `Apollo is a sales-intelligence platform first. Its Free and Basic plans allow 1 mailbox per user and ${apDaily}, and paid plans are priced per seat (Basic ${apBasic.monthly}/seat billed monthly). Unlimited Google/Microsoft mailboxes start on Professional at ${apPro.monthly}/seat. Dedicated cold email tools price by send volume or contacts and list unlimited sending accounts on lower plans.`,
+  },
+  {
+    q: 'Which alternative is cheapest for a team of three?',
+    a: `By our arithmetic, three Apollo Basic seats cost ${team3(apBasic.monthly)}/month billed monthly. lemlist’s Email plan is ${lemEmail.monthly}/month with unlimited users and email senders, and Snov.io Starter (${snStarter.monthly}) lists unlimited team seats. Saleshandy Pro is ${shPro.monthly}/month for a ${shProSeats.toLowerCase()}. Seat terms change, so check each vendor page.`,
+  },
+  {
+    q: 'Do these alternatives include a lead database like Apollo?',
+    a: `Several do, in smaller amounts: Saleshandy includes ${shStarterCredits} on Starter, Snov.io Starter ${snStarterCredits}, Woodpecker ${wp5kCredits} on its 5,000-email plan, and lemlist Email lists a 650M+ leads database. Instantly sells lead data as a separate Credits subscription. If contact data is your main need, Apollo’s credits are hard to beat; these tools are stronger on sending.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'saleshandy',
+    reason: `Sending plus lead data in one plan: Starter ${shStarter.monthly}/mo (${shStarter.yearly} yearly) with ${shStarterEmails}, ${shStarterCredits} and unlimited connected email accounts, plus a 7-day no-card trial.`,
+  },
+  starter: {
+    tool: 'snov',
+    reason: `A $0 Trial plan that renews monthly, then Starter at ${snStarter.monthly}/mo (${snStarter.yearly} yearly) with ${snStarterCredits}, unlimited monthly emails and unlimited team seats.`,
+  },
+  teams: {
+    tool: 'lemlist',
+    reason: `The Email plan is ${lemEmail.monthly}/mo (${lemEmail.yearly} yearly) for unlimited users and email senders, ${lemEmailVolume} and a 650M+ leads database, instead of paying per seat.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Apollo Alternatives for Cold Email Outreach (2026)"
+  seoTitle="Best Apollo Alternatives for Cold Email Outreach"
+  description="Apollo alternatives for cold email: Saleshandy, Snov.io, lemlist, Instantly and more compared on price, sending limits, seats and lead data."
+  slug="apollo-alternatives-for-cold-email-outreach"
+  type="alternatives"
+  tools={['saleshandy', 'snov', 'lemlist']}
+  datePublished="2026-12-11"
+  dateModified="2026-12-11"
+  faqs={faqs}
+  verdict={verdict}
+  verdictChecked={CHECKED}
+  verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and prices, not deliverability testing. Apollo and Snov.io prices were last read on 2026-12-08; the others on 2026-12-10."
+>
+  <p>Apollo is built around its B2B contact database. Sequences are included, but on the Free and Basic plans you get 1 mailbox per user and {apDaily}, and paid plans are priced per seat: Basic is {apBasic.monthly}/seat billed monthly ({apBasic.yearly} billed yearly) and Professional, which adds {apProMailboxes.toLowerCase()}, is {apPro.monthly}/seat.</p>
+  <p>If you mainly want to send cold email at volume, with some lead data on the side, a dedicated cold email tool is usually a better fit. Here are the alternatives we track, compared on entry price, sending limits, seats, lead data and trials. Every figure comes from the vendor’s official pricing page. We have not run campaigns on these tools for this page.</p>
+
+  <h2>Entry plans side by side</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[52rem] text-left text-sm">
+      <caption class="sr-only">Entry plans of Apollo alternatives, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool (entry plan)</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Seats</th><th scope="col" class="px-3 py-2">Sending</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Saleshandy (Starter)</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">Single seat (Pro: {shProSeats.toLowerCase()})</td><td class="px-3 py-2">{shStarterEmails}; unlimited connected email accounts</td><td class="px-3 py-2">{shStarterCredits}</td><td class="px-3 py-2">7 days, no card</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Snov.io (Trial / Starter)</th><td class="px-3 py-2">$0 / {snStarter.monthly}</td><td class="px-3 py-2">$0 / {snStarter.yearly}</td><td class="px-3 py-2">Unlimited team seats</td><td class="px-3 py-2">{snStarterRecipients}; unlimited monthly emails</td><td class="px-3 py-2">{snStarterCredits}</td><td class="px-3 py-2">Free Trial plan, renews monthly</td></tr>
+        <tr><th scope="row" class="px-3 py-2">lemlist (Email)</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly}</td><td class="px-3 py-2">Unlimited users</td><td class="px-3 py-2">{lemEmailVolume}; unlimited email senders</td><td class="px-3 py-2">650M+ leads database; email and phone finder</td><td class="px-3 py-2">14-day free trial</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Instantly (Growth)</th><td class="px-3 py-2">{inGrowth.monthly}</td><td class="px-3 py-2">{inGrowth.yearly} (confirmed 2026-12-06)</td><td class="px-3 py-2">Not stated (verify)</td><td class="px-3 py-2">{inGrowthEmails}; unlimited accounts and warmup</td><td class="px-3 py-2">Separate Credits subscription</td><td class="px-3 py-2">None stated</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Smartlead (Base)</th><td class="px-3 py-2">{slBase.monthly}</td><td class="px-3 py-2">{slBase.yearly}</td><td class="px-3 py-2">Not stated (verify)</td><td class="px-3 py-2">{slBaseEmails}; unlimited email accounts</td><td class="px-3 py-2">{slBaseVerified}</td><td class="px-3 py-2">Free trial, no card</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly} (limited-time offer)</td><td class="px-3 py-2">Unlimited team members</td><td class="px-3 py-2">{wp5kEmails}; unlimited email accounts</td><td class="px-3 py-2">{wp5kCredits}</td><td class="px-3 py-2">14 days, no card</td></tr>
+        <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">For reference: Apollo (Free / Basic)</th><td class="px-3 py-2">$0 / {apBasic.monthly} per seat</td><td class="px-3 py-2">$0 / {apBasic.yearly} per seat</td><td class="px-3 py-2">Per seat</td><td class="px-3 py-2">{apDaily}, 1 mailbox per user</td><td class="px-3 py-2">{apFreeCredits} on Free</td><td class="px-3 py-2">14-day Professional trial</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">Apollo and Snov.io prices were last read on {APOLLO_CHECKED} and {SNOV_CHECKED}; the others on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly price was last confirmed on 2026-12-06. Lead-data allowances (credits, verified emails, database access) are defined differently by each vendor, so they are not directly comparable. Snov.io counts “recipients” (leads you contact), not emails sent.</p>
+
+  <h2>Pricing breakdown</h2>
+  <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually. Apollo prices are per seat.</p>
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={snov} />
+  <PricingTable tool={lemlist} />
+  <PricingTable tool={instantly} />
+  <PricingTable tool={apollo} />
+
+  <h2>The alternatives, one by one</h2>
+  <h3>1. Saleshandy: best overall Apollo alternative for cold email</h3>
+  <p>Saleshandy keeps what many Apollo users like, lead data and sending in one plan, but it is built for sending. Starter is {shStarter.monthly}/month ({shStarter.yearly} billed yearly) with {shStarterEmails} and {shStarterCredits}; Pro is {shPro.monthly}/month for a {shProSeats.toLowerCase()}, {shProEmails} and {shProCredits}. It lists unlimited connected email accounts with sender rotation (up to 10 accounts on Starter).</p>
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      'Lead credits included on every plan, plus an 852M+ contact database.',
+      `Sending priced by volume (${shStarterEmails} on Starter), not by mailbox.`,
+      '7-day free trial with no card.',
+    ]}
+    cons={[
+      'Starter is a single seat.',
+      'The trial is capped at 100 emails per the pricing FAQ.',
+      'Annual plans are billed upfront.',
+    ]}
+  />
+
+  <h3>2. Snov.io: best free start</h3>
+  <p>Snov.io bundles an email finder, email verification and email + LinkedIn campaigns. Its $0 Trial plan renews every month ({snTrialCredits}, {snTrialRecipients}). Starter is {snStarter.monthly}/month ({snStarter.yearly} billed yearly) with {snStarterCredits}, {snStarterRecipients} and {snStarterWarmups}; Pro S is {snProS.monthly}/month with unlimited warm-ups. Every Sales Suite plan lists unlimited team seats.</p>
+  <ProsCons
+    title="Snov.io"
+    pros={[
+      'A free plan that renews monthly, like Apollo’s Free plan.',
+      'Unlimited team seats and sender accounts on every plan.',
+      'Finding, verifying and emailing in one subscription.',
+    ]}
+    cons={[
+      'Limits are counted in credits and recipients, not emails sent, so plans are harder to compare.',
+      `Starter includes only ${snStarterWarmups.replace('email ', '')}.`,
+      'LinkedIn account slots cost extra ($69/mo monthly, $55/mo annual).',
+    ]}
+  />
+  <p class="text-sm">We link to Snov.io as an affiliate. That does not change the figures above, which come from Snov.io’s own pricing page.</p>
+
+  <h3>3. lemlist: best for teams</h3>
+  <p>lemlist’s Email plan is {lemEmail.monthly}/month ({lemEmail.yearly} billed yearly, {lemEmail.quarterly} quarterly) with {lemEmailVolume}, unlimited users and email senders, an email and phone finder, and a 650M+ leads database. A team that would otherwise buy several Apollo seats pays one plan price.</p>
+  <ProsCons
+    title="lemlist"
+    pros={[
+      'Unlimited users and email senders on the Email plan.',
+      '650M+ leads database and an email and phone finder included.',
+      '14-day free trial; Multichannel plan available if you add LinkedIn later.',
+    ]}
+    cons={[
+      `Higher entry price (${lemEmail.monthly}/month) than Saleshandy or Snov.io.`,
+      'Data enrichment credits are a paid add-on.',
+      'The Multichannel plan is priced per user.',
+    ]}
+  />
+
+  <h3>Also worth a look: Instantly, Smartlead and Woodpecker</h3>
+  <p>If sending volume matters more than lead data, Instantly Growth is {inGrowth.monthly}/month for {inGrowthEmails} and {inGrowthContacts}, with unlimited email accounts and warmup (lead data is a separate Credits plan). Smartlead Base is {slBase.monthly}/month for {slBaseEmails} with {slBaseVerified} and a no-card trial. Woodpecker starts at {wp5k.monthly}/month for {wp5kEmails} with unlimited team members and {wp5kCredits}.</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="woodpecker">See Woodpecker plans</AffiliateLink>
+  </div>
+
+  <h2>Who should pick which?</h2>
+  <h3>Pick Saleshandy if…</h3>
+  <p>You want to replace Apollo for cold email without losing built-in lead data, and one sender (Starter) or a team of up to ten (Pro) fits. This is our overall pick.</p>
+  <h3>Pick Snov.io if…</h3>
+  <p>You want to start free, like Apollo’s Free plan, and keep finding, verifying and emailing in one tool with unlimited seats. This is our starter value pick.</p>
+  <h3>Pick lemlist if…</h3>
+  <p>Several people on your team send cold email and you would rather pay one plan price ({lemEmail.monthly}/month for unlimited users) than per-seat fees. This is our pick for teams.</p>
+  <h3>Pick Instantly or Smartlead if…</h3>
+  <p>You already have your lead lists and just need high-volume sending across many mailboxes at the lowest entry price.</p>
+  <h3>Stay on Apollo if…</h3>
+  <p>Contact data is the main thing you buy. Apollo’s credits (30,000 on Basic billed annually, per its pricing page) and its free plan are hard to match, and Professional removes the 250-a-day cap.</p>
+  <p>Ready to compare? Check each vendor’s published plans directly:</p>
+  <div class="flex flex-wrap gap-2">
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="snov">See Snov.io plans</AffiliateLink>
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+  </div>
+  <p>Want the details on two tools? Read <a href="/instantly-vs-apollo/">Instantly vs Apollo</a>, <a href="/snov-io-vs-apollo/">Snov.io vs Apollo</a> or <a href="/saleshandy-vs-instantly/">Saleshandy vs Instantly</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Apollo pricing: <a href={apollo.pricingUrl} rel="nofollow noopener">{apollo.pricingUrl}</a> — checked {APOLLO_CHECKED}.</li>
+    <li>Saleshandy pricing: <a href={saleshandy.pricingUrl} rel="nofollow noopener">{saleshandy.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Snov.io pricing: <a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a> — checked {SNOV_CHECKED}.</li>
+    <li>lemlist pricing: <a href={lemlist.pricingUrl} rel="nofollow noopener">{lemlist.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Instantly pricing: <a href={instantly.pricingUrl} rel="nofollow noopener">{instantly.pricingUrl}</a> — checked {CHECKED} (yearly prices last confirmed 2026-12-06).</li>
+    <li>Smartlead pricing: <a href={smartlead.pricingUrl} rel="nofollow noopener">{smartlead.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Woodpecker pricing: <a href={woodpecker.pricingUrl} rel="nofollow noopener">{woodpecker.pricingUrl}</a> — checked {CHECKED}.</li>
+    <li>Prices are USD list prices; vendors can change them at any time. Team-of-three totals are our arithmetic. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>
