@@ -381,3 +381,43 @@ Snov.io is the team pick: unlimited team seats on every plan and email + LinkedI
 Who should pick which: lemlist for the most channels in one sequence, Woodpecker for the cheapest email + LinkedIn bundle, Snov.io for shared team accounts, and stay on Mailshake if phone calls are your second channel, since none of the alternatives we track lists included dialer minutes in its plan price.
 
 https://plainsightreviews.com/mailshake-alternatives-for-multichannel-outreach/
+
+## Woodpecker Review: Honest Pros, Cons & Real Pricing (published 2026-12-12)
+Full review: https://plainsightreviews.com/reviews/woodpecker/
+
+Woodpecker review: honest pros, cons and real pricing (prices checked December 12, 2026)
+
+Woodpecker prices cold email by monthly send volume, not by seat or mailbox. The Email plan is $39 a month for 5,000 emails and steps up to $79 (50,000), $119 (100,000), $219 (250,000), $499 (500,000) and $999 (1,000,000). Every Email tier lists unlimited email accounts, unlimited team members and unlimited contacts storage.
+
+Time-limited: Woodpecker is running a Year-End Offer of 40% off annual plans. Under it the 5,000-email tier is $23.33 a month billed yearly; the regular annual price was $26. No end date is stated, so check before you buy.
+
+LinkedIn: Multichannel puts email and LinkedIn in one campaign with 1 LinkedIn account, from $68 a month ($52.33 yearly under the offer). A LinkedIn-only plan is $29 a month.
+
+Trial: 14 days with all features and no credit card, or 500 cold emails, whichever comes first.
+
+The trade-offs: warm-ups are capped by tier (3 on the entry tier), lead data is light (100 Lead Finder credits on the entry tier), and around 100,000 emails a month Saleshandy Pro ($99), Smartlead Pro ($94, 90,000 sends) and Instantly Hypergrowth ($107, 125,000) list lower monthly prices than Woodpecker's $119.
+
+Who should pick it: small teams and agencies that want to add people and mailboxes without per-seat fees, and teams that want email plus LinkedIn in one tool. If you need a big lead allowance in the plan price, look at Saleshandy instead. We have not run campaigns on Woodpecker; this is based on its published plans.
+
+https://plainsightreviews.com/reviews/woodpecker/
+
+## Saleshandy Review: Honest Pros, Cons & Real Pricing (published 2026-12-12)
+Full review: https://plainsightreviews.com/reviews/saleshandy/
+
+Saleshandy review: honest pros, cons and real pricing (prices checked December 12, 2026)
+
+Saleshandy bundles a lead finder with cold email sending. It lists an 852M+ contact database, and every paid plan includes monthly lead credits.
+
+Starter is $41 a month ($34 billed annually, $408 a year): 1 user, 2,000 active prospects, 6,000 emails a month, 1,500 lead credits and sender rotation across up to 10 email accounts.
+
+Pro is $99 a month ($76 annually, $912 a year): 10 users, 30,000 active prospects, 100,000 emails, 4,000 lead credits and rotation across up to 100 accounts.
+
+Scale is $189 a month ($149 annually, $1,788 a year): unlimited users and clients, unlimited active prospects, 200,000 emails, 8,000 lead credits and rotation across up to 1,000 accounts. Enterprise is custom.
+
+All plans list unlimited connected email accounts. There is a 7-day free trial, and the pricing FAQ says up to 100 emails can be sent during it.
+
+The trade-offs: Starter is a single seat, so a second user means jumping to Pro at $99. The trial is short. The page also lists some higher email volumes we could not match to a plan, and it does not say whether the annual prices are discounted or regular.
+
+Who should pick it: solo senders and small teams that want lead data and sending in one plan, and agencies on Scale. If you only need sending, Woodpecker and Smartlead start at $39 a month, and Woodpecker lists unlimited team members. We have not run campaigns on Saleshandy; this is based on its published plans.
+
+https://plainsightreviews.com/reviews/saleshandy/

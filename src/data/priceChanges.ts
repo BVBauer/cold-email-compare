@@ -42,6 +42,7 @@ export const PRICE_CHANGES: PriceChange[] = [
 
 /** Re-checks that found no price change (from the CHECKED notes in tools.ts). */
 export const NO_CHANGE_CHECKS: { date: string; text: string }[] = [
+  { date: '2026-12-12', text: 'Instantly, Smartlead, lemlist, Woodpecker and Saleshandy re-checked in the browser: every recorded price and limit matched 2026-12-10 (Woodpecker’s Year-End Offer of 40% off annual plans still shown). Instantly’s Yearly switch worked this time and its yearly prices matched. Apollo, Snov.io and Mailshake were not re-checked.' },
   { date: '2026-12-09', text: 'Instantly, Smartlead, lemlist, Woodpecker and Saleshandy re-checked in the browser: every recorded price and limit matched 2026-12-08 (Woodpecker’s year-end offer still shown). Instantly’s Yearly toggle did not switch, so its yearly prices were not re-confirmed (last confirmed 2026-12-06), and its Outreach + Credits bundles were not shown, only separate Outreach, Credits and VIP tabs.' },
   { date: '2026-12-08', text: 'Instantly, Smartlead, lemlist, Woodpecker and Saleshandy re-checked in the browser: every price matched 2026-12-07 (Woodpecker’s year-end offer still shown).' },
   { date: '2026-12-07', text: 'Instantly, Smartlead, lemlist and Saleshandy matched the 2026-12-06 figures exactly.' },

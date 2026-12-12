@@ -9,6 +9,8 @@
  *  - status 'draft' = rendered with <meta robots noindex> and excluded from the sitemap. To publish: set status 'live',
  *    add the page to LIVE_ARTICLES in src/data/articles.ts (type 'review'), add it to public/llms.txt, run npm run indexnow.
  */
+import type { Verdict } from '../components/QuickVerdict.astro';
+
 export interface ReviewFeature { name: string; detail: string }
 export interface ReviewSource { label: string; url: string }
 
@@ -34,6 +36,9 @@ export interface ReviewEntry {
   testing: string;              // honest statement of what we did and did not do
   faqs: { q: string; a: string }[];
   sources: ReviewSource[];
+  // Optional (added 2026-12-12; entries without them render exactly as before):
+  quickVerdict?: Verdict;       // Quick Verdict box near the top (Best Overall / Best Free-Starter Value / Best for Teams); tool: null = no honest pick
+  compareWith?: string[];       // other tool ids for the side-by-side table (all figures pulled from src/data/tools.ts)
 }
 
 export const REVIEWS: ReviewEntry[] = [
@@ -105,6 +110,156 @@ export const REVIEWS: ReviewEntry[] = [
     ],
     sources: [
       { label: 'Smartlead pricing', url: 'https://www.smartlead.ai/pricing' },
+    ],
+  },
+  {
+    slug: 'woodpecker',
+    toolId: 'woodpecker',
+    status: 'live',
+    title: 'Woodpecker Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Woodpecker review: plans, prices, send tiers, LinkedIn, trial terms and its time-limited 40% off annual offer, from the official pricing page.',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    checked: '2026-12-12',
+    verdict: {
+      summary: 'Woodpecker prices cold email by monthly send volume and includes unlimited email accounts and unlimited team members on its Email plans, starting at $39 a month for 5,000 emails. Billed annually the same tier is $23.33 a month, but that is a time-limited Year-End Offer (40% off annual plans; the regular annual price was $26). We have not run campaigns on it, so this verdict rests on its published plans and limits, not on deliverability testing.',
+      bestFor: [
+        'Small teams and agencies that want to add teammates and mailboxes without per-seat or per-mailbox fees',
+        'Senders who want a price that scales with email volume (six tiers from 5,000 to 1,000,000 emails a month)',
+        'Teams that want email and LinkedIn steps in one campaign (Multichannel, from $68 a month)',
+      ],
+      lessIdealFor: [
+        'Teams that need a large lead database in the plan price (the 5,000-email tier includes 100 Lead Finder credits)',
+        'Buyers who need the lowest monthly-billed price at 100,000 emails a month (by our arithmetic Saleshandy Pro, Smartlead Pro and Instantly Hypergrowth list lower monthly prices around that volume)',
+        'Anyone running many mailboxes on the entry tier who expects unlimited warm-up (3 warm-ups are included on the 5,000-email tier)',
+      ],
+    },
+    quickVerdict: {
+      overall: { tool: 'woodpecker', reason: 'Unlimited email accounts and team members on every Email plan, volume-based pricing from $39/mo for 5,000 emails, and email + LinkedIn in one campaign from $68/mo.' },
+      starter: { tool: 'woodpecker', reason: 'No free plan, but a 14-day trial with no card (or 500 cold emails, whichever comes first). $23.33/mo billed yearly is the lowest paid yearly entry price we track, while the time-limited Year-End Offer lasts.' },
+      teams: { tool: 'woodpecker', reason: 'Unlimited team members on every Email plan, so adding a colleague does not change the price. Saleshandy Starter is a single seat and its Pro plan covers 10 users at $99/mo.' },
+    },
+    compareWith: ['smartlead', 'saleshandy', 'instantly', 'lemlist'],
+    whoItsFor: [
+      { heading: 'Small teams that share one account', text: 'The 5,000-email tier is $39 a month ($23.33 billed yearly under the Year-End Offer) and lists unlimited team members, unlimited email accounts and unlimited contacts storage. Per-seat tools charge more as you add people; Woodpecker does not on these plans.' },
+      { heading: 'Growing senders', text: 'The Email plan steps up by volume: 50,000 emails for $79, 100,000 for $119, 250,000 for $219, 500,000 for $499 and 1,000,000 for $999 a month (billed monthly). Warm-ups and Lead Finder credits rise with each tier, from 3 warm-ups and 100 credits to 95 and 1,200.' },
+      { heading: 'Teams adding LinkedIn', text: 'Multichannel puts email and LinkedIn in one campaign with 1 LinkedIn account, from $68 a month for 5,000 emails ($52.33 billed yearly under the offer). A LinkedIn-only plan is $29 a month for 1 LinkedIn account.' },
+    ],
+    features: [
+      { name: 'Unlimited email accounts and team members', detail: 'Listed on every Email and Multichannel tier, alongside unlimited contacts storage.' },
+      { name: 'Warm-ups by tier', detail: '3 warm-ups on the 5,000-email tier, 10 on 50,000, 15 on 100,000, 30 on 250,000, 65 on 500,000 and 95 on 1,000,000.' },
+      { name: 'Lead Finder credits', detail: '100 on the 5,000-email tier up to 1,200 on the 1,000,000-email tier; the LinkedIn plan also lists 100.' },
+      { name: 'Email verification', detail: 'Unlimited email verification is listed on the Email plan.' },
+      { name: 'Multichannel (email + LinkedIn)', detail: 'Email and LinkedIn steps in one campaign with 1 LinkedIn account, on the same email-volume tiers ($68 to $1,028 a month billed monthly).' },
+      { name: 'LinkedIn plan', detail: '$29 a month for 1 LinkedIn account: up to 250 direct messages a day, 50 InMails a month, 30 connection requests a day and 500 profile visits a day. No email sending is listed on this plan.' },
+      { name: 'Scale', detail: 'Custom pricing (book a call) for higher email or LinkedIn limits.' },
+      { name: 'Outbound workshops', detail: '$2,000 one-time for 4 two-hour sessions; each extra session is $500.' },
+    ],
+    pros: [
+      'Unlimited team members and email accounts on every Email plan, so cost does not grow with seats or mailboxes.',
+      '$39 a month entry price, tied with Smartlead for the lowest monthly price among the five cold email tools we re-checked on December 12, 2026.',
+      '14-day free trial with all features and no credit card required (14 days or 500 cold emails, whichever comes first).',
+      'Email and LinkedIn in one campaign from $68 a month, without a separate LinkedIn tool.',
+      'Six clear email-volume tiers from 5,000 to 1,000,000 emails a month, with monthly and annual prices published.',
+    ],
+    cons: [
+      'The low annual prices are a time-limited Year-End Offer (40% off annual plans) with no end date stated; the regular annual price for the entry tier was $26 a month.',
+      'Warm-ups are capped by tier (3 on the 5,000-email tier) even though email accounts are unlimited.',
+      'Lead data is light at the entry level: 100 Lead Finder credits on the 5,000-email tier, versus 1,500 lead credits on Saleshandy Starter.',
+      'Multichannel includes 1 LinkedIn account; we did not see more accounts priced on the plan card.',
+      'Add-on prices were not clear on the page on December 12, 2026 (they showed $0), and the LinkedIn plan’s annual price was not confirmed.',
+    ],
+    pricingNotes: [
+      'All six Email tiers and all six Multichannel tiers (monthly and annual) and the $29 LinkedIn plan were read on Woodpecker’s official pricing page on December 12, 2026 and matched the figures we recorded on December 7 to 10.',
+      'Time-limited: the page shows a “Year-End Offer: 40% off annual plans”. The annual (yearly) prices in the table are offer prices; the offer end date is not stated and it may end without notice. Monthly prices are not part of the offer.',
+      'Unconfirmed: add-ons (Lead Finder, warm-up/emails/domains, integrations, Agency Panel) all showed $0 on the page, which we could not interpret, and the LinkedIn plan’s annual price was not captured. Check both on Woodpecker’s page before buying.',
+    ],
+    testing: 'We have not run campaigns on Woodpecker or tested its deliverability. This review reads its published plans, limits and features from its own pricing page (checked December 12, 2026) and compares them with the other tools we track. When a figure is unclear we say so instead of guessing.',
+    faqs: [
+      { q: 'How much does Woodpecker cost?', a: 'The Email plan is priced by monthly send volume: $39 a month for 5,000 emails, $79 for 50,000, $119 for 100,000, $219 for 250,000, $499 for 500,000 and $999 for 1,000,000, billed monthly. Multichannel (email + LinkedIn) runs from $68 to $1,028 a month, the LinkedIn plan is $29 a month and Scale is custom. We read these on December 12, 2026.' },
+      { q: 'Is Woodpecker’s 40% off annual offer permanent?', a: 'No. Woodpecker labels it a Year-End Offer (40% off annual plans). Under the offer the 5,000-email tier is $23.33 a month billed annually; the regular annual price was $26 a month. No end date is stated, so confirm the price on Woodpecker’s page before you buy.' },
+      { q: 'Does Woodpecker have a free trial?', a: 'Yes. Woodpecker lists a 14-day free trial with all features and no credit card required. Its pricing FAQ says the trial ends after 14 days or 500 cold emails, whichever comes first, and that the trial can be extended via chat.' },
+      { q: 'Does Woodpecker charge per user or per mailbox?', a: 'Not on the Email and Multichannel plans: they list unlimited team members and unlimited email accounts. The price depends on monthly email volume instead. Warm-ups are capped per tier, starting at 3.' },
+      { q: 'Can Woodpecker do LinkedIn outreach?', a: 'Yes. The Multichannel plan combines email and LinkedIn in one campaign with 1 LinkedIn account (from $68 a month), and a LinkedIn-only plan is $29 a month with up to 250 direct messages and 30 connection requests a day.' },
+      { q: 'Does Woodpecker include lead data?', a: 'It includes Lead Finder credits: 100 on the 5,000-email tier, rising to 1,200 on the 1,000,000-email tier. If you need more lead data in the plan price, Saleshandy Starter lists 1,500 lead credits a month.' },
+      { q: 'Do you earn a commission if I sign up through your link?', a: 'Yes. We use a Woodpecker referral link, so we may earn a commission if you buy through it, at no extra cost to you. Commissions do not change the prices, limits or verdict we publish.' },
+    ],
+    sources: [
+      { label: 'Woodpecker pricing', url: 'https://woodpecker.co/pricing/' },
+    ],
+  },
+  {
+    slug: 'saleshandy',
+    toolId: 'saleshandy',
+    status: 'live',
+    title: 'Saleshandy Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Saleshandy review: plans, prices, send and prospect limits, seats, lead credits, trial and add-ons, from Saleshandy’s official pricing page.',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    checked: '2026-12-12',
+    verdict: {
+      summary: 'Saleshandy is a cold email platform that bundles a B2B lead finder with sending: Starter is $41 a month ($34 a month billed annually) for 6,000 emails, 2,000 active prospects and 1,500 lead credits a month, with unlimited email accounts. The catch is seats: Starter is a single user, and a team of ten needs Pro at $99 a month. We have not run campaigns on it, so this verdict rests on its published plans and limits, not on deliverability testing.',
+      bestFor: [
+        'Solo senders and small teams that want lead data and sending in one plan',
+        'Teams that connect many mailboxes (unlimited email accounts; sender rotation up to 10, 100 or 1,000 accounts by plan)',
+        'Agencies on the Scale plan, which lists unlimited clients and no seat limit',
+      ],
+      lessIdealFor: [
+        'Teams of two or more on a tight budget (Starter is 1 user; Pro is $99 a month for 10 users)',
+        'Buyers who want a long trial (7 days; the pricing FAQ says up to 100 emails can be sent during the trial)',
+        'Sending-only teams that do not need lead credits (Woodpecker and Smartlead start at $39 a month)',
+      ],
+    },
+    quickVerdict: {
+      overall: { tool: 'saleshandy', reason: 'Lead data and sending in one plan: Starter is $41/mo ($34 billed yearly) with 6,000 emails, 1,500 lead credits a month and unlimited email accounts.' },
+      starter: { tool: 'saleshandy', reason: 'No free plan, but a 7-day free trial. Starter costs $2 more per month than Woodpecker or Smartlead and adds 1,500 lead credits. If you only need sending, Woodpecker’s time-limited $23.33/mo yearly price is cheaper.' },
+      teams: { tool: 'saleshandy', reason: 'Pro covers 10 users with 30,000 active prospects, 100,000 emails and 4,000 lead credits for $99/mo ($76 billed yearly); Scale removes the seat limit. Woodpecker lists unlimited team members if you do not need lead credits.' },
+    },
+    compareWith: ['woodpecker', 'smartlead', 'instantly', 'lemlist'],
+    whoItsFor: [
+      { heading: 'Solo senders', text: 'Starter is $41 a month ($34 billed annually, $408 a year) for 1 user, 2,000 active prospects, 6,000 emails a month, 1,500 lead credits a month and sender rotation across up to 10 email accounts.' },
+      { heading: 'Small sales teams', text: 'Pro is $99 a month ($76 billed annually, $912 a year) for 10 users, 30,000 active prospects, 100,000 emails a month, 4,000 lead credits and rotation across up to 100 email accounts.' },
+      { heading: 'Agencies and larger teams', text: 'Scale is $189 a month ($149 billed annually, $1,788 a year) with unlimited users, unlimited clients, unlimited active prospects, 200,000 emails a month, 8,000 lead credits and rotation across up to 1,000 accounts. Enterprise is custom and lists SSO and whitelabel.' },
+    ],
+    features: [
+      { name: 'Lead finder', detail: 'Saleshandy lists an 852M+ contact database, with 1,500 (Starter), 4,000 (Pro) or 8,000 (Scale) lead credits a month.' },
+      { name: 'Unlimited email accounts', detail: 'All plans list unlimited connected email accounts and unlimited prospect storage; sender rotation is capped at 10, 100 or 1,000 accounts by plan.' },
+      { name: 'Sequences and unified inbox', detail: 'Starter lists unlimited sequences and a unified inbox.' },
+      { name: 'Multichannel steps', detail: 'Saleshandy lists email, calls, LinkedIn, WhatsApp and manual tasks. We did not confirm which plan includes which channel.' },
+      { name: 'Clients', detail: 'Scale lists unlimited clients for agencies.' },
+      { name: 'Email Infrastructure add-on', detail: 'Mailboxes at $2.99, $3.49 or $3.99 per mailbox per month depending on the commitment, plus domains at $14 a year.' },
+    ],
+    pros: [
+      'Lead credits included in every paid plan (1,500 a month on the $41 Starter), so lead data is not a separate subscription.',
+      'Unlimited email accounts on all plans, with sender rotation up to 1,000 accounts on Scale.',
+      'Annual and monthly prices are both shown on each plan card, with yearly totals ($408, $912, $1,788).',
+      'Scale lists unlimited users and unlimited clients, which suits agencies.',
+      'A 7-day free trial on each plan.',
+    ],
+    cons: [
+      'Starter is a single seat; a second user means moving to Pro at $99 a month.',
+      'The trial is short: 7 days, and the pricing FAQ says up to 100 emails can be sent during it.',
+      'Big step from Starter ($41) to Pro ($99) on monthly billing.',
+      'The pricing page lists other email volumes (200,000 / 300,000 / 600,000) that we could not match to a plan, and it does not say whether the annual figures are a discounted or regular price.',
+      'Mailboxes bought through the Email Infrastructure add-on are billed on top of the plan.',
+    ],
+    pricingNotes: [
+      'All three plans (annual and monthly-billed prices), active prospects, emails per month, users, sender rotation and lead credits were read on Saleshandy’s official pricing page on December 12, 2026 and matched the figures we recorded on December 6 to 10.',
+      'The page shows annual and monthly-billed prices side by side (no toggle). It did not say whether the annual figures are a discounted or regular price, so treat them as the price shown on December 12 (verify before buying).',
+      'Promo banner seen December 12, 2026: “Get up to 50 Credits FREE” for verified email and phone data. We did not read its terms.',
+      'Whether the 7-day trial needs a credit card was confirmed earlier in December (no card) but not re-read on December 12.',
+    ],
+    testing: 'We have not run campaigns on Saleshandy or tested its deliverability. This review reads its published plans, limits and features from its own pricing page (checked December 12, 2026) and compares them with the other tools we track. When a figure is unclear we say so instead of guessing.',
+    faqs: [
+      { q: 'How much does Saleshandy cost?', a: 'Starter is $41 a month billed monthly or $34 a month billed annually ($408 a year), Pro is $99 or $76 ($912 a year), and Scale is $189 or $149 ($1,788 a year). Enterprise is custom. We read these on December 12, 2026.' },
+      { q: 'Does Saleshandy have a free trial?', a: 'Yes. Saleshandy shows a 7-day free trial on each plan, and its pricing FAQ says no more than 100 emails can be sent during the trial.' },
+      { q: 'How many users does each Saleshandy plan include?', a: 'Starter is 1 user, Pro is 10 users and Scale has no seat limit.' },
+      { q: 'Does Saleshandy include lead data?', a: 'Yes. Saleshandy lists an 852M+ contact database, with 1,500 lead credits a month on Starter, 4,000 on Pro and 8,000 on Scale.' },
+      { q: 'How many emails can I send with Saleshandy?', a: 'The plan comparison lists 6,000 emails a month on Starter, 100,000 on Pro and 200,000 on Scale. Email accounts are unlimited, and sender rotation is capped at 10, 100 or 1,000 accounts by plan.' },
+      { q: 'Do you earn a commission if I sign up through your link?', a: 'Yes. We use a Saleshandy referral link, so we may earn a commission if you buy through it, at no extra cost to you. Commissions do not change the prices, limits or verdict we publish.' },
+    ],
+    sources: [
+      { label: 'Saleshandy pricing', url: 'https://www.saleshandy.com/pricing' },
     ],
   },
 ];

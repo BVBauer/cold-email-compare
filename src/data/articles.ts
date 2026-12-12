@@ -131,6 +131,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['smartlead'],
   },
   {
+    slug: 'reviews/woodpecker',
+    title: 'Woodpecker Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Woodpecker plans, prices, send tiers, LinkedIn plans, trial terms and its time-limited 40% off annual offer, read from Woodpecker’s official pricing page on December 12, 2026.',
+    date: '2026-12-12',
+    type: 'review',
+    tools: ['woodpecker'],
+  },
+  {
+    slug: 'reviews/saleshandy',
+    title: 'Saleshandy Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Saleshandy plans, prices, send and prospect limits, seats, lead credits, trial and add-ons, read from Saleshandy’s official pricing page on December 12, 2026.',
+    date: '2026-12-12',
+    type: 'review',
+    tools: ['saleshandy'],
+  },
+  {
     slug: 'gumroad-vs-etsy',
     title: 'Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026)',
     description: 'Gumroad vs Etsy for businesses selling digital products: fees per sale at $7, $17 and $27, payouts, sales-tax handling, audience and seller tools, from each platform’s official pages.',

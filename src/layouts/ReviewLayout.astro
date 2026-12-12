@@ -25,6 +25,16 @@ const draft = entry.status !== 'live';
 
 // Alternatives = the other tools we track; link to our live comparison with this tool when there is one.
 const comparisonWith = (otherId: string) => LIVE_ARTICLES.find((a) => a.type === 'vs' && a.tools.includes(entry.toolId) && a.tools.includes(otherId));
+const sideBySide = entry.compareWith?.length ? [tool, ...entry.compareWith.map(toolById)] : [];
+const sbsRows: { label: string; get: (t: (typeof TOOLS)[number]) => string }[] = [
+  { label: 'Entry price (billed monthly)', get: (t) => `${t.entryMonthly}/mo` },
+  { label: 'Entry price (billed yearly, per month)', get: (t) => `${t.entryYearly}/mo` },
+  { label: 'Email accounts', get: (t) => t.mailboxes },
+  { label: 'Lead data', get: (t) => t.leadData },
+  { label: 'Multichannel', get: (t) => t.multichannel },
+  { label: 'Free trial', get: (t) => t.trial },
+  { label: 'Best for (our summary)', get: (t) => t.bestFor },
+];
 const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t, cmp: comparisonWith(t.id) }));
 ---
 <ArticleLayout
@@ -37,6 +47,8 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
   dateModified={entry.dateModified}
   faqs={entry.faqs}
   review={{ toolId: entry.toolId, summary: entry.verdict.summary }}
+  verdict={entry.quickVerdict}
+  verdictChecked={entry.quickVerdict ? entry.checked : undefined}
   noindex={draft}
 >
   {draft && <p class="rounded-lg border border-dashed border-slate-300 bg-rowtint px-3 py-2 text-sm text-slate-600"><strong>Draft:</strong> not published. This page is noindex and is not in the sitemap.</p>}
@@ -67,6 +79,26 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
   <h2>{tool.name} pricing</h2>
   <PricingTable tool={tool} checked={entry.checked} />
   {entry.pricingNotes && <ul>{entry.pricingNotes.map((n) => <li>{n}</li>)}</ul>}
+
+  {sideBySide.length > 0 && (
+    <>
+      <h2>{tool.name} vs alternatives side by side</h2>
+      <p>Every cell comes from our pricing data (each vendor’s official pricing page, checked <time datetime={entry.checked}>{entry.checked}</time>). Entry prices are the cheapest paid plan.</p>
+      <div class="overflow-x-auto rounded-lg border border-slate-200">
+        <table class="w-full min-w-[44rem] text-left text-sm">
+          <caption class="sr-only">{sideBySide.map((t) => t.name).join(', ')} compared side by side</caption>
+          <thead><tr><td class="px-3 py-2"><span class="sr-only">Feature</span></td>{sideBySide.map((t) => <th scope="col" class="px-3 py-2">{t.name}</th>)}</tr></thead>
+          <tbody>
+            {sbsRows.map((r) => (
+              <tr><th scope="row" class="px-3 py-2">{r.label}</th>{sideBySide.map((t) => <td class="px-3 py-2 align-top">{r.get(t)}</td>)}</tr>
+            ))}
+            <tr><th scope="row" class="px-3 py-2"><span class="sr-only">Links</span></th>{sideBySide.map((t) => <td class="px-3 py-2"><AffiliateLink tool={t.id} variant="secondary" class="whitespace-nowrap">Try {t.name}</AffiliateLink></td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      {tool.promo && <p class="text-sm"><strong>Time-limited:</strong> {tool.promo}</p>}
+    </>
+  )}
 
   <h2>Key features</h2>
   <ul>{entry.features.map((f) => <li><strong>{f.name}:</strong> {f.detail}</li>)}</ul>
