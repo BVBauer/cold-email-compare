@@ -50,6 +50,7 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
   verdict={entry.quickVerdict}
   verdictChecked={entry.quickVerdict ? entry.checked : undefined}
   noindex={draft}
+  linkedTools={entry.compareWith}
 >
   {draft && <p class="rounded-lg border border-dashed border-slate-300 bg-rowtint px-3 py-2 text-sm text-slate-600"><strong>Draft:</strong> not published. This page is noindex and is not in the sitemap.</p>}
 

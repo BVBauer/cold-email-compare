@@ -147,6 +147,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['saleshandy'],
   },
   {
+    slug: 'reviews/lemlist',
+    title: 'lemlist Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'lemlist Email and Multichannel plan prices, billing options, lead data, LinkedIn steps, add-ons and trial, read from lemlist’s official pricing page on December 13, 2026.',
+    date: '2026-12-13',
+    type: 'review',
+    tools: ['lemlist'],
+  },
+  {
+    slug: 'reviews/instantly',
+    title: 'Instantly Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Instantly Outreach plan prices, send and contact limits, the separate lead Credits plan, trial and seats, read from Instantly’s official pricing page on December 13, 2026.',
+    date: '2026-12-13',
+    type: 'review',
+    tools: ['instantly'],
+  },
+  {
     slug: 'gumroad-vs-etsy',
     title: 'Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026)',
     description: 'Gumroad vs Etsy for businesses selling digital products: fees per sale at $7, $17 and $27, payouts, sales-tax handling, audience and seller tools, from each platform’s official pages.',

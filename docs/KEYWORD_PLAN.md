@@ -22,8 +22,8 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 16 | review | Smartlead Review: Honest Pros, Cons & Real Pricing — LIVE at /reviews/smartlead/ (pricing checked 2026-12-08) | P1 |
 | 17 | review | Woodpecker Review: Honest Pros, Cons & Real Pricing — LIVE (published 2026-12-12) at /reviews/woodpecker/ (https://plainsightreviews.com/reviews/woodpecker/) | P1 |
 | 18 | review | Saleshandy Review: Honest Pros, Cons & Real Pricing — LIVE (published 2026-12-12) at /reviews/saleshandy/ (https://plainsightreviews.com/reviews/saleshandy/) | P1 |
-| 19 | review | lemlist Review: Honest Pros, Cons & Real Pricing | P1 |
-| 20 | review | Instantly Review: Honest Pros, Cons & Real Pricing | P1 |
+| 19 | review | lemlist Review: Honest Pros, Cons & Real Pricing — LIVE (published 2026-12-13) at /reviews/lemlist/ (https://plainsightreviews.com/reviews/lemlist/) | P1 |
+| 20 | review | Instantly Review: Honest Pros, Cons & Real Pricing — LIVE (published 2026-12-13) at /reviews/instantly/ (https://plainsightreviews.com/reviews/instantly/) | P1 |
 
 # Added outside the original plan (already published; not part of the daily #-order)
 | # | Format | Title | Priority |

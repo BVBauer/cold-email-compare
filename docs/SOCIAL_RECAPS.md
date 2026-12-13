@@ -421,3 +421,41 @@ The trade-offs: Starter is a single seat, so a second user means jumping to Pro 
 Who should pick it: solo senders and small teams that want lead data and sending in one plan, and agencies on Scale. If you only need sending, Woodpecker and Smartlead start at $39 a month, and Woodpecker lists unlimited team members. We have not run campaigns on Saleshandy; this is based on its published plans.
 
 https://plainsightreviews.com/reviews/saleshandy/
+
+## lemlist Review: Honest Pros, Cons & Real Pricing (published 2026-12-13)
+Full review: https://plainsightreviews.com/reviews/lemlist/
+
+lemlist review: honest pros, cons and real pricing (prices checked December 13, 2026)
+
+lemlist is built for multichannel outreach, and it bundles lead data into the plan instead of selling it separately.
+
+Email is $69 a month billed monthly, $62 billed quarterly or $55 billed yearly. It lists 50,000 emails a month, unlimited users and email senders, an email and phone number finder, a 650M+ leads database, email warm-up with a deliverability hub, and CRM integrations and API.
+
+Multichannel is $109 a month billed monthly or $87 billed yearly for 1 user ($99 quarterly, last read December 12). It adds LinkedIn and SMS automation plus calls and VoIP integrations to the same sequence, with 5 senders per user. It is priced by the number of users. Enterprise is custom and lists 200 calling minutes per user per month.
+
+Trial: the pricing page shows "Start free trial" buttons. Earlier checks showed a 14-day trial, but the length was not in the page text on December 13, and the page does not say whether a card is needed.
+
+The trade-offs: $69 is the highest entry price among the five cold email tools we track (Smartlead and Woodpecker start at $39). Multichannel costs more as you add users, and data enrichment credits are an add-on.
+
+Who should pick it: sales teams that want email, LinkedIn, SMS and calls in one sequence, and teams that want lead data and unlimited users on one plan. Budget email-only senders should look at Woodpecker or Smartlead. We have not run campaigns on lemlist; this is based on its published plans.
+
+https://plainsightreviews.com/reviews/lemlist/
+
+## Instantly Review: Honest Pros, Cons & Real Pricing (published 2026-12-13)
+Full review: https://plainsightreviews.com/reviews/instantly/
+
+Instantly review: honest pros, cons and real pricing (prices checked December 13, 2026)
+
+Instantly is a cold email sending platform. Every Outreach plan lists unlimited email accounts and unlimited warmup, so you are not billed per mailbox.
+
+Growth is $47 a month for 5,000 emails and 1,000 uploaded contacts. Hypergrowth is $107 for 125,000 emails and 25,000 contacts, and adds a built-in CRM with the Unibox. Light Speed is $358 for 500,000 emails and 100,000 contacts, and adds server and IP sharding and rotation. Enterprise is custom.
+
+Billed yearly, the three plans were $37.60, $85.58 and $286.30 a month when last confirmed on December 12. The Yearly toggle did not switch on December 13, so check those on Instantly's page.
+
+Lead data is separate: the 450M+ lead database sits on a Credits subscription, starting at $47 a month for 1,500 credits.
+
+The trade-offs: no free trial is stated on the pricing page, seat limits per plan are not stated, and the product is email-first, with no LinkedIn or calling steps listed. At entry, Smartlead Base is cheaper ($39 a month for 6,000 sends) and shows a free trial.
+
+Who should pick it: founders and small teams that bring their own lists, and high-volume senders. Instantly's higher tiers list a lot of volume for the price. If you want lead data in the plan price, look at lemlist or Saleshandy. We have not run campaigns on Instantly; this is based on its published plans.
+
+https://plainsightreviews.com/reviews/instantly/

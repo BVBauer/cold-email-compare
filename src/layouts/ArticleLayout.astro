@@ -35,8 +35,9 @@ interface Props {
   verdictNote?: string;    // optional replacement for the Quick Verdict footnote text
   noindex?: boolean;       // drafts: render <meta robots noindex>
   review?: { toolId: string; rating?: number; summary: string }; // rating only if you have a real basis
+  linkedTools?: string[];  // other tool ids that get CTA links on the page (e.g. a review's side-by-side table); only affects the disclosure
 }
-const { title, seoTitle, description, slug, type, tools, datePublished, dateModified: dateModifiedProp, updatedDate, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false } = Astro.props;
+const { title, seoTitle, description, slug, type, tools, datePublished, dateModified: dateModifiedProp, updatedDate, faqs = [], review, verdict, verdictChecked, verdictNote, noindex = false, linkedTools = [] } = Astro.props;
 const dateModified = dateModifiedProp ?? updatedDate ?? datePublished;
 if (!verdict && (type === 'comparison' || type === 'alternatives' || type === 'platform')) throw new Error(`ArticleLayout: "${slug}" needs a verdict prop (Quick Verdict picks).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
@@ -45,8 +46,10 @@ const autoSeoTitle = title.replace(': Pricing, Features & Which Is Better (2026)
 const pageTitle = seoTitle ?? autoSeoTitle;
 const siteUrl = SITE.url;
 const toolObjs = tools.map(anyToolById);
-// true when at least one featured tool has a real (non-placeholder) affiliate link; otherwise the page says its links are plain.
-const hasAffiliate = tools.some((id) => AFFILIATE_LINKS[id] && !AFFILIATE_LINKS[id].placeholder);
+// true when at least one tool linked on the page (featured tools, Quick Verdict picks, linkedTools) has a real
+// (non-placeholder) affiliate link; otherwise the page says its links are plain.
+const verdictTools = verdict ? [verdict.overall.tool, verdict.starter.tool, verdict.teams.tool].filter((t): t is string => !!t) : [];
+const hasAffiliate = [...tools, ...verdictTools, ...linkedTools].some((id) => AFFILIATE_LINKS[id] && !AFFILIATE_LINKS[id].placeholder);
 
 // Build-time style pass: any table column header that is exactly a tool name gets that tool's colored initial badge,
 // so hand-written article tables inherit the look without per-page markup. Text content is unchanged.
