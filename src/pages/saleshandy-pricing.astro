@@ -1,0 +1,130 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import { planOf, usd, fmt, PRICING_PAGES_CHECKED as CHECKED_ON, PRICING_PAGES_CHECKED_LABEL as CHECKED_LABEL } from '../lib/pricingPages';
+
+const sh = toolById('saleshandy');
+const starter = planOf(sh, 'Starter');
+const pro = planOf(sh, 'Pro');
+const scale = planOf(sh, 'Scale');
+// Annual totals and plan limits as printed on the official pricing page on CHECKED_ON.
+const PLANS = [
+  { p: starter, annualTotal: '$408', users: '1 user', active: '2,000', emails: '6,000', rotation: '10 email accounts', credits: '1,500 (18,000 upfront if billed annually)' },
+  { p: pro, annualTotal: '$912', users: '10 users', active: '30,000', emails: '100,000', rotation: '100 email accounts', credits: '4,000 (48,000 upfront if billed annually)' },
+  { p: scale, annualTotal: '$1,788', users: 'Unlimited', active: 'Unlimited (fair usage policy)', emails: '200,000', rotation: '1,000 email accounts', credits: '8,000 (96,000 upfront if billed annually)' },
+];
+const saving = (r: (typeof PLANS)[number]) => usd(r.p.monthly) * 12 - usd(r.annualTotal);
+
+const faqs = [
+  {
+    q: 'How much does Saleshandy cost?',
+    a: `Saleshandy has three self-serve plans. Starter is ${starter.yearly}/month billed annually ($408/year) or ${starter.monthly}/month paid monthly; Pro is ${pro.yearly}/month billed annually ($912/year) or ${pro.monthly}/month paid monthly; Scale is ${scale.yearly}/month billed annually ($1,788/year) or ${scale.monthly}/month paid monthly. Enterprise is custom-priced. Prices checked on ${CHECKED_LABEL} on Saleshandy’s official pricing page.`,
+  },
+  {
+    q: 'Does Saleshandy charge per email account or per seat?',
+    a: 'Every plan lets you connect unlimited email accounts with no per-inbox fees. Seats are set by plan: Starter is 1 user, Pro covers 10 users and Scale has no seat limit.',
+  },
+  {
+    q: 'Does Saleshandy have a free trial?',
+    a: 'Yes. Each plan shows a 7-day free trial, and the page says “No credit card · 7-day free trial”.',
+  },
+  {
+    q: 'How much do you save by paying annually?',
+    a: `Compared with paying monthly for 12 months, annual billing saves ${fmt(saving(PLANS[0]))} on Starter, ${fmt(saving(PLANS[1]))} on Pro and ${fmt(saving(PLANS[2]))} on Scale, using the annual totals printed on the pricing page.`,
+  },
+  {
+    q: 'Are lead credits included in Saleshandy plans?',
+    a: 'Yes. Starter includes 1,500 lead finder credits a month, Pro 4,000 and Scale 8,000; on annual billing the whole year is deposited upfront. One credit reveals a verified email and 6 credits reveal a phone number, and credits are only spent when a verified result is returned.',
+  },
+];
+---
+<ArticleLayout
+  title="Saleshandy Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay"
+  seoTitle="Saleshandy Pricing (2026): Plans, Add-ons & Real Costs"
+  description={`Saleshandy plans cost ${starter.yearly}–${scale.yearly}/mo billed annually or ${starter.monthly}–${scale.monthly}/mo monthly, with lead credits included. Limits, add-ons and trial, from the official page.`}
+  slug="saleshandy-pricing"
+  type="guide"
+  tools={['saleshandy']}
+  datePublished={CHECKED_ON}
+  dateModified={CHECKED_ON}
+  verdictChecked={CHECKED_ON}
+  faqs={faqs}
+>
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Saleshandy’s official pricing page (<a href={sh.pricingUrl} rel="nofollow noopener">{sh.pricingUrl}</a>). Prices are in USD and can change at any time, so confirm on Saleshandy’s site before you buy.</p>
+
+  <p>Saleshandy bundles cold email sending with a built-in B2B lead finder: every plan includes unlimited email accounts and a monthly allowance of lead credits, and the plans differ in seats, active prospects, monthly sends and credits. Here is every plan, the annual and monthly price, what is included and what costs extra.</p>
+
+  <h2>Saleshandy plans and prices</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Saleshandy plans and prices, checked {CHECKED_ON}</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billed annually (per month)</th><th scope="col" class="px-3 py-2">Annual total</th><th scope="col" class="px-3 py-2">Paid monthly</th><th scope="col" class="px-3 py-2">Users</th></tr></thead>
+      <tbody>
+        {PLANS.map((r) => (
+          <tr><th scope="row" class="px-3 py-2">{r.p.name}</th><td class="px-3 py-2">{r.p.yearly}/mo</td><td class="px-3 py-2">{r.annualTotal}/year</td><td class="px-3 py-2">{r.p.monthly}/mo</td><td class="px-3 py-2">{r.users}</td></tr>
+        ))}
+        <tr><th scope="row" class="px-3 py-2">Enterprise</th><td class="px-3 py-2">Custom</td><td class="px-3 py-2">Custom</td><td class="px-3 py-2">Custom</td><td class="px-3 py-2">Custom</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Saleshandy labels Pro “Most popular”. Annual plans are billed upfront at the yearly totals shown. Enterprise is priced on your volume and requirements and adds SSO, whitelabel for agencies, and custom sending limits and data credits.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink></div>
+
+  <h2>Plan limits compared</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Saleshandy plan limits, checked {CHECKED_ON}</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Limit</th>{PLANS.map((r) => <th scope="col" class="px-3 py-2">{r.p.name}</th>)}</tr></thead>
+      <tbody>
+        <tr><th scope="row" class="px-3 py-2">Email accounts</th>{PLANS.map(() => <td class="px-3 py-2">Unlimited</td>)}</tr>
+        <tr><th scope="row" class="px-3 py-2">Sender rotation</th>{PLANS.map((r) => <td class="px-3 py-2">{r.rotation}</td>)}</tr>
+        <tr><th scope="row" class="px-3 py-2">Active prospects</th>{PLANS.map((r) => <td class="px-3 py-2">{r.active}</td>)}</tr>
+        <tr><th scope="row" class="px-3 py-2">Emails sent / month</th>{PLANS.map((r) => <td class="px-3 py-2">{r.emails}</td>)}</tr>
+        <tr><th scope="row" class="px-3 py-2">Lead finder credits / month</th>{PLANS.map((r) => <td class="px-3 py-2">{r.credits}</td>)}</tr>
+        <tr><th scope="row" class="px-3 py-2">Email verification credits (one-time)</th><td class="px-3 py-2">500</td><td class="px-3 py-2">1,000</td><td class="px-3 py-2">5,000</td></tr>
+        <tr><th scope="row" class="px-3 py-2">AI credits (one-time)</th><td class="px-3 py-2">100</td><td class="px-3 py-2">500</td><td class="px-3 py-2">1,000</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Support</th><td class="px-3 py-2">AI assistant + email</td><td class="px-3 py-2">+ live chat</td><td class="px-3 py-2">+ priority and video calls</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Onboarding</th><td class="px-3 py-2">Self-guided</td><td class="px-3 py-2">Self-guided</td><td class="px-3 py-2">Personalized 1:1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Prospect storage is unlimited on every plan; the active-prospect limit applies only to contacts in live sequences. One lead credit reveals a verified work email and 6 credits reveal a phone number, and the page says credits are spent only when a verified result is returned.</p>
+
+  <h2>Annual vs monthly billing</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[30rem] text-left text-sm">
+      <caption class="sr-only">Saleshandy cost for 12 months, monthly vs annual billing</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">12 months paid monthly</th><th scope="col" class="px-3 py-2">Annual plan</th><th scope="col" class="px-3 py-2">You save</th></tr></thead>
+      <tbody>
+        {PLANS.map((r) => (
+          <tr><th scope="row" class="px-3 py-2">{r.p.name}</th><td class="px-3 py-2">{fmt(usd(r.p.monthly) * 12)}</td><td class="px-3 py-2">{r.annualTotal}</td><td class="px-3 py-2">{fmt(saving(r))}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>The monthly column is the “if paid monthly” price × 12; the annual column is the yearly total printed on the pricing page. The page does not label the annual saving as a percentage.</p>
+
+  <h2>Free trial</h2>
+  <p>Every plan shows a <strong>7-day free trial</strong>, and the page’s sign-up section says “No credit card · 7-day free trial”. The page also showed a banner offering “up to 50 Credits FREE” for verified email and phone data; its terms were not stated on the pricing page.</p>
+
+  <h2>Add-ons and extra costs</h2>
+  <ul>
+    <li><strong>Email Infrastructure (ready-made domains and mailboxes):</strong> $2.99/mailbox/month on Annual Fixed, $3.49/mailbox/month on Annual Flexi (25-mailbox minimum, free mailbox replacement) or $3.99/mailbox/month on Quarterly, plus $14/year per domain. It is a separate subscription.</li>
+    <li><strong>Extra lead credits:</strong> the plan cards link to “Need more?” for additional credits; no price was shown in the page text we fetched, so see the <a href={sh.pricingUrl} rel="nofollow noopener">official pricing page</a>.</li>
+    <li><strong>Enterprise:</strong> custom pricing for SSO, whitelabel and custom volume.</li>
+  </ul>
+
+  <h2>Is Saleshandy worth the price?</h2>
+  <p>If you need to find prospects as well as email them, Saleshandy’s included lead credits and unlimited email accounts mean one subscription can replace a separate data tool for many small teams. Watch the seat limits (1 user on Starter, 10 on Pro) and the active-prospect caps when you pick a plan. For features, pros and cons, read our <a href="/reviews/saleshandy/">Saleshandy review</a>.</p>
+  <p>Comparing options? See <a href="/saleshandy-vs-instantly/">Saleshandy vs Instantly</a> and <a href="/saleshandy-vs-smartlead/">Saleshandy vs Smartlead</a>. Pricing pages for other tools: <a href="/smartlead-pricing/">Smartlead pricing</a> and <a href="/lemlist-pricing/">lemlist pricing</a>.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="saleshandy">Try Saleshandy free</AffiliateLink></div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Saleshandy pricing: <a href={sh.pricingUrl} rel="nofollow noopener">{sh.pricingUrl}</a> — fetched {CHECKED_ON} (plan cards, Compare Plans table, Email Infrastructure section and sign-up section).</li>
+    <li>Prices are USD list prices. Savings are our arithmetic on the published prices. Anything the page did not show is marked as such instead of estimated.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

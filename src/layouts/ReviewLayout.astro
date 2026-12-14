@@ -35,6 +35,7 @@ const sbsRows: { label: string; get: (t: (typeof TOOLS)[number]) => string }[] =
   { label: 'Free trial', get: (t) => t.trial },
   { label: 'Best for (our summary)', get: (t) => t.bestFor },
 ];
+const pricingPage = LIVE_ARTICLES.find((a) => a.slug === `${entry.toolId}-pricing`);
 const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t, cmp: comparisonWith(t.id) }));
 ---
 <ArticleLayout
@@ -70,6 +71,7 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
     <p class="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-600">
       <span>From <strong class="text-slate-900">{tool.entryMonthly}/mo</strong> ({tool.entryYearly}/mo billed yearly). Checked <time datetime={entry.checked}>{entry.checked}</time>.</span>
       <AffiliateLink tool={entry.toolId}>See {tool.name} plans</AffiliateLink>
+      {pricingPage && <a href={`/${pricingPage.slug}/`} class="font-semibold text-brand-600 underline">{tool.name} pricing explained →</a>}
     </p>
     <p class="mt-2 text-xs text-slate-500">We do not give star ratings or scores; the verdict is an editorial summary of published plans and features. {isAffiliate ? 'The button above is an affiliate link.' : 'The button above is a plain link.'}</p>
   </section>
@@ -78,6 +80,7 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
   {entry.whoItsFor.map((w) => (<><h3>{w.heading}</h3><p>{w.text}</p></>))}
 
   <h2>{tool.name} pricing</h2>
+  {pricingPage && <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Full breakdown:</strong> see our dedicated <a href={`/${pricingPage.slug}/`}>{tool.name} pricing page</a> for every plan, yearly savings, add-ons and the trial (prices checked {pricingPage.date}).</p>}
   <PricingTable tool={tool} checked={entry.checked} />
   {entry.pricingNotes && <ul>{entry.pricingNotes.map((n) => <li>{n}</li>)}</ul>}
 

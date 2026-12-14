@@ -1,0 +1,125 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import { planOf, usd, fmt, yearlySaving, PRICING_PAGES_CHECKED as CHECKED_ON, PRICING_PAGES_CHECKED_LABEL as CHECKED_LABEL } from '../lib/pricingPages';
+
+const sl = toolById('smartlead');
+const base = planOf(sl, 'Base');
+const pro = planOf(sl, 'Pro');
+const smart = planOf(sl, 'Unlimited Smart');
+const prime = planOf(sl, 'Unlimited Prime');
+const PLANS = [base, pro, smart, prime];
+const inc = (p: typeof base, re: RegExp) => p.includes.find((i) => re.test(i)) ?? 'Not listed';
+
+const faqs = [
+  {
+    q: 'How much does Smartlead cost?',
+    a: `Smartlead has four plans. Billed monthly: Base ${base.monthly}/month, Pro ${pro.monthly}/month, Unlimited Smart ${smart.monthly}/month and Unlimited Prime ${prime.monthly}/month. Billed yearly, the same plans work out to ${base.yearly}, ${pro.yearly}, ${smart.yearly} and ${prime.yearly} per month (Smartlead says annual billing saves 17%). Prices checked on ${CHECKED_LABEL} on Smartlead’s official pricing page.`,
+  },
+  {
+    q: 'Does Smartlead charge per mailbox or per user?',
+    a: 'Smartlead’s pricing FAQ says all plans include unlimited email accounts at no extra cost. Plans are priced by contacts, monthly email sends and verified prospect emails, not by mailbox.',
+  },
+  {
+    q: 'Does Smartlead have a free trial?',
+    a: 'Yes. The pricing page FAQ says all plans come with a free trial and no credit card is required. No trial length is stated on the pricing page. The page also showed a promotion: 50% off your first month on any plan when you sign up.',
+  },
+  {
+    q: 'How much can I save with yearly billing?',
+    a: `Paying yearly instead of monthly saves ${fmt(yearlySaving(base))} a year on Base, ${fmt(yearlySaving(pro))} on Pro, ${fmt(yearlySaving(smart))} on Unlimited Smart and ${fmt(yearlySaving(prime))} on Unlimited Prime, based on the per-month prices shown on the official page.`,
+  },
+  {
+    q: 'What does Smartlead charge for client workspaces (white label)?',
+    a: 'The pricing FAQ says whitelabeling is an add-on at $29/month per client workspace, available from the Pro plan, and Unlimited Prime already includes 3 client workspaces.',
+  },
+];
+---
+<ArticleLayout
+  title="Smartlead Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay"
+  seoTitle="Smartlead Pricing (2026): Plans, Add-ons & Real Costs"
+  description={`Smartlead plans run from ${base.monthly}/mo (Base) to ${prime.monthly}/mo (Unlimited Prime), or ${base.yearly}–${prime.yearly}/mo billed yearly. Limits, add-ons and trial, from the official page.`}
+  slug="smartlead-pricing"
+  type="guide"
+  tools={['smartlead']}
+  datePublished={CHECKED_ON}
+  dateModified={CHECKED_ON}
+  verdictChecked={CHECKED_ON}
+  faqs={faqs}
+>
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Smartlead’s official pricing page (<a href={sl.pricingUrl} rel="nofollow noopener">{sl.pricingUrl}</a>). Prices are in USD and can change at any time, so confirm on Smartlead’s site before you buy.</p>
+
+  <p>Smartlead prices its cold email plans by volume, not by seat or mailbox: every plan includes unlimited email accounts, and you pay for how many contacts you store, how many emails you send a month and how many verified prospect emails you get. Here is every plan, what it includes, what costs extra, and whether yearly billing is worth it.</p>
+
+  <h2>Smartlead plans and prices</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Smartlead plans and prices, checked {CHECKED_ON}</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Contacts</th><th scope="col" class="px-3 py-2">Email sends / month</th><th scope="col" class="px-3 py-2">Verified prospect emails</th></tr></thead>
+      <tbody>
+        {PLANS.map((p) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{p.name}</th>
+            <td class="px-3 py-2">{p.monthly}/mo</td>
+            <td class="px-3 py-2">{p.yearly}/mo</td>
+            <td class="px-3 py-2">{inc(p, /contacts/i)}</td>
+            <td class="px-3 py-2">{inc(p, /email sends/i).replace(' email sends/month', '')}</td>
+            <td class="px-3 py-2">{inc(p, /verified prospect/i).replace(/ verified prospect emails( listed)?/, '')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Smartlead labels Unlimited Smart “most popular”. The yearly view is tagged “17% OFF”, and the pricing FAQ says annual billing saves 17% across all plans. All plans include unlimited email accounts, and the FAQ says there is no lock-in contract (monthly or annual, cancel anytime).</p>
+  <div class="not-prose my-4"><AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink></div>
+
+  <h2>What each plan is for</h2>
+  <ul>
+    <li><strong>Base ({base.monthly}/mo, {base.yearly}/mo yearly):</strong> {inc(base, /contacts/i)} and {inc(base, /email sends/i)}. Enough for a solo founder or a small team testing cold email.</li>
+    <li><strong>Pro ({pro.monthly}/mo, {pro.yearly}/mo yearly):</strong> {inc(pro, /contacts/i)} and {inc(pro, /email sends/i)}. Client workspaces can be added from this plan (see add-ons below).</li>
+    <li><strong>Unlimited Smart ({smart.monthly}/mo, {smart.yearly}/mo yearly):</strong> unlimited contacts and {inc(smart, /email sends/i)}.</li>
+    <li><strong>Unlimited Prime ({prime.monthly}/mo, {prime.yearly}/mo yearly):</strong> unlimited contacts, {inc(prime, /email sends/i)}, and 3 SmartServers and 3 client workspaces included.</li>
+  </ul>
+
+  <h2>Monthly vs yearly billing</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[30rem] text-left text-sm">
+      <caption class="sr-only">Smartlead cost for 12 months, monthly vs yearly billing</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">12 months billed monthly</th><th scope="col" class="px-3 py-2">12 months billed yearly</th><th scope="col" class="px-3 py-2">You save</th></tr></thead>
+      <tbody>
+        {PLANS.map((p) => (
+          <tr><th scope="row" class="px-3 py-2">{p.name}</th><td class="px-3 py-2">{fmt(usd(p.monthly) * 12)}</td><td class="px-3 py-2">{fmt(usd(p.yearly) * 12)}</td><td class="px-3 py-2">{fmt(yearlySaving(p))}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>These totals are simple arithmetic on the per-month prices shown on the official page (per-month price × 12). They leave out the first-month promotion below and any add-ons.</p>
+
+  <h2>Free trial and current promotion</h2>
+  <p>The pricing FAQ says all plans come with a free trial and no credit card is required to get started; the page does not state a trial length. The page also shows a promotion, “Sign up now and get 50% off on your first month on any plan”. Treat it as a limited-time offer, not the regular price.</p>
+
+  <h2>Add-ons and extra costs</h2>
+  <p>The plan price covers sending, but several things are sold separately. As listed on the official pricing page on {CHECKED_LABEL}:</p>
+  <ul>
+    <li><strong>Client workspaces (white label):</strong> $29/month per client workspace, available from Pro; Unlimited Prime includes 3.</li>
+    <li><strong>$59/month add-on on Base and Pro:</strong> shown next to the verified-prospect-email allowance on Base and Pro (Unlimited Smart and Unlimited Prime show “FREE” in the same place).</li>
+    <li><strong>Mailboxes (SmartSenders):</strong> Google or Outlook mailboxes from $4.5/mailbox/month plus $13/domain/year; SMTP mailboxes from $3.99/mailbox/month plus $19/domain/year; pre-warmed Google or Outlook mailboxes $9/mailbox/month plus $18/domain/year.</li>
+    <li><strong>SmartDelivery (inbox placement tests):</strong> $49, $174 (Pro) or $599 (Expert) tiers.</li>
+    <li><strong>SmartServers (dedicated IP):</strong> $39/server/month.</li>
+    <li><strong>Email verification credits and SmartDialer calling credits:</strong> sold separately; see the <a href={sl.pricingUrl} rel="nofollow noopener">official pricing page</a> for current credit prices (we did not record them).</li>
+    <li><strong>SmartServices (done-for-you outbound, Growth and Scale):</strong> no price is listed; Smartlead asks you to book a strategy call.</li>
+  </ul>
+
+  <h2>Is Smartlead worth the price?</h2>
+  <p>If you already have prospect lists and mainly need sending volume across many mailboxes, Smartlead’s unlimited email accounts make the plan price predictable as you add inboxes. Budget for mailboxes and domains on top if you do not have them yet, and for client workspaces if you are an agency. For a full look at features, pros and cons, read our <a href="/reviews/smartlead/">Smartlead review</a>.</p>
+  <p>Comparing options? See <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a>, <a href="/smartlead-vs-lemlist/">Smartlead vs lemlist</a>, <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a>, <a href="/saleshandy-vs-smartlead/">Saleshandy vs Smartlead</a> and our <a href="/smartlead-alternatives-for-small-teams/">Smartlead alternatives for small teams</a>. Pricing pages for other tools: <a href="/lemlist-pricing/">lemlist pricing</a> and <a href="/saleshandy-pricing/">Saleshandy pricing</a>.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="smartlead">Try Smartlead free</AffiliateLink></div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Smartlead pricing: <a href={sl.pricingUrl} rel="nofollow noopener">{sl.pricingUrl}</a> — fetched {CHECKED_ON} (plan cards in the monthly and yearly views, add-on sections and pricing FAQ).</li>
+    <li>Prices are USD list prices. Yearly figures are the per-month price when billed yearly. Savings are our arithmetic on the published prices. Anything the page did not show is marked as such instead of estimated.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

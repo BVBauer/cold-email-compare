@@ -1,0 +1,113 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import { planOf, usd, fmt, yearlySaving, PRICING_PAGES_CHECKED as CHECKED_ON, PRICING_PAGES_CHECKED_LABEL as CHECKED_LABEL } from '../lib/pricingPages';
+
+const lem = toolById('lemlist');
+const email = planOf(lem, 'Email');
+const multi = planOf(lem, 'Multichannel');
+const ent = planOf(lem, 'Enterprise');
+const emailVolume = email.includes.find((i) => /emails\/mo/i.test(i)) ?? 'Not listed';
+// Quarterly per-plan prices were not shown in the page text fetched on CHECKED_ON (only the "Quarterly — Save 10%" toggle),
+// so this page does not publish quarterly figures.
+const QUARTERLY = 'See official pricing (quarterly billing is listed as “Save 10%”)';
+
+const faqs = [
+  {
+    q: 'How much does lemlist cost?',
+    a: `lemlist has three plans. Email is ${email.monthly}/month billed monthly or ${email.yearly}/month billed yearly. Multichannel is ${multi.monthly}/month billed monthly or ${multi.yearly}/month billed yearly for 1 user (pricing is per user). Enterprise is custom-priced. Prices checked on ${CHECKED_LABEL} on lemlist’s official pricing page.`,
+  },
+  {
+    q: 'Is lemlist priced per user?',
+    a: `The Email plan includes unlimited users and email senders with ${emailVolume}. The Multichannel plan is priced by the number of users (the page has a user selector; ${multi.monthly}/month monthly or ${multi.yearly}/month yearly is the 1-user price) and includes 5 senders per user.`,
+  },
+  {
+    q: 'Does lemlist have a free trial?',
+    a: 'Yes. The pricing FAQ describes a 14-day free trial with the Multichannel plan’s features (except in-app calls), plus 200 free credits for finding emails and phone numbers, buying signals and more. The pricing page does not say whether a credit card is required.',
+  },
+  {
+    q: 'How much does lemlist’s yearly billing save?',
+    a: `lemlist shows “Save 20%” on yearly billing. On the published per-month prices that is ${fmt(yearlySaving(email))} a year on Email and ${fmt(yearlySaving(multi))} a year per user on Multichannel compared with paying monthly. Quarterly billing is listed as “Save 10%”; see the official page for the exact quarterly prices.`,
+  },
+  {
+    q: 'What costs extra on lemlist?',
+    a: 'Lead data enrichment ($20/month monthly or $16/month yearly for 2,000 credits) and buying intent signals ($29/month monthly or $21/month yearly for 100 signals a month) are add-ons. WhatsApp automation and the power and parallel dialers are also listed as add-ons on Multichannel; their prices were not shown on the pricing page.',
+  },
+];
+---
+<ArticleLayout
+  title="lemlist Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay"
+  seoTitle="lemlist Pricing (2026): Plans, Add-ons & Real Costs"
+  description={`lemlist costs ${email.monthly}/mo for Email or ${multi.monthly}/mo per user for Multichannel (${email.yearly} and ${multi.yearly} billed yearly). Plans, add-ons and trial, from the official page.`}
+  slug="lemlist-pricing"
+  type="guide"
+  tools={['lemlist']}
+  datePublished={CHECKED_ON}
+  dateModified={CHECKED_ON}
+  verdictChecked={CHECKED_ON}
+  faqs={faqs}
+>
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on lemlist’s official pricing page (<a href={lem.pricingUrl} rel="nofollow noopener">{lem.pricingUrl}</a>). Prices are in USD (lemlist also bills in € and £) and can change at any time, so confirm on lemlist’s site before you buy.</p>
+
+  <p>lemlist sells two self-serve plans: an <strong>Email</strong> plan priced as a flat monthly fee with unlimited users, and a <strong>Multichannel</strong> plan (email, LinkedIn, SMS and calls) priced per user. Enterprise is quoted on request. Here is what each plan costs, what it includes and what you pay on top.</p>
+
+  <h2>lemlist plans and prices</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">lemlist plans and prices, checked {CHECKED_ON}</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Billed quarterly</th><th scope="col" class="px-3 py-2">Users and volume</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="px-3 py-2">Email</th><td class="px-3 py-2">{email.monthly}/mo</td><td class="px-3 py-2">{email.yearly}/mo</td><td class="px-3 py-2">{QUARTERLY}</td><td class="px-3 py-2">Unlimited users and email senders; {emailVolume}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel</th><td class="px-3 py-2">{multi.monthly}/mo per user</td><td class="px-3 py-2">{multi.yearly}/mo per user</td><td class="px-3 py-2">{QUARTERLY}</td><td class="px-3 py-2">Priced per user; 5 senders per user; unlimited emails &amp; messages</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Enterprise</th><td class="px-3 py-2">{ent.monthly}</td><td class="px-3 py-2">{ent.monthly}</td><td class="px-3 py-2">{ent.monthly}</td><td class="px-3 py-2">Custom users; unlimited emails &amp; messages; 5+ senders per user; 200 calling minutes per user per month</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The billing toggle shows Monthly, Quarterly (“Save 10%”) and Yearly (“Save 20%”). We publish only the monthly and yearly prices because the quarterly per-plan prices were not shown in the page text we fetched on {CHECKED_LABEL}; check the <a href={lem.pricingUrl} rel="nofollow noopener">official page</a> for them.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink></div>
+
+  <h2>What each plan includes</h2>
+  <ul>
+    <li><strong>Email ({email.monthly}/mo, {email.yearly}/mo yearly):</strong> unlimited users and email senders, {emailVolume}, email and phone number finder, the 650M+ leads database, lemAgent, signal, enrichment and messaging AI agents, lemlist MCP and CLI, email warm-up and the deliverability hub, CRM integrations and API.</li>
+    <li><strong>Multichannel ({multi.monthly}/mo per user, {multi.yearly}/mo yearly):</strong> everything in Email plus 5 senders per user, unlimited emails and messages, LinkedIn automation, SMS automation, calls and VoIP integrations, and using lemlist from Gmail and LinkedIn. WhatsApp automation and the power and parallel dialers are add-ons.</li>
+    <li><strong>Enterprise (custom):</strong> everything in Multichannel plus 5 or more senders per user, 200 calling minutes per user per month, using lemlist from your CRM, custom roles and permissions, a dedicated account manager, custom terms, SSO/SAML and priority support.</li>
+  </ul>
+
+  <h2>Monthly vs yearly billing</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[30rem] text-left text-sm">
+      <caption class="sr-only">lemlist cost for 12 months, monthly vs yearly billing</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">12 months billed monthly</th><th scope="col" class="px-3 py-2">12 months billed yearly</th><th scope="col" class="px-3 py-2">You save</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="px-3 py-2">Email</th><td class="px-3 py-2">{fmt(usd(email.monthly) * 12)}</td><td class="px-3 py-2">{fmt(usd(email.yearly) * 12)}</td><td class="px-3 py-2">{fmt(yearlySaving(email))}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Multichannel (1 user)</th><td class="px-3 py-2">{fmt(usd(multi.monthly) * 12)}</td><td class="px-3 py-2">{fmt(usd(multi.yearly) * 12)}</td><td class="px-3 py-2">{fmt(yearlySaving(multi))}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Totals are per-month price × 12, from the prices on the official page. Multichannel scales with users, so multiply by your head count; add-ons are extra.</p>
+
+  <h2>Free trial</h2>
+  <p>The pricing FAQ describes a <strong>14-day free trial</strong> that gives you the Multichannel plan’s features (except in-app calls), plus 200 free credits to find emails and phone numbers and explore buying signals. The pricing page does not say whether a credit card is required.</p>
+
+  <h2>Add-ons and extra costs</h2>
+  <ul>
+    <li><strong>Lead data enrichment:</strong> $20/month billed monthly or $16/month billed yearly, for 2,000 credits a month (lemlist puts that at about 400 emails or 80 phone numbers). The FAQ says you are charged only for successful results and unused credits roll over while your subscription is active.</li>
+    <li><strong>Buying intent signals:</strong> $29/month billed monthly or $21/month billed yearly, for 100 signals a month.</li>
+    <li><strong>WhatsApp automation, power dialer and parallel dialer:</strong> listed as add-ons on Multichannel; no prices were shown on the pricing page, so see the <a href={lem.pricingUrl} rel="nofollow noopener">official pricing page</a> or ask lemlist.</li>
+  </ul>
+  <p>lemwarm (warm-up) and the built-in deliverability protections are included in all plans, per the pricing FAQ.</p>
+
+  <h2>Is lemlist worth the price?</h2>
+  <p>If you only send email, the Email plan’s flat price with unlimited users is easy to budget for a team. If you want LinkedIn, SMS and calls in the same sequence, Multichannel is the plan, but its per-user price adds up as the team grows. For features, pros and cons, read our <a href="/reviews/lemlist/">lemlist review</a>.</p>
+  <p>Comparing options? See <a href="/instantly-vs-lemlist/">Instantly vs lemlist</a>, <a href="/smartlead-vs-lemlist/">Smartlead vs lemlist</a>, <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a> and our <a href="/lemlist-alternatives-for-email-only-outreach/">lemlist alternatives for email-only outreach</a>. Pricing pages for other tools: <a href="/smartlead-pricing/">Smartlead pricing</a> and <a href="/saleshandy-pricing/">Saleshandy pricing</a>.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="lemlist">Try lemlist free</AffiliateLink></div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>lemlist pricing: <a href={lem.pricingUrl} rel="nofollow noopener">{lem.pricingUrl}</a> — fetched {CHECKED_ON} (plan cards, data add-ons, plan comparison and pricing FAQ).</li>
+    <li>Prices are USD list prices. Yearly figures are the per-month price when billed yearly. Savings are our arithmetic on the published prices. Quarterly per-plan prices are not published here because they were not shown in the page text we fetched.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

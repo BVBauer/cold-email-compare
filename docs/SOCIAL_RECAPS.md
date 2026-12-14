@@ -499,3 +499,42 @@ For high-volume email sourcing, Smartlead Pro ($94 for 90,000 sends) and Instant
 Watch the rules: CAN-SPAM covers client emails in the US, GDPR and CASL can apply to candidates abroad, and LinkedIn restricts some automation. This is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
 
 https://plainsightreviews.com/best-cold-email-software-for-recruitment-agencies/
+
+## Smartlead Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay (published 2026-12-14)
+Full page: https://plainsightreviews.com/smartlead-pricing/
+
+Smartlead pricing, explained (prices checked December 14, 2026 on smartlead.ai/pricing)
+
+Smartlead prices by volume, not by mailbox: every plan includes unlimited email accounts. Billed monthly, Base is $39 (2,000 contacts, 6,000 sends a month), Pro is $94 (30,000 contacts, 90,000 sends), Unlimited Smart is $174 (unlimited contacts, 150,000 sends) and Unlimited Prime is $379 (unlimited contacts, 500,000 sends, 3 SmartServers and 3 client workspaces). Billed yearly they work out to $32, $78, $144 and $315 a month; Smartlead says annual billing saves 17%, which is $84 a year on Base and $768 on Prime.
+
+There is a free trial with no credit card required (no length stated) and a promotion of 50% off your first month. Extras to budget for: client workspaces at $29/month each from Pro, mailboxes from $3.99 to $9 per mailbox per month plus domain fees, SmartDelivery placement tests from $49 and SmartServers at $39 per server per month.
+
+Who should pick it: teams that already have prospect lists and want to scale sending across many mailboxes, and agencies that need client workspaces. Prices change; confirm on Smartlead’s site before buying.
+
+https://plainsightreviews.com/smartlead-pricing/
+
+## lemlist Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay (published 2026-12-14)
+Full page: https://plainsightreviews.com/lemlist-pricing/
+
+lemlist pricing, explained (prices checked December 14, 2026 on lemlist.com/pricing)
+
+lemlist has two self-serve plans. Email is $69 a month billed monthly or $55 a month billed yearly, with unlimited users and email senders and 50,000 emails a month. Multichannel is $109 a month per user billed monthly or $87 yearly, adding LinkedIn, SMS and calls with 5 senders per user. Enterprise is custom-priced. Yearly billing is listed as 20% off ($168 a year saved on Email, $264 per user on Multichannel); quarterly billing is listed as 10% off — see lemlist’s page for the exact quarterly prices.
+
+The 14-day free trial includes Multichannel features (except in-app calls) and 200 credits. Add-ons: lead data enrichment at $20/month ($16 yearly) for 2,000 credits and buying intent signals at $29/month ($21 yearly) for 100 signals. WhatsApp and the dialers are add-ons with no price shown on the page.
+
+Who should pick it: email-only teams that want a flat price with unlimited users, or sales teams that want email, LinkedIn and calls in one sequence. Prices change; confirm on lemlist’s site before buying.
+
+https://plainsightreviews.com/lemlist-pricing/
+
+## Saleshandy Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay (published 2026-12-14)
+Full page: https://plainsightreviews.com/saleshandy-pricing/
+
+Saleshandy pricing, explained (prices checked December 14, 2026 on saleshandy.com/pricing)
+
+Saleshandy bundles sending with a B2B lead finder. Starter is $34 a month billed annually ($408 a year) or $41 paid monthly, for 1 user, 2,000 active prospects, 6,000 emails a month and 1,500 lead credits a month. Pro is $76 annually ($912) or $99 monthly, for 10 users, 30,000 active prospects, 100,000 emails and 4,000 credits. Scale is $149 annually ($1,788) or $189 monthly, with unlimited users and active prospects (fair usage), 200,000 emails and 8,000 credits. Paying annually saves $84, $276 and $480 a year. All plans connect unlimited email accounts.
+
+Every plan has a 7-day free trial with no credit card. Extras: ready-made mailboxes from $2.99 to $3.99 per mailbox per month plus $14 per domain per year; Enterprise is custom.
+
+Who should pick it: small teams that want to find prospects and email them from one subscription. Watch the seat limits on Starter and Pro. Prices change; confirm on Saleshandy’s site before buying.
+
+https://plainsightreviews.com/saleshandy-pricing/
