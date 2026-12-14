@@ -1,0 +1,247 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+const wpLinkedIn = plan(woodpecker, 'LinkedIn');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp5kCredits = includeMatching(wp5k, /Lead Finder/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contacts/i);
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+
+// Ranked shortlist order (editorial; reasons below are built from tools.ts figures)
+const ranked = [woodpecker, smartlead, saleshandy, lemlist, instantly];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for a real estate agent?',
+    a: `For most solo agents and small teams we would start with Woodpecker: ${wp5k.monthly}/month billed monthly for ${wp5kEmails}, unlimited contacts and unlimited team members, with a 14-day free trial and no card required. Smartlead Base costs the same (${slBase.monthly}/month) and is a good second choice if you prefer its free trial and first-month discount. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Is cold email legal for real estate agents?',
+    a: 'In the US, commercial email is covered by the CAN-SPAM Act. The FTC’s compliance guide lists the basics: no false or misleading header information or subject lines, identify the message as an ad where required, include a valid physical postal address, explain how to opt out, and honor opt-out requests promptly (within 10 business days). State real estate advertising rules, your brokerage’s policies, and privacy laws outside the US may add requirements, and calls or texts fall under separate, stricter rules. This is general information, not legal advice; check with your broker or an attorney.',
+  },
+  {
+    q: 'Can I use these tools to email homeowners from a farm list?',
+    a: 'These tools are built mainly for business-to-business outreach. Emailing consumers you have no relationship with carries more legal and deliverability risk than emailing other professionals, and some vendors restrict how their tools may be used. Many agents get better results using cold email for B2B contacts (investors, landlords, property managers, builders, other brokers and referral partners) and keeping homeowner contact to channels and lists they have permission for. Check each vendor’s acceptable-use terms before importing a list.',
+  },
+  {
+    q: 'How many emails a month does a real estate agent need?',
+    a: `Usually far fewer than the plans are built for. The entry plans list ${wp5kEmails} (Woodpecker), ${slBaseEmails} (Smartlead Base), ${shStarterEmails} (Saleshandy Starter) and ${instGrowthEmails} (Instantly Growth). A local list of a few hundred investors or referral partners with a short follow-up sequence fits inside any of them. Use our free domain warmup calculator to see how many mailboxes and how much warmup your daily volume needs.`,
+  },
+  {
+    q: 'Do any of these tools include texting or calls?',
+    a: `lemlist’s Multichannel plan (${lemMulti.monthly}/month per user billed monthly, ${lemMulti.yearly} billed yearly) lists LinkedIn and SMS automation plus calls and VoIP integrations. Saleshandy lists calls, LinkedIn and WhatsApp steps alongside email. Woodpecker and its Multichannel plan add LinkedIn, not SMS. Texting and calling prospects are governed by separate rules (in the US, the TCPA and Do Not Call rules), so confirm what is allowed before adding those steps.`,
+  },
+  {
+    q: 'Do I need a separate domain for cold email?',
+    a: 'Many senders use a secondary domain and dedicated mailboxes for cold outreach so that problems with cold campaigns do not affect the main domain that clients and escrow officers email. Woodpecker, Smartlead, Saleshandy and Instantly list unlimited email accounts; lemlist Email lists unlimited users and email senders. Our warmup calculator estimates how many domains and mailboxes a target volume needs.',
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'woodpecker',
+    reason: `${wp5k.monthly}/mo for ${wp5kEmails} with unlimited contacts and team members, which suits a small local list. 14-day free trial with no card; ${wp5k.yearly}/mo billed yearly under a limited-time offer.`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `Base is ${slBase.monthly}/mo (${slBase.yearly}/mo billed yearly) for ${slBaseEmails} and ${slBaseContacts.toLowerCase()}; its page shows a free trial and 50% off the first month.`,
+  },
+  teams: {
+    tool: 'lemlist',
+    reason: `The Email plan (${lemEmail.monthly}/mo, ${lemEmail.yearly}/mo yearly) lists unlimited users and email senders, so a brokerage team can share one plan; Multichannel adds SMS and calls.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for Real Estate Agents (2026)"
+  seoTitle="Best Cold Email Software for Real Estate Agents (2026)"
+  description="Cold email tools for real estate agents ranked for local lists, small volume and follow-up with investors and brokers, with prices from official pages."
+  slug="best-cold-email-software-for-real-estate-agents"
+  type="guide"
+  tools={['woodpecker', 'smartlead', 'saleshandy', 'lemlist', 'instantly']}
+  datePublished="2026-12-14"
+  updatedDate="2026-12-14"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run real estate campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Instantly’s yearly prices were last confirmed 2026-12-12."
+>
+  <p>Most cold email software is built for SaaS sales teams sending tens of thousands of emails a month. A real estate agent’s outreach looks different: a local list of a few hundred investors, landlords, property managers, builders or referral partners, a short sequence of follow-ups, and a strong need to stay on the right side of email rules and your brokerage’s advertising policies.</p>
+  <p>So the questions that matter are: what is the cheapest plan that covers a small list, how many people on a team can use it, is there a free trial, and does it support the follow-up you actually do. Below we rank the five cold email tools we track on those questions. Every price and limit comes from the vendor’s official pricing page, checked on {CHECKED}. We have not run campaigns on these tools for this page.</p>
+
+  <h2>How real estate outreach differs</h2>
+  <ul>
+    <li><strong>Small, local lists.</strong> You rarely need more than a few thousand contacts. Entry plans are usually enough, so contact caps matter more than send volume.</li>
+    <li><strong>B2B contacts work best.</strong> Investors, landlords with business addresses, property managers, developers, relocation contacts and other brokers are a better fit for cold email than homeowners you have no relationship with.</li>
+    <li><strong>Follow-up is the job.</strong> Sellers, investors and referral partners rarely reply to the first message. Automatic follow-ups that stop when someone replies are the core feature you are paying for.</li>
+    <li><strong>Compliance is personal.</strong> Your license and your brokerage’s name are attached to every message. A clean opt-out process and an accurate sender identity matter more than any feature.</li>
+  </ul>
+
+  <h2>Ranked shortlist for real estate agents</h2>
+  <ol>
+    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month (or {wp5k.yearly}/month billed yearly under a limited-time year-end offer) for {wp5kEmails}, unlimited contacts, unlimited team members and email accounts, and {wp5kCredits.toLowerCase()}. The 14-day free trial needs no card. If you also prospect on LinkedIn, the Multichannel plan is {wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account.</li>
+    <li><strong>Smartlead</strong> — best low-cost starter. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. The 2,000-contact cap is fine for most local lists. Its agency features (client workspaces) are more than an agent needs.</li>
+    <li><strong>Saleshandy</strong> — best if you also need to find B2B contacts. Starter is {shStarter.monthly}/month billed monthly or {shStarter.yearly}/month billed annually for {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits} from an 852M+ B2B contact database. Starter is a single seat. The lead data is business data, useful for finding property managers or investors’ companies, not homeowner lists.</li>
+    <li><strong>lemlist</strong> — best for brokerage teams and multichannel follow-up. Email is {lemEmail.monthly}/month ({lemEmail.yearly} billed yearly) with {lemEmailVolume} and unlimited users. Multichannel ({lemMulti.monthly}/month per user, {lemMulti.yearly} yearly) adds LinkedIn, SMS and calls. It is the most expensive entry price here.</li>
+    <li><strong>Instantly</strong> — fine, but not built for this. Growth is {instGrowth.monthly}/month for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}, with unlimited email accounts and warmup. The 1,000-contact cap is tight for a farm of investors plus referral partners, and the pricing page states no free trial.</li>
+  </ol>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for real estate agents, entry prices and limits from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Channels</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.multichannel}</td><td class="px-3 py-2">{t.trial}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figure was last confirmed on 2026-12-12 (its Yearly toggle did not switch on {CHECKED}; verify). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={lemlist} />
+  <PricingTable tool={instantly} />
+
+  <h2>Pros and cons for real estate</h2>
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `${wp5k.monthly}/mo entry plan with unlimited contacts, so a growing investor list never hits a cap`,
+      'Unlimited team members and email accounts: one plan can cover a small team',
+      '14-day free trial with no card (14 days or 500 cold emails, whichever comes first)',
+      `Optional LinkedIn plan (${wpLinkedIn.monthly}/mo) or Multichannel (${wpMulti.monthly}/mo) if you prospect on LinkedIn`,
+    ]}
+    cons={[
+      'No SMS or calling steps listed',
+      'The low yearly price is a limited-time offer with no stated end date',
+      `Only ${wp5kCredits.toLowerCase()} on the entry plan, so bring your own list`,
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) for ${slBaseEmails}`,
+      'Free trial and 50% off the first month shown on the pricing page',
+      'Unlimited email accounts on all plans',
+    ]}
+    cons={[
+      `${slBaseContacts} on Base; larger lists need Pro (${plan(smartlead, 'Pro').monthly}/mo)`,
+      'Seat limits per plan are not stated on the pricing page (verify)',
+      'Email-focused: no SMS or calling steps listed',
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `${shStarterCredits} on Starter for finding B2B contacts`,
+      'Lists calls, LinkedIn and WhatsApp steps alongside email',
+      'Unlimited email accounts; 7-day free trial',
+    ]}
+    cons={[
+      'Starter is a single seat; a team needs Pro (team of ten)',
+      'The B2B database is not a source of homeowner contacts',
+      'Shortest trial of the five (7 days)',
+    ]}
+  />
+  <ProsCons
+    title="lemlist"
+    pros={[
+      'Email plan lists unlimited users and email senders',
+      'Multichannel adds LinkedIn, SMS and calls in one sequence',
+      '14-day free trial; 650M+ leads database included',
+    ]}
+    cons={[
+      `Highest entry price here (${lemEmail.monthly}/mo billed monthly)`,
+      'Multichannel is priced per user, so team costs grow with headcount',
+      'More features than a solo agent with a small list needs',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      'Unlimited email accounts and warmup on every plan',
+      `Growth at ${instGrowth.monthly}/mo is simple to understand`,
+    ]}
+    cons={[
+      `${instGrowthContacts} on Growth is tight for a local list plus referral partners`,
+      'No free trial stated on the pricing page',
+      'Lead data is a separate Credits subscription',
+    ]}
+  />
+
+  <h2>Compliance basics (not legal advice)</h2>
+  <p>In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email. Its main points: use accurate “From” and header information, do not use misleading subject lines, identify the message as an ad where required, include a valid physical postal address, tell people how to opt out, and honor opt-outs promptly. Every tool above has unsubscribe handling, but you are still responsible for what you send.</p>
+  <p>Real estate adds its own layer. State license laws and your brokerage often have advertising rules (for example, how the brokerage must be identified), your MLS may limit how its data can be used, and texting or calling prospects falls under separate, stricter rules (in the US, the TCPA and Do Not Call rules). Rules differ by state and country, so check with your managing broker or an attorney before you start. Nothing on this page is legal advice.</p>
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Solo agent with a small investor or referral-partner list:</strong> Woodpecker, or Smartlead Base if you want the lowest first month.</li>
+    <li><strong>Agent who needs to find B2B contacts (property managers, developers, companies):</strong> Saleshandy, for the built-in lead credits.</li>
+    <li><strong>Brokerage team, or agents who follow up by LinkedIn, SMS and calls:</strong> lemlist (Email for unlimited users, Multichannel for SMS and calls).</li>
+    <li><strong>Agents who already use Instantly for another business:</strong> it works, but watch the 1,000-contact cap on Growth.</li>
+  </ul>
+
+  <h2>Plan your numbers first</h2>
+  <p>Before you pick a plan, run your list through our free calculators. The <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many secondary domains and mailboxes your daily volume needs and how long warmup takes. The <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> turns list size, reply rate and close rate into expected replies, meetings, deals and ROI, so you can see whether a plan pays for itself.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+  </div>
+  <p>Want to compare two tools head to head? Read <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a>, <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a> or <a href="/saleshandy-vs-smartlead/">Saleshandy vs Smartlead</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices last confirmed 2026-12-12)' : ''}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>Rankings are editorial and based on published plan limits, prices and trials for a typical small real estate outreach list. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

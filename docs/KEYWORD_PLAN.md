@@ -37,8 +37,8 @@ Use-case buyer guides and free calculators. Publish 2 per day in table order. Ve
 
 | # | Format | Title | Priority |
 |---|---|---|---|
-| 21 | guide | Best Cold Email Software for Real Estate Agents (2026) | P2 |
-| 22 | guide | Best Cold Email Software for Recruitment Agencies (2026) | P2 |
+| 21 | guide | Best Cold Email Software for Real Estate Agents (2026) — LIVE (published 2026-12-14) at /best-cold-email-software-for-real-estate-agents/ (https://plainsightreviews.com/best-cold-email-software-for-real-estate-agents/) | P2 |
+| 22 | guide | Best Cold Email Software for Recruitment Agencies (2026) — LIVE (published 2026-12-14) at /best-cold-email-software-for-recruitment-agencies/ (https://plainsightreviews.com/best-cold-email-software-for-recruitment-agencies/) | P2 |
 | 23 | guide | Best Cold Email Software for B2B SaaS Startups (2026) | P2 |
 | 24 | guide | Best Cold Email Software for Solo Founders (2026) | P2 |
 | 25 | guide | Best Cold Email Software for Marketing Agencies (2026) | P2 |

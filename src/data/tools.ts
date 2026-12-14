@@ -30,8 +30,16 @@
  * yearly figures stay attributed to 2026-12-12), lemlist Multichannel quarterly, Woodpecker's 50k-1M tiers, lemlist's 14-day trial
  * length (only "Start free trial" buttons seen) and the "no card" wording for Saleshandy and Smartlead. Woodpecker's Year-End Offer
  * banner still shown (no end date). Apollo, Snov.io and Mailshake were not re-checked.
+ * 2026-12-14: Instantly (Outreach monthly), Smartlead (Monthly and Yearly), lemlist (Email and Multichannel monthly/quarterly/yearly,
+ * enrichment and intent-signal add-ons), Woodpecker (5,000-email Email and Multichannel tiers, LinkedIn) and Saleshandy (annual and
+ * monthly, all three plans) re-checked in the browser; every figure read matched 2026-12-13. No price changed. lemlist's 14-day trial
+ * length was re-confirmed in its pricing FAQ. Not re-confirmed that day: Instantly yearly (the Yearly toggle again did not switch;
+ * yearly figures stay attributed to 2026-12-12), Instantly's Credits and VIP tabs, Woodpecker's 50k-1M tiers, and the "no card"
+ * wording for Saleshandy and Smartlead. Saleshandy's email-volume text rendered partly garbled; the figures kept here (6,000 /
+ * 100,000 / 200,000) are the earlier Compare Plans values and were not overwritten. Woodpecker's Year-End Offer banner still shown
+ * (no end date). Apollo, Snov.io and Mailshake were not re-checked.
  */
-export const CHECKED = '2026-12-13';
+export const CHECKED = '2026-12-14';
 export type Status = 'verified' | 'verify';
 
 export interface Plan {
@@ -112,15 +120,15 @@ export const TOOLS: Tool[] = [
       },
     ],
     pricingNotes: [
-      'Outreach monthly prices and limits were browser-confirmed on https://instantly.ai/pricing on 2026-12-06 and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12 and 2026-12-13 (Growth $47/mo with 1,000 contacts / 5,000 emails; Hypergrowth $107 with 25,000 / 125,000; Light Speed $358 with 100,000 / 500,000).',
-      'Yearly figures ($37.60 / $85.58 / $286.30 per month, billed annually) were browser-confirmed on the Yearly toggle on 2026-12-06. On 2026-12-09 clicking Yearly did not change the displayed prices, so the yearly figures were not re-confirmed that day. The same happened on 2026-12-10. On 2026-12-12 the Yearly switch worked and the yearly figures matched ($37.60 / $85.58 / $286.30; Light Speed’s yearly figure was read from the page text). On 2026-12-13 clicking Yearly again did not change the displayed prices, so the yearly figures were not re-confirmed that day and stay attributed to the 2026-12-12 confirmation.',
+      'Outreach monthly prices and limits were browser-confirmed on https://instantly.ai/pricing on 2026-12-06 and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14 (Growth $47/mo with 1,000 contacts / 5,000 emails; Hypergrowth $107 with 25,000 / 125,000; Light Speed $358 with 100,000 / 500,000).',
+      'Yearly figures ($37.60 / $85.58 / $286.30 per month, billed annually) were browser-confirmed on the Yearly toggle on 2026-12-06. On 2026-12-09 clicking Yearly did not change the displayed prices, so the yearly figures were not re-confirmed that day. The same happened on 2026-12-10. On 2026-12-12 the Yearly switch worked and the yearly figures matched ($37.60 / $85.58 / $286.30; Light Speed’s yearly figure was read from the page text). On 2026-12-13 clicking Yearly again did not change the displayed prices, so the yearly figures were not re-confirmed that day and stay attributed to the 2026-12-12 confirmation. On 2026-12-14 the Yearly toggle again did not switch (yearly not re-confirmed; still attributed to 2026-12-12).',
       'Lead data and AI run on a separate “Credits” subscription: Growth Credits $47/mo for 1,500 credits and a 450M+ B2B lead database.',
       'On 2026-12-08 the Credits tab was read in the yearly view only: Growth Credits $37.60/mo billed yearly (1,500–2,000 credits/mo), Supersonic $87.30/mo billed yearly (5,000–7,500 credits/mo), Hyper Credits $177.30/mo billed yearly (10K–200K credits/mo); monthly Credits prices were not re-read that day.',
       'Credits tab in the monthly view (2026-12-09): Growth Credits $47/mo (1,500–2,000 credits/mo), Supersonic $97/mo (5,000–7,500), Hyper Credits from $197/mo (10K–200K), Enterprise custom (200,000+). Credits are for lead data, not sending.',
       'Outreach + Credits bundles (Starter $94, Scale $194, Agency $555 per month billed monthly) were listed when checked 2026-12-07. They were not shown on 2026-12-09, when the page had only separate Outreach, Credits and VIP tabs, so they may no longer be offered.',
       'VIP tab (2026-12-09): custom pricing (book a call) for done-for-you setup, a dedicated account manager, a shared Slack channel and a GTM engineer.',
       'Team seats: the feature table lists “Invite team members” without a number (2026-12-09); per-plan seat limits are not stated.',
-      'No free trial is stated on the official pricing page (re-checked 2026-12-12 and 2026-12-13; no promo banner seen).',
+      'No free trial is stated on the official pricing page (re-checked 2026-12-12, 2026-12-13 and 2026-12-14; no promo banner seen).',
       'The feature comparison table on the official page (checked 2026-12-07 and 2026-12-08) only compares Growth and Hypergrowth; Light Speed limits are taken from its plan card.',
     ],
   },
@@ -170,13 +178,13 @@ export const TOOLS: Tool[] = [
       },
     ],
     pricingNotes: [
-      'Prices, send limits, and contact limits were browser-confirmed on https://www.smartlead.ai/pricing on 2026-12-06 and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12 and 2026-12-13 (monthly and yearly; the yearly view is the default and is tagged “17% OFF”). Annual billing saves 17%. There is no lock-in contract; cancel anytime.',
+      'Prices, send limits, and contact limits were browser-confirmed on https://www.smartlead.ai/pricing on 2026-12-06 and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14 (monthly and yearly; the yearly view is the default and is tagged “17% OFF”). Annual billing saves 17%. There is no lock-in contract; cancel anytime.',
       'The official pricing page lists 2,000 verified prospect emails on Base and 30,000 on Pro, and lists 50,000 as included on Unlimited Smart and 170,000 on Unlimited Prime.',
-      'A free trial (no card required) and a 50% off first month offer were shown on the pricing page. On 2026-12-09 the page showed “Start Free Trial” / “Try for free and pick a plan later” and “50% off on your first month on any plan”; no trial length is stated. On 2026-12-13 the banner “Sign up now and get 50% off on your first month on any plan” and the Start Free Trial / “Try for free and pick a plan later” links were shown again; “no card” was not seen in the page text read that day (not re-confirmed, not removed).',
+      'A free trial (no card required) and a 50% off first month offer were shown on the pricing page. On 2026-12-09 the page showed “Start Free Trial” / “Try for free and pick a plan later” and “50% off on your first month on any plan”; no trial length is stated. On 2026-12-13 the banner “Sign up now and get 50% off on your first month on any plan” and the Start Free Trial / “Try for free and pick a plan later” links were shown again; “no card” was not seen in the page text read that day (not re-confirmed, not removed). On 2026-12-14 “Try for free and pick a plan later” and “50% off your first month on any plan” were shown again; no trial length and no “no card” wording were read (not re-confirmed, not removed).',
       'Per-plan user/seat and mailbox limits are not shown on the pricing page as read on 2026-12-09 (the feature list names “Clients / Workspace” but the values were not read).',
       'Whitelabeling: $29/month per client workspace (from Pro); Unlimited Prime includes 3 (last confirmed 2026-12-07; the related FAQ and feature rows did not expand on 2026-12-08, and on 2026-12-09 $29 and $39 add-on rates appeared on several plans without a label).',
       'Mailbox add-ons listed 2026-12-08 and again 2026-12-09 (SmartSenders): Google/Outlook mailboxes $4.50/mo each + $13 per domain per year; SMTP $3.99/mo + $19 per domain per year; pre-warmed mailboxes $9/mo each + $18 per domain per year. Also listed 2026-12-09: InfraInbox Outlook mailboxes $5/mo each + $16 per domain per year.',
-      'On 2026-12-10 the page showed an unlabelled $59/mo add-on on Base and Pro; on 2026-12-12 it was shown as extra verified emails at $59/month on Base and Pro. Unlimited Smart and Unlimited Prime list a “FREE /month Premium (Eligible for Ultrapremium)” line whose meaning was not confirmed.',
+      'On 2026-12-10 the page showed an unlabelled $59/mo add-on on Base and Pro; on 2026-12-12 it was shown as extra verified emails at $59/month on Base and Pro (“Add-on $59/month” still shown on Base and Pro on 2026-12-14). Unlimited Smart and Unlimited Prime list a “FREE /month Premium (Eligible for Ultrapremium)” line whose meaning was not confirmed.',
       'Optional marketplace mailboxes are priced separately (listed from $3.99 to $9 per mailbox per month).',
     ],
   },
@@ -217,7 +225,7 @@ export const TOOLS: Tool[] = [
       { name: 'Enterprise', monthly: 'Custom', includes: ['Everything in Multichannel', '5+ senders per user', 'Unlimited emails & messages', '200 calling minutes per user per month', 'SSO/SAML, custom roles', 'Dedicated account manager'], status: 'verified', note: 'Unlimited emails & messages and 200 calling minutes per user per month added from the 2026-12-12 check.' },
     ],
     pricingNotes: [
-      'Prices and plan limits were browser-confirmed on https://www.lemlist.com/pricing on 2026-12-06 and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12 and 2026-12-13 (14-day free trial shown again on 2026-12-12). On 2026-12-09 the page showed “Start free trial” buttons without a trial length (the 14-day length was read earlier). On 2026-12-13 Email ($69 monthly / $62 quarterly / $55 yearly) and Multichannel ($109 monthly / $87 yearly) matched; the Multichannel quarterly price ($99) was not re-read that day, and the page text again showed only “Start free trial” buttons, without the 14-day length (not re-confirmed on 2026-12-13).',
+      'Prices and plan limits were browser-confirmed on https://www.lemlist.com/pricing on 2026-12-06 and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14 (14-day free trial shown again on 2026-12-12). On 2026-12-09 the page showed “Start free trial” buttons without a trial length (the 14-day length was read earlier). On 2026-12-13 Email ($69 monthly / $62 quarterly / $55 yearly) and Multichannel ($109 monthly / $87 yearly) matched; the Multichannel quarterly price ($99) was not re-read that day, and the page text again showed only “Start free trial” buttons, without the 14-day length (not re-confirmed on 2026-12-13). On 2026-12-14 Email ($69 / $62 / $55) and Multichannel ($109 / $99 / $87, monthly / quarterly / yearly) all matched, and the 14-day trial length was re-confirmed in the pricing FAQ.',
       'The Multichannel plan has a user selector on the official page; the Multichannel prices shown here are for 1 user.',
       'Yearly billing shows 20% off; quarterly billing shows 10% off (per the page toggle). Email is $62/month and Multichannel is $99/month when billed quarterly.',
       'Data enrichment add-on: $20/month billed monthly, $18/month billed quarterly, or $16/month billed yearly, for 2,000 credits.',
@@ -245,7 +253,7 @@ export const TOOLS: Tool[] = [
         name: 'Email (5,000 emails/mo)',
         monthly: '$39',
         yearly: '$23.33',
-        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-13; end date not stated). Regular annual price was previously $26/mo.',
+        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-14; end date not stated). Regular annual price was previously $26/mo.',
         includes: ['5,000 emails sent/month', 'Unlimited contacts', 'Unlimited email verification', '3 warm-ups', '100 Lead Finder credits', 'Unlimited team members', 'Unlimited email accounts'],
         status: 'verified',
       },
@@ -253,7 +261,7 @@ export const TOOLS: Tool[] = [
         name: 'Email (50,000 emails/mo)',
         monthly: '$79',
         yearly: '$47.33',
-        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-13; end date not stated). Regular annual price was previously $52.66/mo.',
+        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-14; end date not stated). Regular annual price was previously $52.66/mo.',
         includes: ['50,000 emails sent/month', '10 warm-ups', '250 Lead Finder credits'],
         status: 'verified',
       },
@@ -261,7 +269,7 @@ export const TOOLS: Tool[] = [
         name: 'Email (100,000 emails/mo)',
         monthly: '$119',
         yearly: '$71.33',
-        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-13; end date not stated). Regular annual price was previously $79.33/mo.',
+        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-14; end date not stated). Regular annual price was previously $79.33/mo.',
         includes: ['100,000 emails sent/month', '15 warm-ups', '300 Lead Finder credits'],
         status: 'verified',
       },
@@ -269,7 +277,7 @@ export const TOOLS: Tool[] = [
         name: 'Email (250,000 emails/mo)',
         monthly: '$219',
         yearly: '$131.33',
-        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-13; end date not stated). Regular annual price was previously $146/mo.',
+        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-14; end date not stated). Regular annual price was previously $146/mo.',
         includes: ['250,000 emails sent/month', '30 warm-ups', '450 Lead Finder credits'],
         status: 'verified',
       },
@@ -277,7 +285,7 @@ export const TOOLS: Tool[] = [
         name: 'Email (500,000 emails/mo)',
         monthly: '$499',
         yearly: '$299.33',
-        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-13; end date not stated). Regular annual price was previously $332.66/mo.',
+        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-14; end date not stated). Regular annual price was previously $332.66/mo.',
         includes: ['500,000 emails sent/month', '65 warm-ups', '800 Lead Finder credits'],
         status: 'verified',
       },
@@ -285,7 +293,7 @@ export const TOOLS: Tool[] = [
         name: 'Email (1,000,000 emails/mo)',
         monthly: '$999',
         yearly: '$599.33',
-        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-13; end date not stated). Regular annual price was previously $666/mo.',
+        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-14; end date not stated). Regular annual price was previously $666/mo.',
         includes: ['1,000,000 emails sent/month', '95 warm-ups', '1,200 Lead Finder credits'],
         status: 'verified',
       },
@@ -293,7 +301,7 @@ export const TOOLS: Tool[] = [
         name: 'Multichannel (5,000 emails + 1 LinkedIn account)',
         monthly: '$68',
         yearly: '$52.33',
-        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-13; end date not stated). Regular annual price was previously $55/mo.',
+        note: 'Limited-time year-end offer price (40% off annual plans, seen 2026-12-07 and still shown 2026-12-14; end date not stated). Regular annual price was previously $55/mo.',
         includes: ['Email + LinkedIn in one campaign', '5,000 emails/month', '1 LinkedIn account'],
         status: 'verified',
       },
@@ -311,8 +319,8 @@ export const TOOLS: Tool[] = [
       },
     ],
     pricingNotes: [
-      'Prices and limits were browser-confirmed on https://woodpecker.co/pricing/ on 2026-12-07. On 2026-12-08 the Email 5,000 ($39 / $23.33), Multichannel ($68 / $52.33) and LinkedIn ($29) prices were re-checked unchanged. On 2026-12-09 all six Email tiers (monthly and annual), the warm-ups and Lead Finder credits per tier, Multichannel and LinkedIn were re-read and matched. On 2026-12-12 all six Email and all six Multichannel tiers (monthly and annual) and the $29 LinkedIn plan were re-read and matched again. On 2026-12-13 the 5,000-email Email ($39 / $23.33), Multichannel ($68 / $52.33) and LinkedIn ($29) prices were re-read and matched; the 50,000 to 1,000,000-email tiers were not re-read that day. Monthly prices were unchanged from 2026-12-06. Yearly figures are effective monthly prices when billed annually.',
-      'Yearly prices are limited-time promotional annual prices: the page showed a “Year-End Offer: 40% off annual plans” on 2026-12-07 and still showed it on 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12 and 2026-12-13 (banner: “Year-End Offer 40% off annual plans”, with “Start the new year with a solid plan for outbound”); the offer end date was not stated. Regular annual pricing was previously $26 / $52.66 / $79.33 / $146 / $332.66 / $666 per month for the 5,000 to 1,000,000-email tiers and $55 for Multichannel.',
+      'Prices and limits were browser-confirmed on https://woodpecker.co/pricing/ on 2026-12-07. On 2026-12-08 the Email 5,000 ($39 / $23.33), Multichannel ($68 / $52.33) and LinkedIn ($29) prices were re-checked unchanged. On 2026-12-09 all six Email tiers (monthly and annual), the warm-ups and Lead Finder credits per tier, Multichannel and LinkedIn were re-read and matched. On 2026-12-12 all six Email and all six Multichannel tiers (monthly and annual) and the $29 LinkedIn plan were re-read and matched again. On 2026-12-13 the 5,000-email Email ($39 / $23.33), Multichannel ($68 / $52.33) and LinkedIn ($29) prices were re-read and matched; the 50,000 to 1,000,000-email tiers were not re-read that day. On 2026-12-14 the same three prices were re-read and matched again (14-day free trial, no card; higher tiers not re-read). Monthly prices were unchanged from 2026-12-06. Yearly figures are effective monthly prices when billed annually.',
+      'Yearly prices are limited-time promotional annual prices: the page showed a “Year-End Offer: 40% off annual plans” on 2026-12-07 and still showed it on 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14 (banner: “Year-End Offer 40% off annual plans”, with “Start the new year with a solid plan for outbound”); the offer end date was not stated. Regular annual pricing was previously $26 / $52.66 / $79.33 / $146 / $332.66 / $666 per month for the 5,000 to 1,000,000-email tiers and $55 for Multichannel.',
       'Warm-ups and Lead Finder credits included per Email tier (as shown 2026-12-07): 5,000 emails 3 / 100; 50,000 10 / 250; 100,000 15 / 300; 250,000 30 / 450; 500,000 65 / 800; 1,000,000 95 / 1,200.',
       'Trial: 14-day free trial with all features and no credit card; the pricing FAQ says the trial lasts 14 days or 500 cold emails, whichever comes first (re-read 2026-12-12; the page says the trial can be extended via chat). Re-read 2026-12-13: 14 days or 500 cold emails, whichever limit is reached first, no credit card required.',
       'Optional add-ons (extra warm-ups, emails and domains, Lead Finder credits, integrations, Agency Panel) are listed separately. On 2026-12-12 they all showed $0 on the page; what that means (included or not priced on the page) was not confirmed (verify).',
@@ -320,7 +328,7 @@ export const TOOLS: Tool[] = [
       'LinkedIn plan (2026-12-09): $29/mo for 1 LinkedIn account with up to 250 direct messages/day, 50 InMails/mo, 30 connection requests/day, 500 profile visits/day and 100 Lead Finder credits. The same $29 was shown in the monthly and annual views; whether the annual discount applies is not confirmed (the annual LinkedIn price was not captured on 2026-12-12 either; on 2026-12-13 the annual view again showed $29/mo, but whether that is a discounted annual price is still not confirmed; verify).',
       'Workshops (2026-12-09): $2,000 one-time for 4 two-hour sessions; each extra session $500.',
     ],
-    promo: 'Woodpecker’s yearly prices appear to be a limited-time Year-End Offer (40% off annual plans), seen on 2026-12-07 and still shown on 2026-12-13; the end date was not stated and the offer may end without notice. Regular annual pricing was previously $26/month for the 5,000-email plan.',
+    promo: 'Woodpecker’s yearly prices appear to be a limited-time Year-End Offer (40% off annual plans), seen on 2026-12-07 and still shown on 2026-12-14; the end date was not stated and the offer may end without notice. Regular annual pricing was previously $26/month for the 5,000-email plan.',
   },
   {
     id: 'saleshandy',
@@ -343,11 +351,11 @@ export const TOOLS: Tool[] = [
       { name: 'Scale', monthly: '$189', yearly: '$149', includes: ['No seat limit', 'Unlimited clients', 'Unlimited active prospects', '200,000 emails sent/month', '8,000 lead credits/month'], status: 'verified' },
     ],
     pricingNotes: [
-      'Prices, sender-rotation limits, active-prospect caps, lead credits, and the 7-day free trial were browser-confirmed on https://www.saleshandy.com/pricing on 2026-12-06 (Compare Plans table) and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12 and 2026-12-13. The pricing FAQ says no more than 100 emails can be sent during the trial.',
-      'Annual plans are billed upfront (Starter $408/yr, Pro $912/yr, Scale $1,788/yr). On 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12 and 2026-12-13 the page showed annual and monthly-billing prices side by side (no toggle): $41 / $99 / $189 per month if paid monthly. The annual saving is not labelled as a percentage, and on 2026-12-12 the page text did not make clear whether the annual figures are a discounted or the regular price (verify).',
-      'Promo banner (2026-12-12, still shown 2026-12-13): “Get up to 50 Credits FREE” for verified email and phone data. Credit terms were not read.',
-      'Trial (2026-12-13): the 7-day free trial was shown on all three plans; “no credit card” was not stated in the page text read that day, so the no-card wording rests on the earlier December checks (not re-confirmed on 2026-12-13).',
-      'Emails sent per month (Compare Plans table, 2026-12-08): 6,000 on Starter, 100,000 on Pro, 200,000 on Scale. The top pricing table also lists higher volumes (200,000 / 300,000 / 600,000 / Contact Us) that may be higher send tiers; that mapping is not confirmed (verify on the vendor page).',
+      'Prices, sender-rotation limits, active-prospect caps, lead credits, and the 7-day free trial were browser-confirmed on https://www.saleshandy.com/pricing on 2026-12-06 (Compare Plans table) and re-checked unchanged on 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14. The pricing FAQ says no more than 100 emails can be sent during the trial.',
+      'Annual plans are billed upfront (Starter $408/yr, Pro $912/yr, Scale $1,788/yr). On 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14 the page showed annual and monthly-billing prices side by side (no toggle): $41 / $99 / $189 per month if paid monthly. The annual saving is not labelled as a percentage, and on 2026-12-12 the page text did not make clear whether the annual figures are a discounted or the regular price (verify).',
+      'Promo banner (2026-12-12, still shown 2026-12-13; not re-read 2026-12-14): “Get up to 50 Credits FREE” for verified email and phone data. Credit terms were not read.',
+      'Trial (2026-12-13): the 7-day free trial was shown on all three plans; “no credit card” was not stated in the page text read that day, so the no-card wording rests on the earlier December checks (not re-confirmed on 2026-12-13). On 2026-12-14 the 7-day free trial and unlimited email accounts were shown again; “no credit card” was again not read (not re-confirmed).',
+      'Emails sent per month (Compare Plans table, 2026-12-08): 6,000 on Starter, 100,000 on Pro, 200,000 on Scale. The top pricing table also lists higher volumes (200,000 / 300,000 / 600,000 / Contact Us) that may be higher send tiers; that mapping is not confirmed (verify on the vendor page). On 2026-12-14 the email-volume text rendered partly garbled; it was read as 6,000 / 100,000 / 200,000, consistent with the values kept here (verify).',
       'Seats (2026-12-10, unchanged 2026-12-12): 1 user on Starter, 10 users on Pro, unlimited users on Scale.',
       'Enterprise (2026-12-09): custom pricing, lists SSO and whitelabel. Credits, Dialer and Inbox Placement add-ons are also listed; their prices were not read.',
       'Email Infrastructure add-on (2026-12-08, unchanged 2026-12-09, 2026-12-12 and 2026-12-13): mailboxes $2.99 (annual fixed), $3.49 (annual flexi, 25-mailbox minimum) or $3.99 (quarterly) per mailbox per month, plus $14 per domain per year.',

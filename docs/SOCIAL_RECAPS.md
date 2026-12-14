@@ -459,3 +459,43 @@ The trade-offs: no free trial is stated on the pricing page, seat limits per pla
 Who should pick it: founders and small teams that bring their own lists, and high-volume senders. Instantly's higher tiers list a lot of volume for the price. If you want lead data in the plan price, look at lemlist or Saleshandy. We have not run campaigns on Instantly; this is based on its published plans.
 
 https://plainsightreviews.com/reviews/instantly/
+
+## Best Cold Email Software for Real Estate Agents (2026) (published 2026-12-14)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-real-estate-agents/
+
+Best cold email software for real estate agents (prices checked December 14, 2026)
+
+Real estate outreach is small and local: a few hundred investors, landlords, property managers, builders or referral partners, and a lot of follow-up. So contact caps, seats and trials matter more than raw volume.
+
+Our pick for most agents is Woodpecker. The entry plan is $39 a month for 5,000 emails, with unlimited contacts, unlimited team members and a 14-day free trial with no card. Billed yearly it is $23.33 a month under a limited-time year-end offer.
+
+Smartlead Base costs the same $39 a month ($32 billed yearly) for 6,000 sends and 2,000 contacts, and its page shows a free trial and 50% off the first month.
+
+Saleshandy Starter ($41 monthly, $34 billed annually) adds 1,500 lead credits a month from a B2B database, useful for finding property managers or investors' companies, but it is a single seat.
+
+lemlist suits brokerage teams: the Email plan ($69 monthly, $55 yearly) lists unlimited users, and Multichannel ($109 per user) adds LinkedIn, SMS and calls.
+
+Instantly Growth ($47 for 5,000 emails) works, but its 1,000-contact cap is tight and no free trial is stated.
+
+Compliance: CAN-SPAM covers commercial email in the US (accurate sender details, a postal address, a working opt-out). Brokerage advertising rules and separate texting and calling rules apply too. Check with your broker; this is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-real-estate-agents/
+
+## Best Cold Email Software for Recruitment Agencies (2026) (published 2026-12-14)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-recruitment-agencies/
+
+Best cold email software for recruitment agencies (prices checked December 14, 2026)
+
+Recruiters run two kinds of outreach at once: personal candidate messages, often on LinkedIn as well as email, and business development to hiring managers. Both run across several consultants, so LinkedIn steps and how a tool counts users matter most.
+
+Our top pick is lemlist. Multichannel is $109 a month per user billed monthly ($99 quarterly, $87 yearly) and puts email, LinkedIn, SMS and calls in one sequence, with 5 senders per user and a 14-day free trial. Email-only desks can use the Email plan at $69 a month ($55 yearly) with unlimited users.
+
+Best value for email plus LinkedIn is Woodpecker: Multichannel is $68 a month for 5,000 emails and 1 LinkedIn account ($52.33 billed yearly under a limited-time offer), with unlimited team members and a 14-day trial with no card.
+
+For growing teams, Saleshandy Pro is $99 monthly or $76 billed annually for a team of ten users, 100,000 emails a month and 4,000 lead credits. Scale ($189, or $149 annually) removes the seat limit.
+
+For high-volume email sourcing, Smartlead Pro ($94 for 90,000 sends) and Instantly Hypergrowth ($107 for 125,000 emails) give the most volume, but neither lists LinkedIn steps. Snov.io is also worth a look for email finding with unlimited seats (prices last read December 8).
+
+Watch the rules: CAN-SPAM covers client emails in the US, GDPR and CASL can apply to candidates abroad, and LinkedIn restricts some automation. This is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-recruitment-agencies/

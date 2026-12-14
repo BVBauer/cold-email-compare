@@ -7,11 +7,13 @@ import ComingNext from './ComingNext.astro';
 import TrustStrip from './TrustStrip.astro';
 import { articlesOfType, type ArticleType } from '../data/articles';
 import { SITE } from '../config/site';
-interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string; relatedTypes?: ArticleType[]; relatedHeading?: string }
-const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText, relatedTypes, relatedHeading } = Astro.props;
+interface Props { types: ArticleType[]; path: string; crumb: string; h1: string; title: string; description: string; intro: string; emptyTitle: string; emptyText: string; relatedTypes?: ArticleType[]; relatedHeading?: string; moreTypes?: ArticleType[]; moreHeading?: string }
+const { types, path, crumb, h1, title, description, intro, emptyTitle, emptyText, relatedTypes, relatedHeading, moreTypes, moreHeading } = Astro.props;
 const items = articlesOfType(...types);
 // When a hub has no pages of its own yet, list existing relevant pages instead of an empty-state box.
 const related = items.length === 0 && relatedTypes ? articlesOfType(...relatedTypes) : [];
+// Optional secondary list shown below the hub's own pages (and "Coming next") once the hub has pages of its own.
+const more = items.length > 0 && moreTypes ? articlesOfType(...moreTypes) : [];
 const comingFormat = types.length === 1 && ['vs', 'alt', 'review', 'guide'].includes(types[0]) ? types[0] : undefined;
 const pageUrl = new URL(path, Astro.site).href;
 const crumbs = [{ name: 'Home', href: '/' }, { name: crumb, href: path }];
@@ -48,5 +50,11 @@ const jsonLd = [
       <ArticleCards items={items} emptyTitle={emptyTitle} emptyText={emptyText} />
     )}
     {comingFormat && related.length === 0 && <ComingNext format={comingFormat} />}
+    {more.length > 0 && (
+      <section aria-labelledby="more-h" class="mt-10">
+        <h2 id="more-h" class="text-2xl font-bold text-slate-900">{moreHeading ?? 'More resources'}</h2>
+        <ArticleCards items={more} emptyTitle={emptyTitle} emptyText={emptyText} />
+      </section>
+    )}
   </main>
 </BaseLayout>

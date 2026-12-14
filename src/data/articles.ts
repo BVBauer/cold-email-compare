@@ -203,6 +203,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['mailshake', 'lemlist', 'woodpecker', 'snov', 'saleshandy', 'apollo'],
   },
   {
+    slug: 'best-cold-email-software-for-real-estate-agents',
+    title: 'Best Cold Email Software for Real Estate Agents (2026)',
+    description: 'Woodpecker, Smartlead, Saleshandy, lemlist and Instantly ranked for real estate agents: local lists, small volume, follow-up and compliance, with prices from official pages.',
+    date: '2026-12-14',
+    type: 'guide',
+    tools: ['woodpecker', 'smartlead', 'saleshandy', 'lemlist', 'instantly'],
+  },
+  {
+    slug: 'best-cold-email-software-for-recruitment-agencies',
+    title: 'Best Cold Email Software for Recruitment Agencies (2026)',
+    description: 'lemlist, Woodpecker, Saleshandy, Smartlead, Instantly and Snov.io ranked for recruiters: candidate and client outreach, LinkedIn steps and team seats, from official pricing pages.',
+    date: '2026-12-14',
+    type: 'guide',
+    tools: ['lemlist', 'woodpecker', 'saleshandy', 'smartlead', 'instantly', 'snov'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',

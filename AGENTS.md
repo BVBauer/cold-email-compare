@@ -42,6 +42,7 @@ Tokens live in `src/styles/global.css` (`@theme`). Use tokens/utilities, never r
 - Article tables: write plain `<table>` inside `overflow-x-auto rounded-lg border border-slate-200` wrappers. `.prose-article` CSS adds white card, shadow, oat header and alternating rows automatically, and `ArticleLayout` adds the tool initial badge to any column header (`<th scope="col">`) whose text is exactly a tool name. Don't add per-page colors.
 - Keep `public/favicon.svg` and `public/og-default.png` in this palette. New tools: add a color to `COLORS` in `src/lib/toolStyle.ts` (white initial must stay >= 4.5:1).
 - Hub pages (`/comparisons/`, `/alternatives/`, `/reviews/`, `/guides/`): list live pages of that type from `articles.ts`, then a "Coming next" section of unpublished titles from `docs/KEYWORD_PLAN.md` in plan order (plain text, no links, no promised dates). The list updates automatically when a plan row is marked LIVE and the page is added to `articles.ts`. Use the plan’s exact titles; do not invent or reverse names.
+- `IndexPage` optional `moreTypes` / `moreHeading`: a secondary list shown below a hub's own pages once it has some (`/guides/` uses it for the free calculators). `relatedTypes` still only shows while a hub is empty.
 
 ## Seller platforms track (draft, branch creator-tools-draft — NOT published)
 - PlainSight is strictly B2B software reviews. It must stay fully separate from any other business or brand: no other business names, pen names, shop links or product mentions anywhere on the site, docs or code.

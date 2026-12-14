@@ -1,0 +1,257 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+const lemMultiSenders = includeMatching(lemMulti, /senders per user/i);
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+const wpLinkedIn = plan(woodpecker, 'LinkedIn');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shScale = plan(saleshandy, 'Scale');
+const shProSeats = includeMatching(shPro, /users/i);
+const shProProspects = includeMatching(shPro, /prospects/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shProCredits = includeMatching(shPro, /lead credits/i);
+const shScaleEmails = includeMatching(shScale, /emails sent/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slProContacts = includeMatching(slPro, /contacts/i);
+const slProEmails = includeMatching(slPro, /email sends/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contacts/i);
+
+const snov = toolById('snov');
+const snStarter = plan(snov, 'Starter');
+const snStarterCredits = includeMatching(snStarter, /credits/i);
+const snStarterRecipients = includeMatching(snStarter, /recipients/i);
+const SNOV_CHECKED = snov.checked ?? CHECKED;
+
+const ranked = [lemlist, woodpecker, saleshandy, smartlead, instantly, snov];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for a recruitment agency?',
+    a: `If your consultants work candidates and clients on LinkedIn as well as email, lemlist is our top pick: Multichannel (${lemMulti.monthly}/month per user billed monthly, ${lemMulti.yearly} billed yearly) puts email, LinkedIn, SMS and calls in one sequence. On a tighter budget, Woodpecker’s Multichannel plan is ${wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Which tool is best for a recruitment team with several consultants?',
+    a: `Look at how each tool counts users. Saleshandy Pro (${shPro.monthly}/month, ${shPro.yearly}/month billed annually) is a ${shProSeats.toLowerCase()}, and Scale has no seat limit. lemlist Email and Woodpecker list unlimited users or team members. lemlist Multichannel is priced by the number of users, so its cost grows with headcount. Smartlead and Instantly do not state seat limits on their pricing pages as we read them.`,
+  },
+  {
+    q: 'Can I automate LinkedIn outreach to candidates?',
+    a: `lemlist Multichannel, Woodpecker (Multichannel at ${wpMulti.monthly}/month or the LinkedIn plan at ${wpLinkedIn.monthly}/month) and Saleshandy list LinkedIn steps; Snov.io sells LinkedIn account slots separately. LinkedIn’s own user agreement restricts some kinds of automation, so automated LinkedIn activity can put a consultant’s account at risk. Check LinkedIn’s terms and keep volumes conservative.`,
+  },
+  {
+    q: 'Do CAN-SPAM and privacy rules apply to recruiting emails?',
+    a: 'Business development emails to prospective clients are commercial email, so in the US the CAN-SPAM Act applies: accurate sender and subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs promptly. Candidate outreach can raise privacy questions too, especially if you contact people in the EU or UK (GDPR / UK GDPR) or Canada (CASL), where consent and data-handling rules are stricter. This is general information, not legal advice; check with counsel for your markets.',
+  },
+  {
+    q: 'Which tool has the most sending volume for the price?',
+    a: `For high-volume candidate sourcing, compare mid-tier plans: Instantly Hypergrowth is ${instHyper.monthly}/month for ${instHyperEmails}; Smartlead Pro is ${slPro.monthly}/month for ${slProEmails}; Saleshandy Pro is ${shPro.monthly}/month for ${shProEmails}. Use our domain warmup calculator to check how many mailboxes and domains that volume needs before you send it.`,
+  },
+  {
+    q: 'Is there a free trial?',
+    a: `Woodpecker: 14-day free trial, no card. lemlist: 14-day free trial. Saleshandy: 7-day free trial. Smartlead: free trial plus 50% off the first month shown on its page. Snov.io has a free Trial plan that renews monthly (prices last read ${SNOV_CHECKED}). Instantly’s pricing page states no free trial.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'lemlist',
+    reason: `Email, LinkedIn, SMS and calls in one sequence on Multichannel (${lemMulti.monthly}/mo per user, ${lemMulti.yearly}/mo yearly), with ${lemMultiSenders.toLowerCase()}, a 650M+ leads database and a 14-day free trial.`,
+  },
+  starter: {
+    tool: 'woodpecker',
+    reason: `Multichannel is ${wpMulti.monthly}/mo (${wpMulti.yearly}/mo yearly, limited-time offer) for 5,000 emails plus 1 LinkedIn account, with unlimited team members and a 14-day free trial with no card.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Pro (${shPro.monthly}/mo, ${shPro.yearly}/mo billed annually) is a ${shProSeats.toLowerCase()} with ${shProEmails} and ${shProCredits}; Scale removes the seat limit.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for Recruitment Agencies (2026)"
+  seoTitle="Best Cold Email Software for Recruitment Agencies (2026)"
+  description="Cold email tools for recruitment agencies ranked for candidate and client outreach, LinkedIn steps and team seats, with prices from official pages."
+  slug="best-cold-email-software-for-recruitment-agencies"
+  type="guide"
+  tools={['lemlist', 'woodpecker', 'saleshandy', 'smartlead', 'instantly', 'snov']}
+  datePublished="2026-12-14"
+  updatedDate="2026-12-14"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run recruitment campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Snov.io prices were last read on 2026-12-08."
+>
+  <p>Recruitment agencies run two kinds of outreach at once. Candidate outreach is high-touch and personal: a short, specific message about a role, often on LinkedIn as well as email. Client outreach is business development: reaching hiring managers and HR leads at companies that might take on your agency. Both run across several consultants, each with their own mailbox, LinkedIn account and pipeline.</p>
+  <p>That makes the questions different from a typical SaaS sales team: does the tool do LinkedIn steps, how does it count users, how much volume does each consultant get, and how much does personalization cost in time. Below we rank the cold email tools we track on those questions. Every price and limit comes from the vendor’s official pricing page, checked on {CHECKED} (Snov.io on {SNOV_CHECKED}). We have not run campaigns on these tools for this page.</p>
+
+  <h2>What recruitment agencies need from cold email software</h2>
+  <ul>
+    <li><strong>Email plus LinkedIn.</strong> Candidates often answer on LinkedIn before email. A tool that puts both in one sequence saves consultants from tracking two inboxes by hand.</li>
+    <li><strong>Seats for every consultant.</strong> Per-user pricing adds up fast across a desk. Unlimited-user plans or team bundles change the real cost more than the headline price.</li>
+    <li><strong>Personalization at moderate volume.</strong> A generic blast to candidates damages your agency’s reputation. You need custom fields and follow-ups that stop when someone replies, not raw volume.</li>
+    <li><strong>Separate sending for clients and candidates.</strong> Unlimited email accounts let you keep business development on separate mailboxes or domains from candidate outreach.</li>
+  </ul>
+
+  <h2>Ranked shortlist for recruitment agencies</h2>
+  <ol>
+    <li><strong>lemlist</strong> — best overall for multichannel recruiting. Multichannel is {lemMulti.monthly}/month per user billed monthly ({lemMulti.quarterly} quarterly, {lemMulti.yearly} yearly) with LinkedIn and SMS automation, calls and VoIP integrations, and {lemMultiSenders.toLowerCase()}. Email-only desks can use the Email plan: {lemEmail.monthly}/month ({lemEmail.yearly} yearly), {lemEmailVolume}, unlimited users and email senders. A 650M+ leads database is included and there is a 14-day free trial.</li>
+    <li><strong>Woodpecker</strong> — best value for email plus LinkedIn. Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month billed yearly under a limited-time offer) for 5,000 emails plus 1 LinkedIn account; the standalone LinkedIn plan is {wpLinkedIn.monthly}/month. Unlimited team members and email accounts, and a 14-day free trial with no card. Volume per plan is modest, which suits personal candidate outreach.</li>
+    <li><strong>Saleshandy</strong> — best for growing teams. Pro is {shPro.monthly}/month billed monthly or {shPro.yearly}/month billed annually: a {shProSeats.toLowerCase()}, {shProProspects.toLowerCase()}, {shProEmails} and {shProCredits} for finding client contacts. Scale ({shScale.monthly}/month, {shScale.yearly} billed annually) has no seat limit and {shScaleEmails}. It lists calls, LinkedIn and WhatsApp steps alongside email. Starter ({shStarter.monthly}/month) is a single seat.</li>
+    <li><strong>Smartlead</strong> — best for high-volume email sourcing. Pro is {slPro.monthly}/month ({slPro.yearly} yearly) for {slProContacts.toLowerCase()} and {slProEmails}, with unlimited email accounts. Base starts at {slBase.monthly}/month. It is email-focused, with no LinkedIn steps listed, and seat limits are not stated on the pricing page (verify).</li>
+    <li><strong>Instantly</strong> — strong for email volume, weak for LinkedIn. Hypergrowth is {instHyper.monthly}/month for {instHyperEmails} and {instHyperContacts.toLowerCase()}, plus a built-in CRM; Growth starts at {instGrowth.monthly}/month. Unlimited email accounts and warmup, but no LinkedIn steps listed and no free trial stated.</li>
+    <li><strong>Also consider: Snov.io.</strong> Starter is {snStarter.monthly}/month ({snStarter.yearly} yearly) with {snStarterCredits} for finding and verifying emails, {snStarterRecipients} and unlimited team seats. LinkedIn account slots are sold separately. Prices last read {SNOV_CHECKED}, so verify before buying.</li>
+  </ol>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for recruitment agencies, entry prices and limits from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Channels</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}{t.checked && t.checked !== CHECKED ? ` (checked ${t.checked})` : ''}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.multichannel}</td><td class="px-3 py-2">{t.trial}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">Figures from each vendor’s official pricing page, checked {CHECKED} (Snov.io {SNOV_CHECKED}). Woodpecker’s yearly prices are a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were last confirmed on 2026-12-12 (verify). lemlist Multichannel prices are for 1 user.</p>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={lemlist} />
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={instantly} />
+
+  <h2>Pros and cons for recruiters</h2>
+  <ProsCons
+    title="lemlist"
+    pros={[
+      'Email, LinkedIn, SMS and calls in one sequence (Multichannel)',
+      'Email plan lists unlimited users and email senders',
+      '650M+ leads database included; 14-day free trial',
+    ]}
+    cons={[
+      'Multichannel is priced per user, so a large desk gets expensive',
+      `Highest entry price of the five we track (${lemEmail.monthly}/mo)`,
+      'Data enrichment credits are an add-on',
+    ]}
+  />
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `Email + 1 LinkedIn account for ${wpMulti.monthly}/mo`,
+      'Unlimited team members and email accounts',
+      '14-day free trial with no card',
+    ]}
+    cons={[
+      `Entry plans cap sending at ${wp5kEmails}; higher volume costs more`,
+      'No SMS or calling steps listed',
+      'The low yearly price is a limited-time offer',
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `Pro covers a ${shProSeats.toLowerCase()}; Scale has no seat limit`,
+      `${shProCredits} on Pro for finding client contacts`,
+      'Lists calls, LinkedIn and WhatsApp steps',
+    ]}
+    cons={[
+      'Starter is a single seat',
+      '7-day trial is the shortest here',
+      'Which channels each plan includes should be confirmed on the vendor page (verify)',
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Pro: ${slProEmails} for ${slPro.monthly}/mo`,
+      'Unlimited email accounts; free trial and 50% off the first month',
+      'Client workspaces available on Pro and up',
+    ]}
+    cons={[
+      'No LinkedIn steps listed',
+      'Seat limits not stated on the pricing page (verify)',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      `Hypergrowth: ${instHyperEmails} for ${instHyper.monthly}/mo`,
+      'Unlimited email accounts and warmup; built-in CRM from Hypergrowth',
+    ]}
+    cons={[
+      'No LinkedIn steps listed',
+      'No free trial stated; seat limits not stated',
+    ]}
+  />
+
+  <h2>Compliance and platform rules (not legal advice)</h2>
+  <p>In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email, which includes business development emails to prospective clients. The basics: accurate sender information and subject lines, a valid physical postal address, a clear opt-out, and honoring opt-outs promptly. Candidate emails can also be subject to privacy law, particularly for people in the EU or UK (GDPR / UK GDPR) or Canada (CASL). Your agency’s data-retention and consent practices matter as much as the tool.</p>
+  <p>LinkedIn automation is a separate risk. LinkedIn’s user agreement restricts some automated activity, so using sequence tools on LinkedIn can lead to account restrictions. Keep daily LinkedIn actions conservative and check LinkedIn’s current terms. This page is general information, not legal advice.</p>
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Desks that recruit heavily on LinkedIn:</strong> lemlist Multichannel, or Woodpecker Multichannel on a tighter budget.</li>
+    <li><strong>Agencies with several consultants who mostly email:</strong> Saleshandy Pro (team of ten) or lemlist Email (unlimited users).</li>
+    <li><strong>High-volume candidate sourcing by email:</strong> Smartlead Pro or Instantly Hypergrowth.</li>
+    <li><strong>Small agencies that also need to find and verify emails:</strong> Snov.io (verify its prices; last read {SNOV_CHECKED}) or Saleshandy.</li>
+  </ul>
+
+  <h2>Plan your numbers first</h2>
+  <p>Before choosing a plan, estimate what your desk will send. The free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many domains and mailboxes your daily volume needs and how long warmup takes. The <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> turns list size, reply rate and close rate into expected replies, meetings, deals and ROI, so you can see whether a plan pays for itself.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="snov">See Snov.io plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools? Read <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a>, <a href="/smartlead-vs-lemlist/">Smartlead vs lemlist</a> or <a href="/saleshandy-vs-instantly/">Saleshandy vs Instantly</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices last confirmed 2026-12-12)' : ''}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>Rankings are editorial and based on published plan limits, prices, channels and trials for a typical recruitment agency. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>
