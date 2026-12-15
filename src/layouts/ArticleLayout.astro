@@ -167,7 +167,7 @@ if (faqs.length) {
       </header>
       {verdict && <QuickVerdict verdict={verdict} checked={verdictChecked} note={verdictNote} affiliate={hasAffiliate} />}
       {pricingPages.length > 0 && (
-        <p class="my-4 rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm text-slate-700"><strong class="text-slate-900">Full pricing breakdowns:</strong> {pricingPages.map((a, i) => <>{i > 0 && ' · '}<a href={`/${a.slug}/`} class="font-semibold text-brand-600 underline-offset-2 hover:underline">{a.title.split(' (')[0]}</a></>)} (every plan, add-on and trial, checked {pricingPages[0].date}).</p>
+        <p class="my-4 rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm text-slate-700"><strong class="text-slate-900">Full pricing breakdowns:</strong> {pricingPages.map((a, i) => <>{i > 0 && ' · '}<a href={`/${a.slug}/`} class="font-semibold text-brand-600 underline-offset-2 hover:underline">{a.title.split(' (')[0]}</a></>)} (every plan, add-on and trial, checked {[...new Set(pricingPages.map((a) => a.date))].join(' / ')}).</p>
       )}
       {toc.length >= 3 && (
         <nav aria-label="On this page" class="card my-6 p-4 sm:p-5">

@@ -576,3 +576,20 @@ Instantly Growth ($47, or $37.60 yearly) includes unlimited mailboxes and warmup
 CAN-SPAM applies to senders of any size; this is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
 
 https://plainsightreviews.com/best-cold-email-software-for-solo-founders/
+
+## Woodpecker Pricing Explained (2026): Every Plan, Add-on & What You’ll Actually Pay (published 2026-12-15)
+Full page: https://plainsightreviews.com/woodpecker-pricing/
+
+Woodpecker pricing explained (prices checked December 15, 2026 on woodpecker.co/pricing)
+
+Woodpecker prices cold email by how many emails you send a month, not by seat. Every tier includes unlimited team members, unlimited email accounts, unlimited contact storage and unlimited email verification.
+
+Email plan, billed monthly: $39 for 5,000 emails, $79 for 50,000, $119 for 100,000, $219 for 250,000, $499 for 500,000 and $999 for 1,000,000. Billed annually, the same tiers show $23.33, $47.33, $71.33, $131.33, $299.33 and $599.33 a month, but only because of a limited-time “Year-End Offer: 40% off annual plans” with no stated end date. Budget for higher annual prices once it ends.
+
+Multichannel (email plus 1 LinkedIn account) starts at $68 a month ($52.33 annually during the offer). The LinkedIn-only plan is $29 a month. Scale is custom-priced. Warm-ups (3 to 95) and Lead Finder credits (100 to 1,200) grow with each tier; extra warm-ups, mailboxes, domains, integrations and the Agency Panel are priced separately.
+
+The free trial is 14 days or 500 cold emails, whichever comes first, with all features and no credit card.
+
+Who should pick it: teams that want predictable, volume-based pricing with no per-seat fees. Agencies should check the Agency Panel add-on. Prices change; confirm on Woodpecker’s site before buying.
+
+https://plainsightreviews.com/woodpecker-pricing/

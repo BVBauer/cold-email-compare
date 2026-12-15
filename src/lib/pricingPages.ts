@@ -1,5 +1,5 @@
 /**
- * Helpers for the dedicated vendor pricing pages (/smartlead-pricing/, /lemlist-pricing/, /saleshandy-pricing/).
+ * Helpers for the dedicated vendor pricing pages (/smartlead-pricing/, /lemlist-pricing/, /saleshandy-pricing/, /woodpecker-pricing/).
  * Figures always come from src/data/tools.ts; these helpers only parse and do arithmetic on them.
  */
 import type { Plan, Tool } from '../data/tools';
@@ -7,6 +7,9 @@ import type { Plan, Tool } from '../data/tools';
 /** Date the official pricing pages were fetched for the dedicated pricing pages. */
 export const PRICING_PAGES_CHECKED = '2026-12-14';
 export const PRICING_PAGES_CHECKED_LABEL = 'Dec 14, 2026';
+/** /woodpecker-pricing/ (task #40): woodpecker.co/pricing/ fetched 2026-12-15. */
+export const WOODPECKER_PRICING_CHECKED = '2026-12-15';
+export const WOODPECKER_PRICING_CHECKED_LABEL = 'Dec 15, 2026';
 
 export function planOf(tool: Tool, name: string): Plan {
   const p = tool.plans.find((x) => x.name === name);

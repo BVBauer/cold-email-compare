@@ -1,0 +1,154 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import { planOf, usd, fmt, yearlySaving, WOODPECKER_PRICING_CHECKED as CHECKED_ON, WOODPECKER_PRICING_CHECKED_LABEL as CHECKED_LABEL } from '../lib/pricingPages';
+
+const wp = toolById('woodpecker');
+const EMAIL = [
+  planOf(wp, 'Email (5,000 emails/mo)'),
+  planOf(wp, 'Email (50,000 emails/mo)'),
+  planOf(wp, 'Email (100,000 emails/mo)'),
+  planOf(wp, 'Email (250,000 emails/mo)'),
+  planOf(wp, 'Email (500,000 emails/mo)'),
+  planOf(wp, 'Email (1,000,000 emails/mo)'),
+];
+const e5k = EMAIL[0];
+const e1m = EMAIL[5];
+const multi = planOf(wp, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+const linkedin = planOf(wp, 'LinkedIn');
+const tierLabel = (p: typeof e5k) => p.name.replace(/^Email \((.*) emails\/mo\)$/, '$1');
+const inc = (p: typeof e5k, re: RegExp) => p.includes.find((i) => re.test(i)) ?? 'Not listed';
+// Warm-ups / Lead Finder credits per Email tier, as recorded in tools.ts pricingNotes and re-read 2026-12-15.
+const PER_TIER = [
+  { warm: 3, credits: 100 }, { warm: 10, credits: 250 }, { warm: 15, credits: 300 },
+  { warm: 30, credits: 450 }, { warm: 65, credits: 800 }, { warm: 95, credits: 1200 },
+];
+// Multichannel ladder (Email tier + 1 LinkedIn account), monthly / annual per month. Recorded in tools.ts pricingNotes
+// (2026-12-09) and re-read on woodpecker.co/pricing/ on 2026-12-15 (unchanged). Annual figures include the year-end offer.
+const MULTI = [
+  { tier: '5,000', monthly: multi.monthly, yearly: multi.yearly! },
+  { tier: '50,000', monthly: '$108', yearly: '$76.33' },
+  { tier: '100,000', monthly: '$148', yearly: '$100.33' },
+  { tier: '250,000', monthly: '$248', yearly: '$160.33' },
+  { tier: '500,000', monthly: '$528', yearly: '$328.33' },
+  { tier: '1,000,000', monthly: '$1,028', yearly: '$628.33' },
+];
+
+const faqs = [
+  {
+    q: 'How much does Woodpecker cost?',
+    a: `Woodpecker’s Email plan is priced by how many emails you send a month: from ${e5k.monthly}/month for 5,000 emails up to ${e1m.monthly}/month for 1,000,000, billed monthly. Billed annually, the same tiers show ${e5k.yearly} to ${e1m.yearly} per month while the year-end offer (40% off annual plans) runs. Multichannel (email + LinkedIn) starts at ${multi.monthly}/month and the LinkedIn plan is ${linkedin.monthly}/month. Prices checked on ${CHECKED_LABEL} on Woodpecker’s official pricing page.`,
+  },
+  {
+    q: 'Is the 40% off annual offer the regular price?',
+    a: 'No. On ' + CHECKED_LABEL + ' the pricing page showed a “Year-End Offer: 40% off annual plans” banner (“Start the new year with a solid plan for outbound”) with no end date. The annual prices on this page include that offer, so expect them to change when it ends. Monthly prices are not discounted.',
+  },
+  {
+    q: 'Does Woodpecker charge per user or per email account?',
+    a: 'No. Every Email and Multichannel tier lists unlimited team members and unlimited email accounts, plus unlimited contact storage and unlimited email verification. You pay for monthly sending volume (and LinkedIn accounts on Multichannel), not seats or inboxes.',
+  },
+  {
+    q: 'Does Woodpecker have a free trial?',
+    a: 'Yes. The pricing page shows a 14-day free trial with all features included and no credit card required. Its FAQ says the trial lasts 14 days or 500 cold emails, whichever limit you reach first, and that you can ask for an extension via chat.',
+  },
+  {
+    q: 'What happens if I go over my monthly email limit?',
+    a: 'Woodpecker’s pricing FAQ says your plan is not upgraded automatically. If you hit the emails-sent limit, campaigns stop sending to new prospects until you upgrade or the limit renews on your billing date.',
+  },
+];
+---
+<ArticleLayout
+  title="Woodpecker Pricing Explained (2026): Every Plan, Add-on & What You’ll Actually Pay"
+  seoTitle="Woodpecker Pricing (2026): Plans, Annual Offer & Real Costs"
+  description={`Woodpecker Email plans: ${e5k.monthly}–${e1m.monthly}/mo monthly or ${e5k.yearly}–${e1m.yearly}/mo annually (40% year-end offer). Multichannel, LinkedIn, trial.`}
+  slug="woodpecker-pricing"
+  type="guide"
+  tools={['woodpecker']}
+  datePublished={CHECKED_ON}
+  dateModified={CHECKED_ON}
+  verdictChecked={CHECKED_ON}
+  faqs={faqs}
+>
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Woodpecker’s official pricing page (<a href={wp.pricingUrl} rel="nofollow noopener">{wp.pricingUrl}</a>), in USD. Annual prices include a limited-time year-end offer (40% off annual plans, no end date shown). Prices can change at any time, so confirm on Woodpecker’s site before you buy.</p>
+
+  <p>Woodpecker prices cold email by sending volume, not by seat: every plan includes unlimited team members, unlimited email accounts, unlimited contact storage and unlimited email verification. You choose how many emails you send a month, and optionally add LinkedIn. Here is every tier, the monthly and annual price, what is included and what costs extra.</p>
+
+  <h2>Woodpecker Email plan prices</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Woodpecker Email plan tiers and prices, checked {CHECKED_ON}</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Emails sent / month</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed annually (per month, year-end offer)</th><th scope="col" class="px-3 py-2">Warm-ups included</th><th scope="col" class="px-3 py-2">Lead Finder credits</th></tr></thead>
+      <tbody>
+        {EMAIL.map((p, i) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{tierLabel(p)}</th>
+            <td class="px-3 py-2">{p.monthly}/mo</td>
+            <td class="px-3 py-2">{p.yearly}/mo</td>
+            <td class="px-3 py-2">{PER_TIER[i].warm}</td>
+            <td class="px-3 py-2">{PER_TIER[i].credits.toLocaleString('en-US')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Every Email tier includes {inc(e5k, /contacts/i).toLowerCase()}, {inc(e5k, /verification/i).toLowerCase()}, {inc(e5k, /team/i).toLowerCase()} and {inc(e5k, /email accounts/i).toLowerCase()}. In the annual view, the page shows the monthly price struck through next to the discounted annual figure.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="woodpecker">See Woodpecker plans</AffiliateLink></div>
+
+  <h2>Multichannel, LinkedIn and Scale</h2>
+  <ul>
+    <li><strong>Multichannel (email + LinkedIn in one campaign):</strong> uses the same email-volume selector plus LinkedIn accounts. With 1 LinkedIn account it is {multi.monthly}/month billed monthly or {multi.yearly}/month billed annually at the 5,000-email tier. It is labelled “Most popular”.</li>
+    <li><strong>LinkedIn:</strong> {linkedin.monthly}/month for 1 LinkedIn account (up to 250 direct messages a day, 50 InMails a month, 30 connection requests a day, 500 profile visits a day, 100 Lead Finder credits). The annual view also showed {linkedin.monthly}/month, so the year-end offer does not appear to lower it.</li>
+    <li><strong>Scale:</strong> custom pricing (book a call) for higher email or LinkedIn limits than the standard tiers. See official pricing.</li>
+  </ul>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[30rem] text-left text-sm">
+      <caption class="sr-only">Woodpecker Multichannel prices with 1 LinkedIn account, checked {CHECKED_ON}</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Multichannel: emails / month + 1 LinkedIn account</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed annually (per month, year-end offer)</th></tr></thead>
+      <tbody>
+        {MULTI.map((m) => (<tr><th scope="row" class="px-3 py-2">{m.tier}</th><td class="px-3 py-2">{m.monthly}/mo</td><td class="px-3 py-2">{m.yearly}/mo</td></tr>))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Monthly vs annual billing</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[30rem] text-left text-sm">
+      <caption class="sr-only">Woodpecker Email plan cost for 12 months, monthly vs annual billing</caption>
+      <thead><tr><th scope="col" class="px-3 py-2">Emails sent / month</th><th scope="col" class="px-3 py-2">12 months billed monthly</th><th scope="col" class="px-3 py-2">12 months billed annually</th><th scope="col" class="px-3 py-2">You save</th></tr></thead>
+      <tbody>
+        {EMAIL.map((p) => (
+          <tr><th scope="row" class="px-3 py-2">{tierLabel(p)}</th><td class="px-3 py-2">{fmt(usd(p.monthly) * 12)}</td><td class="px-3 py-2">{fmt(Math.round(usd(p.yearly) * 12))}</td><td class="px-3 py-2">{fmt(Math.round(yearlySaving(p)))}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>These totals are simple arithmetic on the per-month prices shown on the official page (per-month price × 12, rounded to the dollar). The annual figures include the year-end offer; once it ends, annual prices will likely go up. Before the offer, our records show regular annual prices of $26, $52.66, $79.33, $146, $332.66 and $666 per month for the six tiers. Those are earlier readings, not today’s prices, so see official pricing after the offer.</p>
+
+  <h2>Free trial and current promotion</h2>
+  <p>The pricing page shows a 14-day free trial with all features and no credit card required. The FAQ adds that the trial runs for 14 days or 500 cold emails, whichever comes first, and can be extended by asking support in the chat. The “Year-End Offer: 40% off annual plans” banner was shown on {CHECKED_LABEL} with no end date. Treat it as a limited-time offer, not the regular price.</p>
+
+  <h2>Add-ons and extra costs</h2>
+  <p>The plan price covers sending, warm-ups and Lead Finder credits at the levels above. The page lists these optional extras as priced separately. Their prices load inside an interactive calculator, so we have not recorded them; see official pricing for the current rates:</p>
+  <ul>
+    <li><strong>Additional Lead Finder credits</strong> (packs starting at 500 credits).</li>
+    <li><strong>Additional warm-ups</strong> (per email account per month).</li>
+    <li><strong>Email addresses and domains:</strong> Google or Microsoft addresses, Maildoso/Mailforge/Infraforge/Azure addresses, new domains and domain transfers (billed annually), dedicated Infraforge servers and Azure domain hosting.</li>
+    <li><strong>Integrations, API, webhooks, MCP and CLI</strong> (monthly add-on).</li>
+    <li><strong>Agency Panel:</strong> per active client, plus White Label per active client.</li>
+    <li><strong>Outbound workshops:</strong> a one-time service with a minimum of 4 two-hour sessions.</li>
+  </ul>
+
+  <h2>Is Woodpecker worth the price?</h2>
+  <p>If you want predictable pricing for a team, Woodpecker’s unlimited team members and email accounts mean the bill depends only on how much you send. The 5,000-email tier at {e5k.monthly}/month is the entry point, and the year-end annual offer makes paying annually noticeably cheaper while it lasts. Budget for mailboxes, domains and extra warm-ups if you need them. For features, pros and cons, read our <a href="/reviews/woodpecker/">Woodpecker review</a>.</p>
+  <p>Comparing options? See <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a>, <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a>, <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a> and our <a href="/woodpecker-alternatives-for-high-volume-sending/">Woodpecker alternatives for high-volume sending</a>. Pricing pages for other tools: <a href="/smartlead-pricing/">Smartlead pricing</a>, <a href="/lemlist-pricing/">lemlist pricing</a> and <a href="/saleshandy-pricing/">Saleshandy pricing</a>.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink></div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Woodpecker pricing: <a href={wp.pricingUrl} rel="nofollow noopener">{wp.pricingUrl}</a> — fetched {CHECKED_ON} (Email, Multichannel and LinkedIn plans in the monthly and annual views, add-on list, trial and FAQ).</li>
+    <li>Prices are USD. Annual figures are the per-month price when billed annually and include the year-end offer. Savings are our arithmetic on the published prices. Anything the page did not show is marked as such instead of estimated.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

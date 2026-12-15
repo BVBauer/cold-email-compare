@@ -34,6 +34,7 @@ P1 = both tools have a self-serve affiliate program; P2 = one does; P3 = long-ta
 | 36 | guide | Smartlead Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay — LIVE (published 2026-12-14, task #34) at /smartlead-pricing/ | P1 |
 | 37 | guide | lemlist Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay — LIVE (published 2026-12-14, task #34) at /lemlist-pricing/ | P1 |
 | 38 | guide | Saleshandy Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay — LIVE (published 2026-12-14, task #34) at /saleshandy-pricing/ | P1 |
+| 39 | guide | Woodpecker Pricing Explained (2026): Every Plan, Add-on & What You’ll Actually Pay — LIVE (published 2026-12-15, task #40) at /woodpecker-pricing/ | P1 |
 
 # Phase 2 (starts after all 20 Phase 1 pages are LIVE)
 Use-case buyer guides and free calculators. Publish 2 per day in table order. Verify vendor pricing in the browser before every publish.

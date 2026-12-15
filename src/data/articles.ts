@@ -257,7 +257,15 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     date: '2026-12-14',
     type: 'guide',
     tools: ['saleshandy'],
+  },  {
+    slug: 'woodpecker-pricing',
+    title: 'Woodpecker Pricing Explained (2026): Every Plan, Add-on & What You’ll Actually Pay',
+    description: 'Every Woodpecker Email tier (5,000 to 1,000,000 emails), Multichannel, LinkedIn and Scale: monthly and annual prices, the year-end 40% annual offer and the trial, from woodpecker.co.',
+    date: '2026-12-15',
+    type: 'guide',
+    tools: ['woodpecker'],
   },
+
   {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
