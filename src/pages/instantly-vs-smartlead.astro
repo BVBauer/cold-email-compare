@@ -8,32 +8,51 @@ import { toolById, CHECKED } from '../data/tools';
 const instantly = toolById('instantly');
 const smartlead = toolById('smartlead');
 
+const CHECKED_LABEL = 'Dec 15, 2026';
+const planOf = (t: typeof instantly, name: string) => t.plans.find((p) => p.name === name)!;
+const slBaseP = planOf(smartlead, 'Base');
+const slProP = planOf(smartlead, 'Pro');
+const slSmartP = planOf(smartlead, 'Unlimited Smart');
+const slPrimeP = planOf(smartlead, 'Unlimited Prime');
+const instGrowthP = planOf(instantly, 'Growth');
+const instHyperP = planOf(instantly, 'Hypergrowth');
+const instLightP = planOf(instantly, 'Light Speed');
+const instEntP = planOf(instantly, 'Enterprise');
+const pick = (p: { includes: string[] }, re: RegExp) => p.includes.find((i) => re.test(i)) ?? '';
+const priceCell = (p: { monthly: string; yearly?: string }) => (p.yearly ? `${p.monthly}/mo monthly · ${p.yearly}/mo billed yearly` : p.monthly === 'Custom' ? 'Custom (see official pricing)' : `${p.monthly}/mo`);
+// Side-by-side pricing rows (all figures from src/data/tools.ts, re-read on both official pricing pages on 2026-12-15).
+const sideBySide = [
+  { tier: 'Entry', inst: instGrowthP, instSends: pick(instGrowthP, /emails\/month/i), sl: slBaseP, slSends: pick(slBaseP, /email sends/i) },
+  { tier: 'Mid', inst: instHyperP, instSends: pick(instHyperP, /emails\/month/i), sl: slProP, slSends: pick(slProP, /email sends/i) },
+  { tier: 'High volume', inst: instLightP, instSends: pick(instLightP, /emails\/month/i), sl: slSmartP, slSends: pick(slSmartP, /email sends/i) },
+  { tier: 'Top tier', inst: instEntP, instSends: pick(instEntP, /emails\/month/i), sl: slPrimeP, slSends: pick(slPrimeP, /email sends/i) },
+];
+
 const faqs = [
   {
     q: 'Is Instantly or Smartlead cheaper?',
-    a: `At entry level Smartlead is cheaper: Base is $39/month ($32/month billed yearly) versus Instantly Growth at $47/month (monthly billing, browser-confirmed). Smartlead Base lists 6,000 sends a month versus 5,000 emails on Instantly Growth. Billed yearly, Instantly Growth is $37.60/month (browser-confirmed on the yearly toggle). Prices were checked on ${CHECKED}.`,
+    a: `At entry level Smartlead is cheaper: Base is ${slBaseP.monthly}/month (${slBaseP.yearly}/month billed yearly) versus Instantly Growth at ${instGrowthP.monthly}/month (${instGrowthP.yearly}/month billed yearly). Smartlead Base lists ${pick(slBaseP, /email sends/i)} versus ${pick(instGrowthP, /emails\/month/i)} on Instantly Growth. Both official pricing pages were checked on ${CHECKED_LABEL}.`,
   },
   {
     q: 'Do Instantly and Smartlead charge per mailbox?',
-    a: 'Both pricing pages advertise unlimited email accounts rather than per-seat or per-inbox sending fees. Smartlead also sells optional marketplace mailboxes separately (listed from $3.99 to $9 per mailbox per month).',
+    a: 'No. Both pricing pages advertise unlimited email accounts rather than per-seat or per-inbox sending fees. Smartlead also sells optional mailboxes separately (listed from $3.99 to $9 per mailbox per month), and Instantly sells lead data and AI features as a separate Credits subscription.',
+  },
+  {
+    q: 'Does either one have a free trial?',
+    a: `Smartlead’s pricing FAQ says all plans come with a free trial and no credit card is required (no trial length is stated), and the page shows 50% off your first month on any plan. Instantly’s official pricing page does not mention a free trial. Checked ${CHECKED_LABEL}.`,
   },
   {
     q: 'Which is better for agencies?',
-    a: 'Smartlead lists client workspaces at $29 per client per month from the Pro plan, with 3 included on Unlimited Prime. Instantly’s pricing page listed an Agency bundle at $555/month (billed monthly, outreach plus 10,000 Instantly credits) on 2026-12-07, but no bundles were shown on 2026-12-09, only separate Outreach, Credits and VIP tabs, so check its page before relying on it.',
+    a: `Smartlead: its pricing FAQ lists white-label client workspaces at $29 per client per month from the Pro plan, with 3 included on Unlimited Prime. Instantly lists no per-client workspace price; the pricing page source we fetched on ${CHECKED_LABEL} again included an Outreach + Credits “Agency” bundle at $555/month billed monthly, but earlier browser checks did not show the bundles tab, so see Instantly’s official pricing before relying on it.`,
   },
   {
     q: 'Do I need to buy lead data separately?',
-    a: 'On Instantly, lead data and AI features run on a separate Credits subscription (Growth Credits is $47/month for 1,500 credits and a 450M+ lead database). On Smartlead, verified prospect emails are a paid add-on on Base and Pro and are listed as included on Unlimited Smart and Prime.',
+    a: `On Instantly, yes: lead data and AI features run on a separate Credits subscription (Growth Credits is $47/month for 1,500 credits and a 450M+ lead database). On Smartlead, verified prospect emails are included by plan (${pick(slBaseP, /verified/i)} on Base, ${pick(slProP, /verified/i)} on Pro), with a $59/month add-on shown on Base and Pro.`,
   },
 ];
 
 const summary = `Smartlead is cheaper at entry level and has agency-style client workspaces; Instantly bundles a large lead database and AI features through a separate credits plan.`;
 
-const planOf = (t: typeof instantly, name: string) => t.plans.find((p) => p.name === name)!;
-const slBaseP = planOf(smartlead, 'Base');
-const slProP = planOf(smartlead, 'Pro');
-const instGrowthP = planOf(instantly, 'Growth');
-const pick = (p: { includes: string[] }, re: RegExp) => p.includes.find((i) => re.test(i)) ?? '';
 const verdict = {
   overall: {
     tool: 'smartlead',
@@ -41,11 +60,11 @@ const verdict = {
   },
   starter: {
     tool: 'smartlead',
-    reason: `Neither lists a permanent free plan. Smartlead offers a free trial (no card required) and shows 50% off the first month on its pricing page, from ${slBaseP.monthly}/mo. Instantly’s pricing page mentions no trial.`,
+    reason: `Neither lists a permanent free plan. Smartlead offers a free trial (no card required) and shows 50% off the first month on its pricing page (checked ${CHECKED_LABEL}), from ${slBaseP.monthly}/mo. Instantly’s pricing page mentions no trial.`,
   },
   teams: {
     tool: 'smartlead',
-    reason: `Built for agencies: client workspaces are $29/client/mo from Pro (${slProP.monthly}/mo, ${pick(slProP, /contacts/i)}), and 3 are included on Unlimited Prime. Instantly’s pricing page lists no per-client workspace price (its $555/mo Agency bundle seen 2026-12-07 was not shown on 2026-12-09).`,
+    reason: `Built for agencies: client workspaces are $29/client/mo from Pro (${slProP.monthly}/mo, ${pick(slProP, /contacts/i)}), and 3 are included on Unlimited Prime. Instantly’s pricing page lists no per-client workspace price.`,
   },
 };
 ---
@@ -56,10 +75,32 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'smartlead']}
   datePublished="2026-12-05"
-  dateModified="2026-12-09"
+  dateModified="2026-12-15"
+  verdictChecked={CHECKED}
   faqs={faqs}
   verdict={verdict}
 >
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on both official pricing pages (<a href={instantly.pricingUrl} rel="nofollow noopener">Instantly</a>, <a href={smartlead.pricingUrl} rel="nofollow noopener">Smartlead</a>). Prices are USD and can change at any time, so confirm on the vendor’s site before you buy.</p>
+
+  <h2>Side-by-side pricing</h2>
+  <p>Instantly and Smartlead both price by sending volume, not by mailbox. Here are their plans lined up from entry to top tier (checked {CHECKED_LABEL}).</p>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Instantly and Smartlead plan prices side by side, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Smartlead</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {sideBySide.map((r) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{r.tier}</th>
+            <td class="px-3 py-2"><strong>{r.inst.name}</strong>: {priceCell(r.inst)}<br /><span class="text-slate-500">{r.instSends}</span></td>
+            <td class="px-3 py-2"><strong>{r.sl.name}</strong>: {priceCell(r.sl)}<br /><span class="text-slate-500">{r.slSends}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-500">Instantly’s lead database and AI features are a separate Credits subscription (from $47/month), so they are not included above. Smartlead’s yearly view is tagged “17% OFF”; it also shows 50% off your first month as a promotion, which is not reflected in these prices. Source: each vendor’s official pricing page, checked {CHECKED_LABEL}.</p>
+
   <h2>Instantly vs Smartlead at a glance</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
     <table class="w-full min-w-[32rem] text-left text-sm">
@@ -72,8 +113,8 @@ const verdict = {
         <tr><th scope="row" class="px-3 py-2">Entry plan contacts</th><td class="px-3 py-2">1,000 uploaded contacts</td><td class="px-3 py-2">2,000 contacts</td></tr>
         <tr><th scope="row" class="px-3 py-2">Email accounts</th><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">Unlimited (all plans)</td></tr>
         <tr><th scope="row" class="px-3 py-2">Warmup</th><td class="px-3 py-2">Unlimited email warmup</td><td class="px-3 py-2">Built-in warmup and master inbox</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Lead database</th><td class="px-3 py-2">450M+ leads (separate Credits plan)</td><td class="px-3 py-2">Verified prospect emails: add-on on Base/Pro; listed as included on Smart/Prime</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Agency / client workspaces</th><td class="px-3 py-2">Agency bundle $555/mo listed 2026-12-07; not shown on 2026-12-09</td><td class="px-3 py-2">$29/client/mo from Pro; 3 included on Prime</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Lead database</th><td class="px-3 py-2">450M+ leads (separate Credits plan)</td><td class="px-3 py-2">{smartlead.leadData} ($59/mo add-on shown on Base and Pro)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Agency / client workspaces</th><td class="px-3 py-2">No per-client workspace price listed (see official pricing for bundles)</td><td class="px-3 py-2">$29/client/mo from Pro; 3 included on Prime</td></tr>
         <tr><th scope="row" class="px-3 py-2">Trial / discount</th><td class="px-3 py-2">No free trial mentioned on the official pricing page</td><td class="px-3 py-2">Free trial, no card required; 50% off first month shown</td></tr>
         <tr><th scope="row" class="px-3 py-2">Contract</th><td class="px-3 py-2">Not stated on the pricing page — verify</td><td class="px-3 py-2">No lock-in; cancel anytime</td></tr>
       </tbody>
@@ -81,7 +122,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on 2026-12-05, and Instantly yearly prices (Growth $37.60, Hypergrowth $85.58, Light Speed $286.30 per month) were browser-confirmed on the yearly toggle on 2026-12-06.</p>
+  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on 2026-12-05, and Instantly yearly prices (Growth $37.60, Hypergrowth $85.58, Light Speed $286.30 per month) were browser-confirmed on the yearly toggle on 2026-12-06. All Instantly and Smartlead plan prices below were re-read on both official pricing pages on {CHECKED_LABEL} and had not changed.</p>
   <PricingTable tool={instantly} />
   <PricingTable tool={smartlead} />
 
