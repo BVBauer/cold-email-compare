@@ -1,0 +1,279 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+const lemEmailCrm = includeMatching(lemEmail, /CRM/i);
+const lemMultiSenders = includeMatching(lemMulti, /senders per user/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shScale = plan(saleshandy, 'Scale');
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shProSeats = includeMatching(shPro, /users/i);
+const shProProspects = includeMatching(shPro, /prospects/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shProCredits = includeMatching(shPro, /lead credits/i);
+const shScaleEmails = includeMatching(shScale, /emails sent/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contacts/i);
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contacts/i);
+const instHyperCrm = includeMatching(instHyper, /CRM/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slProEmails = includeMatching(slPro, /email sends/i);
+const slProContacts = includeMatching(slPro, /contacts/i);
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp50k = plan(woodpecker, 'Email (50,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp50kEmails = includeMatching(wp50k, /emails sent/i);
+const wp50kWarmups = includeMatching(wp50k, /warm-ups/i);
+
+// Ranked shortlist order (editorial; reasons below are built from tools.ts figures)
+const ranked = [lemlist, saleshandy, instantly, smartlead, woodpecker];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for a B2B SaaS startup?',
+    a: `For most seed and Series A teams we would start with lemlist. The Email plan is ${lemEmail.monthly}/month billed monthly (${lemEmail.yearly}/month billed yearly) for ${lemEmailVolume}, unlimited users and email senders, and it is the only plan among the five that lists CRM integrations and an API on its pricing page. If you need a built-in B2B lead finder and a fixed seat count instead, Saleshandy Pro is ${shPro.monthly}/month (${shPro.yearly}/month billed annually) for a ${shProSeats.toLowerCase()}. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Which tool works best while the founder is still doing sales?',
+    a: `Pick a cheap entry plan you can grow out of. Smartlead Base is ${slBase.monthly}/month (${slBase.yearly}/month billed yearly) for ${slBaseEmails} and ${slBaseContacts.toLowerCase()}, with a free trial and 50% off the first month shown on its page. Saleshandy Starter (${shStarter.monthly}/month, ${shStarter.yearly}/month billed annually) is a single seat with ${shStarterEmails}. Instantly Growth (${instGrowth.monthly}/month) lists ${instGrowthEmails} but caps uploads at ${instGrowthContacts.toLowerCase()}.`,
+  },
+  {
+    q: 'Does it integrate with HubSpot or our CRM?',
+    a: `Check this yourself before you buy. On the pricing pages we read, lemlist’s Email plan lists “${lemEmailCrm}”, Instantly lists a “${instHyperCrm}” of its own from Hypergrowth, Smartlead describes CRM access by plan, and Woodpecker lists integrations among its optional add-ons. Our recorded pricing data for these five tools does not name HubSpot or Salesforce, so confirm the specific CRM sync you need on the vendor’s integrations page or during a trial.`,
+  },
+  {
+    q: 'How many sending domains and mailboxes does a startup need?',
+    a: `It depends on daily volume. Many teams keep cold outreach on secondary domains with a few warmed mailboxes each, so their main product domain is protected. Instantly, Smartlead, Woodpecker and Saleshandy list unlimited email accounts; lemlist Email lists unlimited email senders. Our free domain warmup calculator estimates how many domains and mailboxes a target volume needs and how long warmup takes.`,
+  },
+  {
+    q: 'What happens to cost when we hire SDRs?',
+    a: `It depends on how each tool counts users. lemlist Email and Woodpecker list unlimited users or team members, so adding SDRs does not change the plan price. Saleshandy Pro covers a ${shProSeats.toLowerCase()} and Scale (${shScale.monthly}/month) has no seat limit. lemlist Multichannel (${lemMulti.monthly}/month) is priced per user. Instantly and Smartlead do not state per-plan seat limits on their pricing pages as we read them (verify).`,
+  },
+  {
+    q: 'Is cold email to other businesses legal?',
+    a: 'In the US, the CAN-SPAM Act covers commercial email, including B2B. The FTC’s compliance guide lists the basics: accurate header and “From” information, no misleading subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs promptly. If you email prospects in the EU, UK or Canada, GDPR, UK GDPR or CASL can add stricter rules. This is general information, not legal advice; check with counsel for your markets.',
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'lemlist',
+    reason: `Email is ${lemEmail.monthly}/mo (${lemEmail.yearly}/mo yearly) for ${lemEmailVolume} with unlimited users and senders, and lists CRM integrations and an API; Multichannel adds LinkedIn when outbound gets more personal.`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `Base is ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) for ${slBaseEmails} with unlimited email accounts, a free trial and 50% off the first month: a low-cost start for founder-led outbound.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Pro (${shPro.monthly}/mo, ${shPro.yearly}/mo billed annually) is a ${shProSeats.toLowerCase()} with ${shProEmails} and ${shProCredits} — a fixed price for a small SDR team; Scale removes the seat limit.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for B2B SaaS Startups (2026)"
+  seoTitle="Best Cold Email Software for B2B SaaS Startups (2026)"
+  description="Cold email tools ranked for B2B SaaS startups: founder-led to SDR-led outbound, mailboxes, CRM fit, seats and cost vs runway, from official pricing pages."
+  slug="best-cold-email-software-for-b2b-saas-startups"
+  type="guide"
+  tools={['lemlist', 'saleshandy', 'instantly', 'smartlead', 'woodpecker']}
+  datePublished="2026-12-15"
+  updatedDate="2026-12-15"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run SaaS outbound campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing."
+>
+  <p>Outbound at a B2B SaaS startup usually goes through two stages. First the founder sends a few hundred carefully targeted emails a month to find early customers and learn the pitch. Then, once something works, one or more SDRs take over and volume grows: more sending domains, more mailboxes, more seats, and a CRM that has to stay in sync. All of that has to fit inside a runway.</p>
+  <p>So the questions that matter are: how cheap is it to start, what happens to the bill when you add volume and people, how many mailboxes can you connect, and does it fit your CRM. Below we rank the five cold email tools we track on those questions. Every price and limit comes from the vendor’s official pricing page, checked on {CHECKED}. We have not run campaigns on these tools for this page.</p>
+
+  <h2>What SaaS startups need from a cold email tool</h2>
+  <ul>
+    <li><strong>A cheap start that scales.</strong> A founder needs a low entry plan now and a clear upgrade path later, without migrating tools when the first SDR joins.</li>
+    <li><strong>Many mailboxes and domains.</strong> Scaling volume safely means spreading sends across secondary domains and warmed mailboxes. Per-mailbox pricing gets expensive fast; unlimited email accounts help.</li>
+    <li><strong>Seats that match your hiring plan.</strong> Some plans include unlimited users, some a fixed number, some charge per user. That difference matters more than a few dollars on the entry price.</li>
+    <li><strong>CRM fit.</strong> Replies and meetings need to land in the CRM your sales team lives in (often HubSpot). Confirm the integration before you commit.</li>
+    <li><strong>Cost vs runway.</strong> Yearly billing is cheaper per month but is paid upfront; monthly billing keeps cash free while you test.</li>
+  </ul>
+
+  <h2>Ranked shortlist for B2B SaaS startups</h2>
+  <ol>
+    <li><strong>lemlist</strong> — best overall. Email is {lemEmail.monthly}/month ({lemEmail.yearly}/month billed yearly) for {lemEmailVolume}, unlimited users and email senders, a 650M+ leads database and “{lemEmailCrm}”, the only entry plan of the five whose recorded plan details list CRM integrations. Because users are unlimited on Email, adding SDRs does not change the price. Multichannel ({lemMulti.monthly}/month per user, {lemMulti.yearly} yearly) adds LinkedIn, SMS and calls with {lemMultiSenders.toLowerCase()}. 14-day free trial.</li>
+    <li><strong>Saleshandy</strong> — best for a small SDR team that also needs leads. Pro is {shPro.monthly}/month ({shPro.yearly}/month billed annually) for a {shProSeats.toLowerCase()}, {shProProspects.toLowerCase()}, {shProEmails} and {shProCredits} from an 852M+ B2B contact database, with unlimited email accounts and sender rotation. Starter ({shStarter.monthly}/month) is a single seat for the founder stage; Scale ({shScale.monthly}/month) has no seat limit and {shScaleEmails}. 7-day free trial.</li>
+    <li><strong>Instantly</strong> — best for scaling email volume across many mailboxes. Every plan lists unlimited email accounts and warmup. Growth is {instGrowth.monthly}/month ({instGrowth.yearly} yearly) for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}; Hypergrowth is {instHyper.monthly}/month ({instHyper.yearly} yearly) for {instHyperEmails} and {instHyperContacts.toLowerCase()}, with a built-in CRM. Per-plan seat limits are not stated, lead data is a separate Credits subscription, and the pricing page states no free trial.</li>
+    <li><strong>Smartlead</strong> — best low-cost start with room to grow. Base is {slBase.monthly}/month ({slBase.yearly} yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}; Pro is {slPro.monthly}/month ({slPro.yearly} yearly) for {slProEmails} and {slProContacts.toLowerCase()}. Unlimited email accounts on all plans, a free trial with no card and 50% off the first month shown on its page. Seat limits are not stated on the pricing page (verify).</li>
+    <li><strong>Woodpecker</strong> — simple volume pricing with unlimited team members. {wp5k.monthly}/month for {wp5kEmails}, or {wp50k.monthly}/month for {wp50kEmails} with {wp50kWarmups}; yearly prices ({wp5k.yearly} and {wp50k.yearly}/month) are a limited-time year-end offer. Unlimited contacts, team members and email accounts. 14-day free trial with no card. Integrations are listed as optional add-ons, so check CRM sync before you buy.</li>
+  </ol>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for B2B SaaS startups, entry prices and limits from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Channels</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.multichannel}</td><td class="px-3 py-2">{t.trial}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its Yearly toggle on 2026-12-15. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. lemlist Multichannel prices are for 1 user.</p>
+
+  <h2>Seats and scaling at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">How each tool's mid-tier plan handles volume and seats, from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Monthly</th><th scope="col" class="px-3 py-2">Yearly (per month)</th><th scope="col" class="px-3 py-2">Volume</th><th scope="col" class="px-3 py-2">Seats</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">lemlist Email</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly}</td><td class="px-3 py-2">{lemEmailVolume}</td><td class="px-3 py-2">Unlimited users</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Saleshandy Pro</th><td class="px-3 py-2">{shPro.monthly}</td><td class="px-3 py-2">{shPro.yearly}</td><td class="px-3 py-2">{shProEmails}</td><td class="px-3 py-2">{shProSeats}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Instantly Hypergrowth</th><td class="px-3 py-2">{instHyper.monthly}</td><td class="px-3 py-2">{instHyper.yearly}</td><td class="px-3 py-2">{instHyperEmails}</td><td class="px-3 py-2">Not stated (verify)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Smartlead Pro</th><td class="px-3 py-2">{slPro.monthly}</td><td class="px-3 py-2">{slPro.yearly}</td><td class="px-3 py-2">{slProEmails}</td><td class="px-3 py-2">Not stated (verify)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 50,000</th><td class="px-3 py-2">{wp50k.monthly}</td><td class="px-3 py-2">{wp50k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp50kEmails}</td><td class="px-3 py-2">Unlimited team members</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={lemlist} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={instantly} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={woodpecker} />
+
+  <h2>Pros and cons for SaaS startups</h2>
+  <ProsCons
+    title="lemlist"
+    pros={[
+      `Email plan lists unlimited users and email senders, so SDR hires do not raise the price`,
+      `Lists “${lemEmailCrm}” on the Email plan`,
+      'Multichannel adds LinkedIn, SMS and calls when outbound gets more personal',
+      '14-day free trial; 650M+ leads database included',
+    ]}
+    cons={[
+      `Highest entry price here (${lemEmail.monthly}/mo billed monthly)`,
+      'Multichannel is priced per user, so a LinkedIn-heavy team pays per head',
+      `${lemEmailVolume} on Email; check the cap against your SDR targets`,
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `${shProCredits} on Pro for finding B2B prospects`,
+      `Fixed seat counts: Starter for the founder, Pro for a ${shProSeats.toLowerCase()}, Scale with no limit`,
+      'Unlimited email accounts with sender rotation; 7-day free trial',
+    ]}
+    cons={[
+      'CRM integrations are not listed in the plan details we recorded (verify)',
+      'Starter is a single seat, so the first hire means upgrading to Pro',
+      'Shortest trial of the five (7 days)',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      'Unlimited email accounts and warmup on every plan, which suits a many-mailbox setup',
+      `Hypergrowth lists ${instHyperEmails} for ${instHyper.monthly}/mo`,
+      'Built-in CRM integrated with the Unibox from Hypergrowth',
+    ]}
+    cons={[
+      'No free trial stated on the pricing page',
+      `${instGrowthContacts} on Growth`,
+      'Per-plan seat limits not stated; lead data is a separate Credits subscription',
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) is the lowest entry price here`,
+      'Unlimited email accounts on all plans',
+      'Free trial with no card and 50% off the first month shown on its page',
+    ]}
+    cons={[
+      'Seat limits per plan are not stated on the pricing page (verify)',
+      'Trial length is not stated',
+      'Email-focused: no LinkedIn steps listed',
+    ]}
+  />
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      'Unlimited contacts, team members and email accounts',
+      'Volume tiers with a clear price per tier',
+      '14-day free trial with no card (14 days or 500 emails, whichever comes first)',
+    ]}
+    cons={[
+      'The low yearly prices are a limited-time offer with no stated end date',
+      'Integrations are listed as optional add-ons; confirm CRM sync',
+      'Small lead-finder allowance; bring your own list',
+    ]}
+  />
+
+  <h2>Compliance basics (not legal advice)</h2>
+  <p>In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email, and it applies to business-to-business messages too. Its main points: use accurate “From” and header information, do not use misleading subject lines, include a valid physical postal address, tell people how to opt out, and honor opt-outs promptly. Every tool above has unsubscribe handling, but your company is responsible for what it sends.</p>
+  <p>If you sell into the EU, UK or Canada, GDPR, UK GDPR or CASL can apply, with stricter rules on consent and data handling. Rules differ by country, so check with counsel before you scale. Nothing on this page is legal advice.</p>
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Seed or Series A team that lives in a CRM and plans to hire SDRs:</strong> lemlist Email (unlimited users, CRM integrations listed); Multichannel if your reps also work LinkedIn.</li>
+    <li><strong>Founder doing sales alone, watching runway:</strong> Smartlead Base for the lowest entry price, or Saleshandy Starter if you also need lead credits.</li>
+    <li><strong>Small SDR team that needs prospects and a fixed price:</strong> Saleshandy Pro (team of ten, lead credits included).</li>
+    <li><strong>Team scaling email volume across many mailboxes and domains:</strong> Instantly Hypergrowth or Smartlead Pro.</li>
+    <li><strong>Team that wants simple volume tiers and unlimited seats:</strong> Woodpecker.</li>
+  </ul>
+
+  <h2>Plan your numbers first</h2>
+  <p>Before choosing a plan, model your outbound. The free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many secondary domains and mailboxes your daily volume needs and how long warmup takes. The <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> turns list size, reply rate and close rate into expected replies, meetings, deals and ROI, so you can check whether a plan pays for itself before it eats into runway.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+  </div>
+  <p>Comparing two tools? Read <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a>, <a href="/instantly-vs-lemlist/">Instantly vs lemlist</a> or <a href="/saleshandy-vs-instantly/">Saleshandy vs Instantly</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices re-confirmed 2026-12-15)' : ''}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>Rankings are editorial and based on published plan limits, prices, seats and trials for a typical early-stage B2B SaaS outbound motion. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

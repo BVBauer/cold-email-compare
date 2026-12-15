@@ -1,0 +1,262 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp5kCredits = includeMatching(wp5k, /Lead Finder/i);
+const wp5kWarmups = includeMatching(wp5k, /warm-ups/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseVerified = includeMatching(slBase, /verified prospect/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contacts/i);
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+
+// Ranked shortlist order (editorial; reasons below are built from tools.ts figures)
+const ranked = [woodpecker, smartlead, saleshandy, instantly, lemlist];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for a solo founder?',
+    a: `For most solo founders we would start with Woodpecker: ${wp5k.monthly}/month billed monthly for ${wp5kEmails} and unlimited contacts, with a 14-day free trial and no card required (14 days or 500 emails, whichever comes first). Smartlead Base costs the same (${slBase.monthly}/month, ${slBase.yearly}/month billed yearly) and its page shows a free trial plus 50% off the first month. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'What is the cheapest plan that covers a small list?',
+    a: `Billed monthly, the lowest entry prices we track are Smartlead Base and Woodpecker at ${slBase.monthly}/month, then Saleshandy Starter at ${shStarter.monthly}. Billed yearly, Woodpecker is ${wp5k.yearly}/month under a limited-time year-end offer (end date not stated), Smartlead Base ${slBase.yearly}/month and Saleshandy Starter ${shStarter.yearly}/month (billed $408 upfront). A list of a few hundred to a couple of thousand contacts fits inside any of these entry plans.`,
+  },
+  {
+    q: 'Which tools have a free trial?',
+    a: `Woodpecker: 14-day free trial, no card. lemlist: 14-day free trial (card requirement not stated on its pricing page). Saleshandy: 7-day free trial, no card. Smartlead: free trial with no card required and 50% off the first month shown on its page; the trial length is not stated. Instantly’s pricing page states no free trial.`,
+  },
+  {
+    q: 'I don’t have a lead list yet. Which tool helps?',
+    a: `Saleshandy Starter includes ${shStarterCredits} from an 852M+ B2B contact database. Smartlead Base lists ${slBaseVerified}. Woodpecker’s entry plan includes ${wp5kCredits.toLowerCase()}. lemlist Email includes a 650M+ leads database. Instantly’s lead database is a separate Credits subscription.`,
+  },
+  {
+    q: 'How much setup does cold email need?',
+    a: 'More than signing up. Most senders use a secondary domain and one or two dedicated mailboxes for cold outreach, set up authentication records (SPF, DKIM, DMARC) and warm the mailboxes up before sending at volume. Every tool here lists warmup or unlimited email accounts. Our free domain warmup calculator shows how many mailboxes your daily volume needs and how long warmup takes.',
+  },
+  {
+    q: 'Is cold email legal for a one-person business?',
+    a: 'In the US, the CAN-SPAM Act applies to commercial email no matter how small the sender. The FTC’s compliance guide lists the basics: accurate header and “From” information, no misleading subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs promptly. GDPR, UK GDPR or CASL can add stricter rules if you email people in the EU, UK or Canada. This is general information, not legal advice.',
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'woodpecker',
+    reason: `${wp5k.monthly}/mo for ${wp5kEmails} with unlimited contacts, and a 14-day free trial with no card. ${wp5k.yearly}/mo billed yearly under a limited-time offer.`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `Base is ${slBase.monthly}/mo (${slBase.yearly}/mo billed yearly) for ${slBaseEmails} and ${slBaseContacts.toLowerCase()}; free trial with no card and 50% off the first month shown on its page.`,
+  },
+  teams: {
+    tool: 'woodpecker',
+    reason: `When you make your first hire, the same ${wp5k.monthly}/mo plan lists unlimited team members and email accounts, so adding a person does not change the price.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for Solo Founders (2026)"
+  seoTitle="Best Cold Email Software for Solo Founders (2026)"
+  description="Cold email tools ranked for solo founders: tight budget, small lists, low volume, quick setup and free trials, with prices from official pricing pages."
+  slug="best-cold-email-software-for-solo-founders"
+  type="guide"
+  tools={['woodpecker', 'smartlead', 'saleshandy', 'instantly', 'lemlist']}
+  datePublished="2026-12-15"
+  updatedDate="2026-12-15"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run solo-founder campaigns on these tools for this page, so picks reflect published plan limits, prices and trials, not deliverability testing."
+>
+  <p>When you are the whole company, cold email has to be cheap, quick to set up and small. You are probably emailing a few hundred well-chosen prospects a month, not tens of thousands, and every subscription comes out of your own pocket. Most cold email plans are sized for sales teams, so the right choice is usually the cheapest plan that comfortably covers a small list, with a free trial so you can test before paying.</p>
+  <p>Below we rank the five cold email tools we track on price, entry-plan limits, trials and setup effort for one person. Every price and limit comes from the vendor’s official pricing page, checked on {CHECKED}. We have not run campaigns on these tools for this page.</p>
+
+  <h2>What a solo founder actually needs</h2>
+  <ul>
+    <li><strong>Low monthly cost.</strong> Monthly billing keeps you flexible while you test; yearly billing is cheaper per month but paid upfront.</li>
+    <li><strong>A small list, not big volume.</strong> Contact caps and the entry price matter more than how many emails a plan allows.</li>
+    <li><strong>One seat is enough.</strong> You do not need team features today, but it helps if a first hire does not force a pricier plan.</li>
+    <li><strong>Minimal setup.</strong> Warmup included, unlimited mailboxes and a simple sequence builder save hours you do not have.</li>
+    <li><strong>A real free trial.</strong> Test deliverability and replies before paying, ideally without a card.</li>
+  </ul>
+
+  <h2>Ranked shortlist for solo founders</h2>
+  <ol>
+    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month (or {wp5k.yearly}/month billed yearly under a limited-time year-end offer) for {wp5kEmails}, unlimited contacts, unlimited email accounts, {wp5kWarmups} and {wp5kCredits.toLowerCase()}. The 14-day free trial needs no card (14 days or 500 emails, whichever comes first). Unlimited team members means a first hire costs nothing extra.</li>
+    <li><strong>Smartlead</strong> — best low-cost starter. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails}, {slBaseContacts.toLowerCase()} and {slBaseVerified}, with unlimited email accounts. Its page shows a free trial with no card required (length not stated) and 50% off the first month.</li>
+    <li><strong>Saleshandy</strong> — best if you need to find leads too. Starter is {shStarter.monthly}/month billed monthly or {shStarter.yearly}/month billed annually ($408 a year upfront) for {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}. It is a single seat, which is all a solo founder needs. 7-day free trial with no card (Saleshandy’s FAQ says up to 100 emails can be sent during the trial).</li>
+    <li><strong>Instantly</strong> — easy to set up, but no trial. Growth is {instGrowth.monthly}/month ({instGrowth.yearly}/month billed yearly) for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}, with unlimited email accounts and warmup. The pricing page states no free trial, and lead data is a separate Credits subscription.</li>
+    <li><strong>lemlist</strong> — more tool than most solo founders need. Email is {lemEmail.monthly}/month ({lemEmail.yearly}/month billed yearly) for {lemEmailVolume} with a 650M+ leads database and a 14-day free trial. Worth it if you plan to grow into LinkedIn and multichannel outreach; otherwise it is the highest entry price here.</li>
+  </ol>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for solo founders, entry prices and limits from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Channels</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.multichannel}</td><td class="px-3 py-2">{t.trial}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figure was re-confirmed on its Yearly toggle on 2026-12-15. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+
+  <h2>Entry plans side by side</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Entry plan limits for a solo founder, from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Entry plan</th><th scope="col" class="px-3 py-2">Monthly</th><th scope="col" class="px-3 py-2">Yearly (per month)</th><th scope="col" class="px-3 py-2">Emails</th><th scope="col" class="px-3 py-2">Contacts</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 5,000</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">Unlimited contacts</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Smartlead Base</th><td class="px-3 py-2">{slBase.monthly}</td><td class="px-3 py-2">{slBase.yearly}</td><td class="px-3 py-2">{slBaseEmails}</td><td class="px-3 py-2">{slBaseContacts}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Saleshandy Starter</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">{shStarterEmails}</td><td class="px-3 py-2">{shStarterProspects}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Instantly Growth</th><td class="px-3 py-2">{instGrowth.monthly}</td><td class="px-3 py-2">{instGrowth.yearly}</td><td class="px-3 py-2">{instGrowthEmails}</td><td class="px-3 py-2">{instGrowthContacts}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">lemlist Email</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly}</td><td class="px-3 py-2">{lemEmailVolume}</td><td class="px-3 py-2">Unlimited contacts (comparison table)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={instantly} />
+  <PricingTable tool={lemlist} />
+
+  <h2>Pros and cons for solo founders</h2>
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `${wp5k.monthly}/mo entry plan with unlimited contacts`,
+      '14-day free trial with no card',
+      'Unlimited team members and email accounts if you grow',
+    ]}
+    cons={[
+      'The low yearly price is a limited-time offer with no stated end date',
+      `Only ${wp5kCredits.toLowerCase()}, so bring your own list`,
+      'Trial ends early if you send 500 emails',
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) for ${slBaseEmails}`,
+      'Free trial with no card and 50% off the first month shown on its page',
+      `${slBaseVerified} on Base`,
+    ]}
+    cons={[
+      `${slBaseContacts} on Base`,
+      'Trial length is not stated',
+      'Agency features (client workspaces) you will not use',
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `${shStarterCredits} for finding B2B prospects`,
+      'Unlimited email accounts; 7-day free trial with no card',
+      'Lists LinkedIn, calls and WhatsApp steps alongside email',
+    ]}
+    cons={[
+      `Slightly higher entry price (${shStarter.monthly}/mo billed monthly)`,
+      'Shortest trial of the five (7 days, up to 100 emails)',
+      'Annual billing is paid upfront ($408 a year)',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      'Unlimited email accounts and warmup on every plan',
+      `Growth at ${instGrowth.monthly}/mo is simple to understand`,
+    ]}
+    cons={[
+      'No free trial stated on the pricing page',
+      `${instGrowthContacts} on Growth`,
+      'Lead data is a separate Credits subscription',
+    ]}
+  />
+  <ProsCons
+    title="lemlist"
+    pros={[
+      `${lemEmailVolume} on Email, far more than a solo founder needs`,
+      '650M+ leads database and a 14-day free trial',
+      'Room to grow into LinkedIn, SMS and calls on Multichannel',
+    ]}
+    cons={[
+      `Highest entry price here (${lemEmail.monthly}/mo billed monthly)`,
+      'Card requirement for the trial is not stated on its pricing page',
+    ]}
+  />
+
+  <h2>Compliance basics (not legal advice)</h2>
+  <p>In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email from senders of any size. Its main points: use accurate “From” and header information, do not use misleading subject lines, include a valid physical postal address (many solo founders use a business mailing address rather than a home address), tell people how to opt out, and honor opt-outs promptly. Every tool above has unsubscribe handling, but you are still responsible for what you send.</p>
+  <p>GDPR, UK GDPR or CASL can apply if you email people in the EU, UK or Canada. Rules differ by country, so check before you start. Nothing on this page is legal advice.</p>
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Solo founder with a list ready to go:</strong> Woodpecker, for unlimited contacts and a no-card trial.</li>
+    <li><strong>Lowest possible first month:</strong> Smartlead Base, with 50% off the first month shown on its page.</li>
+    <li><strong>No list yet:</strong> Saleshandy Starter, for {shStarterCredits}.</li>
+    <li><strong>Founder who wants warmup and unlimited mailboxes and doesn’t need a trial:</strong> Instantly Growth.</li>
+    <li><strong>Founder planning LinkedIn and multichannel outreach soon:</strong> lemlist.</li>
+    <li><strong>About to make a first hire:</strong> Woodpecker, whose plans list unlimited team members.</li>
+  </ul>
+
+  <h2>Plan your numbers first</h2>
+  <p>Before paying for a plan, check the math. The free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many mailboxes your daily volume needs and how long warmup takes. The <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> turns list size, reply rate and close rate into expected replies, meetings, deals and ROI, so you can see whether a {slBase.monthly}-a-month tool pays for itself.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools? Read <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a>, <a href="/saleshandy-vs-smartlead/">Saleshandy vs Smartlead</a> or <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices re-confirmed 2026-12-15)' : ''}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>Rankings are editorial and based on published plan limits, prices and trials for one person emailing a small list. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

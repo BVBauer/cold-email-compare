@@ -538,3 +538,41 @@ Every plan has a 7-day free trial with no credit card. Extras: ready-made mailbo
 Who should pick it: small teams that want to find prospects and email them from one subscription. Watch the seat limits on Starter and Pro. Prices change; confirm on Saleshandy’s site before buying.
 
 https://plainsightreviews.com/saleshandy-pricing/
+
+## Best Cold Email Software for B2B SaaS Startups (2026) (published 2026-12-15)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-b2b-saas-startups/
+
+Best cold email software for B2B SaaS startups (prices checked December 15, 2026)
+
+SaaS outbound usually starts with the founder sending a few hundred emails a month, then moves to SDRs, more sending domains and mailboxes, more seats and a CRM that has to stay in sync. So the questions are: how cheap is the start, and what happens to the bill when you add volume and people?
+
+Our top pick is lemlist. The Email plan is $69 a month ($55 billed yearly) for 50,000 emails a month with unlimited users and email senders, and it lists CRM integrations and an API. Hiring SDRs does not change the price. Multichannel ($109 per user, $87 yearly) adds LinkedIn, SMS and calls.
+
+For founder-led outbound on a tight runway, Smartlead Base is $39 a month ($32 yearly) for 6,000 sends, with unlimited email accounts, a free trial with no card and 50% off the first month.
+
+For a small SDR team, Saleshandy Pro is $99 monthly or $76 billed annually for a team of ten users, 100,000 emails a month and 4,000 lead credits. Scale ($189) removes the seat limit.
+
+Scaling volume across many mailboxes? Instantly Hypergrowth is $107 a month ($85.58 yearly, re-confirmed today) for 125,000 emails with unlimited accounts and warmup, though it states no free trial. Woodpecker lists unlimited team members, with 50,000 emails for $79 a month.
+
+Confirm your CRM sync (HubSpot or other) before buying. CAN-SPAM applies to B2B email; this is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-b2b-saas-startups/
+
+## Best Cold Email Software for Solo Founders (2026) (published 2026-12-15)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-solo-founders/
+
+Best cold email software for solo founders (prices checked December 15, 2026)
+
+When you are the whole company, cold email has to be cheap, quick to set up and sized for a small list. Most plans are built for sales teams, so the right pick is usually the cheapest plan that covers a few hundred to a couple of thousand contacts, with a real free trial.
+
+Our top pick is Woodpecker: $39 a month for 5,000 emails, unlimited contacts and unlimited email accounts, with a 14-day free trial and no card (14 days or 500 emails, whichever comes first). Billed yearly it is $23.33 a month under a limited-time year-end offer with no stated end date. Its plans also list unlimited team members, so a first hire costs nothing extra.
+
+For the lowest first month, Smartlead Base is $39 a month ($32 yearly) for 6,000 sends and 2,000 contacts, with a free trial (no card, length not stated) and 50% off the first month.
+
+No list yet? Saleshandy Starter is $41 monthly or $34 billed annually ($408 a year) for one user, 6,000 emails and 1,500 lead credits a month, with a 7-day trial and no card.
+
+Instantly Growth ($47, or $37.60 yearly) includes unlimited mailboxes and warmup but caps uploads at 1,000 contacts and states no free trial. lemlist Email ($69) suits founders heading for LinkedIn outreach.
+
+CAN-SPAM applies to senders of any size; this is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-solo-founders/

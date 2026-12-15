@@ -99,10 +99,10 @@ const verdict = {
   type="guide"
   tools={['woodpecker', 'smartlead', 'saleshandy', 'lemlist', 'instantly']}
   datePublished="2026-12-14"
-  updatedDate="2026-12-14"
+  updatedDate="2026-12-15"
   faqs={faqs}
   verdict={verdict}
-  verdictNote="We have not run real estate campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Instantly’s yearly prices were last confirmed 2026-12-12."
+  verdictNote="We have not run real estate campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Instantly’s yearly prices were re-confirmed 2026-12-15."
 >
   <p>Most cold email software is built for SaaS sales teams sending tens of thousands of emails a month. A real estate agent’s outreach looks different: a local list of a few hundred investors, landlords, property managers, builders or referral partners, a short sequence of follow-ups, and a strong need to stay on the right side of email rules and your brokerage’s advertising policies.</p>
   <p>So the questions that matter are: what is the cheapest plan that covers a small list, how many people on a team can use it, is there a free trial, and does it support the follow-up you actually do. Below we rank the five cold email tools we track on those questions. Every price and limit comes from the vendor’s official pricing page, checked on {CHECKED}. We have not run campaigns on these tools for this page.</p>
@@ -136,7 +136,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figure was last confirmed on 2026-12-12 (its Yearly toggle did not switch on {CHECKED}; verify). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figure was re-confirmed on its Yearly toggle on 2026-12-15. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
 
   <h2>Pricing in detail</h2>
   <PricingTable tool={woodpecker} />
@@ -239,7 +239,7 @@ const verdict = {
 
   <h2>Sources and methodology</h2>
   <ul>
-    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices last confirmed 2026-12-12)' : ''}.</li>)}
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices re-confirmed 2026-12-15)' : ''}.</li>)}
     <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
     <li>Rankings are editorial and based on published plan limits, prices and trials for a typical small real estate outreach list. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
   </ul>

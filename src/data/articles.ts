@@ -219,6 +219,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['lemlist', 'woodpecker', 'saleshandy', 'smartlead', 'instantly', 'snov'],
   },
   {
+    slug: 'best-cold-email-software-for-b2b-saas-startups',
+    title: 'Best Cold Email Software for B2B SaaS Startups (2026)',
+    description: 'lemlist, Saleshandy, Instantly, Smartlead and Woodpecker ranked for B2B SaaS startups: founder-led to SDR-led outbound, mailboxes, seats and CRM fit, from official pricing pages.',
+    date: '2026-12-15',
+    type: 'guide',
+    tools: ['lemlist', 'saleshandy', 'instantly', 'smartlead', 'woodpecker'],
+  },
+  {
+    slug: 'best-cold-email-software-for-solo-founders',
+    title: 'Best Cold Email Software for Solo Founders (2026)',
+    description: 'Woodpecker, Smartlead, Saleshandy, Instantly and lemlist ranked for solo founders: cheapest plan for a small list, free trials and minimal setup, from official pricing pages.',
+    date: '2026-12-15',
+    type: 'guide',
+    tools: ['woodpecker', 'smartlead', 'saleshandy', 'instantly', 'lemlist'],
+  },
+  {
     slug: 'smartlead-pricing',
     title: 'Smartlead Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay',
     description: 'Every Smartlead plan (Base, Pro, Unlimited Smart, Unlimited Prime), monthly and yearly prices, limits, add-ons and trial, from Smartlead’s official pricing page.',
