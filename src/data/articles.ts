@@ -100,8 +100,8 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'instantly-alternatives-for-agencies',
-    title: 'Best Instantly Alternatives for Agencies (2026)',
-    description: 'Smartlead, Saleshandy, Woodpecker and Snov.io compared for agencies: client workspaces, white-label, seats and mailbox limits, from official pricing pages.',
+    title: 'Best Instantly Alternatives & Competitors (2026)',
+    description: 'The best Instantly alternatives and competitors (Smartlead, Saleshandy, Woodpecker, Snov.io, lemlist, Apollo) compared on price and limits, plus agencies.',
     date: '2026-12-09',
     type: 'alt',
     tools: ['instantly', 'smartlead', 'saleshandy', 'woodpecker', 'snov'],
@@ -172,8 +172,8 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'lemlist-alternatives-for-email-only-outreach',
-    title: 'Best lemlist Alternatives for Email-Only Outreach (2026)',
-    description: 'Instantly, Smartlead, Woodpecker and Saleshandy compared for email-only outreach: entry prices, send limits, mailboxes and trials, from official pricing pages.',
+    title: 'Best lemlist Alternatives & Competitors (2026)',
+    description: 'The best lemlist alternatives and competitors (Instantly, Smartlead, Woodpecker, Saleshandy) compared on price, send limits and trials, plus email-only.',
     date: '2026-12-10',
     type: 'alt',
     tools: ['lemlist', 'instantly', 'smartlead', 'woodpecker', 'saleshandy'],

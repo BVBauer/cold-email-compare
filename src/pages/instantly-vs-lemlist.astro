@@ -31,6 +31,17 @@ const instHyperContacts = includeMatching(instHyper, /contact/i);
 const instLightEmails = includeMatching(instLight, /emails/i);
 const instLightContacts = includeMatching(instLight, /contact/i);
 const lemEmailVolume = includeMatching(lemEmail, /emails/i);
+const instEnt = plan(instantly, 'Enterprise');
+const lemEnt = plan(lemlist, 'Enterprise');
+const CHECKED_LABEL = 'Dec 16, 2026';
+const priceCell = (p: Plan) => (p.monthly === 'Custom' ? 'Custom (see official pricing)' : `${p.monthly}/mo monthly` + (p.quarterly ? ` · ${p.quarterly}/mo quarterly` : '') + (p.yearly ? ` · ${p.yearly}/mo billed yearly` : ''));
+// Side-by-side pricing rows (all figures from src/data/tools.ts, re-read on both official pricing pages on 2026-12-16).
+const sideBySide = [
+  { tier: 'Entry', inst: instGrowth, instLimit: instGrowthEmails, lem: lemEmail, lemLimit: lemEmailVolume },
+  { tier: 'Mid', inst: instHyper, instLimit: instHyperEmails, lem: lemMulti, lemLimit: 'Unlimited emails & messages; priced by number of users' },
+  { tier: 'High volume / custom', inst: instLight, instLimit: instLightEmails, lem: lemEnt, lemLimit: '5+ senders per user; unlimited emails & messages' },
+  { tier: 'Top tier', inst: instEnt, instLimit: includeMatching(instEnt, /emails/i), lem: null, lemLimit: '' },
+];
 const creditsNote = instantly.pricingNotes?.find((n) => n.startsWith("Lead data and AI run on a separate")) ?? instantly.leadData;
 
 const faqs = [
@@ -78,10 +89,32 @@ const verdict = {
   type="comparison"
   tools={['instantly', 'lemlist']}
   datePublished="2026-12-05"
-  dateModified="2026-12-15"
+  dateModified="2026-12-16"
+  verdictChecked={CHECKED}
   faqs={faqs}
   verdict={verdict}
 >
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on both official pricing pages (<a href={instantly.pricingUrl} rel="nofollow noopener">Instantly</a>, <a href={lemlist.pricingUrl} rel="nofollow noopener">lemlist</a>). Prices are USD and can change at any time, so confirm on the vendor’s site before you buy.</p>
+
+  <h2>Side-by-side pricing</h2>
+  <p>Instantly prices its Outreach plans by sending volume; lemlist prices Email as a flat plan and Multichannel by number of users. Here are their plans lined up from entry to top tier (checked {CHECKED_LABEL}).</p>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Instantly and lemlist plan prices side by side, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">lemlist</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {sideBySide.map((r) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{r.tier}</th>
+            <td class="px-3 py-2"><strong>{r.inst.name}</strong>: {priceCell(r.inst)}<br /><span class="text-slate-500">{r.instLimit}</span></td>
+            <td class="px-3 py-2">{r.lem ? (<><strong>{r.lem.name}</strong>: {priceCell(r.lem)}<br /><span class="text-slate-500">{r.lemLimit}</span></>) : <span class="text-slate-500">No higher published tier</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">Instantly sells lead data and AI as a separate Credits subscription; lemlist Email already includes a 650M+ lead database. Instantly does not publish quarterly billing.</p>
+
   <h2>Instantly vs lemlist at a glance</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
     <table class="w-full min-w-[32rem] text-left text-sm">
@@ -105,7 +138,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on {CHECKED}. Instantly yearly prices were browser-confirmed on the Yearly toggle on 2026-12-06 and re-confirmed there on 2026-12-15. lemlist monthly, quarterly and yearly prices were browser-confirmed on the same date.</p>
+  <p>Below are the plans as published on each vendor’s pricing page. Instantly Outreach monthly prices and limits were browser-confirmed on the official pricing page on {CHECKED}. Instantly yearly prices were browser-confirmed on the Yearly toggle on 2026-12-06 and re-confirmed on the official pricing page on 2026-12-16. lemlist monthly, quarterly and yearly prices were browser-confirmed on the same date.</p>
   <p>The important pricing difference is not only the headline: Instantly Growth undercuts lemlist Email by list price, but lemlist Email includes a much higher listed send volume ({lemEmailVolume} versus {instGrowthEmails}) and a lead database on the same plan. Instantly’s volume steps up on {instHyper.name} ({instHyper.monthly}/month for {instHyperEmails}) and {instLight.name} ({instLight.monthly}/month for {instLightEmails}). lemlist Multichannel ({lemMulti.monthly}/month, or {lemMulti.yearly}/month billed yearly) sits near Instantly Hypergrowth on list price, but it is priced by the number of users and adds LinkedIn, SMS and calling rather than a higher Instantly-style email cap.</p>
   <PricingTable tool={instantly} />
   <PricingTable tool={lemlist} />
