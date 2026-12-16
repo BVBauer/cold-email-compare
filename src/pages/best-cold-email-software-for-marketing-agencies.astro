@@ -1,0 +1,282 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slSmart = plan(smartlead, 'Unlimited Smart');
+const slPrime = plan(smartlead, 'Unlimited Prime');
+const slProEmails = includeMatching(slPro, /email sends/i);
+const slProContacts = includeMatching(slPro, /contacts/i);
+const slProWorkspaces = includeMatching(slPro, /workspaces/i);
+const slSmartEmails = includeMatching(slSmart, /email sends/i);
+const slPrimeEmails = includeMatching(slPrime, /email sends/i);
+const slPrimeIncluded = includeMatching(slPrime, /workspaces/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shScale = plan(saleshandy, 'Scale');
+const shProSeats = includeMatching(shPro, /users/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shScaleSeats = includeMatching(shScale, /seat/i);
+const shScaleClients = includeMatching(shScale, /clients/i);
+const shScaleEmails = includeMatching(shScale, /emails sent/i);
+const shScaleCredits = includeMatching(shScale, /lead credits/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instLight = plan(instantly, 'Light Speed');
+const instHyperEmails = includeMatching(instHyper, /emails/i);
+const instHyperContacts = includeMatching(instHyper, /contacts/i);
+const instLightEmails = includeMatching(instLight, /emails/i);
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp100k = plan(woodpecker, 'Email (100,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp100kEmails = includeMatching(wp100k, /emails sent/i);
+const wp100kWarmups = includeMatching(wp100k, /warm-ups/i);
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+const lemEmailUsers = includeMatching(lemEmail, /users/i);
+const lemMultiSenders = includeMatching(lemMulti, /senders per user/i);
+
+// Ranked shortlist order (editorial; reasons below are built from tools.ts figures)
+const ranked = [smartlead, saleshandy, instantly, woodpecker, lemlist];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for a marketing agency?',
+    a: `For an agency running outbound for several clients, we would start with Smartlead. It is the only tool we track whose pricing page prices client workspaces per client: ${slProWorkspaces.toLowerCase()} from Pro (${slPro.monthly}/month, ${slPro.yearly}/month billed yearly, ${slProEmails}), and Unlimited Prime (${slPrime.monthly}/month) includes ${slPrimeIncluded.replace(/^3 SmartServers and /, '').replace(/ included$/, '')}. If you want unlimited seats and clients at one price, Saleshandy Scale is ${shScale.monthly}/month (${shScale.yearly}/month billed annually). Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'How do agencies keep each client’s campaigns separate?',
+    a: `Look for client workspaces or sub-accounts. Smartlead sells client workspaces at $29 per client per month from Pro. Saleshandy Scale lists ${shScaleClients.toLowerCase()} and ${shScaleSeats.toLowerCase()}. Woodpecker sells an Agency Panel as an optional add-on whose price we have not recorded. Instantly and lemlist do not price client workspaces on their pricing pages as we read them, so agencies often run separate accounts per client there (verify with the vendor).`,
+  },
+  {
+    q: 'Should the agency or the client pay for the tool?',
+    a: 'Both models are common, and it is a contract question rather than a software one. Some agencies hold one account and pass a per-client tool cost through in the retainer; others ask each client to own the account and add the agency as a user, so the client keeps its data and mailboxes if the engagement ends. Mailshake’s pricing FAQ, for example, recommends the client-owns-the-account model. None of the pricing pages we read describes a feature for invoicing your clients.',
+  },
+  {
+    q: 'How many mailboxes and domains does each client need?',
+    a: `It depends on each client’s daily volume. Instantly, Smartlead, Woodpecker and Saleshandy list unlimited email accounts, and lemlist Email lists ${lemEmailUsers.toLowerCase()}, so mailbox count is rarely the plan limit; warmup and sending reputation are. Keep cold outreach on secondary domains so a client’s main domain is protected. Our free domain warmup calculator estimates domains, mailboxes and warmup time for a target volume.`,
+  },
+  {
+    q: 'Can agencies white-label these tools?',
+    a: 'Smartlead lists whitelabeling with its client workspaces (last confirmed on its pricing page on 2026-12-07; later checks showed $29 and $39 add-on rates without clear labels, so confirm the current terms). Saleshandy lists whitelabel on its custom-priced Enterprise plan. The other tools here do not list white-label options on the pricing data we recorded.',
+  },
+  {
+    q: 'Is cold email for clients legal?',
+    a: 'In the US, the CAN-SPAM Act covers commercial email, including B2B, and both the business whose product is promoted and the agency that sends can be held responsible. The FTC’s guide lists the basics: accurate header and “From” information, no misleading subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs within 10 business days. GDPR, UK GDPR or CASL can add stricter rules for recipients in the EU, UK or Canada. This is general information, not legal advice.',
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'smartlead',
+    reason: `The only tracked tool that prices client workspaces ($29/client/mo from Pro at ${slPro.monthly}/mo, ${slProEmails}); Unlimited Prime (${slPrime.monthly}/mo) includes 3 workspaces and lists ${slPrimeEmails}. Unlimited email accounts on all plans.`,
+  },
+  starter: {
+    tool: 'woodpecker',
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails} with unlimited team members, contacts and email accounts, plus a 14-day free trial with no card: a low-cost first client.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Scale (${shScale.monthly}/mo, ${shScale.yearly}/mo billed annually) lists ${shScaleSeats.toLowerCase()}, ${shScaleClients.toLowerCase()}, ${shScaleEmails} and ${shScaleCredits}: one fixed price for a growing agency team.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for Marketing Agencies (2026)"
+  seoTitle="Best Cold Email Software for Marketing Agencies (2026)"
+  description="Cold email tools ranked for marketing agencies: client workspaces, seats, mailboxes and per-client cost, with prices from official vendor pricing pages."
+  slug="best-cold-email-software-for-marketing-agencies"
+  type="guide"
+  tools={['smartlead', 'saleshandy', 'instantly', 'woodpecker', 'lemlist']}
+  datePublished="2026-12-16"
+  updatedDate="2026-12-16"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run agency campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing."
+>
+  <p>A marketing agency that sells outbound runs cold email for several clients at once. Each client has its own offer, its own sending domains and mailboxes, its own lead lists and its own reporting, and the agency team switches between them all day. The tool has to keep those campaigns apart, scale mailboxes without per-seat surprises, and cost something you can pass through in a retainer.</p>
+  <p>So the questions that matter are: does the tool separate clients, how does it count users, how many mailboxes can you connect, and what does each extra client cost. Below we rank the five cold email tools we track on those questions. Every price and limit comes from the vendor’s official pricing page, checked on {CHECKED}. We have not run campaigns on these tools for this page.</p>
+
+  <h2>What marketing agencies need from a cold email tool</h2>
+  <ul>
+    <li><strong>Client separation.</strong> Workspaces or sub-accounts keep each client’s campaigns, mailboxes, lists and stats apart, and make offboarding a client clean.</li>
+    <li><strong>Seats for the whole team.</strong> Account managers, copywriters and SDRs all need access. Unlimited users, a fixed seat count or per-user pricing changes the bill more than the entry price.</li>
+    <li><strong>Many mailboxes and domains.</strong> Every client needs warmed secondary domains. Unlimited email accounts and built-in warmup keep costs flat as you add clients.</li>
+    <li><strong>A cost you can pass through.</strong> A per-client price, or one flat plan that covers every client, makes retainers easier to price.</li>
+    <li><strong>Reporting clients understand.</strong> Replies, meetings and campaign stats per client. Check what each tool’s reports show during a trial.</li>
+  </ul>
+
+  <h2>Ranked shortlist for marketing agencies</h2>
+  <ol>
+    <li><strong>Smartlead</strong> — best overall for multi-client agencies. It is the only tool we track that publishes a per-client price: {slProWorkspaces.toLowerCase()} from Pro ({slPro.monthly}/month, {slPro.yearly}/month billed yearly, {slProEmails} and {slProContacts.toLowerCase()}). Unlimited Smart ({slSmart.monthly}/month) lists {slSmartEmails}; Unlimited Prime ({slPrime.monthly}/month) lists {slPrimeEmails} and includes {slPrimeIncluded.replace(/ included$/, '')}. Unlimited email accounts on all plans, a free trial and 50% off the first month shown on its page. Seat limits are not stated on the pricing page (verify).</li>
+    <li><strong>Saleshandy</strong> — best flat price for a growing agency team. Scale is {shScale.monthly}/month ({shScale.yearly}/month billed annually) with {shScaleSeats.toLowerCase()}, {shScaleClients.toLowerCase()}, {shScaleEmails} and {shScaleCredits}, so adding clients or staff does not change the plan price. Pro ({shPro.monthly}/month) covers a {shProSeats.toLowerCase()} with {shProEmails}. Unlimited email accounts with sender rotation; 7-day free trial.</li>
+    <li><strong>Instantly</strong> — best for high email volume across many client mailboxes. Every plan lists unlimited email accounts and warmup. Hypergrowth is {instHyper.monthly}/month ({instHyper.yearly} yearly) for {instHyperEmails} and {instHyperContacts.toLowerCase()}; Light Speed ({instLight.monthly}/month) lists {instLightEmails}. Client workspaces are not priced on the pricing page and per-plan seat limits are not stated (verify); the page states no free trial.</li>
+    <li><strong>Woodpecker</strong> — best low-cost start for a small agency. {wp5k.monthly}/month for {wp5kEmails}, up to {wp100k.monthly}/month for {wp100kEmails} with {wp100kWarmups}, and unlimited team members, contacts and email accounts on every plan. Yearly prices ({wp5k.yearly} and {wp100k.yearly}/month) are a limited-time year-end offer. The Agency Panel is an optional add-on whose price we have not recorded. 14-day free trial with no card.</li>
+    <li><strong>lemlist</strong> — best for agencies that also run LinkedIn outreach for clients. Email is {lemEmail.monthly}/month ({lemEmail.yearly} yearly) for {lemEmailVolume} with {lemEmailUsers.toLowerCase()}; Multichannel ({lemMulti.monthly}/month per user, {lemMulti.yearly} yearly) adds LinkedIn, SMS and calls with {lemMultiSenders.toLowerCase()}. Client workspaces are not priced on its pricing page (verify). 14-day free trial.</li>
+  </ol>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for marketing agencies, entry prices and limits from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Channels</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.multichannel}</td><td class="px-3 py-2">{t.trial}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its Yearly switch on 2026-12-16. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. lemlist Multichannel prices are for 1 user.</p>
+
+  <h2>Clients and seats at a glance</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">How each tool's agency-relevant plan handles clients, seats and volume, from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Plan</th><th scope="col" class="px-3 py-2">Monthly</th><th scope="col" class="px-3 py-2">Yearly (per month)</th><th scope="col" class="px-3 py-2">Volume</th><th scope="col" class="px-3 py-2">Clients</th><th scope="col" class="px-3 py-2">Seats</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Smartlead Pro</th><td class="px-3 py-2">{slPro.monthly}</td><td class="px-3 py-2">{slPro.yearly}</td><td class="px-3 py-2">{slProEmails}</td><td class="px-3 py-2">$29 per client workspace per month</td><td class="px-3 py-2">Not stated (verify)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Smartlead Unlimited Prime</th><td class="px-3 py-2">{slPrime.monthly}</td><td class="px-3 py-2">{slPrime.yearly}</td><td class="px-3 py-2">{slPrimeEmails}</td><td class="px-3 py-2">3 client workspaces included</td><td class="px-3 py-2">Not stated (verify)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Saleshandy Scale</th><td class="px-3 py-2">{shScale.monthly}</td><td class="px-3 py-2">{shScale.yearly}</td><td class="px-3 py-2">{shScaleEmails}</td><td class="px-3 py-2">{shScaleClients}</td><td class="px-3 py-2">{shScaleSeats}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Instantly Hypergrowth</th><td class="px-3 py-2">{instHyper.monthly}</td><td class="px-3 py-2">{instHyper.yearly}</td><td class="px-3 py-2">{instHyperEmails}</td><td class="px-3 py-2">Not priced (verify)</td><td class="px-3 py-2">Not stated (verify)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 100,000</th><td class="px-3 py-2">{wp100k.monthly}</td><td class="px-3 py-2">{wp100k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp100kEmails}</td><td class="px-3 py-2">Agency Panel add-on (price not recorded)</td><td class="px-3 py-2">Unlimited team members</td></tr>
+        <tr><th scope="row" class="px-3 py-2">lemlist Email</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly}</td><td class="px-3 py-2">{lemEmailVolume}</td><td class="px-3 py-2">Not priced (verify)</td><td class="px-3 py-2">Unlimited users</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={instantly} />
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={lemlist} />
+
+  <h2>Pros and cons for marketing agencies</h2>
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      'Only tracked tool with a published per-client workspace price ($29/client/mo from Pro)',
+      `Unlimited Prime includes 3 client workspaces and lists ${slPrimeEmails}`,
+      'Unlimited email accounts on all plans; free trial and 50% off the first month shown',
+    ]}
+    cons={[
+      'Seat limits per plan are not stated on the pricing page (verify)',
+      'Client workspaces add up: each extra client adds to the monthly bill',
+      'White-label terms were last clearly labelled on 2026-12-07; confirm current terms',
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `Scale lists ${shScaleSeats.toLowerCase()} and ${shScaleClients.toLowerCase()} at one price`,
+      `${shScaleCredits} on Scale for building client lead lists`,
+      'Unlimited email accounts with sender rotation',
+    ]}
+    cons={[
+      `Starter (${shStarter.monthly}/mo) is a single seat, so most agencies start on Pro or Scale`,
+      'White-label is listed only on the custom-priced Enterprise plan',
+      'Shortest trial of the five (7 days)',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      'Unlimited email accounts and warmup on every plan',
+      `Hypergrowth lists ${instHyperEmails} for ${instHyper.monthly}/mo`,
+      'Built-in CRM integrated with the Unibox from Hypergrowth',
+    ]}
+    cons={[
+      'No client workspace pricing on the pricing page (verify)',
+      'No free trial stated on the pricing page',
+      `Growth (${instGrowth.monthly}/mo) caps uploads at 1,000 contacts; lead data is a separate Credits subscription`,
+    ]}
+  />
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      'Unlimited team members, contacts and email accounts on every plan',
+      'Clear volume tiers from 5,000 to 1,000,000 emails a month',
+      '14-day free trial with no card (14 days or 500 emails, whichever comes first)',
+    ]}
+    cons={[
+      'Agency Panel is a separate add-on; its price was not recorded',
+      'The low yearly prices are a limited-time offer with no stated end date',
+      'Small lead-finder allowance; bring client lists',
+    ]}
+  />
+  <ProsCons
+    title="lemlist"
+    pros={[
+      `Email plan lists ${lemEmailUsers.toLowerCase()}`,
+      'Multichannel adds LinkedIn, SMS and calls for clients that need more than email',
+      '14-day free trial; 650M+ leads database included',
+    ]}
+    cons={[
+      `Highest entry price here (${lemEmail.monthly}/mo billed monthly)`,
+      'Multichannel is priced per user',
+      'No client workspace pricing on the pricing page (verify)',
+    ]}
+  />
+
+  <h2>Compliance basics (not legal advice)</h2>
+  <p>In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email, and it applies to business-to-business messages too. Its main points: use accurate “From” and header information, do not use misleading subject lines, include a valid physical postal address, tell people how to opt out, and honor opt-outs promptly. The guide notes that both the company whose product is promoted and the company that actually sends the message may be held legally responsible, which matters when an agency sends on a client’s behalf. Agree in writing who handles opt-out lists and suppression for each client.</p>
+  <p>If clients sell into the EU, UK or Canada, GDPR, UK GDPR or CASL can apply, with stricter rules on consent and data handling. Nothing on this page is legal advice; check with counsel for your clients’ markets.</p>
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Agency running outbound for many clients that wants per-client costs:</strong> Smartlead (client workspaces from Pro; 3 included on Unlimited Prime).</li>
+    <li><strong>Agency with a growing team that wants one flat price:</strong> Saleshandy Scale (no seat limit, unlimited clients).</li>
+    <li><strong>Agency sending high volume across many client mailboxes:</strong> Instantly Hypergrowth or Light Speed.</li>
+    <li><strong>Small agency or first outbound client on a tight budget:</strong> Woodpecker (unlimited team members, 14-day free trial).</li>
+    <li><strong>Agency that runs LinkedIn alongside email for clients:</strong> lemlist Multichannel.</li>
+  </ul>
+
+  <h2>Plan your numbers first</h2>
+  <p>Before quoting a client, model the outbound. The free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many secondary domains and mailboxes each client’s daily volume needs and how long warmup takes. The <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> turns list size, reply rate and close rate into expected replies, meetings, deals and ROI, so you can check whether a retainer covers the tool and mailbox costs.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+  </div>
+  <p>Already on Instantly? Read <a href="/instantly-alternatives-for-agencies/">Best Instantly Alternatives for Agencies</a>. Comparing two tools? Read <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a> or <a href="/saleshandy-vs-smartlead/">Saleshandy vs Smartlead</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices re-confirmed 2026-12-16)' : ''}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>Rankings are editorial and based on published plan limits, prices, seats, client workspaces and trials for an agency running outbound for several clients. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

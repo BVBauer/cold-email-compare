@@ -45,8 +45,8 @@ Use-case buyer guides and free calculators. Publish 2 per day in table order. Ve
 | 22 | guide | Best Cold Email Software for Recruitment Agencies (2026) — LIVE (published 2026-12-14) at /best-cold-email-software-for-recruitment-agencies/ (https://plainsightreviews.com/best-cold-email-software-for-recruitment-agencies/) | P2 |
 | 23 | guide | Best Cold Email Software for B2B SaaS Startups (2026) — LIVE (published 2026-12-15) at /best-cold-email-software-for-b2b-saas-startups/ (https://plainsightreviews.com/best-cold-email-software-for-b2b-saas-startups/) | P2 |
 | 24 | guide | Best Cold Email Software for Solo Founders (2026) — LIVE (published 2026-12-15) at /best-cold-email-software-for-solo-founders/ (https://plainsightreviews.com/best-cold-email-software-for-solo-founders/) | P2 |
-| 25 | guide | Best Cold Email Software for Marketing Agencies (2026) | P2 |
-| 26 | guide | Best Cold Email Software for Financial Advisors (2026) | P2 |
+| 25 | guide | Best Cold Email Software for Marketing Agencies (2026) — LIVE (published 2026-12-16) at /best-cold-email-software-for-marketing-agencies/ (https://plainsightreviews.com/best-cold-email-software-for-marketing-agencies/) | P2 |
+| 26 | guide | Best Cold Email Software for Financial Advisors (2026) — LIVE (published 2026-12-16) at /best-cold-email-software-for-financial-advisors/ (https://plainsightreviews.com/best-cold-email-software-for-financial-advisors/) | P2 |
 | 27 | guide | Best Cold Email Software for Insurance Brokers (2026) | P2 |
 | 28 | guide | Best Cold Email Software for Commercial Cleaning & Local B2B Services (2026) | P2 |
 | 29 | guide | Best Cold Email Software for E-commerce Brands (2026) | P2 |

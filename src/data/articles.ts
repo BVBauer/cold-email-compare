@@ -235,6 +235,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['woodpecker', 'smartlead', 'saleshandy', 'instantly', 'lemlist'],
   },
   {
+    slug: 'best-cold-email-software-for-marketing-agencies',
+    title: 'Best Cold Email Software for Marketing Agencies (2026)',
+    description: 'Smartlead, Saleshandy, Instantly, Woodpecker and lemlist ranked for marketing agencies: client workspaces, seats, mailboxes and per-client cost, from official pricing pages.',
+    date: '2026-12-16',
+    type: 'guide',
+    tools: ['smartlead', 'saleshandy', 'instantly', 'woodpecker', 'lemlist'],
+  },
+  {
+    slug: 'best-cold-email-software-for-financial-advisors',
+    title: 'Best Cold Email Software for Financial Advisors (2026)',
+    description: 'Woodpecker, lemlist, Saleshandy, Smartlead and Instantly ranked for financial advisors: low-volume personal outreach, CRM fit and compliance questions to ask, from official pricing pages.',
+    date: '2026-12-16',
+    type: 'guide',
+    tools: ['woodpecker', 'lemlist', 'saleshandy', 'smartlead', 'instantly'],
+  },
+  {
     slug: 'smartlead-pricing',
     title: 'Smartlead Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay',
     description: 'Every Smartlead plan (Base, Pro, Unlimited Smart, Unlimited Prime), monthly and yearly prices, limits, add-ons and trial, from Smartlead’s official pricing page.',

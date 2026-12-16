@@ -593,3 +593,39 @@ The free trial is 14 days or 500 cold emails, whichever comes first, with all fe
 Who should pick it: teams that want predictable, volume-based pricing with no per-seat fees. Agencies should check the Agency Panel add-on. Prices change; confirm on Woodpecker’s site before buying.
 
 https://plainsightreviews.com/woodpecker-pricing/
+
+## Best Cold Email Software for Marketing Agencies (2026) (published 2026-12-16)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-marketing-agencies/
+
+Best cold email software for marketing agencies (prices checked December 16, 2026)
+
+An agency running outbound for several clients needs more than a sending tool: each client has its own domains, mailboxes, lists and reporting, and the whole team needs access. So the questions are: does the tool keep clients apart, how does it count seats, and what does each extra client cost?
+
+Our top pick is Smartlead. It is the only tool we track that publishes a per-client price: client workspaces cost $29 per client per month from the Pro plan ($94 a month, $78 yearly, for 90,000 sends). Unlimited Prime ($379) includes 3 client workspaces and 500,000 sends. Every plan lists unlimited email accounts, and the page shows a free trial plus 50% off the first month.
+
+Want one flat price for a growing team? Saleshandy Scale is $189 a month ($149 billed annually) with no seat limit, unlimited clients, 200,000 emails and 8,000 lead credits a month.
+
+High volume across many client mailboxes: Instantly Hypergrowth is $107 a month ($85.58 yearly, re-confirmed today) for 125,000 emails with unlimited accounts and warmup, but it states no free trial and does not price client workspaces.
+
+First client on a budget: Woodpecker starts at $39 a month with unlimited team members and a 14-day free trial, no card. lemlist suits agencies that also run LinkedIn for clients.
+
+CAN-SPAM can hold both the client and the sending agency responsible; this is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-marketing-agencies/
+
+## Best Cold Email Software for Financial Advisors (2026) (published 2026-12-16)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-financial-advisors/
+
+Best cold email software for financial advisors (prices checked December 16, 2026)
+
+Advisors who prospect by email usually send a small number of personal messages to business owners, professionals and centers of influence. They also face a constraint sales teams do not: depending on registration, the firm may need to retain, supervise and sometimes pre-approve what gets sent. None of the pricing pages we read lists FINRA or SEC archiving or an approval workflow, so get compliance sign-off on the tool, mailbox and domain first.
+
+Our top pick is Woodpecker: $39 a month for 5,000 emails, with unlimited team members, contacts and email verification and a 14-day free trial with no card. Billed yearly it is $23.33 a month under a limited-time year-end offer with no stated end date.
+
+Lowest-cost first test: Smartlead Base is $39 a month ($32 yearly) for 6,000 sends and 2,000 contacts, with a free trial and 50% off the first month.
+
+Practice that runs on a CRM: lemlist Email is $69 a month ($55 yearly) with unlimited users and lists CRM integrations and an API. Solo advisor who needs prospects: Saleshandy Starter is $41 a month ($34 billed annually) with 1,500 lead credits and a 7-day trial. Instantly is built for volume most advisors will not need.
+
+CAN-SPAM applies to B2B email, and SEC and FINRA recordkeeping and review rules may apply on top. This is general information, not legal or compliance advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-financial-advisors/
