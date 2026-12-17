@@ -251,6 +251,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['woodpecker', 'lemlist', 'saleshandy', 'smartlead', 'instantly'],
   },
   {
+    slug: 'best-cold-email-software-for-insurance-brokers',
+    title: 'Best Cold Email Software for Insurance Brokers (2026)',
+    description: 'Woodpecker, Saleshandy, lemlist, Smartlead and Instantly ranked for insurance brokers: low-volume prospecting, opt-out records and compliance questions to ask, from official pricing pages.',
+    date: '2026-12-17',
+    type: 'guide',
+    tools: ['woodpecker', 'saleshandy', 'lemlist', 'smartlead', 'instantly'],
+  },
+  {
+    slug: 'best-cold-email-software-for-commercial-cleaning-local-b2b-services',
+    title: 'Best Cold Email Software for Commercial Cleaning & Local B2B Services (2026)',
+    description: 'Woodpecker, Saleshandy, Smartlead, Mailshake and Apollo ranked for commercial cleaning and local B2B service businesses: small budgets, local prospecting, low volume and simple setup.',
+    date: '2026-12-17',
+    type: 'guide',
+    tools: ['woodpecker', 'saleshandy', 'smartlead', 'mailshake', 'apollo'],
+  },
+  {
     slug: 'smartlead-pricing',
     title: 'Smartlead Pricing (2026): Every Plan, Add-on & What You’ll Actually Pay',
     description: 'Every Smartlead plan (Base, Pro, Unlimited Smart, Unlimited Prime), monthly and yearly prices, limits, add-ons and trial, from Smartlead’s official pricing page.',

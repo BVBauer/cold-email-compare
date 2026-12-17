@@ -1,0 +1,272 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp5kVerify = includeMatching(wp5k, /verification/i);
+const wp5kTeam = includeMatching(wp5k, /team members/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shStarterSeat = includeMatching(shStarter, /seat/i);
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+const shProSeats = includeMatching(shPro, /users/i);
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemEmailVolume = includeMatching(lemEmail, /emails\/mo/i);
+const lemEmailUsers = includeMatching(lemEmail, /users/i);
+const lemEmailCrm = includeMatching(lemEmail, /CRM/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instGrowthEmails = includeMatching(instGrowth, /emails/i);
+const instGrowthContacts = includeMatching(instGrowth, /contacts/i);
+
+// Ranked shortlist order (editorial; reasons below are built from tools.ts figures)
+const ranked = [woodpecker, saleshandy, lemlist, smartlead, instantly];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for an insurance broker?',
+    a: `For most brokers sending a modest number of personal emails to business owners, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) for ${wp5kEmails}, with ${wp5kTeam.toLowerCase()}, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card. A solo producer who needs to build prospect lists could start with Saleshandy Starter (${shStarter.monthly}/month, ${shStarterCredits}). Prices were checked on ${CHECKED}. Check your agency’s marketing and compliance policies before you send.`,
+  },
+  {
+    q: 'Do state insurance rules apply to prospecting emails?',
+    a: 'They can. Insurance is regulated state by state, and state insurance departments generally oversee how producers advertise and solicit business, including rules against misleading statements about coverage, price or the insurer. You usually need to be licensed for the line of business in the prospect’s state, and some carriers and agencies require marketing materials to be approved before use. This is a general summary, not legal or compliance advice; check with your agency’s compliance contact, your carriers and your state insurance department.',
+  },
+  {
+    q: 'Does CAN-SPAM apply to brokers emailing businesses?',
+    a: 'Generally, yes. In the US, the CAN-SPAM Act covers commercial email, including business-to-business messages. The FTC’s guide lists the basics: accurate header and “From” information, no misleading subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs within 10 business days. State insurance rules and carrier requirements can apply on top of it. This is general information, not legal advice.',
+  },
+  {
+    q: 'How should a broker keep records of outreach and opt-outs?',
+    a: 'Keep a record of where each contact came from, what you sent and when, and every unsubscribe request, and make sure opt-outs are honored across every tool and mailbox you use. None of the pricing pages we read lists insurance-specific record-keeping, compliance archiving or a template approval workflow. These tools send through the mailboxes you connect, so ask your agency which mailbox and domain you may use and how its email is retained before connecting anything.',
+  },
+  {
+    q: 'How many emails should a broker send?',
+    a: `Usually far fewer than a sales team. Short, relevant messages to a focused list (for example, businesses in one industry or territory, timed ahead of their renewal) suit a trust-based business and are easier to review. Entry plans here range from ${wp5kEmails} (Woodpecker) to ${slBaseEmails} (Smartlead Base). Use our domain warmup calculator to see how many mailboxes your daily volume needs, and our ROI calculator to see whether a few new accounts cover the cost.`,
+  },
+  {
+    q: 'Is there a free trial?',
+    a: 'Woodpecker: 14-day free trial with no card (14 days or 500 emails, whichever comes first). lemlist: 14-day free trial. Saleshandy: 7-day free trial with no card. Smartlead: free trial (length not stated) plus 50% off the first month shown on its page. Instantly’s pricing page states no free trial. Use the trial to check how the tool handles unsubscribes and where sent messages are stored.',
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'woodpecker',
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}: sized for personal, low-volume prospecting, with ${wp5kTeam.toLowerCase()}, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card.`,
+  },
+  starter: {
+    tool: 'saleshandy',
+    reason: `Starter is ${shStarter.monthly}/mo (${shStarter.yearly}/mo billed annually) for a ${shStarterSeat.toLowerCase()} with ${shStarterCredits} and ${shStarterEmails}, so a solo producer can find business prospects and email them from one tool. 7-day free trial, no card.`,
+  },
+  teams: {
+    tool: 'lemlist',
+    reason: `Email (${lemEmail.monthly}/mo, ${lemEmail.yearly}/mo yearly) lists ${lemEmailUsers.toLowerCase()} and “${lemEmailCrm}”, which suits an agency that wants producers and account managers on one account with outreach logged in its CRM.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for Insurance Brokers (2026)"
+  seoTitle="Best Cold Email Software for Insurance Brokers (2026)"
+  description="Cold email tools ranked for insurance brokers: low-volume prospecting, opt-out records and compliance questions to ask, with prices from official pages."
+  slug="best-cold-email-software-for-insurance-brokers"
+  type="guide"
+  tools={['woodpecker', 'saleshandy', 'lemlist', 'smartlead', 'instantly']}
+  datePublished="2026-12-17"
+  updatedDate="2026-12-17"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote="We have not run insurance campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing or compliance review. Nothing here is legal or compliance advice."
+>
+  <p>Insurance brokers who prospect by email are usually reaching business owners, office managers and finance leads about commercial coverage, or referral partners such as accountants, lenders and property managers. The emails are few and personal, they are often timed around a prospect’s renewal, and they come with constraints most sales teams do not have: insurance is regulated state by state, carriers and agencies may have rules about marketing materials, and you need clean records of who you contacted and who opted out.</p>
+  <p>So the questions that matter are: is the plan sized for a focused list, can a producer find business prospects without buying a separate data tool, how does it count producers and account managers, and can it be used in a way your agency’s compliance contact will approve. Below we rank the five cold email tools we track on those questions. Every price and limit comes from the vendor’s official pricing page, checked on {CHECKED}. We have not run campaigns on these tools for this page.</p>
+
+  <div class="not-prose my-6 rounded-lg border-l-4 border-terra-500 bg-terra-50 p-4 text-sm text-terra-700">
+    <p><strong>Check your agency’s rules first.</strong> State insurance departments regulate how producers advertise and solicit, you generally need to be licensed in the prospect’s state for the line you are offering, and carriers or your agency may require approval of marketing copy. None of the pricing pages we read lists insurance-specific compliance features, archiving or a template approval workflow. This page is general information, not legal or compliance advice.</p>
+  </div>
+
+  <h2>What insurance brokers need from a cold email tool</h2>
+  <ul>
+    <li><strong>A plan sized for a focused list.</strong> Most producers email dozens of businesses a week in a niche or territory, not thousands a day. Paying for sales-team volume is wasted money.</li>
+    <li><strong>Consent and opt-out records.</strong> Keep track of where each contact came from and every unsubscribe, and make sure opt-outs apply across every mailbox and tool. Reliable unsubscribe handling matters more here than clever automation.</li>
+    <li><strong>Copy you can get approved.</strong> Plain, accurate emails with no coverage or price claims you cannot back up are easier for your agency or carriers to sign off on. Keep a copy of the approved templates.</li>
+    <li><strong>Prospect data.</strong> Commercial-lines producers often build lists by industry and location. Built-in lead credits can save buying a separate data tool; check any data source against your agency’s policies.</li>
+    <li><strong>Seats and CRM fit.</strong> Producers, account managers and assistants may all touch outreach, and agencies usually run a CRM or agency management system. Confirm the specific integration during a trial; we did not find insurance-system integrations on the pricing pages.</li>
+  </ul>
+
+  <h2>Ranked shortlist for insurance brokers</h2>
+  <ol>
+    <li><strong>Woodpecker</strong> — best overall for low-volume personal prospecting. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, {wp5kTeam.toLowerCase()} and email accounts, and {wp5kVerify.toLowerCase()} to keep lists clean. The yearly price ({wp5k.yearly}/month) is a limited-time year-end offer. 14-day free trial with no card (14 days or 500 emails, whichever comes first), which gives you time to check unsubscribe handling and show the setup to whoever approves your marketing. Integrations are listed as optional add-ons, so confirm CRM sync.</li>
+    <li><strong>Saleshandy</strong> — best for a solo producer who needs business prospects. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}, so you can find and email businesses in your niche from one tool. Pro ({shPro.monthly}/month) covers a {shProSeats.toLowerCase()}. 7-day free trial with no card. Check found data against your agency’s rules on prospect lists.</li>
+    <li><strong>lemlist</strong> — best for an agency that runs on a CRM. Email is {lemEmail.monthly}/month ({lemEmail.yearly}/month billed yearly) for {lemEmailVolume} with {lemEmailUsers.toLowerCase()} and “{lemEmailCrm}”, the only entry plan of the five whose recorded plan details list CRM integrations. It costs more than the others and its volume is far beyond what most brokers need. 14-day free trial.</li>
+    <li><strong>Smartlead</strong> — lowest regular entry price. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built for scale more than for a small personal list, and seat limits are not stated on the pricing page (verify).</li>
+    <li><strong>Instantly</strong> — built for volume, which most brokers do not need. Growth is {instGrowth.monthly}/month ({instGrowth.yearly} yearly) for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}, with unlimited email accounts and warmup. The pricing page states no free trial, and lead data is a separate Credits subscription.</li>
+  </ol>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for insurance brokers, entry prices and limits from official pricing pages, checked {CHECKED}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Channels</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.multichannel}</td><td class="px-3 py-2">{t.trial}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its Yearly toggle on 2026-12-17. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+
+  <h2>Compliance questions to ask before you buy</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Compliance questions for insurance brokers evaluating cold email tools</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Question</th><th scope="col" class="px-3 py-2">Why it matters</th><th scope="col" class="px-3 py-2">What the pricing pages say</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Am I licensed where the prospect is?</th><td class="px-3 py-2">Soliciting a line of insurance generally requires a license in the prospect’s state.</td><td class="px-3 py-2">Not addressed; filter your list by state</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Does my copy need approval?</th><td class="px-3 py-2">Carriers or your agency may review marketing that names products, coverage or prices.</td><td class="px-3 py-2">No approval workflow listed</td></tr>
+        <tr><th scope="row" class="px-3 py-2">How are opt-outs honored everywhere?</th><td class="px-3 py-2">An unsubscribe should stop every campaign and mailbox, not just one.</td><td class="px-3 py-2">Not addressed in detail; test during a trial</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Which mailbox and domain may I connect?</th><td class="px-3 py-2">Your agency may need to retain business email and control its domains.</td><td class="px-3 py-2">Not addressed; ask your agency</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Where is prospect data stored?</th><td class="px-3 py-2">Agency and carrier privacy policies may limit third-party tools.</td><td class="px-3 py-2">Not addressed; ask the vendor</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={lemlist} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={instantly} />
+
+  <h2>Pros and cons for insurance brokers</h2>
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `${wp5kEmails} on the entry plan, enough for focused prospecting`,
+      `${wp5kTeam} and ${wp5kVerify.toLowerCase()}`,
+      '14-day free trial with no card',
+    ]}
+    cons={[
+      'The low yearly price is a limited-time offer with no stated end date',
+      'Integrations are listed as optional add-ons; confirm CRM sync',
+      'No insurance compliance archiving or approval workflow listed',
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `${shStarterCredits} on Starter for finding business prospects`,
+      `Starter is ${shStarter.monthly}/mo for a single producer`,
+      '7-day free trial with no card',
+    ]}
+    cons={[
+      'Shortest trial of the five (7 days)',
+      'CRM integrations are not listed in the plan details we recorded (verify)',
+      'No insurance compliance archiving or approval workflow listed',
+    ]}
+  />
+  <ProsCons
+    title="lemlist"
+    pros={[
+      `Lists “${lemEmailCrm}” on the Email plan`,
+      `${lemEmailUsers} for producers and account managers`,
+      '14-day free trial',
+    ]}
+    cons={[
+      `Highest entry price here (${lemEmail.monthly}/mo billed monthly)`,
+      `${lemEmailVolume} is far more than most brokers send`,
+      'No insurance compliance archiving or approval workflow listed',
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) is the lowest regular entry price here`,
+      'Free trial and 50% off the first month shown on its page',
+      'Unlimited email accounts on all plans',
+    ]}
+    cons={[
+      'Built for scale rather than a small personal list',
+      'Trial length and seat limits are not stated on the pricing page',
+      'No insurance compliance archiving or approval workflow listed',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      'Unlimited email accounts and warmup on every plan',
+      `Growth is ${instGrowth.monthly}/mo for ${instGrowthEmails}`,
+      'Built-in CRM from Hypergrowth',
+    ]}
+    cons={[
+      'No free trial stated on the pricing page',
+      'Volume-focused plans most brokers will not use',
+      'Lead data is a separate Credits subscription',
+    ]}
+  />
+
+  <h2>Compliance basics (not legal advice)</h2>
+  <p>In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email, including business-to-business messages. Its main points: use accurate “From” and header information, do not use misleading subject lines, include a valid physical postal address, tell people how to opt out, and honor opt-outs promptly. CAN-SPAM is a floor, not a full checklist.</p>
+  <p>Insurance rules apply on top of it, and they vary by state. State insurance departments generally regulate producer advertising and solicitation (for example, rules against misrepresenting coverage, price or the insurer), producers usually need a license for the line of business in the prospect’s state, and carriers and agencies often have their own rules for marketing materials. Calls and text messages carry separate rules, so check before adding phone or SMS steps. How all of this applies depends on your license, your state and your agency, so treat this as a list of topics to raise with your compliance contact, not as legal or compliance advice.</p>
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Broker sending a small number of personal emails:</strong> Woodpecker (5,000-email entry plan, unlimited team members, 14-day free trial).</li>
+    <li><strong>Solo producer who needs to find business prospects:</strong> Saleshandy Starter (lead credits included, 7-day free trial).</li>
+    <li><strong>Agency with producers and account managers that runs on a CRM:</strong> lemlist Email (unlimited users, CRM integrations listed).</li>
+    <li><strong>Broker testing cold email at the lowest regular price:</strong> Smartlead Base (free trial, 50% off the first month).</li>
+    <li><strong>Agency running high-volume outreach (rare for brokers):</strong> Instantly, after compliance approves the setup.</li>
+  </ul>
+
+  <h2>Plan your numbers first</h2>
+  <p>Before paying for a plan, check the math. The free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many mailboxes your daily volume needs and how long warmup takes. The <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> turns list size, reply rate and close rate into expected replies, meetings, new accounts and ROI, so you can see whether a few new policies cover the cost.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="lemlist">See lemlist plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools? Read <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a>, <a href="/saleshandy-vs-smartlead/">Saleshandy vs Smartlead</a> or <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a>, see the guide for <a href="/best-cold-email-software-for-financial-advisors/">financial advisors</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices re-confirmed 2026-12-17)' : ''}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>State insurance advertising, solicitation and licensing rules are described at a general level as topics to raise with compliance; they vary by state, so check your state insurance department, your carriers and your agency for how they apply to you.</li>
+    <li>Rankings are editorial and based on published plan limits, prices, seats and trials for a broker sending low-volume, personal prospecting email. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

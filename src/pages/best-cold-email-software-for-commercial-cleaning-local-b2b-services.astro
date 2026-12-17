@@ -1,0 +1,270 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp5kVerify = includeMatching(wp5k, /verification/i);
+const wp5kCredits = includeMatching(wp5k, /Lead Finder/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shStarterSeat = includeMatching(shStarter, /seat/i);
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+
+const mailshake = toolById('mailshake');
+const msStarter = plan(mailshake, 'Starter');
+const msStarterSends = includeMatching(msStarter, /email sends/i);
+const msStarterAddress = includeMatching(msStarter, /email address/i);
+const msStarterVerify = includeMatching(msStarter, /verification/i);
+const MAILSHAKE_CHECKED = mailshake.checked ?? CHECKED;
+
+const apollo = toolById('apollo');
+const apFree = plan(apollo, 'Free');
+const apFreeCredits = includeMatching(apFree, /credits/i);
+const apFreeDaily = includeMatching(apFree, /emails\/day/i);
+const apFreeMailbox = includeMatching(apFree, /mailbox/i);
+const apFreeSequences = includeMatching(apFree, /sequences/i);
+const apBasic = plan(apollo, 'Basic');
+const APOLLO_CHECKED = apollo.checked ?? CHECKED;
+
+// Ranked shortlist order (editorial; reasons below are built from tools.ts figures)
+const ranked = [woodpecker, saleshandy, smartlead, mailshake, apollo];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for a commercial cleaning company?',
+    a: `For most cleaning companies and other local B2B service businesses, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) for ${wp5kEmails}, with ${wp5kVerify.toLowerCase()}, ${wp5kCredits} and a 14-day free trial with no card. If you need to find local businesses to contact, Saleshandy Starter (${shStarter.monthly}/month) includes ${shStarterCredits}. Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Is there a free cold email tool for a small local business?',
+    a: `Apollo has a Free plan ($0) with ${apFreeCredits}, ${apFreeSequences}, ${apFreeMailbox.toLowerCase()} and ${apFreeDaily}, which is enough to test outreach to a short list of local businesses. Its prices were last read on ${APOLLO_CHECKED}, so confirm on Apollo’s site. Among paid tools, Woodpecker and lemlist offer 14-day free trials and Saleshandy a 7-day trial.`,
+  },
+  {
+    q: 'How do I find local businesses to email?',
+    a: `Start with the businesses you can actually serve: office buildings, medical and dental offices, property managers, gyms, schools or warehouses inside your service area. Tools with built-in data can help: Saleshandy Starter includes ${shStarterCredits}, Woodpecker’s entry plan includes ${wp5kCredits}, and Apollo is built around a B2B contact database. Check whether a found contact is the person who actually buys cleaning or facility services before you add them.`,
+  },
+  {
+    q: 'How many emails should a local service business send?',
+    a: `Usually a few dozen a week is plenty. Your market is limited to the area you can serve, so a short, well-chosen list beats volume. The cheapest paid plan here, Mailshake Starter, allows ${msStarterSends}; Woodpecker’s entry plan allows ${wp5kEmails}. Use our domain warmup calculator to see how many mailboxes your daily volume needs, and our ROI calculator to see how many new contracts would cover the cost.`,
+  },
+  {
+    q: 'Does CAN-SPAM apply to emailing other businesses?',
+    a: 'Generally, yes. In the US, the CAN-SPAM Act covers commercial email, including business-to-business messages. The FTC’s guide lists the basics: accurate header and “From” information, no misleading subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs within 10 business days. This is general information, not legal advice.',
+  },
+  {
+    q: 'Is there a free trial?',
+    a: `Woodpecker: 14-day free trial with no card (14 days or 500 emails, whichever comes first). Saleshandy: 7-day free trial with no card. Smartlead: free trial (length not stated) plus 50% off the first month shown on its page. Apollo: Free plan, plus a 14-day Professional trial (prices last read ${APOLLO_CHECKED}). Mailshake: no free trial; its pricing FAQ says payment is collected up front (last read ${MAILSHAKE_CHECKED}).`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'woodpecker',
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}, with ${wp5kVerify.toLowerCase()} and ${wp5kCredits}: simple to set up, sized for a local list, and a 14-day free trial with no card.`,
+  },
+  starter: {
+    tool: 'apollo',
+    reason: `Free plan ($0) with ${apFreeCredits}, ${apFreeSequences} and ${apFreeDaily} on ${apFreeMailbox.toLowerCase()}: enough to test outreach to a short local list before paying. Prices last read ${APOLLO_CHECKED}.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Starter is ${shStarter.monthly}/mo (${shStarter.yearly}/mo billed annually) with ${shStarterCredits} and ${shStarterEmails}, so an owner or one salesperson can find and email local businesses from one tool. 7-day free trial, no card.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for Commercial Cleaning & Local B2B Services (2026)"
+  seoTitle="Cold Email Software for Cleaning & Local B2B (2026)"
+  description="Cold email tools ranked for commercial cleaning and local B2B services: small budgets, local prospecting, low volume, simple setup. Official prices."
+  slug="best-cold-email-software-for-commercial-cleaning-local-b2b-services"
+  type="guide"
+  tools={['woodpecker', 'saleshandy', 'smartlead', 'mailshake', 'apollo']}
+  datePublished="2026-12-17"
+  updatedDate="2026-12-17"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote={`We have not run campaigns for local service businesses on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Apollo prices were last read on ${APOLLO_CHECKED} and Mailshake prices on ${MAILSHAKE_CHECKED}.`}
+>
+  <p>Commercial cleaning companies and other local B2B service businesses (janitorial, landscaping, pest control, HVAC maintenance, office IT, security and similar) sell to a limited set of buyers: office managers, property and facility managers, and owners of businesses inside the area you can drive to. The budget for software is small, the owner often does the selling, and a single new contract can be worth a lot more than a year of the tool.</p>
+  <p>So the questions that matter are: what is the cheapest plan that still works, can you find local businesses to contact, is the volume sized for a short list, and can you set it up in an afternoon without a deliverability expert. Below we rank the cold email tools we track on those questions. Prices and limits come from each vendor’s official pricing page, checked on {CHECKED} unless noted (Apollo {APOLLO_CHECKED}, Mailshake {MAILSHAKE_CHECKED}). We have not run campaigns on these tools for this page.</p>
+
+  <h2>What local service businesses need from a cold email tool</h2>
+  <ul>
+    <li><strong>A small, predictable bill.</strong> Entry plans here run from $0 (Apollo Free) to {shStarter.monthly}/month (Saleshandy Starter). You do not need the volume a SaaS sales team pays for.</li>
+    <li><strong>Local prospect data.</strong> Your list is the businesses in your service area. Built-in lead credits or a contact database save time compared with copying contacts by hand.</li>
+    <li><strong>Low volume done well.</strong> A few dozen personal emails a week to the right facility or office manager, followed up politely, usually beats thousands of generic messages.</li>
+    <li><strong>Simple setup.</strong> Connect one mailbox, warm it up, write a short sequence and go. Unlimited verification and warmup on the entry plan matter more than advanced features.</li>
+    <li><strong>A real trial.</strong> A free trial or free plan lets you test with your own list before paying.</li>
+  </ul>
+
+  <h2>Ranked shortlist for commercial cleaning and local B2B services</h2>
+  <ol>
+    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits} and unlimited team members and email accounts. The yearly price ({wp5k.yearly}/month) is a limited-time year-end offer. 14-day free trial with no card (14 days or 500 emails, whichever comes first), so you can test with your own local list.</li>
+    <li><strong>Saleshandy</strong> — best for finding local businesses to contact. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}, so you can build and email a territory list in one tool. 7-day free trial with no card.</li>
+    <li><strong>Smartlead</strong> — low-cost paid option. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built with agencies and scale in mind, so expect more settings than a local business needs.</li>
+    <li><strong>Mailshake</strong> — lowest paid list price for very low volume. Starter is {msStarter.monthly}/month ({msStarter.yearly}/month billed yearly) for {msStarterSends}, {msStarterAddress.toLowerCase()} and {msStarterVerify.toLowerCase()}. There is no free trial (payment is collected up front), and its pricing FAQ suggests prices are per user (verify). Prices last read {MAILSHAKE_CHECKED} from the official pricing page HTML.</li>
+    <li><strong>Apollo</strong> — free way to start. The Free plan ($0) includes {apFreeCredits}, {apFreeSequences}, {apFreeMailbox.toLowerCase()} and {apFreeDaily}; Basic is {apBasic.monthly}/seat per month ({apBasic.yearly} billed yearly). It is a sales-data platform first, so there is more to learn than in a sending tool. Prices last read {APOLLO_CHECKED}.</li>
+  </ol>
+  <p>Why not Instantly or lemlist? Both are capable, but Instantly’s entry plan states no free trial and keeps lead data in a separate Credits subscription, and lemlist’s Email plan starts at a higher price than every tool above. For a small local list, the five above fit the budget better.</p>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for commercial cleaning and local B2B services, entry prices and limits from official pricing pages</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Trial</th><th scope="col" class="px-3 py-2">Checked</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.trial}</td><td class="px-3 py-2">{t.checked ?? CHECKED}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">All figures from each vendor’s official pricing page on the date shown. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat. Mailshake was read from its pricing page HTML, not in a browser.</p>
+
+  <h2>Entry plans side by side</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Entry plan limits for a local service business, from official pricing pages</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool and plan</th><th scope="col" class="px-3 py-2">Monthly</th><th scope="col" class="px-3 py-2">Sending limit</th><th scope="col" class="px-3 py-2">Prospect data</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr><th scope="row" class="px-3 py-2">Apollo Free</th><td class="px-3 py-2">$0</td><td class="px-3 py-2">{apFreeDaily}</td><td class="px-3 py-2">{apFreeCredits}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Mailshake Starter</th><td class="px-3 py-2">{msStarter.monthly}</td><td class="px-3 py-2">{msStarterSends}</td><td class="px-3 py-2">{includeMatching(msStarter, /Data Finder/i)}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 5,000</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">{wp5kCredits}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Smartlead Base</th><td class="px-3 py-2">{slBase.monthly}</td><td class="px-3 py-2">{slBaseEmails}</td><td class="px-3 py-2">{includeMatching(slBase, /verified/i)}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Saleshandy Starter</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarterEmails}</td><td class="px-3 py-2">{shStarterCredits}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={mailshake} />
+  <PricingTable tool={apollo} />
+
+  <h2>Pros and cons for local service businesses</h2>
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `${wp5kEmails} on the entry plan, plenty for a local list`,
+      `${wp5kVerify} and ${wp5kCredits}`,
+      '14-day free trial with no card',
+    ]}
+    cons={[
+      'The low yearly price is a limited-time offer with no stated end date',
+      'Integrations are listed as optional add-ons',
+      'Lead Finder credits on the entry plan are limited',
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `${shStarterCredits} for building a territory list`,
+      `${shStarterEmails} on Starter`,
+      '7-day free trial with no card',
+    ]}
+    cons={[
+      `Costs a little more than Woodpecker or Smartlead (${shStarter.monthly}/mo)`,
+      'Shortest trial among the paid tools (7 days)',
+      `Starter is a ${shStarterSeat.toLowerCase()}`,
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly)`,
+      'Free trial and 50% off the first month shown on its page',
+      'Unlimited email accounts on all plans',
+    ]}
+    cons={[
+      'Built for agencies and scale, so more to configure',
+      'Trial length and seat limits are not stated on the pricing page',
+      `Base lists ${includeMatching(slBase, /verified/i)}, not lead-finder credits`,
+    ]}
+  />
+  <ProsCons
+    title="Mailshake"
+    pros={[
+      `Lowest paid list price here (${msStarter.monthly}/mo)`,
+      `${msStarterVerify} and unlimited warmup on Starter`,
+      'Phone dialer available on the higher Sales Engagement plan',
+    ]}
+    cons={[
+      'No free trial; payment is collected up front',
+      `${msStarterAddress} and ${msStarterSends} on Starter`,
+      `Prices last read ${MAILSHAKE_CHECKED}; per-user billing not confirmed`,
+    ]}
+  />
+  <ProsCons
+    title="Apollo"
+    pros={[
+      'Free plan ($0) to test before paying',
+      `${apFreeCredits} for finding contacts on the Free plan`,
+      'Built-in B2B contact database on credits',
+    ]}
+    cons={[
+      `${apFreeMailbox} and ${apFreeDaily} on the Free plan`,
+      'A data platform first, with more to learn than a sending tool',
+      `Prices last read ${APOLLO_CHECKED}`,
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Owner who wants one simple tool and a real trial:</strong> Woodpecker (5,000-email entry plan, 14-day free trial, no card).</li>
+    <li><strong>Business that needs to find local prospects:</strong> Saleshandy Starter (lead credits included, 7-day free trial).</li>
+    <li><strong>Lowest-cost paid test with a free trial:</strong> Smartlead Base (free trial, 50% off the first month).</li>
+    <li><strong>Very low volume and the lowest paid list price:</strong> Mailshake Starter (no trial; confirm current prices).</li>
+    <li><strong>Zero budget, short list:</strong> Apollo Free (confirm current limits on Apollo’s site).</li>
+  </ul>
+
+  <h2>Compliance basics (not legal advice)</h2>
+  <p>In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email, including business-to-business messages. Its main points: use accurate “From” and header information, do not use misleading subject lines, include a valid physical postal address, tell people how to opt out, and honor opt-outs promptly. Calls and text messages carry separate rules. This is general information, not legal advice.</p>
+
+  <h2>Plan your numbers first</h2>
+  <p>Before paying for a plan, check the math. The free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many mailboxes your daily volume needs and how long warmup takes. The <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> turns list size, reply rate and close rate into expected replies, meetings, new contracts and ROI, so you can see how many new accounts would cover the cost.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="mailshake">See Mailshake plans</AffiliateLink>
+    <AffiliateLink tool="apollo">See Apollo plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools? Read <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a> or <a href="/saleshandy-vs-smartlead/">Saleshandy vs Smartlead</a>, see the guide for <a href="/best-cold-email-software-for-solo-founders/">solo founders</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'mailshake' ? ' (official pricing page HTML, not a browser render)' : ''}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>Rankings are editorial and based on published plan limits, prices, trials and setup effort for a local service business sending low-volume email to businesses in its service area. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

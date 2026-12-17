@@ -629,3 +629,37 @@ Practice that runs on a CRM: lemlist Email is $69 a month ($55 yearly) with unli
 CAN-SPAM applies to B2B email, and SEC and FINRA recordkeeping and review rules may apply on top. This is general information, not legal or compliance advice. We have not run campaigns on these tools; picks are based on published plans.
 
 https://plainsightreviews.com/best-cold-email-software-for-financial-advisors/
+
+## Best Cold Email Software for Insurance Brokers (2026) (published 2026-12-17)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-insurance-brokers/
+
+Best cold email software for insurance brokers (prices checked December 17, 2026)
+
+Brokers who prospect by email usually send a small number of personal messages to business owners and referral partners, often timed ahead of a renewal. They also work under rules most sales teams do not: insurance is regulated state by state, you generally need a license in the prospect’s state, carriers or your agency may need to approve marketing copy, and you need clean records of who you contacted and who opted out. None of the pricing pages we read lists insurance-specific compliance features or an approval workflow, so check your agency’s rules first.
+
+Our top pick is Woodpecker: $39 a month for 5,000 emails, with unlimited team members, contacts and email verification and a 14-day free trial with no card. Billed yearly it is $23.33 a month under a limited-time year-end offer with no stated end date.
+
+Solo producer who needs prospects: Saleshandy Starter is $41 a month ($34 billed annually) with 1,500 lead credits, 6,000 emails a month and a 7-day trial, no card.
+
+Agency that runs on a CRM: lemlist Email is $69 a month ($55 yearly) with unlimited users and lists CRM integrations and an API. Smartlead Base is the lowest regular price ($39, $32 yearly) with a free trial and 50% off the first month. Instantly is built for volume most brokers will not need.
+
+CAN-SPAM applies to B2B email, and state insurance rules apply on top. This is general information, not legal advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-insurance-brokers/
+
+## Best Cold Email Software for Commercial Cleaning & Local B2B Services (2026) (published 2026-12-17)
+Full guide: https://plainsightreviews.com/best-cold-email-software-for-commercial-cleaning-local-b2b-services/
+
+Best cold email software for commercial cleaning and local B2B services (prices checked December 17, 2026)
+
+Cleaning companies and other local service businesses sell to a short list of buyers: office, property and facility managers inside the area they can serve. The software budget is small, the owner often does the selling, and one new contract can pay for a year of the tool. So the questions are simple: what is the cheapest plan that works, can you find local businesses to contact, and can you set it up in an afternoon?
+
+Our top pick is Woodpecker: $39 a month for 5,000 emails, with unlimited email verification, 100 Lead Finder credits and a 14-day free trial with no card ($23.33 a month yearly under a limited-time year-end offer).
+
+Need to build a territory list? Saleshandy Starter is $41 a month ($34 billed annually) with 1,500 lead credits and 6,000 emails a month, plus a 7-day trial with no card.
+
+Lowest-cost paid test with a trial: Smartlead Base is $39 a month ($32 yearly) for 6,000 sends, with a free trial and 50% off the first month. Very low volume: Mailshake Starter is $29 a month for 1,500 sends, but it has no free trial (prices last read December 11). Zero budget: Apollo’s Free plan includes 900 credits and 250 emails a day on one Gmail mailbox (prices last read December 8; confirm current limits).
+
+CAN-SPAM applies to B2B email; this is not legal advice. We have not run campaigns on these tools; picks are based on published plans.
+
+https://plainsightreviews.com/best-cold-email-software-for-commercial-cleaning-local-b2b-services/
