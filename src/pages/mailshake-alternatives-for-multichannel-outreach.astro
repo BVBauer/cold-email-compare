@@ -98,11 +98,11 @@ const verdict = {
   type="alternatives"
   tools={['lemlist', 'woodpecker', 'snov']}
   datePublished="2026-12-11"
-  dateModified="2026-12-11"
+  dateModified="2026-12-17"
   faqs={faqs}
   verdict={verdict}
   verdictChecked={CHECKED}
-  verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and prices, not deliverability testing. Mailshake was read from its pricing page HTML on 2026-12-11; Snov.io and Apollo on 2026-12-08; the others on 2026-12-10."
+  verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and prices, not deliverability testing. Mailshake and Apollo were re-checked in the browser on 2026-12-17 (no price changes); Snov.io was last read on 2026-12-08; the others on 2026-12-10."
 >
   <p>Mailshake is a cold email tool with a sales-engagement tier. Starter is {msStarter.monthly}/month ({msStarter.yearly} billed yearly) with {msStarterSends}; Email Outreach is {msOutreach.monthly}/month with unlimited sends. Its multichannel plan, Sales Engagement, is {msSE.monthly}/month ({msSE.yearly} yearly) and adds {msSEPhones.toLowerCase()}, a power phone dialer and {msSEMinutes.toLowerCase()}, plus {msSEAddresses.toLowerCase()} and {msSECredits}.</p>
   <p>To be clear about what Mailshake is: it is multichannel, but its strength is email plus phone. Its site also describes “social” steps, yet the pricing, features and home pages we read on {MS_CHECKED} do not name LinkedIn. The FAQ says billing is based on how many users you buy and there is no free trial. If you want LinkedIn in the sequence, a trial first, or more channels, here are the multichannel-capable alternatives we track. We have not run campaigns on these tools for this page.</p>
@@ -117,11 +117,11 @@ const verdict = {
         <tr><th scope="row" class="px-3 py-2">Woodpecker (Multichannel 5,000)</th><td class="px-3 py-2">{wpMulti.monthly}</td><td class="px-3 py-2">{wpMulti.yearly} (limited-time offer)</td><td class="px-3 py-2">Email + LinkedIn (1 LinkedIn account)</td><td class="px-3 py-2">Unlimited team members and email accounts</td><td class="px-3 py-2">14 days, no card</td></tr>
         <tr><th scope="row" class="px-3 py-2">Snov.io (Starter)</th><td class="px-3 py-2">{snStarter.monthly}</td><td class="px-3 py-2">{snStarter.yearly}</td><td class="px-3 py-2">Email + LinkedIn (LinkedIn slots extra: $69/mo, $55 annual)</td><td class="px-3 py-2">Unlimited team seats and senders</td><td class="px-3 py-2">Free Trial plan, renews monthly</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy (Starter)</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">{saleshandy.multichannel} (per-plan availability not confirmed)</td><td class="px-3 py-2">Single seat</td><td class="px-3 py-2">7 days, no card</td></tr>
-        <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">For reference: Mailshake (Sales Engagement)</th><td class="px-3 py-2">{msSE.monthly}</td><td class="px-3 py-2">{msSE.yearly}</td><td class="px-3 py-2">Email + phone dialer; “social” steps (LinkedIn not named)</td><td class="px-3 py-2">{msSEAddresses}; billed by users (verify)</td><td class="px-3 py-2">None (payment up front)</td></tr>
+        <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">For reference: Mailshake (Sales Engagement)</th><td class="px-3 py-2">{msSE.monthly}</td><td class="px-3 py-2">{msSE.yearly}</td><td class="px-3 py-2">Email + phone dialer; “social” steps (LinkedIn not named)</td><td class="px-3 py-2">{msSEAddresses}; billed per user</td><td class="px-3 py-2">None (payment up front)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="text-sm">Mailshake figures were read from its official pricing page HTML on {MS_CHECKED} (not a browser render). Snov.io was last read on {SNOV_CHECKED}; the others on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). lemlist’s Multichannel price is for 1 user; it has a user selector.</p>
+  <p class="text-sm">Mailshake figures were first read from its official pricing page HTML on 2026-12-11 and browser-confirmed on {MS_CHECKED} (no changes). Snov.io was last read on {SNOV_CHECKED}; the others on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). lemlist’s Multichannel price is for 1 user; it has a user selector.</p>
 
   <h2>Pricing breakdown</h2>
   <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually.</p>
@@ -207,7 +207,7 @@ const verdict = {
 
   <h2>Sources and methodology</h2>
   <ul>
-    <li>Mailshake pricing: <a href={mailshake.pricingUrl} rel="nofollow noopener">{mailshake.pricingUrl}</a> — read from page HTML (plain HTTP fetch, not a browser) on {MS_CHECKED}.</li>
+    <li>Mailshake pricing: <a href={mailshake.pricingUrl} rel="nofollow noopener">{mailshake.pricingUrl}</a> — first read from page HTML on 2026-12-11; browser-confirmed on {MS_CHECKED}.</li>
     <li>lemlist pricing: <a href={lemlist.pricingUrl} rel="nofollow noopener">{lemlist.pricingUrl}</a> — checked {CHECKED}.</li>
     <li>Woodpecker pricing: <a href={woodpecker.pricingUrl} rel="nofollow noopener">{woodpecker.pricingUrl}</a> — checked {CHECKED}.</li>
     <li>Snov.io pricing: <a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a> — checked {SNOV_CHECKED}.</li>

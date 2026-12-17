@@ -62,7 +62,7 @@ const faqs = [
   },
   {
     q: 'Is there a free cold email tool for a small local business?',
-    a: `Apollo has a Free plan ($0) with ${apFreeCredits}, ${apFreeSequences}, ${apFreeMailbox.toLowerCase()} and ${apFreeDaily}, which is enough to test outreach to a short list of local businesses. Its prices were last read on ${APOLLO_CHECKED}, so confirm on Apollo’s site. Among paid tools, Woodpecker and lemlist offer 14-day free trials and Saleshandy a 7-day trial.`,
+    a: `Apollo has a Free plan ($0) with ${apFreeCredits}, ${apFreeSequences}, ${apFreeMailbox.toLowerCase()} and ${apFreeDaily}, which is enough to test outreach to a short list of local businesses. Its prices were re-checked on ${APOLLO_CHECKED}; the 900-credit figure is from the annual-billing view (the monthly-billing view shows 75 credits). Among paid tools, Woodpecker and lemlist offer 14-day free trials and Saleshandy a 7-day trial.`,
   },
   {
     q: 'How do I find local businesses to email?',
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: 'Is there a free trial?',
-    a: `Woodpecker: 14-day free trial with no card (14 days or 500 emails, whichever comes first). Saleshandy: 7-day free trial with no card. Smartlead: free trial (length not stated) plus 50% off the first month shown on its page. Apollo: Free plan, plus a 14-day Professional trial (prices last read ${APOLLO_CHECKED}). Mailshake: no free trial; its pricing FAQ says payment is collected up front (last read ${MAILSHAKE_CHECKED}).`,
+    a: `Woodpecker: 14-day free trial with no card (14 days or 500 emails, whichever comes first). Saleshandy: 7-day free trial with no card. Smartlead: free trial (length not stated) plus 50% off the first month shown on its page. Apollo: Free plan, plus a 14-day Professional trial (checked ${APOLLO_CHECKED}). Mailshake: no free trial; its pricing FAQ says payment is collected up front (checked ${MAILSHAKE_CHECKED}).`,
   },
 ];
 
@@ -89,7 +89,7 @@ const verdict = {
   },
   starter: {
     tool: 'apollo',
-    reason: `Free plan ($0) with ${apFreeCredits}, ${apFreeSequences} and ${apFreeDaily} on ${apFreeMailbox.toLowerCase()}: enough to test outreach to a short local list before paying. Prices last read ${APOLLO_CHECKED}.`,
+    reason: `Free plan ($0) with ${apFreeCredits}, ${apFreeSequences} and ${apFreeDaily} on ${apFreeMailbox.toLowerCase()}: enough to test outreach to a short local list before paying. Prices checked ${APOLLO_CHECKED}.`,
   },
   teams: {
     tool: 'saleshandy',
@@ -108,10 +108,10 @@ const verdict = {
   updatedDate="2026-12-17"
   faqs={faqs}
   verdict={verdict}
-  verdictNote={`We have not run campaigns for local service businesses on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Apollo prices were last read on ${APOLLO_CHECKED} and Mailshake prices on ${MAILSHAKE_CHECKED}.`}
+  verdictNote={`We have not run campaigns for local service businesses on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Apollo and Mailshake prices were re-checked in the browser on ${APOLLO_CHECKED === MAILSHAKE_CHECKED ? APOLLO_CHECKED : `${APOLLO_CHECKED} and ${MAILSHAKE_CHECKED} respectively`}, with no price changes.`}
 >
   <p>Commercial cleaning companies and other local B2B service businesses (janitorial, landscaping, pest control, HVAC maintenance, office IT, security and similar) sell to a limited set of buyers: office managers, property and facility managers, and owners of businesses inside the area you can drive to. The budget for software is small, the owner often does the selling, and a single new contract can be worth a lot more than a year of the tool.</p>
-  <p>So the questions that matter are: what is the cheapest plan that still works, can you find local businesses to contact, is the volume sized for a short list, and can you set it up in an afternoon without a deliverability expert. Below we rank the cold email tools we track on those questions. Prices and limits come from each vendor’s official pricing page, checked on {CHECKED} unless noted (Apollo {APOLLO_CHECKED}, Mailshake {MAILSHAKE_CHECKED}). We have not run campaigns on these tools for this page.</p>
+  <p>So the questions that matter are: what is the cheapest plan that still works, can you find local businesses to contact, is the volume sized for a short list, and can you set it up in an afternoon without a deliverability expert. Below we rank the cold email tools we track on those questions. Prices and limits come from each vendor’s official pricing page, checked on {CHECKED} (Apollo and Mailshake re-checked in the browser on {APOLLO_CHECKED === MAILSHAKE_CHECKED ? APOLLO_CHECKED : `${APOLLO_CHECKED} and ${MAILSHAKE_CHECKED}`}). We have not run campaigns on these tools for this page.</p>
 
   <h2>What local service businesses need from a cold email tool</h2>
   <ul>
@@ -127,7 +127,7 @@ const verdict = {
     <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits} and unlimited team members and email accounts. The yearly price ({wp5k.yearly}/month) is a limited-time year-end offer. 14-day free trial with no card (14 days or 500 emails, whichever comes first), so you can test with your own local list.</li>
     <li><strong>Saleshandy</strong> — best for finding local businesses to contact. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}, so you can build and email a territory list in one tool. 7-day free trial with no card.</li>
     <li><strong>Smartlead</strong> — low-cost paid option. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built with agencies and scale in mind, so expect more settings than a local business needs.</li>
-    <li><strong>Mailshake</strong> — lowest paid list price for very low volume. Starter is {msStarter.monthly}/month ({msStarter.yearly}/month billed yearly) for {msStarterSends}, {msStarterAddress.toLowerCase()} and {msStarterVerify.toLowerCase()}. There is no free trial (payment is collected up front), and its pricing FAQ suggests prices are per user (verify). Prices last read {MAILSHAKE_CHECKED} from the official pricing page HTML.</li>
+    <li><strong>Mailshake</strong> — lowest paid list price for very low volume. Starter is {msStarter.monthly}/month ({msStarter.yearly}/month billed yearly) for {msStarterSends}, {msStarterAddress.toLowerCase()} and {msStarterVerify.toLowerCase()}. There is no free trial (payment is collected up front), and its pricing FAQ says billing is per user (each paid user connects 1 mail account). Prices checked in the browser on {MAILSHAKE_CHECKED}.</li>
     <li><strong>Apollo</strong> — free way to start. The Free plan ($0) includes {apFreeCredits}, {apFreeSequences}, {apFreeMailbox.toLowerCase()} and {apFreeDaily}; Basic is {apBasic.monthly}/seat per month ({apBasic.yearly} billed yearly). It is a sales-data platform first, so there is more to learn than in a sending tool. Prices last read {APOLLO_CHECKED}.</li>
   </ol>
   <p>Why not Instantly or lemlist? Both are capable, but Instantly’s entry plan states no free trial and keeps lead data in a separate Credits subscription, and lemlist’s Email plan starts at a higher price than every tool above. For a small local list, the five above fit the budget better.</p>
@@ -218,7 +218,7 @@ const verdict = {
     cons={[
       'No free trial; payment is collected up front',
       `${msStarterAddress} and ${msStarterSends} on Starter`,
-      `Prices last read ${MAILSHAKE_CHECKED}; per-user billing not confirmed`,
+      'Billed per user; each paid user connects 1 mail account',
     ]}
   />
   <ProsCons
@@ -231,7 +231,7 @@ const verdict = {
     cons={[
       `${apFreeMailbox} and ${apFreeDaily} on the Free plan`,
       'A data platform first, with more to learn than a sending tool',
-      `Prices last read ${APOLLO_CHECKED}`,
+      'Free-plan credits: 900 in the annual-billing view, 75 in the monthly-billing view',
     ]}
   />
 
@@ -262,7 +262,7 @@ const verdict = {
 
   <h2>Sources and methodology</h2>
   <ul>
-    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'mailshake' ? ' (official pricing page HTML, not a browser render)' : ''}.</li>)}
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}.</li>)}
     <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
     <li>Rankings are editorial and based on published plan limits, prices, trials and setup effort for a local service business sending low-volume email to businesses in its service area. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
   </ul>

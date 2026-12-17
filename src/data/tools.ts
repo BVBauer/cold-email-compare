@@ -66,6 +66,12 @@
  * trial 14 days or 500 cold emails, no card; Year-End Offer (40% off annual plans) still shown, no end date. Saleshandy 7-day free
  * trial, no card. Instantly still shows no free trial. Apollo, Snov.io and Mailshake were not re-checked (their own `checked` dates
  * stay 2026-12-08 / 2026-12-08 / 2026-12-11).
+ * 2026-12-17 (later): Apollo (https://www.apollo.io/pricing, annual and monthly views) and Mailshake (https://mailshake.com/pricing/,
+ * now browser-rendered, confirming the 2026-12-11 HTTP-fetch figures) re-checked in the browser; every price and limit matched.
+ * No price changed. Apollo's Free plan shows 900 credits in the annual view and 75 in the monthly view; its trial is a "Start
+ * 14-day trial" button on Professional (and on Basic in the monthly view), with "credits and access to most features" per the
+ * FAQ (the 75-credit trial figure was seen 2026-12-08 only). Mailshake's per-user billing is confirmed in its FAQ. Their own
+ * `checked` dates are now 2026-12-17. Snov.io was not re-checked (its `checked` stays 2026-12-08).
  */
 export const CHECKED = '2026-12-17';
 export type Status = 'verified' | 'verify';
@@ -395,7 +401,7 @@ export const TOOLS: Tool[] = [
     name: 'Apollo',
     url: 'https://www.apollo.io',
     pricingUrl: 'https://www.apollo.io/pricing',
-    checked: '2026-12-08',
+    checked: '2026-12-17',
     tagline: 'Sales intelligence platform: B2B contact data on credits, plus email sequences, priced per seat.',
     bestFor: 'Sales teams that need contact data first, with sequences built in',
     entryMonthly: 'Free plan ($0); Basic $65/seat',
@@ -404,7 +410,7 @@ export const TOOLS: Tool[] = [
     mailboxes: '1 mailbox per user on Free and Basic (250 emails/day); unlimited Google/Microsoft + 5 SMTP mailboxes per user on Professional',
     leadData: 'Built-in B2B database on credits: 900 on Free; Basic 2,500 (monthly billing) or 30,000 (annual billing); Professional 4,000 or 48,000',
     multichannel: 'Email sequences; Advanced Dialer and Inbound sold as add-ons',
-    trial: '14-day trial on Professional (75 credits, most features), then upgrade or stay on the free plan; card requirement not confirmed',
+    trial: '14-day trial on Professional (also offered on Basic in the monthly view) with credits and access to most features, then upgrade or stay on the free plan; 75 trial credits as seen 2026-12-08; card requirement not confirmed',
     plans: [
       {
         name: 'Free',
@@ -412,6 +418,7 @@ export const TOOLS: Tool[] = [
         yearly: '$0',
         includes: ['900 credits', '2 sequences per team', '1 mailbox per user (Gmail only)', '250 emails/day', '5-chat AI Assistant limit'],
         status: 'verified',
+        note: '900 credits is the figure in the annual-billing view; the monthly-billing view shows 75 credits (re-checked 2026-12-17).',
       },
       {
         name: 'Basic',
@@ -427,7 +434,7 @@ export const TOOLS: Tool[] = [
         yearly: '$79',
         includes: ['Per seat', '4,000 credits (monthly billing) / 48,000 (annual billing)', 'Unlimited sequences + A/Z testing', 'Unlimited Google/Microsoft mailboxes + 5 SMTP mailboxes per user', 'Unlimited daily sends', '50 workflows per team'],
         status: 'verified',
-        note: 'Marked “Most popular”. 14-day trial with 75 credits.',
+        note: 'Marked “Most popular”. “Start 14-day trial” button (re-confirmed 2026-12-17); the FAQ says the trial includes credits and access to most features. The 75-credit trial figure was seen on 2026-12-08 and not re-confirmed on 2026-12-17.',
       },
       {
         name: 'Organization',
@@ -435,11 +442,11 @@ export const TOOLS: Tool[] = [
         yearly: 'Custom (billed annually)',
         includes: ['Custom credits', 'Unlimited Google/Microsoft mailboxes + 15 SMTP mailboxes per user', 'Unlimited daily sends', '500 workflows per team'],
         status: 'verified',
-        note: 'No published price. The annual-billing view says “Custom Pricing, billed annually”; the monthly-billing view says “Custom Pricing, Annual Only”. No seat minimum is stated on the page. Source: https://www.apollo.io/pricing, checked 2026-12-08.',
+        note: 'No published price. The annual-billing view says “Custom Pricing, billed annually”; the monthly-billing view says “Custom Pricing, Annual Only”. No seat minimum is stated on the page. Source: https://www.apollo.io/pricing, checked 2026-12-08 and re-checked 2026-12-17 (unchanged; 15 SMTP mailboxes).',
       },
     ],
     pricingNotes: [
-      'Prices and limits were browser-read on https://www.apollo.io/pricing on 2026-12-08. Prices are per seat per month; annual billing shows “Save 24%”. Annual is a 12-month commitment; monthly is cancel anytime.',
+      'Prices and limits were browser-read on https://www.apollo.io/pricing on 2026-12-08 and re-checked in the browser on 2026-12-17 (no price or limit changes; Free shows 900 credits in the annual view and 75 in the monthly view; the “Start 14-day trial” button appears on Professional, and on Basic in the monthly view). Prices are per seat per month; annual billing shows “Save 24%”. Annual is a 12-month commitment; monthly is cancel anytime.',
       'Credits are pooled across the team, reset each billing cycle and do not roll over. Credit costs listed: email 1, phone number 8, enrichment 1–8, AI research 1 per run, US dialer 1 per 30 seconds.',
       'Free and Basic cap sending at 250 emails/day with 1 mailbox per user (Free connects Gmail only). The page states no monthly email cap on paid plans and no contact cap.',
       'Add-ons (per team per month): Inbound Essentials $119 annual / $149 monthly, Inbound Max $639 / $799; Advanced Dialer $119 / $149.',
@@ -526,7 +533,7 @@ export const TOOLS: Tool[] = [
     name: 'Mailshake',
     url: 'https://mailshake.com',
     pricingUrl: 'https://mailshake.com/pricing/',
-    checked: '2026-12-11',
+    checked: '2026-12-17',
     tagline: 'Cold email and sales engagement: email sequences, a built-in phone dialer and social steps, with a Data Finder add-on.',
     bestFor: 'Teams that want cold email plus built-in phone calling in one sequence',
     entryMonthly: '$29',
@@ -544,7 +551,7 @@ export const TOOLS: Tool[] = [
         yearly: '$25',
         includes: ['1 email address per account', '1,500 email sends/month', 'Unlimited uploaded contacts', '50 free Data Finder credits', 'Unlimited email warmup', 'Unlimited email verification', 'A/B testing'],
         status: 'verified',
-        note: 'Read from the official pricing page HTML (plain HTTP fetch, not a browser) on 2026-12-11.',
+        note: 'First read from the official pricing page HTML on 2026-12-11; browser-confirmed on 2026-12-17 (unchanged).',
       },
       {
         name: 'Email Outreach',
@@ -552,7 +559,7 @@ export const TOOLS: Tool[] = [
         yearly: '$45',
         includes: ['2 email addresses per account', 'Unlimited email sends/month', 'Unlimited uploaded contacts', '50 free Data Finder credits', 'Email rotation', 'Unified inbox', 'Salesforce / Pipedrive / HubSpot integrations'],
         status: 'verified',
-        note: 'Marked “Most Popular”. Read from the official pricing page HTML (not a browser) on 2026-12-11.',
+        note: 'Marked “Most Popular”. First read from the pricing page HTML on 2026-12-11; browser-confirmed on 2026-12-17 (unchanged).',
       },
       {
         name: 'Sales Engagement',
@@ -560,7 +567,7 @@ export const TOOLS: Tool[] = [
         yearly: '$85',
         includes: ['10 email addresses per account', 'Unlimited email sends/month', '2,500 free Data Finder credits', '5 phone numbers', 'Power phone dialer', 'Unlimited free dialer minutes to North American numbers', 'Phone scripts, custom tasks, 1-on-1 onboarding call'],
         status: 'verified',
-        note: 'Described on the page as “for advanced outreach programs that need a multichannel solution”. Read from the official pricing page HTML (not a browser) on 2026-12-11.',
+        note: 'Described on the page as “for advanced outreach programs that need a multichannel solution”. First read from the pricing page HTML on 2026-12-11; browser-confirmed on 2026-12-17 (unchanged).',
       },
       {
         name: 'Agency',
@@ -570,9 +577,9 @@ export const TOOLS: Tool[] = [
       },
     ],
     pricingNotes: [
-      'Prices and limits were read from the official pricing page HTML (https://mailshake.com/pricing/) via a plain HTTP fetch on 2026-12-11, not in a browser. The page has a Monthly / Yearly toggle; yearly figures are the per-month prices shown in the Yearly view ($25 / $45 / $85, next to $29 / $49 / $99). Whether yearly plans are billed upfront is not stated.',
-      'Per-user pricing is not stated on the plan cards. The pricing FAQ says billing “is based on how many users you purchase” and that each paid user lets your team connect 1 mail account, so treat the prices as per user and confirm with Mailshake (verify).',
-      'Free trial: none. The pricing FAQ says “No, we collect payment up front” and points to concierge onboarding and support resources instead. Plans can be cancelled before the renewal date.',
+      'Prices and limits were first read from the official pricing page HTML (https://mailshake.com/pricing/) via a plain HTTP fetch on 2026-12-11 and then browser-confirmed on 2026-12-17 (no price or limit changes). The page has a Monthly / Yearly toggle; yearly figures are the per-month prices shown in the Yearly view ($25 / $45 / $85, next to $29 / $49 / $99). Whether yearly plans are billed upfront is not stated.',
+      'Prices are per user: the pricing FAQ says billing “is based on how many users you purchase” and that each paid user lets your team connect 1 mail account (re-confirmed in the browser 2026-12-17). The plan cards themselves do not say “per user”.',
+      'Free trial: none (re-confirmed 2026-12-17). The pricing FAQ says “No, we collect payment up front” and points to concierge onboarding and support resources instead. Plans can be cancelled before the renewal date.',
       'Add-ons: Data Finder $19/mo ($17/mo yearly); Ready to Use Mailboxes $12/mo ($11/mo yearly). How many mailboxes or credits each add-on price covers was not stated in the page text.',
       'Channels: the phone dialer is listed on Sales Engagement. Mailshake’s homepage describes multi-channel outreach “across phone, email, and social” and a Social Automation feature; LinkedIn is not named on the pricing, features or home pages as read on 2026-12-11 (verify which social networks are supported).',
       'Agencies: the FAQ recommends that each client creates its own team (the client is billed) and adds the agency as a user.',
