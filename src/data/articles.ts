@@ -299,6 +299,22 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
 
   {
+    slug: 'best-cold-email-software-for-ecommerce-brands',
+    title: 'Best Cold Email Software for E-commerce Brands (2026)',
+    description: 'Cold email tools ranked for e-commerce brands: wholesale buyers, retail stockists, creators and press outreach. Official prices checked Dec 18, 2026.',
+    date: '2026-12-18',
+    type: 'guide',
+    tools: ['lemlist', 'woodpecker', 'saleshandy', 'smartlead', 'instantly', 'apollo'],
+  },
+  {
+    slug: 'best-cold-email-software-for-consultants-and-coaches',
+    title: 'Best Cold Email Software for Consultants & Coaches (2026)',
+    description: 'Cold email tools ranked for independent consultants and coaches: low-volume personal outreach, LinkedIn follow-ups, trials and official 2026 prices.',
+    date: '2026-12-18',
+    type: 'guide',
+    tools: ['woodpecker', 'lemlist', 'saleshandy', 'apollo', 'smartlead', 'instantly'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',

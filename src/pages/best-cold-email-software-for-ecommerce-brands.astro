@@ -1,0 +1,280 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+function includeMatching(p: Plan, pattern: RegExp): string {
+  const found = p.includes.find((item) => pattern.test(item));
+  if (!found) throw new Error(`No include matching ${pattern} on plan "${p.name}"`);
+  return found;
+}
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+const lemEmailSends = includeMatching(lemEmail, /emails\/mo/i);
+const lemEmailUsers = includeMatching(lemEmail, /Unlimited users/i);
+const lemMultiSenders = includeMatching(lemMulti, /senders per user/i);
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+const wp5kEmails = includeMatching(wp5k, /emails sent/i);
+const wp5kVerify = includeMatching(wp5k, /verification/i);
+const wp5kCredits = includeMatching(wp5k, /Lead Finder/i);
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+const shStarterSeat = includeMatching(shStarter, /seat/i);
+const shStarterEmails = includeMatching(shStarter, /emails sent/i);
+const shStarterProspects = includeMatching(shStarter, /prospects/i);
+const shStarterCredits = includeMatching(shStarter, /lead credits/i);
+const shProUsers = includeMatching(shPro, /Team of ten/i);
+const shProEmails = includeMatching(shPro, /emails sent/i);
+const shProCredits = includeMatching(shPro, /lead credits/i);
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+const slBaseEmails = includeMatching(slBase, /email sends/i);
+const slBaseContacts = includeMatching(slBase, /contacts/i);
+const slProEmails = includeMatching(slPro, /email sends/i);
+const slProContacts = includeMatching(slPro, /contacts/i);
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+const instGrowthEmails = includeMatching(instGrowth, /emails\/month/i);
+const instGrowthContacts = includeMatching(instGrowth, /contacts/i);
+const instHyperEmails = includeMatching(instHyper, /emails\/month/i);
+const instHyperContacts = includeMatching(instHyper, /contacts/i);
+
+const apollo = toolById('apollo');
+const apFree = plan(apollo, 'Free');
+const apBasic = plan(apollo, 'Basic');
+const apFreeCredits = includeMatching(apFree, /credits/i);
+const apFreeDaily = includeMatching(apFree, /emails\/day/i);
+const apFreeMailbox = includeMatching(apFree, /mailbox/i);
+const apFreeSequences = includeMatching(apFree, /sequences/i);
+
+// Ranked shortlist order (editorial; reasons below are built from tools.ts figures)
+const ranked = [lemlist, woodpecker, saleshandy, smartlead, instantly, apollo];
+
+const faqs = [
+  {
+    q: 'What is the best cold email software for e-commerce brands?',
+    a: `For B2B e-commerce outreach — wholesale buyers, retail stockists, creators and press — we would start with lemlist if you want email and LinkedIn together (Email ${lemEmail.monthly}/month with ${lemEmailUsers.toLowerCase()}, Multichannel ${lemMulti.monthly}/user/month, 14-day free trial) or Woodpecker if you want a lean email-first start (${wp5k.monthly}/month, ${wp5k.yearly}/month yearly under a limited-time year-end offer, 14-day free trial with no card). Prices were checked on ${CHECKED}.`,
+  },
+  {
+    q: 'Should an e-commerce brand use cold email software for customer newsletters?',
+    a: `No. Cold email tools are built for B2B outreach (wholesale buyers, boutique stockists, influencers, affiliate partners, corporate gifting and press), not consumer newsletters or abandoned-cart flows. Keep consumer marketing in your opted-in e-commerce ESP and send B2B cold outreach from separate secondary domains so your main store domain’s order confirmations and receipts are never put at risk.`,
+  },
+  {
+    q: 'Which tool is best for finding wholesale buyers and corporate gifting contacts?',
+    a: `Saleshandy Starter (${shStarter.monthly}/month, ${shStarter.yearly}/month billed annually) bundles ${shStarterCredits} with ${shStarterEmails} and a 7-day free trial with no card. If you want to test for $0 first, Apollo’s Free plan includes ${apFreeCredits} (annual-billing view; 75 credits in the monthly view), ${apFreeSequences} and ${apFreeDaily} on ${apFreeMailbox.toLowerCase()}.`,
+  },
+  {
+    q: 'Which tool fits high-volume creator or retail outreach?',
+    a: `Smartlead Pro (${slPro.monthly}/month, ${slPro.yearly}/month yearly) includes ${slProEmails} and ${slProContacts.toLowerCase()} with unlimited email accounts. Instantly Hypergrowth (${instHyper.monthly}/month, ${instHyper.yearly}/month yearly) includes ${instHyperEmails} and ${instHyperContacts.toLowerCase()} with unlimited accounts and warmup, though Instantly states no free trial on its pricing page.`,
+  },
+  {
+    q: 'Is cold email legal for e-commerce B2B outreach?',
+    a: `In the US, B2B commercial email is covered by CAN-SPAM (accurate sender details, honest subject lines, a physical postal address and a working opt-out). Outreach to contacts in the EU, UK or Canada can trigger GDPR, PECR or CASL, and paid creator or affiliate partnerships carry separate FTC disclosure rules. This is general information, not legal advice.`,
+  },
+];
+
+const verdict = {
+  overall: {
+    tool: 'lemlist',
+    reason: `Email is ${lemEmail.monthly}/mo (${lemEmail.yearly}/mo yearly) with ${lemEmailUsers.toLowerCase()} and ${lemEmailSends}; Multichannel (${lemMulti.monthly}/user/mo) adds LinkedIn and SMS for pitching retail buyers and creators. 14-day free trial.`,
+  },
+  starter: {
+    tool: 'woodpecker',
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}, ${wp5kVerify.toLowerCase()} and ${wp5kCredits}, with a 14-day free trial (no card) for testing wholesale or press outreach.`,
+  },
+  teams: {
+    tool: 'saleshandy',
+    reason: `Pro is ${shPro.monthly}/mo (${shPro.yearly}/mo billed annually) for a ${shProUsers.toLowerCase()}, ${shProEmails} and ${shProCredits} to build wholesale, gifting and partnership lists in one tool.`,
+  },
+};
+---
+<ArticleLayout
+  title="Best Cold Email Software for E-commerce Brands (2026)"
+  seoTitle="Best Cold Email Software for E-commerce Brands (2026)"
+  description="Cold email tools ranked for e-commerce brands: wholesale buyers, retail stockists, creators and press outreach. Official prices checked Dec 18, 2026."
+  slug="best-cold-email-software-for-ecommerce-brands"
+  type="guide"
+  tools={['lemlist', 'woodpecker', 'saleshandy', 'smartlead', 'instantly', 'apollo']}
+  datePublished="2026-12-18"
+  updatedDate="2026-12-18"
+  faqs={faqs}
+  verdict={verdict}
+  verdictNote={`We have not run e-commerce outreach campaigns on these tools for this page, so picks reflect published plan limits, channels, lead data and trials checked in the browser on ${CHECKED}, not deliverability tests.`}
+>
+  <p>E-commerce brands do not use cold email software for consumer newsletters, promo blasts or abandoned-cart flows — those belong in an opted-in store email platform. Cold email software is for the <strong>B2B side of an e-commerce business</strong>: pitching wholesale buyers and boutique stockists, recruiting UGC creators and affiliates, landing corporate gifting orders, and reaching press or podcast hosts.</p>
+  <p>Those campaigns have different constraints from generic SaaS outbound. Protecting your store’s primary domain is critical because order confirmations, shipping notices and customer newsletters depend on it. Below we rank the six cold email tools we track for e-commerce B2B outreach, using prices and limits read from each vendor’s official pricing page on {CHECKED}. We have not run campaigns on these tools for this page.</p>
+
+  <h2>What e-commerce brands need from a cold email tool</h2>
+  <ul>
+    <li><strong>Separate sending domains and warmup.</strong> Never run cold outreach from the domain that sends Shopify or WooCommerce receipts. Unlimited connected mailboxes and built-in warmup let you send from secondary domains safely.</li>
+    <li><strong>Personalization and multichannel follow-ups.</strong> Retail category managers, boutique owners and creators often ignore plain blasts but respond to a short email paired with a LinkedIn touch.</li>
+    <li><strong>B2B contact data for wholesale and gifting.</strong> Built-in lead credits save hours when building lists of retail buyers, hotel or corporate-gifting buyers, or agency partners.</li>
+    <li><strong>Volume that matches your stage.</strong> A lean DTC brand pitching 200 boutiques needs a low monthly bill and a real trial; an established brand recruiting thousands of affiliates needs high monthly send limits.</li>
+  </ul>
+
+  <h2>Ranked shortlist for e-commerce brands</h2>
+  <ol>
+    <li><strong>lemlist</strong> — best overall for retail buyers, partnerships and creator outreach. The Email plan is {lemEmail.monthly}/month ({lemEmail.yearly}/month yearly) with {lemEmailUsers.toLowerCase()}, unlimited contacts and {lemEmailSends}. When you want LinkedIn and SMS alongside email in one sequence, Multichannel is {lemMulti.monthly}/user/month ({lemMulti.yearly}/user/month yearly) with {lemMultiSenders.toLowerCase()}. 14-day free trial with Multichannel features (except in-app calls) plus 200 credits.</li>
+    <li><strong>Woodpecker</strong> — best starter value for lean DTC brands. Email 5,000 is {wp5k.monthly}/month ({wp5k.yearly}/month yearly under a limited-time year-end offer) for {wp5kEmails}, unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits}, unlimited team members and unlimited email accounts. Need LinkedIn too? Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month yearly) with 1 LinkedIn account. 14-day free trial with no card (or 500 cold emails).</li>
+    <li><strong>Saleshandy</strong> — best for finding wholesale and corporate-gifting leads in one tool. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}. Growing brand teams can move to Pro ({shPro.monthly}/month, {shPro.yearly}/month annually) for a {shProUsers.toLowerCase()}, {shProEmails} and {shProCredits}. 7-day free trial, no card (up to 100 emails during the trial).</li>
+    <li><strong>Smartlead</strong> — best budget option for scaling volume. Base is {slBase.monthly}/month ({slBase.yearly}/month yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()} with unlimited email accounts, a free trial (no card) and 50% off the first month shown on its page; Pro ({slPro.monthly}/month, {slPro.yearly}/month yearly) jumps to {slProEmails} and {slProContacts.toLowerCase()}. Note that warmup is a $59/month add-on on Base and Pro.</li>
+    <li><strong>Instantly</strong> — best for high-volume affiliate or wholesale campaigns. Growth ({instGrowth.monthly}/month, {instGrowth.yearly}/month yearly) gives {instGrowthEmails} and {instGrowthContacts.toLowerCase()} with unlimited accounts and warmup, which fills up fast on creator lists. Hypergrowth ({instHyper.monthly}/month, {instHyper.yearly}/month yearly) scales to {instHyperEmails} and {instHyperContacts.toLowerCase()}. No free trial is stated on the pricing page.</li>
+    <li><strong>Apollo</strong> — best $0 starting point for building a B2B buyer list. The Free plan ($0) includes {apFreeCredits} (annual-billing view; 75 credits in the monthly view), {apFreeSequences}, {apFreeMailbox.toLowerCase()} and {apFreeDaily}. Paid plans start at Basic ({apBasic.monthly}/seat monthly, {apBasic.yearly}/seat yearly), with a 14-day trial on Basic and Professional.</li>
+  </ol>
+
+  <h2>Comparison table</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[56rem] text-left text-sm">
+      <caption class="sr-only">Cold email tools for e-commerce brands, entry prices and limits from official pricing pages</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool</th><th scope="col" class="px-3 py-2">Entry price (monthly)</th><th scope="col" class="px-3 py-2">Entry price (yearly, per month)</th><th scope="col" class="px-3 py-2">Email accounts</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Multichannel</th><th scope="col" class="px-3 py-2">Trial</th><th scope="col" class="px-3 py-2">Checked</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {ranked.map((t) => (
+          <tr><th scope="row" class="px-3 py-2">{t.name}</th><td class="px-3 py-2">{t.entryMonthly}</td><td class="px-3 py-2">{t.entryYearly}</td><td class="px-3 py-2">{t.mailboxes}</td><td class="px-3 py-2">{t.leadData}</td><td class="px-3 py-2">{t.multichannel}</td><td class="px-3 py-2">{t.trial}</td><td class="px-3 py-2">{t.checked ?? CHECKED}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">All figures from each vendor’s official pricing page on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans on the email portion, end date not stated). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat.</p>
+
+  <h2>Pricing in detail</h2>
+  <PricingTable tool={lemlist} />
+  <PricingTable tool={woodpecker} />
+  <PricingTable tool={saleshandy} />
+  <PricingTable tool={smartlead} />
+  <PricingTable tool={instantly} />
+  <PricingTable tool={apollo} />
+
+  <h2>Pros and cons for e-commerce brands</h2>
+  <ProsCons
+    title="lemlist"
+    pros={[
+      `Email plan (${lemEmail.monthly}/mo) includes ${lemEmailUsers.toLowerCase()} and ${lemEmailSends}`,
+      'Multichannel adds LinkedIn and SMS in the same sequence for retail buyers and creators',
+      '14-day free trial with 200 credits',
+    ]}
+    cons={[
+      `Higher entry price (${lemEmail.monthly}/mo) than Woodpecker, Smartlead or Saleshandy`,
+      `Multichannel (${lemMulti.monthly}/user/mo) is billed per user`,
+      'WhatsApp and dialers are add-ons',
+    ]}
+  />
+  <ProsCons
+    title="Woodpecker"
+    pros={[
+      `${wp5kEmails}, unlimited contacts and ${wp5kVerify.toLowerCase()} at ${wp5k.monthly}/mo`,
+      'Unlimited team members and email accounts on every plan',
+      '14-day free trial with no credit card (or 500 cold emails)',
+    ]}
+    cons={[
+      'The low yearly price is a limited-time year-end offer with no stated end date',
+      'Only 3 warm-ups and 100 Lead Finder credits on the 5,000-email tier',
+      'Integrations and API are listed as add-ons without public prices',
+    ]}
+  />
+  <ProsCons
+    title="Saleshandy"
+    pros={[
+      `${shStarterCredits} on Starter and ${shProCredits} on Pro for building B2B buyer lists`,
+      'Unlimited email accounts and unlimited warm-up on every plan',
+      '7-day free trial with no card',
+    ]}
+    cons={[
+      `Starter is a ${shStarterSeat.toLowerCase()} with ${shStarterProspects.toLowerCase()}`,
+      'Shortest free trial here (7 days, capped at 100 emails per FAQ)',
+      'Annual plans are billed upfront for the full year',
+    ]}
+  />
+  <ProsCons
+    title="Smartlead"
+    pros={[
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) and Pro ${slPro.monthly}/mo for ${slProEmails}`,
+      'Unlimited email accounts on every plan',
+      'Free trial with no card and 50% off the first month shown on its page',
+    ]}
+    cons={[
+      'Warmup is a $59/month add-on on Base and Pro (included on Unlimited Smart and above)',
+      'No LinkedIn steps listed on the pricing page',
+      'Trial length and seat limits are not stated on the pricing page',
+    ]}
+  />
+  <ProsCons
+    title="Instantly"
+    pros={[
+      `Unlimited email accounts and unlimited warmup starting on Growth (${instGrowth.monthly}/mo)`,
+      `Hypergrowth (${instHyper.monthly}/mo) scales to ${instHyperEmails} and ${instHyperContacts.toLowerCase()}`,
+      'Built-in CRM with Unibox on Hypergrowth and above',
+    ]}
+    cons={[
+      'No free trial mentioned on the official pricing page',
+      `Growth caps uploaded contacts at ${instGrowthContacts.toLowerCase()}`,
+      'Lead data (SuperSearch) is billed separately from Outreach plans',
+    ]}
+  />
+  <ProsCons
+    title="Apollo"
+    pros={[
+      'Free plan ($0) with B2B contact credits to test before paying',
+      'Large built-in B2B database for finding retail buyers and corporate-gifting managers',
+      '14-day trial on Basic and Professional',
+    ]}
+    cons={[
+      `Free plan is limited to ${apFreeMailbox.toLowerCase()}, ${apFreeSequences} and ${apFreeDaily}`,
+      'Paid plans are billed per seat, and all seats must be on the same plan',
+      'Built as a B2B sales-data platform first, not a creator-outreach CRM',
+    ]}
+  />
+
+  <h2>Who should pick which?</h2>
+  <ul>
+    <li><strong>Brand pitching retail buyers, stockists or creators across email and LinkedIn:</strong> lemlist (Email or Multichannel, 14-day trial).</li>
+    <li><strong>Lean DTC brand testing wholesale or press outreach:</strong> Woodpecker (5,000 emails, unlimited verification, 14-day trial, no card).</li>
+    <li><strong>Team building wholesale or corporate-gifting lists from scratch:</strong> Saleshandy Starter or Pro (built-in lead credits, 7-day trial).</li>
+    <li><strong>Scaling high-volume creator or partner outreach on a budget:</strong> Smartlead Pro (90,000 sends/mo) or Instantly Hypergrowth (125,000 emails/mo, warmup included).</li>
+    <li><strong>Zero-budget test to pull a short list of B2B buyers:</strong> Apollo Free ($0).</li>
+  </ul>
+
+  <h2>Compliance basics (not legal advice)</h2>
+  <p>Keep B2B cold outreach strictly separate from consumer email marketing. Do not upload scraped consumer addresses into a cold email tool or mix cold prospects into your store newsletter list. In the US, the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" rel="nofollow noopener">FTC’s CAN-SPAM compliance guide</a> covers commercial email (accurate “From” and header details, honest subject lines, a valid physical postal address and a working opt-out honored promptly). Outreach to contacts in the EU, UK or Canada can trigger GDPR, PECR or CASL, and paid creator or affiliate partnerships have separate FTC endorsement disclosure rules. This is general information, not legal advice.</p>
+
+  <h2>Plan your numbers first</h2>
+  <p>Protect your store domain before sending a single pitch. Use the free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> to see how many secondary domains and mailboxes your daily outreach volume needs and how long warmup takes. Then run your wholesale or partnership targets through the <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> to see how many replies and accounts cover the monthly software cost.</p>
+
+  <h2>Try the tools</h2>
+  <div class="not-prose my-4 flex flex-wrap gap-3">
+    <AffiliateLink tool="lemlist">Try lemlist free</AffiliateLink>
+    <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
+    <AffiliateLink tool="saleshandy">See Saleshandy plans</AffiliateLink>
+    <AffiliateLink tool="smartlead">See Smartlead plans</AffiliateLink>
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="apollo">See Apollo plans</AffiliateLink>
+  </div>
+  <p>Comparing two tools head to head? Read <a href="/instantly-vs-lemlist/">Instantly vs lemlist</a> or <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a>, see our guide for <a href="/best-cold-email-software-for-solo-founders/">solo founders</a>, or browse all <a href="/guides/">buyer guides</a>.</p>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}.</li>)}
+    <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
+    <li>Rankings are editorial and based on published plan limits, channels, lead data and trials for e-commerce B2B outreach (wholesale, stockists, creators, corporate gifting and press). Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

@@ -72,8 +72,16 @@
  * 14-day trial" button on Professional (and on Basic in the monthly view), with "credits and access to most features" per the
  * FAQ (the 75-credit trial figure was seen 2026-12-08 only). Mailshake's per-user billing is confirmed in its FAQ. Their own
  * `checked` dates are now 2026-12-17. Snov.io was not re-checked (its `checked` stays 2026-12-08).
+ * 2026-12-18: Instantly (Outreach Monthly and Yearly; Yearly switch worked, confirming $37.60 / $85.58 / $286.30), Smartlead
+ * (Monthly and Yearly, all four plans, 50% off first month banner, free trial with no card), lemlist (Email and Multichannel
+ * monthly/quarterly/yearly, 14-day free trial with 200 credits), Woodpecker (all six Email and Multichannel tiers monthly and
+ * annual under the 40% Year-End Offer on Email Sent, LinkedIn $29/account, 14-day or 500-email trial no card), Saleshandy (Starter,
+ * Pro, Scale 200k/300k/600k monthly and annual, 7-day trial no card, up to 100 emails) and Apollo (Free, Basic, Professional,
+ * Organization monthly and annual, 14-day trial on Basic/Professional) re-checked in the browser; every recorded price and limit
+ * matched 2026-12-17. No price or limit changed. Apollo's `checked` date updated to 2026-12-18. Mailshake (2026-12-17) and Snov.io
+ * (2026-12-08) were not re-checked.
  */
-export const CHECKED = '2026-12-17';
+export const CHECKED = '2026-12-18';
 export type Status = 'verified' | 'verify';
 
 export interface Plan {
@@ -401,7 +409,7 @@ export const TOOLS: Tool[] = [
     name: 'Apollo',
     url: 'https://www.apollo.io',
     pricingUrl: 'https://www.apollo.io/pricing',
-    checked: '2026-12-17',
+    checked: '2026-12-18',
     tagline: 'Sales intelligence platform: B2B contact data on credits, plus email sequences, priced per seat.',
     bestFor: 'Sales teams that need contact data first, with sequences built in',
     entryMonthly: 'Free plan ($0); Basic $65/seat',
