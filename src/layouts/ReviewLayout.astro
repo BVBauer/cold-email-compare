@@ -35,7 +35,7 @@ const sbsRows: { label: string; get: (t: (typeof TOOLS)[number]) => string }[] =
   { label: 'Free trial', get: (t) => t.trial },
   { label: 'Best for (our summary)', get: (t) => t.bestFor },
 ];
-const pricingPage = LIVE_ARTICLES.find((a) => a.slug === `${entry.toolId}-pricing`);
+const pricingPage = LIVE_ARTICLES.find((a) => a.type === 'guide' && a.slug.endsWith('-pricing') && a.tools.includes(entry.toolId));
 const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t, cmp: comparisonWith(t.id) }));
 ---
 <ArticleLayout

@@ -14,6 +14,17 @@ export interface PriceChange {
 
 export const PRICE_CHANGES: PriceChange[] = [
   {
+    date: '2026-12-18', toolId: 'snov', kind: 'change', commit: 'HEAD', source: 'https://snov.io/pricing',
+    summary: 'Starter and Pro S list prices increased while Starter limits expanded (1,500 credits, 100 enrichment tokens, unlimited warm-ups, plus Jevu AI notetaker minutes, MCP requests and AI Assistant). Pro M, Pro L and Ultra sit behind an interactive dropdown and were not re-read on 2026-12-18 (verify on snov.io/pricing).',
+    rows: [
+      { plan: 'Starter', field: 'Monthly', before: '$39', after: '$49' },
+      { plan: 'Starter', field: 'Yearly, per month', before: '$29.25', after: '$36.75' },
+      { plan: 'Starter', field: 'Credits / warm-ups', before: '1,000 credits / 3 warm-ups', after: '1,500 credits / Unlimited warm-ups' },
+      { plan: 'Pro S', field: 'Monthly', before: '$99', after: '$119' },
+      { plan: 'Pro S', field: 'Yearly, per month', before: '$74.25', after: '$89.25' },
+    ],
+  },
+  {
     date: '2026-12-08', toolId: 'snov', kind: 'added', commit: 'c60f8aa', source: 'https://snov.io/pricing',
     summary: 'Started tracking Snov.io: Trial $0; Starter $39/mo ($29.25 billed yearly); Pro S $99 ($74.25); Pro M $189 ($141.75); Pro L $369 ($276.75); Ultra $738 ($553.50); Custom Ultra custom pricing.',
   },

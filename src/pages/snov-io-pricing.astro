@@ -1,0 +1,181 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import { planOf, usd, fmt, yearlySaving, SNOV_PRICING_CHECKED as CHECKED_ON, SNOV_PRICING_CHECKED_LABEL as CHECKED_LABEL } from '../lib/pricingPages';
+
+const snov = toolById('snov');
+const trial = planOf(snov, 'Trial');
+const starter = planOf(snov, 'Starter');
+const proS = planOf(snov, 'Pro S');
+const proM = planOf(snov, 'Pro M');
+const proL = planOf(snov, 'Pro L');
+const ultra = planOf(snov, 'Ultra');
+const customUltra = planOf(snov, 'Custom Ultra');
+
+const VERIFIED_DEC18 = [starter, proS];
+const DROPDOWN_DEC08 = [proM, proL, ultra];
+const inc = (p: typeof starter, re: RegExp) => p.includes.find((i) => re.test(i)) ?? 'See official pricing';
+
+const faqs = [
+  {
+    q: 'How much does Snov.io cost?',
+    a: `As checked on ${CHECKED_LABEL} on snov.io/pricing, Snov.io has a renewable free Trial (${trial.monthly}), Starter at ${starter.monthly}/month (${starter.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(starter)))}/year) and Pro S at ${proS.monthly}/month (${proS.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(proS)))}/year), plus Custom Ultra (custom pricing). Higher Pro tiers (Pro M, Pro L, Ultra) sit behind an interactive dropdown and were last read on Dec 8, 2026 (${proM.monthly}, ${proL.monthly}, ${ultra.monthly} monthly)—verify them on Snov.io’s pricing page since Starter and Pro S increased.`,
+  },
+  {
+    q: 'Did Snov.io change its pricing recently?',
+    a: `Yes. Between our Dec 8, 2026 check and ${CHECKED_LABEL}, Starter increased from $39/month ($29.25 annually) to ${starter.monthly}/month (${starter.yearly} annually) while expanding from 1,000 to 1,500 credits, 75 to 100 enrichment tokens and 3 to unlimited warm-ups, plus 6,000 AI notetaker minutes via Jevu, unlimited MCP requests and AI Assistant. Pro S increased from $99/month ($74.25 annually) to ${proS.monthly}/month (${proS.yearly} annually) and adds 12,000 AI notetaker minutes via Jevu.`,
+  },
+  {
+    q: 'Does Snov.io charge per user or per email account?',
+    a: 'No. Every paid Sales Suite plan includes unlimited team seats, unlimited sender email accounts, unlimited monthly emails, unlimited follow-ups and unlimited email warm-ups. Plans are limited by monthly credits, contacted recipients and enrichment tokens instead.',
+  },
+  {
+    q: 'How much does Snov.io LinkedIn Automation cost?',
+    a: 'LinkedIn account slots are sold separately from Sales Suite plans at $69/month per slot billed monthly, or $55/month per slot billed annually (20% off). Snov.io’s FAQ notes volume and multi-period discounts up to 71% (as low as $20/month per slot). LinkedIn Automation has a 7-day free trial and can also be used standalone without a Sales Suite subscription.',
+  },
+  {
+    q: 'What is included in Snov.io’s free Trial plan?',
+    a: 'The Trial plan is $0 and renews every 30 days with 50 credits, 100 recipients, 25 enrichment tokens and 1 email warm-up slot. Integrations, bulk search, bulk verification, teamwork, email A/B testing, API & webhooks and data export are not available on Trial.',
+  },
+];
+---
+<ArticleLayout
+  title="Snov.io Pricing Explained (2026): Every Plan, Add-on & What You’ll Actually Pay"
+  seoTitle="Snov.io Pricing (2026): Plans, Add-ons & Real Costs"
+  description={`Snov.io Sales Suite plans checked ${CHECKED_LABEL}: Starter ${starter.monthly}/mo (${starter.yearly} annual), Pro S ${proS.monthly}/mo (${proS.yearly} annual), LinkedIn add-on $69/mo ($55 annual), Trial.`}
+  slug="snov-io-pricing"
+  type="guide"
+  tools={['snov']}
+  datePublished={CHECKED_ON}
+  dateModified={CHECKED_ON}
+  verdictChecked={CHECKED_ON}
+  faqs={faqs}
+>
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Snov.io’s official pricing page (<a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a>), in USD. <strong>Price update noted:</strong> Starter moved from $39 to {starter.monthly}/mo ({starter.yearly}/mo annual) and Pro S moved from $99 to {proS.monthly}/mo ({proS.yearly}/mo annual). Pro M, Pro L and Ultra sit behind an interactive dropdown on snov.io/pricing and were last read Dec 8, 2026—verify those tiers directly before buying.</p>
+
+  <p>Snov.io prices its Sales Suite by monthly credits, contacted recipients and enrichment tokens rather than per user seat: every paid plan includes unlimited team seats, unlimited sender email accounts, unlimited email warm-ups and unlimited monthly emails. LinkedIn automation is billed separately per LinkedIn account slot. Here is every tier, what changed on {CHECKED_LABEL}, monthly vs annual billing and what costs extra.</p>
+
+  <h2>Snov.io Sales Suite plan prices</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[44rem] text-left text-sm">
+      <caption class="sr-only">Snov.io Sales Suite plans and prices, checked {CHECKED_ON}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="px-3 py-2">Plan</th>
+          <th scope="col" class="px-3 py-2">Billed monthly</th>
+          <th scope="col" class="px-3 py-2">Billed annually (per month)</th>
+          <th scope="col" class="px-3 py-2">Credits</th>
+          <th scope="col" class="px-3 py-2">Recipients</th>
+          <th scope="col" class="px-3 py-2">Enrichment tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="px-3 py-2">Trial (renews monthly)</th>
+          <td class="px-3 py-2">{trial.monthly}</td>
+          <td class="px-3 py-2">{trial.yearly}</td>
+          <td class="px-3 py-2">{inc(trial, /credits/i)}</td>
+          <td class="px-3 py-2">{inc(trial, /recipients/i)}</td>
+          <td class="px-3 py-2">{inc(trial, /tokens/i)}</td>
+        </tr>
+        {VERIFIED_DEC18.map((p) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{p.name}</th>
+            <td class="px-3 py-2">{p.monthly}/mo</td>
+            <td class="px-3 py-2">{p.yearly}/mo</td>
+            <td class="px-3 py-2">{inc(p, /credits/i)}</td>
+            <td class="px-3 py-2">{inc(p, /recipients/i)}</td>
+            <td class="px-3 py-2">{inc(p, /tokens/i)}</td>
+          </tr>
+        ))}
+        {DROPDOWN_DEC08.map((p) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{p.name}*</th>
+            <td class="px-3 py-2">{p.monthly}/mo</td>
+            <td class="px-3 py-2">{p.yearly}/mo</td>
+            <td class="px-3 py-2">{inc(p, /credits/i)}</td>
+            <td class="px-3 py-2">{inc(p, /recipients/i)}</td>
+            <td class="px-3 py-2">{inc(p, /tokens/i)}</td>
+          </tr>
+        ))}
+        <tr>
+          <th scope="row" class="px-3 py-2">{customUltra.name}</th>
+          <td class="px-3 py-2">{customUltra.monthly}</td>
+          <td class="px-3 py-2">Custom</td>
+          <td class="px-3 py-2">{inc(customUltra, /credits/i)}</td>
+          <td class="px-3 py-2">{inc(customUltra, /recipients/i)}</td>
+          <td class="px-3 py-2">{inc(customUltra, /tokens/i)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-slate-600">*<strong>Dropdown tiers (Pro M, Pro L, Ultra):</strong> these three tiers require selecting an interactive dropdown on <code>snov.io/pricing</code> and were not re-read on {CHECKED_LABEL}. The figures shown above are our Dec 8, 2026 readings; because Starter and Pro S increased on {CHECKED_LABEL}, confirm Pro M, Pro L and Ultra on Snov.io’s pricing page before purchasing.</p>
+  <p>Both Starter and Pro S list unlimited team seats, unlimited sender accounts, unlimited warm-ups, unlimited monthly emails, unlimited prospect storage, unlimited MCP requests and AI Assistant. Starter includes 6,000 AI notetaker minutes (via Jevu), Pro S includes 12,000, and Custom Ultra includes 18,000 plus unused credits rollover.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="snov">See Snov.io plans</AffiliateLink></div>
+
+  <h2>What changed in Snov.io pricing ({CHECKED_LABEL})</h2>
+  <ul>
+    <li><strong>Starter:</strong> moved from $39/month ($29.25/month annual) on Dec 8, 2026 to {starter.monthly}/month ({starter.yearly}/month annual). At the same time, Starter expanded from 1,000 to 1,500 credits, 75 to 100 enrichment tokens and 3 email warm-ups to unlimited warm-ups, and added 6,000 AI notetaker minutes (via Jevu), unlimited MCP requests and AI Assistant.</li>
+    <li><strong>Pro S:</strong> moved from $99/month ($74.25/month annual) on Dec 8, 2026 to {proS.monthly}/month ({proS.yearly}/month annual), keeping 5,000 credits, 25,000 recipients and 150 enrichment tokens while adding 12,000 AI notetaker minutes (via Jevu).</li>
+    <li><strong>LinkedIn Automation add-on:</strong> unchanged at $69/month monthly or $55/month billed annually per LinkedIn account slot.</li>
+  </ul>
+
+  <h2>Monthly vs annual billing (Starter and Pro S)</h2>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[30rem] text-left text-sm">
+      <caption class="sr-only">Snov.io Starter and Pro S 12-month cost, monthly vs annual billing</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="px-3 py-2">Plan</th>
+          <th scope="col" class="px-3 py-2">12 months billed monthly</th>
+          <th scope="col" class="px-3 py-2">12 months billed annually</th>
+          <th scope="col" class="px-3 py-2">You save (25% off)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {VERIFIED_DEC18.map((p) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{p.name}</th>
+            <td class="px-3 py-2">{fmt(usd(p.monthly) * 12)}</td>
+            <td class="px-3 py-2">{fmt(Math.round(usd(p.yearly) * 12))}</td>
+            <td class="px-3 py-2">{fmt(Math.round(yearlySaving(p)))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Snov.io’s pricing toggle offers Monthly, 3-months (-5%) and Annual (“Save 25%”). The annual savings above match the “Save $147/year” (Starter) and “Save $357/year” (Pro S) badges displayed on Snov.io’s pricing page on {CHECKED_LABEL}.</p>
+
+  <h2>LinkedIn Automation add-on</h2>
+  <p>LinkedIn outreach is not included in the base Sales Suite price. Each LinkedIn account slot is purchased separately:</p>
+  <ul>
+    <li><strong>Monthly billing:</strong> $69/month per LinkedIn account slot.</li>
+    <li><strong>Annual billing:</strong> $55/month per LinkedIn account slot (20% off).</li>
+    <li><strong>Volume discounts &amp; trial:</strong> Snov.io’s FAQ says combining longer billing periods and bulk slots can discount slots up to 71% (as low as $20/month per slot). Every user gets a 7-day free trial of LinkedIn Automation, and you can subscribe to LinkedIn Automation standalone without a Sales Suite plan.</li>
+    <li><strong>Included safeguards:</strong> dedicated location-based proxy per slot, warm-up mode, automatic withdrawal of ignored requests, LinkedIn account rotation and shared team access.</li>
+  </ul>
+
+  <h2>Free Trial plan</h2>
+  <p>Snov.io’s Trial plan costs $0 and renews every 30 days with 50 credits, 100 recipients, 25 enrichment tokens and 1 email warm-up slot. You can test prospecting, verification, enrichment, warm-up, campaigns and the CRM, but integrations, bulk search, bulk verification, teamwork, email A/B testing, API &amp; webhooks and data export are excluded until you upgrade to a paid plan.</p>
+
+  <h2>How credits, recipients and enrichment tokens work</h2>
+  <ul>
+    <li><strong>Credits:</strong> 1 credit is spent per prospect search, email search or email verification. Unused credits expire every 30 days unless you are on an annual plan or keep auto-renewal enabled (when they can roll over).</li>
+    <li><strong>Recipients:</strong> 1 recipient is charged when you first contact a lead via email or LinkedIn; all follow-ups to that lead within the same billing period are free and unlimited. Unused recipients expire after 30 days and do not roll over.</li>
+    <li><strong>Enrichment tokens:</strong> plan tokens renew every 30 days (from 25 on Trial to 750 on Ultra/Custom Ultra). Purchased token packages stay valid for 90 days and stack.</li>
+  </ul>
+
+  <h2>Is Snov.io worth the price?</h2>
+  <p>Even after the December 2026 increase to {starter.monthly}/month ({starter.yearly}/month annual), Snov.io stays competitive for multi-person teams because it includes unlimited seats, unlimited warm-ups, lead finding and verification in one bill—whereas per-seat tools like Apollo multiply the cost for every rep. If you only need high-volume email sending and already have prospect lists, compare send-volume tools first. For features, pros and cons, read our <a href="/reviews/snov-io/">Snov.io review</a>.</p>
+  <p>Comparing options? See <a href="/snov-io-vs-apollo/">Snov.io vs Apollo</a>, <a href="/snov-io-vs-instantly/">Snov.io vs Instantly</a> and our <a href="/snov-io-alternatives-for-cold-email-teams/">Snov.io alternatives for cold email teams</a>. Pricing pages for other tools: <a href="/smartlead-pricing/">Smartlead pricing</a>, <a href="/lemlist-pricing/">lemlist pricing</a>, <a href="/saleshandy-pricing/">Saleshandy pricing</a> and <a href="/woodpecker-pricing/">Woodpecker pricing</a>.</p>
+  <div class="not-prose my-4"><AffiliateLink tool="snov">Try Snov.io free</AffiliateLink></div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Snov.io pricing: <a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a> — fetched {CHECKED_ON} (Starter, Pro S, Custom Ultra, Trial FAQ, LinkedIn Automation add-on and credits/recipients/tokens FAQ). Pro M, Pro L and Ultra sit behind an interactive dropdown and keep their Dec 8, 2026 readings with a note to verify on Snov.io’s site.</li>
+    <li>All prices are USD list prices; vendors can change them at any time. Annual 12-month totals are simple arithmetic on the listed per-month prices.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

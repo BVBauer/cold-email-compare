@@ -10,6 +10,9 @@ export const PRICING_PAGES_CHECKED_LABEL = 'Dec 14, 2026';
 /** /woodpecker-pricing/ (task #40): woodpecker.co/pricing/ fetched 2026-12-15. */
 export const WOODPECKER_PRICING_CHECKED = '2026-12-15';
 export const WOODPECKER_PRICING_CHECKED_LABEL = 'Dec 15, 2026';
+/** /snov-io-pricing/ (task #58): snov.io/pricing fetched 2026-12-18. */
+export const SNOV_PRICING_CHECKED = '2026-12-18';
+export const SNOV_PRICING_CHECKED_LABEL = 'Dec 18, 2026';
 
 export function planOf(tool: Tool, name: string): Plan {
   const p = tool.plans.find((x) => x.name === name);

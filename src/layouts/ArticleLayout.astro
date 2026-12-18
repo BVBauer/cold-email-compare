@@ -79,7 +79,7 @@ const calculators = LIVE_ARTICLES.filter((a) => a.type === 'tool');
 const toolReviews = type === 'review' ? [] : LIVE_ARTICLES.filter((a) => a.type === 'review' && a.tools.some((t) => tools.includes(t)));
 const otherVs = type === 'comparison' ? LIVE_ARTICLES.filter((a) => a.type === 'vs' && a.slug !== slug) : [];
 // Dedicated pricing pages (/<tool>-pricing/) for the tools on a comparison page, linked near the top.
-const pricingPages = type === 'comparison' ? tools.map((t) => LIVE_ARTICLES.find((a) => a.slug === `${t}-pricing`)).filter((a): a is (typeof LIVE_ARTICLES)[number] => !!a) : [];
+const pricingPages = type === 'comparison' ? tools.map((t) => LIVE_ARTICLES.find((a) => a.type === 'guide' && a.slug.endsWith('-pricing') && a.tools.includes(t))).filter((a): a is (typeof LIVE_ARTICLES)[number] => !!a) : [];
 
 const section = {
   comparison: { name: 'Comparisons', href: '/comparisons/', meta: 'vs' as const },

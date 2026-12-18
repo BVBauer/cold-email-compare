@@ -412,6 +412,81 @@ export const REVIEWS: ReviewEntry[] = [
       { label: 'Instantly pricing', url: 'https://instantly.ai/pricing' },
     ],
   },
+  {
+    slug: 'snov-io',
+    toolId: 'snov',
+    status: 'live',
+    title: 'Snov.io Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Snov.io review: updated Dec 2026 Sales Suite prices, credits, recipients, unlimited seats, LinkedIn add-on and renewable free Trial, from snov.io/pricing.',
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    checked: '2026-12-18',
+    verdict: {
+      summary: 'Snov.io bundles prospect finding, email verification, email warm-up, cold email sequences and a built-in CRM in one Sales Suite with unlimited team seats on every paid plan. Starter is $49 a month ($36.75 billed annually) for 1,500 credits and 5,000 recipients, and Pro S is $119 a month ($89.25 annually) for 5,000 credits and 25,000 recipients; LinkedIn automation is a separate $69/month ($55 annually) add-on per LinkedIn account slot. We have not run campaigns on Snov.io, so this verdict is based on its published plans and limits rather than deliverability testing.',
+      bestFor: [
+        'Small-to-midsize teams that want lead finding, email verification, warm-up and outreach in one subscription with unlimited team seats',
+        'Buyers who want a renewable free Trial plan (50 credits, 100 recipients, 25 enrichment tokens, 1 warm-up slot) to test the workflow before paying',
+        'Teams that prefer paying by credits and contacted recipients rather than per user seat',
+      ],
+      lessIdealFor: [
+        'High-volume senders who already have prospect lists and want the lowest cost per 100,000+ emails sent (Instantly, Smartlead and Saleshandy price by send volume)',
+        'Teams that want LinkedIn automation included in the base plan price (Snov.io bills LinkedIn account slots separately at $69/mo monthly or $55/mo annually per slot)',
+      ],
+    },
+    quickVerdict: {
+      overall: { tool: 'snov', reason: 'All-in-one prospecting, email verification, unlimited warm-ups and outreach with unlimited team seats: Starter is $49/mo ($36.75 annually) for 1,500 credits and 5,000 recipients, plus a renewable Free Trial.' },
+      starter: { tool: 'snov', reason: 'The renewable Free Trial plan ($0/mo: 50 credits, 100 recipients, 25 enrichment tokens, 1 warm-up slot) lets you test prospecting and campaigns before paying, though exports, integrations and A/B testing require a paid plan.' },
+      teams: { tool: 'snov', reason: 'Every paid Sales Suite plan includes unlimited team seats, unlimited sender accounts and shared credits, recipients and do-not-email lists—unlike per-seat tools such as Apollo.' },
+    },
+    compareWith: ['apollo', 'instantly', 'woodpecker', 'saleshandy'],
+    whoItsFor: [
+      { heading: 'Solo founders and small teams testing outbound', text: 'The renewable Trial plan ($0) gives 50 credits, 100 recipients, 25 enrichment tokens and 1 warm-up slot every 30 days, without exports, integrations or A/B testing. Moving to Starter ($49/month, $36.75 billed annually) unlocks 1,500 credits, 5,000 recipients, 100 enrichment tokens, unlimited warm-ups, unlimited sender slots, unlimited team seats and integrations.' },
+      { heading: 'Multi-rep teams sharing one lead and outreach stack', text: 'Because every paid plan includes unlimited team seats, a 4- or 5-person sales team can share Starter ($49/month) or Pro S ($119/month, $89.25 billed annually for 5,000 credits and 25,000 recipients) without paying a per-user multiplier.' },
+      { heading: 'Multichannel email + LinkedIn teams', text: 'Snov.io supports multichannel email and LinkedIn sequences, but each LinkedIn account slot is billed separately at $69/month ($55/month billed annually), with a 7-day free trial and volume discounts noted up to 71% (as low as $20/month per slot).' },
+    ],
+    features: [
+      { name: 'Prospecting and email verification', detail: 'Bulk prospect search, bulk company search, Chrome Email Finder and LinkedIn Prospect Finder extensions, and 7-tier email verification with bounce risk detection. Each prospect search or email verification spends 1 credit.' },
+      { name: 'Recipient-based cold email outreach', detail: 'Unlimited senders, unlimited monthly emails, unlimited follow-ups, unlimited campaigns, Unibox, A/B testing, dynamic personalization, spintax, mailbox rotation, provider matching and reply sentiment analysis. One recipient is charged on first contact; follow-ups in the same billing period are free.' },
+      { name: 'Unlimited warm-ups and deliverability tools', detail: 'Starter, Pro S and Custom Ultra all list unlimited email warm-ups, premium pool warm-up, specific domain warm-up, deliverability and placement checks, spam word checker, custom tracking domain, DNS checker, sender reputation check and blacklist checker.' },
+      { name: 'Unlimited team seats and shared workspace', detail: 'All paid Sales Suite plans include unlimited team seats, shared credits and recipients, team data access controls, team statistics, shared do-not-email lists and shared prospect notes.' },
+      { name: 'AI Assistant, MCP and Jevu call notetaker minutes', detail: 'Paid plans list an AI Assistant, unlimited MCP requests (connecting external AI assistants like Claude and ChatGPT to Snov.io), and AI call notetaker minutes via Jevu (6,000 minutes on Starter, 12,000 on Pro S, 18,000 on Custom Ultra).' },
+      { name: 'Built-in CRM and integrations', detail: 'Sales CRM with tasks, deal loss tracking and Google Calendar sync, plus unlimited export (paid plans), API & Webhooks, HubSpot and Pipedrive 2-way integrations, Zapier, Make, Calendly and n8n.' },
+      { name: 'LinkedIn Automation add-on', detail: 'Sold separately at $69/month monthly or $55/month annually per LinkedIn account slot (includes a dedicated local proxy, warm-up mode, automatic request withdrawal and a 7-day free trial). Can also be purchased standalone without a Sales Suite plan.' },
+    ],
+    pros: [
+      'Unlimited team seats, unlimited sender slots and unlimited email warm-ups on paid Sales Suite plans.',
+      'Combines prospecting, 7-tier email verification, enrichment tokens, outreach sequences and a built-in CRM in one subscription.',
+      'Renewable $0 Trial plan (50 credits, 100 recipients, 25 enrichment tokens, 1 warm-up slot) lets you inspect the tool before paying.',
+      'Follow-ups to a contacted recipient during the same billing period do not use extra recipient quota.',
+      'Annual billing cuts 25% off Starter ($36.75/mo, saving $147/year) and Pro S ($89.25/mo, saving $357/year).',
+    ],
+    cons: [
+      'List prices increased on December 18, 2026: Starter moved from $39 to $49/month ($29.25 to $36.75 annually) and Pro S moved from $99 to $119/month ($74.25 to $89.25 annually).',
+      'LinkedIn automation is not included in Sales Suite pricing—each LinkedIn account slot adds $69/month ($55/month annually).',
+      'Unused recipients expire after 30 days and do not roll over (unused credits can roll over on an annual plan or with auto-renewal).',
+      'Trial excludes integrations, bulk search, bulk verification, teamwork, A/B testing, API/webhooks and data export.',
+      'Higher Pro tiers (Pro M, Pro L, Ultra) sit behind an interactive dropdown on snov.io/pricing and were not re-read on December 18, 2026—verify those tiers directly before buying.',
+    ],
+    pricingNotes: [
+      'Starter ($49/mo monthly, $36.75/mo annual — Save $147/year), Pro S ($119/mo monthly, $89.25/mo annual — Save $357/year), Custom Ultra, Trial and LinkedIn Automation were read on https://snov.io/pricing on December 18, 2026.',
+      'Price change noted on December 18, 2026: Starter moved up from $39/mo ($29.25 annual) to $49/mo ($36.75 annual) while adding 1,500 credits (up from 1,000), 100 enrichment tokens (up from 75), unlimited warm-ups (up from 3), 6,000 AI notetaker minutes via Jevu, unlimited MCP requests and AI Assistant. Pro S moved up from $99/mo ($74.25 annual) to $119/mo ($89.25 annual) and adds 12,000 AI notetaker minutes via Jevu.',
+      'Pro M ($189/$141.75), Pro L ($369/$276.75) and Ultra ($738/$553.50) sit behind an interactive dropdown on snov.io/pricing; those figures were last read on December 8, 2026 and were not re-read on December 18, 2026. Because Starter and Pro S increased, confirm Pro M, Pro L and Ultra on Snov.io’s pricing page before buying.',
+      'LinkedIn Automation is billed separately at $69/month per LinkedIn slot ($55/month billed annually), with a 7-day free trial and volume discounts noted up to 71% (as low as $20/month per slot).',
+    ],
+    testing: 'We have not run live campaigns on Snov.io or tested its deliverability, email-finder accuracy or LinkedIn automation. This review is based on Snov.io’s published plans, limits and features read from snov.io/pricing on December 18, 2026, compared with the other cold email tools we track. Where a tier could not be re-read (Pro M, Pro L and Ultra behind the dropdown), we say so instead of guessing.',
+    faqs: [
+      { q: 'How much does Snov.io cost in 2026?', a: 'As checked on December 18, 2026, Snov.io offers a renewable free Trial ($0), Starter at $49/month ($36.75/month billed annually, saving $147/year) and Pro S at $119/month ($89.25/month billed annually, saving $357/year), plus Custom Ultra (custom pricing). Higher Pro tiers (Pro M, Pro L, Ultra) sit behind a dropdown and were last read on December 8, 2026 ($189, $369, $738 monthly)—verify them on snov.io/pricing since Starter and Pro S increased.' },
+      { q: 'Did Snov.io raise its prices?', a: 'Yes. Compared with our December 8, 2026 check, Starter moved from $39/month ($29.25 annually) to $49/month ($36.75 annually) while increasing credits from 1,000 to 1,500, enrichment tokens from 75 to 100 and warm-ups from 3 to unlimited. Pro S moved from $99/month ($74.25 annually) to $119/month ($89.25 annually).' },
+      { q: 'Does Snov.io charge per user or per mailbox?', a: 'No. Paid Sales Suite plans include unlimited team seats, unlimited sender email accounts and unlimited email warm-ups. Plans are capped by monthly credits, contacted recipients and enrichment tokens instead.' },
+      { q: 'Is LinkedIn automation included in Snov.io plans?', a: 'No. LinkedIn account slots are purchased separately at $69/month per slot billed monthly, or $55/month per slot billed annually (with volume discounts noted down to $20/month per slot). It includes a 7-day free trial and can also be used standalone without a Sales Suite plan.' },
+      { q: 'Does Snov.io have a free plan or free trial?', a: 'Yes. Snov.io’s Trial plan is $0 and renews every 30 days with 50 credits, 100 recipients, 25 enrichment tokens and 1 email warm-up slot. Integrations, bulk search/verification, teamwork, A/B testing, API/webhooks and data export are not included on Trial.' },
+      { q: 'What is the difference between credits and recipients in Snov.io?', a: 'Credits are used for prospecting and verification (1 credit per prospect search or email verification). Recipients are leads you contact in campaigns: 1 recipient is charged on first contact via email or LinkedIn, and all follow-ups to that lead during the same billing period are free.' },
+      { q: 'Do you earn a commission if I sign up through your link?', a: 'Yes. We use a Snov.io referral link, so we may earn a commission if you purchase through it, at no extra cost to you. Commissions do not affect the prices, limits or verdict we publish.' },
+    ],
+    sources: [
+      { label: 'Snov.io pricing', url: 'https://snov.io/pricing' },
+    ],
+  },
 ];
 
 export const reviewBySlug = (slug: string) => REVIEWS.find((r) => r.slug === slug);

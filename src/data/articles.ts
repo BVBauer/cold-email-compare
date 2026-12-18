@@ -163,6 +163,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['instantly'],
   },
   {
+    slug: 'reviews/snov-io',
+    title: 'Snov.io Review: Honest Pros, Cons & Real Pricing (2026)',
+    description: 'Snov.io Sales Suite prices, credits, recipients, unlimited seats, LinkedIn add-on and renewable free Trial, read from snov.io/pricing on December 18, 2026.',
+    date: '2026-12-18',
+    type: 'review',
+    tools: ['snov'],
+  },
+  {
     slug: 'gumroad-vs-etsy',
     title: 'Gumroad vs Etsy: Fees, Payouts & Which Is Better for Selling Digital Products (2026)',
     description: 'Gumroad vs Etsy for businesses selling digital products: fees per sale at $7, $17 and $27, payouts, sales-tax handling, audience and seller tools, from each platform’s official pages.',
@@ -296,6 +304,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     date: '2026-12-15',
     type: 'guide',
     tools: ['woodpecker'],
+  },
+  {
+    slug: 'snov-io-pricing',
+    title: 'Snov.io Pricing Explained (2026): Every Plan, Add-on & What You’ll Actually Pay',
+    description: 'Snov.io Trial, Starter ($49/mo), Pro S ($119/mo), Custom Ultra and LinkedIn Automation ($69/mo) checked Dec 18, 2026, plus annual savings and recent price changes.',
+    date: '2026-12-18',
+    type: 'guide',
+    tools: ['snov'],
   },
 
   {
