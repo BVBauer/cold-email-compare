@@ -46,7 +46,25 @@ const SEATS = 5;
 const apPro5Monthly = `$${(num(apPro.monthly) * SEATS).toLocaleString('en-US')}`;
 const apPro5Yearly = `$${(num(apPro.yearly ?? '0') * SEATS).toLocaleString('en-US')}`;
 
+const instEnt = plan(instantly, 'Enterprise');
+const apOrg = plan(apollo, 'Organization');
+const CHECKED_LABEL = 'Dec 17, 2026';
+const seat = (p: Plan) => (p.monthly === '$0' ? '$0' : p.monthly === 'Custom' ? 'Custom (see official pricing)' : `${p.monthly}/seat/mo monthly${p.yearly ? ` · ${p.yearly}/seat/mo billed yearly` : ''}`);
+const instCell = (p: Plan) => (p.monthly === 'Custom' ? 'Custom (see official pricing)' : `${p.monthly}/mo monthly${p.yearly ? ` · ${p.yearly}/mo billed yearly` : ''}`);
+// Side-by-side pricing rows (all figures from src/data/tools.ts; both official pricing pages re-read on 2026-12-17, no price changes).
+const sideBySide = [
+  { tier: 'Free', inst: null, instLimit: 'No free plan listed', ap: apFree, apLimit: `${apFreeCredits} (annual-billing view; 75 in the monthly view); ${apFreeDaily}` },
+  { tier: 'Entry paid', inst: instGrowth, instLimit: `${instGrowthEmails}; ${instGrowthContacts}`, ap: apBasic, apLimit: apBasicCredits },
+  { tier: 'Mid', inst: instHyper, instLimit: `${instHyperEmails}; ${instHyperContacts}`, ap: apPro, apLimit: `${apProCredits}; unlimited daily sends` },
+  { tier: 'High volume', inst: instLight, instLimit: `${instLightEmails}; ${includeMatching(instLight, /contact/i)}`, ap: apOrg, apLimit: 'Custom credits; custom volumes' },
+  { tier: 'Top tier', inst: instEnt, instLimit: includeMatching(instEnt, /emails/i), ap: null, apLimit: '' },
+];
+
 const faqs = [
+  {
+    q: 'What is the difference between Instantly and Apollo?',
+    a: `Instantly is a cold email sender priced by sending volume and uploaded contacts, with ${instantly.mailboxes.toLowerCase()}; its lead database is a separate Credits subscription. Apollo is a sales intelligence platform priced per seat around B2B contact data on credits, with email sequences included. Prices checked ${CHECKED_LABEL}.`,
+  },
   {
     q: 'Is Apollo a cold email tool like Instantly?',
     a: `Not exactly. Apollo is a sales intelligence platform: its plans are priced per seat and built around B2B contact data on credits, with email sequences included. Instantly is a cold email sender priced by send volume and uploaded contacts, with ${instantly.mailboxes.toLowerCase()}; its lead database is a separate Credits subscription.`,
@@ -96,6 +114,27 @@ const verdict = {
   verdict={verdict}
   verdictChecked={APOLLO_CHECKED}
 >
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on both official pricing pages (<a href={instantly.pricingUrl} rel="nofollow noopener">Instantly</a>, <a href={apollo.pricingUrl} rel="nofollow noopener">Apollo</a>). Prices are USD and can change at any time, so confirm on the vendor’s site before you buy.</p>
+
+  <h2>Side-by-side pricing</h2>
+  <p>Instantly prices its Outreach plans by sending volume; Apollo prices per seat and includes contact data credits. Here are their plans lined up from free to top tier (checked {CHECKED_LABEL}).</p>
+  <div class="overflow-x-auto rounded-lg border border-slate-200">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <caption class="sr-only">Instantly and Apollo plan prices side by side, checked {CHECKED_LABEL}</caption>
+      <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tier</th><th scope="col" class="px-3 py-2">Instantly</th><th scope="col" class="px-3 py-2">Apollo</th></tr></thead>
+      <tbody class="divide-y divide-slate-200">
+        {sideBySide.map((r) => (
+          <tr>
+            <th scope="row" class="px-3 py-2">{r.tier}</th>
+            <td class="px-3 py-2">{r.inst ? (<><strong>{r.inst.name}</strong>: {instCell(r.inst)}<br /><span class="text-slate-500">{r.instLimit}</span></>) : <span class="text-slate-500">{r.instLimit}</span>}</td>
+            <td class="px-3 py-2">{r.ap ? (<><strong>{r.ap.name}</strong>: {seat(r.ap)}<br /><span class="text-slate-500">{r.apLimit}</span></>) : <span class="text-slate-500">No higher published tier</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm">Instantly’s Outreach prices are per plan; its pricing page does not list them per seat. Apollo’s prices are per seat per month, and all seats on an account must be on the same plan. Instantly sells lead data and AI as a separate Credits subscription ({instantly.leadData}); Apollo includes contact data credits on every plan.</p>
+
   <p>These two are different kinds of tool. Instantly is a cold email sender priced by volume. Apollo is a data and sales-intelligence platform with per-seat pricing and credits, and it includes email sequences. Many teams compare them because both can run outbound email; the right choice depends on whether you need the data or the sending more.</p>
 
   <h2>Instantly vs Apollo at a glance</h2>
