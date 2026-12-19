@@ -1,0 +1,118 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import { planOf, usd, fmt, yearlySaving, INSTANTLY_APOLLO_PRICING_CHECKED as CHECKED_ON, INSTANTLY_APOLLO_PRICING_CHECKED_LABEL as CHECKED_LABEL } from '../lib/pricingPages';
+
+const apollo = toolById('apollo');
+const free = planOf(apollo, 'Free');
+const basic = planOf(apollo, 'Basic');
+const pro = planOf(apollo, 'Professional');
+const org = planOf(apollo, 'Organization');
+const PAID_PLANS = [basic, pro];
+
+const SEATS = 5;
+const basic5Mo = fmt(usd(basic.monthly) * SEATS);
+const basic5Yr = fmt(usd(basic.yearly) * SEATS);
+const pro5Mo = fmt(usd(pro.monthly) * SEATS);
+const pro5Yr = fmt(usd(pro.yearly) * SEATS);
+
+const faqs = [
+  {
+    q: 'How much does Apollo.io cost in December 2026?',
+    a: `As checked on ${CHECKED_LABEL} on apollo.io/pricing, Apollo has a Free plan ($0), Basic at ${basic.monthly}/seat/month (${basic.yearly}/seat/month billed annually, saving ${fmt(Math.round(yearlySaving(basic)))}/seat/year), Professional at ${pro.monthly}/seat/month (${pro.yearly}/seat/month billed annually, saving ${fmt(Math.round(yearlySaving(pro)))}/seat/year), and custom-priced Organization (billed annually).`,
+  },
+  {
+    q: 'Can different users on an Apollo account be on different plans?',
+    a: 'No. Apollo’s pricing FAQ states that all seats on an account must be on the same plan—you cannot mix Basic and Professional seats in one workspace.',
+  },
+  {
+    q: 'Do unused Apollo credits roll over?',
+    a: 'No. Credits are pooled across the team and granted upfront at the start of each billing cycle, and unused credits expire at the end of the cycle without rolling over.',
+  },
+  {
+    q: 'Does Apollo have a free plan or free trial?',
+    a: 'Yes. Apollo offers a free-forever plan (900 credits/seat/year granted monthly) and a 14-day free trial on Professional (with credits and access to most features; 75 trial credits per the FAQ).',
+  },
+];
+---
+<ArticleLayout
+  title="Apollo.io Pricing Explained (Dec 2026): Plans, Credits & Per-Seat Cost"
+  description={`Apollo.io pricing checked ${CHECKED_LABEL}: Free ($0), Basic (${basic.monthly}/seat mo, ${basic.yearly} yr), Professional (${pro.monthly}/seat mo, ${pro.yearly} yr), credits and team math.`}
+  slug="apollo-pricing"
+  type="guide"
+  tools={['apollo']}
+  datePublished="2026-12-19"
+  dateModified="2026-12-19"
+  faqs={faqs}
+>
+  <p>
+    Apollo.io combines a B2B contact database with email sequencing, priced <strong>per seat per month</strong>. Unlike flat-rate sending platforms, every user seat adds a full license fee and all seats on an account must be on the same tier. All figures below were checked on <a href={apollo.pricingUrl} rel="nofollow noopener">apollo.io/pricing</a> on {CHECKED_LABEL}.
+  </p>
+
+  <h2>Apollo plans at a glance</h2>
+  <div class="not-prose my-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Apollo.io plans (USD per seat), checked {CHECKED_ON}</caption>
+      <thead class="bg-slate-100 text-slate-700">
+        <tr>
+          <th scope="col" class="px-3 py-2">Plan</th>
+          <th scope="col" class="px-3 py-2">Monthly (/seat)</th>
+          <th scope="col" class="px-3 py-2">Billed yearly (/seat/mo)</th>
+          <th scope="col" class="px-3 py-2">Yearly saving (/seat)</th>
+          <th scope="col" class="px-3 py-2">Key limits</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr>
+          <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{free.name}</th>
+          <td class="px-3 py-2">{free.monthly}</td>
+          <td class="px-3 py-2">{free.yearly}</td>
+          <td class="px-3 py-2">—</td>
+          <td class="px-3 py-2">900 credits/yr (granted monthly), 2 sequences, 1 Gmail mailbox, 250 emails/day</td>
+        </tr>
+        {PAID_PLANS.map((p) => (
+          <tr>
+            <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-3 py-2">{p.monthly}</td>
+            <td class="px-3 py-2">{p.yearly}</td>
+            <td class="px-3 py-2">{fmt(Math.round(yearlySaving(p)))}/yr</td>
+            <td class="px-3 py-2">{p.includes.slice(1, 5).join('; ')}</td>
+          </tr>
+        ))}
+        <tr>
+          <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{org.name}</th>
+          <td class="px-3 py-2">{org.monthly}</td>
+          <td class="px-3 py-2">{org.yearly}</td>
+          <td class="px-3 py-2">—</td>
+          <td class="px-3 py-2">{org.includes.slice(0, 3).join('; ')}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How Apollo’s per-seat &amp; credit math works</h2>
+  <ul>
+    <li><strong>Same-plan workspace rule:</strong> Every seat on an account must be on the same plan. You cannot keep admins on Basic and SDRs on Professional.</li>
+    <li><strong>Worked {SEATS}-seat example:</strong> A {SEATS}-person team pays <strong>{basic5Mo}/month</strong> monthly ({basic5Yr}/month billed yearly) on Basic, or <strong>{pro5Mo}/month</strong> monthly ({pro5Yr}/month billed yearly) on Professional.</li>
+    <li><strong>Credits do not roll over:</strong> Credits are pooled across the team and granted upfront each billing cycle (e.g., 30,000/seat/year on annual Basic; 48,000/seat/year on annual Professional), and unused credits expire at cycle end.</li>
+    <li><strong>Mailbox &amp; daily send caps:</strong> Free and Basic allow 1 mailbox per user and 250 emails/day. Professional unlocks unlimited Google/Microsoft mailboxes + 5 SMTP mailboxes per user and unlimited daily sends.</li>
+  </ul>
+
+  <h2>Is Apollo worth the price?</h2>
+  <p>
+    Apollo is strong value when your team needs B2B contact data, enrichment and sequences in one tool—start on the Free plan to test data coverage in your niche before paying. If you already have lead lists and mainly need high-volume sending across many mailboxes without per-seat multiplication, compare it with <a href="/instantly-pricing/">Instantly pricing</a> or <a href="/smartlead-pricing/">Smartlead pricing</a>.
+  </p>
+  <p>
+    Comparing options? See <a href="/instantly-vs-apollo/">Instantly vs Apollo</a>, <a href="/snov-io-vs-apollo/">Snov.io vs Apollo</a> and <a href="/apollo-alternatives-for-cold-email-outreach/">Apollo alternatives for cold email outreach</a>. Pricing pages for other tools: <a href="/instantly-pricing/">Instantly pricing</a>, <a href="/smartlead-pricing/">Smartlead pricing</a>, <a href="/lemlist-pricing/">lemlist pricing</a>, <a href="/saleshandy-pricing/">Saleshandy pricing</a>, <a href="/woodpecker-pricing/">Woodpecker pricing</a> and <a href="/snov-io-pricing/">Snov.io pricing</a>.
+  </p>
+  <div class="not-prose my-4"><AffiliateLink tool="apollo">See Apollo plans</AffiliateLink></div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Apollo pricing: <a href={apollo.pricingUrl} rel="nofollow noopener">{apollo.pricingUrl}</a> — checked {CHECKED_ON}.</li>
+    <li>Prices are USD list prices per seat. Yearly figures are the effective per-month price billed annually. Savings and team totals are our arithmetic on the published prices.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

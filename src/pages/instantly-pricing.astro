@@ -1,0 +1,111 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import { planOf, usd, fmt, yearlySaving, INSTANTLY_APOLLO_PRICING_CHECKED as CHECKED_ON, INSTANTLY_APOLLO_PRICING_CHECKED_LABEL as CHECKED_LABEL } from '../lib/pricingPages';
+
+const inst = toolById('instantly');
+const growth = planOf(inst, 'Growth');
+const hyper = planOf(inst, 'Hypergrowth');
+const light = planOf(inst, 'Light Speed');
+const ent = planOf(inst, 'Enterprise');
+const PAID_PLANS = [growth, hyper, light];
+
+const faqs = [
+  {
+    q: 'How much does Instantly cost in December 2026?',
+    a: `As checked on ${CHECKED_LABEL} on instantly.ai/pricing, Instantly Outreach plans cost ${growth.monthly}/month for Growth (${growth.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(growth)))}/year), ${hyper.monthly}/month for Hypergrowth (${hyper.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(hyper)))}/year), and ${light.monthly}/month for Light Speed (${light.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(light)))}/year), plus custom Enterprise pricing.`,
+  },
+  {
+    q: 'Does Instantly charge per seat or per email account?',
+    a: 'No. Instantly’s Outreach plans are priced per plan with unlimited connected email accounts and unlimited warmup on every tier—there is no per-mailbox fee.',
+  },
+  {
+    q: 'Are leads included in Instantly’s Outreach plans?',
+    a: 'No. Outreach plans cover sending, warmup and campaign management. Access to Instantly’s 450M+ B2B lead database requires a separate Credits (SuperSearch) subscription starting at $47/month.',
+  },
+  {
+    q: 'Does Instantly have a free plan or free trial?',
+    a: 'Instantly’s official pricing page does not list a free plan or free trial. Verify current onboarding offers directly on instantly.ai/pricing before subscribing.',
+  },
+];
+---
+<ArticleLayout
+  title="Instantly Pricing Explained (Dec 2026): Plans, Limits & Real Cost"
+  description={`Instantly Outreach pricing checked ${CHECKED_LABEL}: Growth (${growth.monthly}/mo), Hypergrowth (${hyper.monthly}/mo), Light Speed (${light.monthly}/mo), annual savings and separate lead-credit costs.`}
+  slug="instantly-pricing"
+  type="guide"
+  tools={['instantly']}
+  datePublished="2026-12-19"
+  dateModified="2026-12-19"
+  faqs={faqs}
+>
+  <p>
+    Instantly sells cold email sending under its <strong>Outreach</strong> plans, priced per plan rather than per seat or per inbox. Every Outreach tier includes unlimited email accounts and unlimited warmup, while lead data is sold separately. All figures below were checked on <a href={inst.pricingUrl} rel="nofollow noopener">instantly.ai/pricing</a> on {CHECKED_LABEL}.
+  </p>
+
+  <h2>Instantly Outreach plans at a glance</h2>
+  <div class="not-prose my-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <caption class="sr-only">Instantly Outreach plans (USD), checked {CHECKED_ON}</caption>
+      <thead class="bg-slate-100 text-slate-700">
+        <tr>
+          <th scope="col" class="px-3 py-2">Plan</th>
+          <th scope="col" class="px-3 py-2">Monthly</th>
+          <th scope="col" class="px-3 py-2">Billed yearly (/mo)</th>
+          <th scope="col" class="px-3 py-2">Yearly saving</th>
+          <th scope="col" class="px-3 py-2">Key limits</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {PAID_PLANS.map((p) => (
+          <tr>
+            <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-3 py-2">{p.monthly}</td>
+            <td class="px-3 py-2">{p.yearly}</td>
+            <td class="px-3 py-2">{fmt(Math.round(yearlySaving(p)))}/yr</td>
+            <td class="px-3 py-2">{p.includes.slice(0, 3).join('; ')}</td>
+          </tr>
+        ))}
+        <tr>
+          <th scope="row" class="px-3 py-2 font-semibold text-slate-900">{ent.name}</th>
+          <td class="px-3 py-2">{ent.monthly}</td>
+          <td class="px-3 py-2">Custom</td>
+          <td class="px-3 py-2">—</td>
+          <td class="px-3 py-2">{ent.includes.slice(0, 3).join('; ')}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What costs extra on top of Outreach</h2>
+  <ul>
+    <li><strong>Lead database (Credits / SuperSearch):</strong> Instantly’s 450M+ B2B contact database is billed separately starting at $47/month. If you already bring your own verified CSVs, you do not need it.</li>
+    <li><strong>Domains and mailboxes:</strong> Unlimited connected accounts are included, but you still pay Google Workspace, Microsoft 365, or a done-for-you inbox provider for the sending mailboxes themselves.</li>
+    <li><strong>Built-in CRM:</strong> Integrated with Unibox starting on Hypergrowth ({hyper.monthly}/month), not Growth.</li>
+  </ul>
+
+  <h2>Which Instantly plan fits your volume?</h2>
+  <ul>
+    <li><strong>Growth ({growth.monthly}/mo, {growth.yearly}/mo yearly):</strong> Solo founders and small tests sending up to 5,000 emails/month across up to 1,000 uploaded contacts.</li>
+    <li><strong>Hypergrowth ({hyper.monthly}/mo, {hyper.yearly}/mo yearly):</strong> Active outbound teams needing 125,000 emails/month, 25,000 uploaded contacts, premium live support and the built-in CRM.</li>
+    <li><strong>Light Speed ({light.monthly}/mo, {light.yearly}/mo yearly):</strong> High-volume senders and agencies needing 500,000 emails/month, 100,000 uploaded contacts and SISR (server &amp; IP sharding and rotation).</li>
+  </ul>
+
+  <h2>Is Instantly worth the price?</h2>
+  <p>
+    For pure email sending volume across many mailboxes, Instantly’s flat per-plan pricing is straightforward—especially compared with per-seat tools like <a href="/apollo-pricing/">Apollo</a>. Just remember to budget for lead data separately if you do not already have lists.
+  </p>
+  <p>
+    Comparing options? See <a href="/instantly-vs-apollo/">Instantly vs Apollo</a>, <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a>, <a href="/instantly-vs-lemlist/">Instantly vs lemlist</a>, <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a>, <a href="/saleshandy-vs-instantly/">Saleshandy vs Instantly</a>, <a href="/snov-io-vs-instantly/">Snov.io vs Instantly</a> and <a href="/instantly-alternatives-for-agencies/">Instantly alternatives for agencies</a>. Pricing pages for other tools: <a href="/apollo-pricing/">Apollo pricing</a>, <a href="/smartlead-pricing/">Smartlead pricing</a>, <a href="/lemlist-pricing/">lemlist pricing</a>, <a href="/saleshandy-pricing/">Saleshandy pricing</a>, <a href="/woodpecker-pricing/">Woodpecker pricing</a> and <a href="/snov-io-pricing/">Snov.io pricing</a>.
+  </p>
+  <div class="not-prose my-4"><AffiliateLink tool="instantly">See Instantly plans</AffiliateLink></div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    <li>Instantly pricing: <a href={inst.pricingUrl} rel="nofollow noopener">{inst.pricingUrl}</a> — checked {CHECKED_ON}.</li>
+    <li>Prices are USD list prices. Yearly figures are the effective per-month price billed annually. Savings are our arithmetic on the published prices.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>

@@ -53,3 +53,5 @@
 - [Price change log](https://plainsightreviews.com/price-changes/)
 - [About PlainSight Reviews](https://plainsightreviews.com/about/)
 - [Affiliate disclosure](https://plainsightreviews.com/affiliate-disclosure/)
+- [Instantly Pricing Explained (Dec 2026)](https://plainsightreviews.com/instantly-pricing/): Growth, Hypergrowth, Light Speed and Enterprise plans, annual savings and lead-credit add-on costs.
+- [Apollo.io Pricing Explained (Dec 2026)](https://plainsightreviews.com/apollo-pricing/): Free, Basic, Professional and Organization per-seat pricing, credits and team math.
