@@ -14,18 +14,17 @@ const proL = planOf(snov, 'Pro L');
 const ultra = planOf(snov, 'Ultra');
 const customUltra = planOf(snov, 'Custom Ultra');
 
-const VERIFIED_DEC18 = [starter, proS];
-const DROPDOWN_DEC08 = [proM, proL, ultra];
+const PAID_PLANS = [starter, proS, proM, proL, ultra];
 const inc = (p: typeof starter, re: RegExp) => p.includes.find((i) => re.test(i)) ?? 'See official pricing';
 
 const faqs = [
   {
     q: 'How much does Snov.io cost?',
-    a: `As checked on ${CHECKED_LABEL} on snov.io/pricing, Snov.io has a renewable free Trial (${trial.monthly}), Starter at ${starter.monthly}/month (${starter.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(starter)))}/year) and Pro S at ${proS.monthly}/month (${proS.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(proS)))}/year), plus Custom Ultra (custom pricing). Higher Pro tiers (Pro M, Pro L, Ultra) sit behind an interactive dropdown and were last read on Dec 8, 2026 (${proM.monthly}, ${proL.monthly}, ${ultra.monthly} monthly)—verify them on Snov.io’s pricing page since Starter and Pro S increased.`,
+    a: `As checked on ${CHECKED_LABEL} on snov.io/pricing, Snov.io has a renewable free Trial (${trial.monthly}), Starter at ${starter.monthly}/month (${starter.yearly}/month billed annually, saving ${fmt(Math.round(yearlySaving(starter)))}/year), Pro S at ${proS.monthly}/month (${proS.yearly} annually), Pro M at ${proM.monthly}/month (${proM.yearly} annually), Pro L at ${proL.monthly}/month (${proL.yearly} annually) and Pro Ultra at ${ultra.monthly}/month (${ultra.yearly} annually), plus Custom Ultra (custom pricing).`,
   },
   {
     q: 'Did Snov.io change its pricing recently?',
-    a: `Yes. Between our Dec 8, 2026 check and ${CHECKED_LABEL}, Starter increased from $39/month ($29.25 annually) to ${starter.monthly}/month (${starter.yearly} annually) while expanding from 1,000 to 1,500 credits, 75 to 100 enrichment tokens and 3 to unlimited warm-ups, plus 6,000 AI notetaker minutes via Jevu, unlimited MCP requests and AI Assistant. Pro S increased from $99/month ($74.25 annually) to ${proS.monthly}/month (${proS.yearly} annually) and adds 12,000 AI notetaker minutes via Jevu.`,
+    a: `Yes. Between our Dec 8, 2026 check and ${CHECKED_LABEL}, all five self-serve paid tiers increased: Starter moved from $39 to ${starter.monthly}/month (${starter.yearly} annually) while expanding credits, tokens and warm-ups; Pro S moved from $99 to ${proS.monthly}/month (${proS.yearly} annually); Pro M moved from $189 to ${proM.monthly}/month (${proM.yearly} annually); Pro L moved from $369 to ${proL.monthly}/month (${proL.yearly} annually); and Pro Ultra moved from $738 to ${ultra.monthly}/month (${ultra.yearly} annually).`,
   },
   {
     q: 'Does Snov.io charge per user or per email account?',
@@ -48,12 +47,12 @@ const faqs = [
   slug="snov-io-pricing"
   type="guide"
   tools={['snov']}
-  datePublished={CHECKED_ON}
+  datePublished="2026-12-18"
   dateModified={CHECKED_ON}
   verdictChecked={CHECKED_ON}
   faqs={faqs}
 >
-  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Snov.io’s official pricing page (<a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a>), in USD. <strong>Price update noted:</strong> Starter moved from $39 to {starter.monthly}/mo ({starter.yearly}/mo annual) and Pro S moved from $99 to {proS.monthly}/mo ({proS.yearly}/mo annual). Pro M, Pro L and Ultra sit behind an interactive dropdown on snov.io/pricing and were last read Dec 8, 2026—verify those tiers directly before buying.</p>
+  <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Snov.io’s official pricing page (<a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a>), in USD. <strong>December 2026 price updates verified across all tiers:</strong> Starter {starter.monthly}/mo ({starter.yearly} annual), Pro S {proS.monthly}/mo ({proS.yearly} annual), Pro M {proM.monthly}/mo ({proM.yearly} annual), Pro L {proL.monthly}/mo ({proL.yearly} annual) and Pro Ultra {ultra.monthly}/mo ({ultra.yearly} annual).</p>
 
   <p>Snov.io prices its Sales Suite by monthly credits, contacted recipients and enrichment tokens rather than per user seat: every paid plan includes unlimited team seats, unlimited sender email accounts, unlimited email warm-ups and unlimited monthly emails. LinkedIn automation is billed separately per LinkedIn account slot. Here is every tier, what changed on {CHECKED_LABEL}, monthly vs annual billing and what costs extra.</p>
 
@@ -80,19 +79,9 @@ const faqs = [
           <td class="px-3 py-2">{inc(trial, /recipients/i)}</td>
           <td class="px-3 py-2">{inc(trial, /tokens/i)}</td>
         </tr>
-        {VERIFIED_DEC18.map((p) => (
+        {PAID_PLANS.map((p) => (
           <tr>
-            <th scope="row" class="px-3 py-2">{p.name}</th>
-            <td class="px-3 py-2">{p.monthly}/mo</td>
-            <td class="px-3 py-2">{p.yearly}/mo</td>
-            <td class="px-3 py-2">{inc(p, /credits/i)}</td>
-            <td class="px-3 py-2">{inc(p, /recipients/i)}</td>
-            <td class="px-3 py-2">{inc(p, /tokens/i)}</td>
-          </tr>
-        ))}
-        {DROPDOWN_DEC08.map((p) => (
-          <tr>
-            <th scope="row" class="px-3 py-2">{p.name}*</th>
+            <th scope="row" class="px-3 py-2">{p.name === 'Ultra' ? 'Pro Ultra' : p.name}</th>
             <td class="px-3 py-2">{p.monthly}/mo</td>
             <td class="px-3 py-2">{p.yearly}/mo</td>
             <td class="px-3 py-2">{inc(p, /credits/i)}</td>
@@ -111,21 +100,21 @@ const faqs = [
       </tbody>
     </table>
   </div>
-  <p class="text-sm text-slate-600">*<strong>Dropdown tiers (Pro M, Pro L, Ultra):</strong> these three tiers require selecting an interactive dropdown on <code>snov.io/pricing</code> and were not re-read on {CHECKED_LABEL}. The figures shown above are our Dec 8, 2026 readings; because Starter and Pro S increased on {CHECKED_LABEL}, confirm Pro M, Pro L and Ultra on Snov.io’s pricing page before purchasing.</p>
-  <p>Both Starter and Pro S list unlimited team seats, unlimited sender accounts, unlimited warm-ups, unlimited monthly emails, unlimited prospect storage, unlimited MCP requests and AI Assistant. Starter includes 6,000 AI notetaker minutes (via Jevu), Pro S includes 12,000, and Custom Ultra includes 18,000 plus unused credits rollover.</p>
+  <p>Every paid Sales Suite tier (Starter through Pro Ultra) lists unlimited team seats, unlimited sender accounts, unlimited warm-ups, unlimited monthly emails, unlimited prospect storage, unlimited MCP requests and AI Assistant. AI notetaker minutes (via Jevu) scale from 6,000 on Starter to 12,000 on Pro S and Pro M, and 18,000 on Pro L, Pro Ultra and Custom Ultra (which also adds unused credits rollover).</p>
   <div class="not-prose my-4"><AffiliateLink tool="snov">See Snov.io plans</AffiliateLink></div>
 
   <h2>What changed in Snov.io pricing ({CHECKED_LABEL})</h2>
   <ul>
     <li><strong>Starter:</strong> moved from $39/month ($29.25/month annual) on Dec 8, 2026 to {starter.monthly}/month ({starter.yearly}/month annual). At the same time, Starter expanded from 1,000 to 1,500 credits, 75 to 100 enrichment tokens and 3 email warm-ups to unlimited warm-ups, and added 6,000 AI notetaker minutes (via Jevu), unlimited MCP requests and AI Assistant.</li>
     <li><strong>Pro S:</strong> moved from $99/month ($74.25/month annual) on Dec 8, 2026 to {proS.monthly}/month ({proS.yearly}/month annual), keeping 5,000 credits, 25,000 recipients and 150 enrichment tokens while adding 12,000 AI notetaker minutes (via Jevu).</li>
-    <li><strong>LinkedIn Automation add-on:</strong> unchanged at $69/month monthly or $55/month billed annually per LinkedIn account slot.</li>
+    <li><strong>Pro M, Pro L and Pro Ultra (verified Dec 21, 2026):</strong> Pro M moved from $189 to {proM.monthly}/month ({proM.yearly}/month annual; 12,000 Jevu minutes), Pro L moved from $369 to {proL.monthly}/month ({proL.yearly}/month annual; 18,000 Jevu minutes) and Pro Ultra moved from $738 to {ultra.monthly}/month ({ultra.yearly}/month annual; 18,000 Jevu minutes).</li>
+    <li><strong>LinkedIn Automation add-on:</strong> unchanged at $69/month monthly or $55/month billed annually for 1 LinkedIn account slot, with volume tiers down to $25/month monthly ($20/month annual) at 50+ slots.</li>
   </ul>
 
-  <h2>Monthly vs annual billing (Starter and Pro S)</h2>
+  <h2>Monthly vs annual billing (all paid tiers)</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
     <table class="w-full min-w-[30rem] text-left text-sm">
-      <caption class="sr-only">Snov.io Starter and Pro S 12-month cost, monthly vs annual billing</caption>
+      <caption class="sr-only">Snov.io paid plans 12-month cost, monthly vs annual billing</caption>
       <thead>
         <tr>
           <th scope="col" class="px-3 py-2">Plan</th>
@@ -135,9 +124,9 @@ const faqs = [
         </tr>
       </thead>
       <tbody>
-        {VERIFIED_DEC18.map((p) => (
+        {PAID_PLANS.map((p) => (
           <tr>
-            <th scope="row" class="px-3 py-2">{p.name}</th>
+            <th scope="row" class="px-3 py-2">{p.name === 'Ultra' ? 'Pro Ultra' : p.name}</th>
             <td class="px-3 py-2">{fmt(usd(p.monthly) * 12)}</td>
             <td class="px-3 py-2">{fmt(Math.round(usd(p.yearly) * 12))}</td>
             <td class="px-3 py-2">{fmt(Math.round(yearlySaving(p)))}</td>
@@ -146,7 +135,7 @@ const faqs = [
       </tbody>
     </table>
   </div>
-  <p>Snov.io’s pricing toggle offers Monthly, 3-months (-5%) and Annual (“Save 25%”). The annual savings above match the “Save $147/year” (Starter) and “Save $357/year” (Pro S) badges displayed on Snov.io’s pricing page on {CHECKED_LABEL}.</p>
+  <p>Snov.io’s pricing toggle offers Monthly, 3-months (-5%) and Annual (“Save 25%”). The annual savings above match the “Save $147/year” (Starter), “Save $357/year” (Pro S), “Save $657/year” (Pro M), “Save $1,257/year” (Pro L) and “Save $2,397/year” (Pro Ultra) badges displayed on Snov.io’s pricing page on {CHECKED_LABEL}.</p>
 
   <h2>LinkedIn Automation add-on</h2>
   <p>LinkedIn outreach is not included in the base Sales Suite price. Each LinkedIn account slot is purchased separately:</p>
@@ -174,7 +163,7 @@ const faqs = [
 
   <h2>Sources and methodology</h2>
   <ul>
-    <li>Snov.io pricing: <a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a> — fetched {CHECKED_ON} (Starter, Pro S, Custom Ultra, Trial FAQ, LinkedIn Automation add-on and credits/recipients/tokens FAQ). Pro M, Pro L and Ultra sit behind an interactive dropdown and keep their Dec 8, 2026 readings with a note to verify on Snov.io’s site.</li>
+    <li>Snov.io pricing: <a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a> — browser-verified {CHECKED_ON} across all billing toggles (Monthly, 3-months, Annual) and all Pro tier buttons (Starter, Pro S, Pro M, Pro L, Pro Ultra, Custom Ultra), Trial FAQ, LinkedIn Automation add-on and Phone &amp; Data Enrichment add-on.</li>
     <li>All prices are USD list prices; vendors can change them at any time. Annual 12-month totals are simple arithmetic on the listed per-month prices.</li>
   </ul>
   <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>

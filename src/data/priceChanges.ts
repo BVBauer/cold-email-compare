@@ -14,6 +14,18 @@ export interface PriceChange {
 
 export const PRICE_CHANGES: PriceChange[] = [
   {
+    date: '2026-12-21', toolId: 'snov', kind: 'change', commit: 'HEAD', source: 'https://snov.io/pricing',
+    summary: 'Browser audit of Snov.io’s Pro tier buttons confirmed higher list prices on Pro M, Pro L and Pro Ultra (previously last read 2026-12-08), alongside unlimited monthly emails and Jevu AI notetaker minutes (12,000 on Pro M; 18,000 on Pro L and Pro Ultra). Starter and Pro S matched 2026-12-18.',
+    rows: [
+      { plan: 'Pro M', field: 'Monthly', before: '$189', after: '$219' },
+      { plan: 'Pro M', field: 'Yearly, per month', before: '$141.75', after: '$164.25' },
+      { plan: 'Pro L', field: 'Monthly', before: '$369', after: '$419' },
+      { plan: 'Pro L', field: 'Yearly, per month', before: '$276.75', after: '$314.25' },
+      { plan: 'Pro Ultra (Ultra)', field: 'Monthly', before: '$738', after: '$799' },
+      { plan: 'Pro Ultra (Ultra)', field: 'Yearly, per month', before: '$553.50', after: '$599.25' },
+    ],
+  },
+  {
     date: '2026-12-18', toolId: 'snov', kind: 'change', commit: 'HEAD', source: 'https://snov.io/pricing',
     summary: 'Starter and Pro S list prices increased while Starter limits expanded (1,500 credits, 100 enrichment tokens, unlimited warm-ups, plus Jevu AI notetaker minutes, MCP requests and AI Assistant). Pro M, Pro L and Ultra sit behind an interactive dropdown and were not re-read on 2026-12-18 (verify on snov.io/pricing).',
     rows: [

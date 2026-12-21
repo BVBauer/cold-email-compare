@@ -4,7 +4,7 @@ import ProsCons from '../components/ProsCons.astro';
 import PricingTable from '../components/PricingTable.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import { toolById, checkedOf } from '../data/tools';
-const SNOV_CHECKED = checkedOf('snov'); // Snov.io re-checked 2026-12-18 (Starter & Pro S updated)
+const SNOV_CHECKED = checkedOf('snov'); // Snov.io browser-checked 2026-12-21
 const APOLLO_CHECKED = checkedOf('apollo'); // Apollo re-checked 2026-12-17 (no price changes)
 import type { Plan, Tool } from '../data/tools';
 
@@ -96,7 +96,7 @@ const verdict = {
   type="comparison"
   tools={['snov', 'apollo']}
   datePublished="2026-12-08"
-  dateModified="2026-12-17"
+  dateModified="2026-12-21"
   faqs={faqs}
   verdict={verdict}
   verdictChecked={SNOV_CHECKED}

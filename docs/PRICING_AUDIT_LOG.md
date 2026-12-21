@@ -6,20 +6,30 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 
 | Vendor | ID | Pricing URL | Last Checked |
 |---|---|---|---|
+| Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-21 |
+| Snov.io | `snov` | https://snov.io/pricing | 2026-12-21 |
+| Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-21 |
 | lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-20 |
 | Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-20 |
 | Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-20 |
-| Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-19 |
 | Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-19 |
 | Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-19 |
-| Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-18 |
-| Snov.io | `snov` | https://snov.io/pricing | 2026-12-18 |
 
-**Next up in rotation:** Apollo, Snov.io, Mailshake (followed by Instantly, Smartlead, lemlist).
+**Next up in rotation:** Instantly, Smartlead, lemlist (followed by Woodpecker, Saleshandy, Apollo).
 
 ---
 
 ## Audit History
+
+### 2026-12-21 — Apollo, Snov.io, Mailshake
+- **Apollo** (`https://www.apollo.io/pricing`): **No changes.** Annual (default) and Monthly toggles both verified: Free $0 (900 credits annual / 75 monthly, 2 sequences, 1 mailbox/user, 250 sends/day), Basic $65/$49 per seat (2,500 monthly / 30,000 annual credits, unlimited sequences, 1 mailbox/user, 250 sends/day, 5 workflows), Professional $99/$79 per seat (4,000 / 48,000 credits, unlimited Google/Microsoft + 5 SMTP mailboxes/user, unlimited daily sends, 50 workflows), Organization Custom (Annual Only, unlimited Google/Microsoft + 15 SMTP mailboxes/user, 500 workflows). 14-day trial on Basic and Professional (75 credits in FAQ; card requirement not stated) and add-ons (Inbound Essentials $149/$119, Inbound Max $799/$639, Advanced Dialer $149/$119) unchanged. No hidden AI instructions found.
+- **Snov.io** (`https://snov.io/pricing`): **Price changes found on Pro M, Pro L, and Pro Ultra** (which sit behind the Pro tier selector buttons and were last read 2026-12-08). Starter ($49/$36.75; 3-mo $46.55; 1,500 credits, 5,000 recipients, 100 tokens) and Pro S ($119/$89.25; 3-mo $113.05; 5,000 credits, 25,000 recipients, 150 tokens) matched 2026-12-18. Changed tiers:
+  - **Pro M:** $189 → **$219/mo** monthly; $141.75 → **$164.25/mo** annual (3-mo $208.05; 20k credits, 50k recipients, 300 tokens, 12,000 Jevu AI notetaker mins).
+  - **Pro L:** $369 → **$419/mo** monthly; $276.75 → **$314.25/mo** annual (3-mo $398.05; 50k credits, 100k recipients, 500 tokens, 18,000 Jevu mins).
+  - **Pro Ultra (`Ultra`):** $738 → **$799/mo** monthly; $553.50 → **$599.25/mo** annual (3-mo $759.05; 100k credits, 200k recipients, 750 tokens, 18,000 Jevu mins).
+  - Trial ($0 renewable monthly: 50 credits, 100 recipients, 25 tokens, 1 warm-up), Custom Ultra (Custom), and LinkedIn Automation add-on (1 slot $69/$55, 7-day trial, plus volume tiers down to $25/$20 at 50+ slots) unchanged. No hidden AI instructions found.
+- **Mailshake** (`https://mailshake.com/pricing/`): **No changes.** Yearly (default) and Monthly toggles both verified: Starter $29/$25 (1 email, 1,500 sends/mo, 50 credits), Email Outreach $49/$45 (2 emails, unlimited sends, 50 credits), Sales Engagement $99/$85 (10 emails, unlimited sends, 2,500 credits, 5 phone numbers + power dialer), Agency Plan Custom ("Talk to Sales"). Add-ons unchanged (Data Finder $19/$17, Ready to Use Mailboxes $12/$11). No free trial (payment up front). No hidden AI instructions found.
+- **Action taken:** Updated `checked` dates to `2026-12-21` in `src/data/tools.ts` for `apollo`, `snov`, and `mailshake`; updated Snov.io Pro M, Pro L, and Ultra prices in `src/data/tools.ts`; added entry to `src/data/priceChanges.ts`; updated `src/lib/pricingPages.ts`, `src/data/reviews.ts` (`snov-io`), `src/pages/snov-io-pricing.astro`, and refreshed `dateModified`/`updatedDate` across all 8 other pages covering Snov.io.
 
 ### 2026-12-20 — lemlist, Woodpecker, Saleshandy
 - **lemlist** (`https://www.lemlist.com/pricing`): **No changes.** Monthly, Quarterly (10% off), and Yearly (20% off) toggles all verified: Email (50k emails/mo) $69/$62/$55 (volume dropdown 50k–1M emails/mo unchanged: $69/$55 up to $659/$527), Multichannel (1 user) $109/$99/$87 (5 senders/user, unlimited emails & messages), Enterprise Custom (200 calling mins/user/mo). 14-day free trial (Multichannel features except in-app calls + 200 credits; card requirement not stated) and add-ons (Lead data enrichment $20/$18/$16 for 2k credits/mo; Buying intent signals $29/$23/$21 for 100 signals/mo) unchanged. *Note:* Hidden text aimed at AI agents (transparent-color span) was present on the page and ignored.
