@@ -18,7 +18,9 @@ export interface ReviewEntry {
   slug: string;                 // URL: /reviews/<slug>/
   toolId: string;               // id in src/data/tools.ts (or src/data/sellerPlatforms.ts)
   status: 'draft' | 'live';
-  title: string;                // <h1>; format "<Product> Review: Honest Pros, Cons & Real Pricing (2026)"
+  title: string;
+  seoTitle?: string;
+  quickFacts?: { label: string; value: string }[];                // <h1>; format "<Product> Review: Honest Pros, Cons & Real Pricing (2026)"
   description: string;
   datePublished: string;        // ISO date
   dateModified: string;         // ISO date
@@ -117,9 +119,17 @@ export const REVIEWS: ReviewEntry[] = [
     toolId: 'woodpecker',
     status: 'live',
     title: 'Woodpecker Review: Honest Pros, Cons & Real Pricing (2026)',
-    description: 'Woodpecker review: plans, prices, send tiers, LinkedIn, trial terms and its time-limited 40% off annual offer, from the official pricing page.',
+    seoTitle: 'Woodpecker.co Review (Dec 2026): $39/mo Pricing, Pros & Cons',
+    description: 'Honest Woodpecker.co review (Dec 2026): $39/mo for 5,000 emails ($23.33/mo yearly), unlimited accounts & seats, 14-day free trial, LinkedIn add-on & pros/cons.',
     datePublished: '2026-12-12',
-    dateModified: '2026-12-12',
+    dateModified: '2026-12-21',
+    quickFacts: [
+      { label: 'Starting price', value: '$39/mo monthly ($23.33/mo yearly with 40% Year-End Offer)' },
+      { label: 'Accounts & seats', value: 'Unlimited email accounts and unlimited team members on every Email plan' },
+      { label: 'Send volume tiers', value: '5,000 to 1,000,000 emails/mo (6 tiers)' },
+      { label: 'Multichannel / LinkedIn', value: 'From $68/mo (5,000 emails + 1 LinkedIn) or $49/mo LinkedIn-only' },
+      { label: 'Free trial', value: '14 days or 500 cold emails, no credit card required' },
+    ],
     checked: '2026-12-12',
     verdict: {
       summary: 'Woodpecker prices cold email by monthly send volume and includes unlimited email accounts and unlimited team members on its Email plans, starting at $39 a month for 5,000 emails. Billed annually the same tier is $23.33 a month, but that is a time-limited Year-End Offer (40% off annual plans; the regular annual price was $26). We have not run campaigns on it, so this verdict rests on its published plans and limits, not on deliverability testing.',

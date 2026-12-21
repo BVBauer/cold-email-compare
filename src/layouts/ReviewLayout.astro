@@ -40,6 +40,7 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
 ---
 <ArticleLayout
   title={entry.title}
+  seoTitle={entry.seoTitle}
   description={entry.description}
   slug={`reviews/${entry.slug}`}
   type="review"
@@ -54,6 +55,20 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
   linkedTools={entry.compareWith}
 >
   {draft && <p class="rounded-lg border border-dashed border-slate-300 bg-rowtint px-3 py-2 text-sm text-slate-600"><strong>Draft:</strong> not published. This page is noindex and is not in the sitemap.</p>}
+
+  {entry.quickFacts?.length && (
+    <section aria-labelledby="qf-h" class="my-5 rounded-xl border border-edge bg-white p-4 shadow-warm sm:p-5">
+      <h2 id="qf-h" class="!mt-0 text-base font-bold text-slate-900">{tool.name} Quick Facts (checked <time datetime={entry.checked}>{entry.checked}</time>)</h2>
+      <dl class="mt-3 grid gap-2.5 text-sm sm:grid-cols-2">
+        {entry.quickFacts.map((f) => (
+          <div class="rounded-lg border border-slate-100 bg-oat/50 px-3 py-2">
+            <dt class="font-semibold text-slate-900">{f.label}</dt>
+            <dd class="mt-0.5 text-slate-700">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
 
   <section aria-labelledby="rv-h" class="my-6 rounded-xl border border-edge border-l-4 border-l-terra-500 bg-oat p-4 shadow-warm sm:p-5">
     <h2 id="rv-h" class="!mt-0 text-xl font-bold text-slate-900">Our verdict</h2>
