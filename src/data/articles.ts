@@ -322,6 +322,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['instantly'],
   },
   {
+    slug: 'cold-email-pricing',
+    title: 'Cold Email Software Pricing Compared (Dec 2026)',
+    description: 'Dec 2026 pricing for Instantly, Smartlead, lemlist, Woodpecker, Apollo, Saleshandy & Snov.io: monthly/annual rates, seat rules and trials.',
+    date: '2026-12-22',
+    type: 'guide',
+    tools: ['instantly', 'smartlead', 'lemlist', 'woodpecker', 'apollo', 'saleshandy', 'snov'],
+  },
+  {
     slug: 'apollo-pricing',
     title: 'Apollo.io Pricing Explained (Dec 2026): Plans, Credits & Per-Seat Cost',
     description: 'Apollo.io plans checked Dec 19, 2026: Free ($0), Basic ($65/seat mo, $49 yr), Professional ($99/seat mo, $79 yr), credits and team math.',

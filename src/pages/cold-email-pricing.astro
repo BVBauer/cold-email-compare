@@ -1,0 +1,129 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import ToolBadge from '../components/ToolBadge.astro';
+import { toolById, CHECKED } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+
+const PRICING_TOOLS = [
+  { tool: toolById('instantly'), pricingSlug: '/instantly-pricing/', model: 'Per plan (unlimited mailboxes)' },
+  { tool: toolById('smartlead'), pricingSlug: '/smartlead-pricing/', model: 'Per plan (unlimited mailboxes)' },
+  { tool: toolById('lemlist'), pricingSlug: '/lemlist-pricing/', model: 'Email: per plan; Multichannel: per user' },
+  { tool: toolById('woodpecker'), pricingSlug: '/woodpecker-pricing/', model: 'Per plan (unlimited team & mailboxes)' },
+  { tool: toolById('apollo'), pricingSlug: '/apollo-pricing/', model: 'Per seat (includes B2B database)' },
+  { tool: toolById('saleshandy'), pricingSlug: '/saleshandy-pricing/', model: 'Per plan (seat caps by tier)' },
+  { tool: toolById('snov'), pricingSlug: '/snov-io-pricing/', model: 'Per plan (unlimited seats & warm-ups)' },
+];
+
+const inst = toolById('instantly');
+const sl = toolById('smartlead');
+const lem = toolById('lemlist');
+const wp = toolById('woodpecker');
+const apollo = toolById('apollo');
+const sh = toolById('saleshandy');
+const snov = toolById('snov');
+
+const faqs = [
+  {
+    q: 'Which cold email software has the lowest entry price in December 2026?',
+    a: `Among the 7 tools with full pricing breakdowns here, Apollo (${apollo.entryMonthly}) and Snov.io (${snov.entryMonthly}) offer free entry tiers. For paid flat-plan sending, Woodpecker starts at ${wp.entryYearly}/month billed annually (${wp.entryMonthly}/month monthly) and Smartlead starts at ${sl.entryYearly}/month billed annually (${sl.entryMonthly}/month monthly).`,
+  },
+  {
+    q: 'Which cold email tools charge per plan instead of per user seat?',
+    a: 'Instantly, Smartlead, Woodpecker and Snov.io price by plan with unlimited email accounts (and unlimited seats on Woodpecker and Snov.io). Apollo charges per seat, and lemlist charges per user on Multichannel plans. Saleshandy prices by plan with tier-specific seat caps.',
+  },
+  {
+    q: 'Which cold email tools include B2B lead data in the base subscription?',
+    a: 'Apollo, Snov.io and Saleshandy include lead credits or B2B contact databases in their core plans. Instantly sells its 450M+ lead database separately as a Credits plan starting at $47/month, while Smartlead and Woodpecker focus on sending infrastructure.',
+  },
+  {
+    q: 'How are these prices verified?',
+    a: 'Every price in the table comes directly from each vendor’s official pricing page and is pulled from our dated pricing data. Annual figures show the effective per-month rate when billed yearly.',
+  },
+];
+---
+<ArticleLayout
+  title="Cold Email Software Pricing Compared (Dec 2026)"
+  description="Dec 2026 pricing for Instantly, Smartlead, lemlist, Woodpecker, Apollo, Saleshandy & Snov.io: monthly/annual rates, seat rules and trials."
+  slug="cold-email-pricing"
+  type="guide"
+  tools={['instantly', 'smartlead', 'lemlist', 'woodpecker', 'apollo', 'saleshandy', 'snov']}
+  datePublished="2026-12-22"
+  dateModified="2026-12-22"
+  faqs={faqs}
+>
+  <p>
+    Cold email tools price in two completely different ways: <strong>flat per-plan sending</strong> (where you connect unlimited mailboxes without multiplying your bill per rep) and <strong>per-seat subscriptions</strong> (which often bundle a B2B lead database or multichannel sequences). This hub lines up all 7 tracked cold email platforms—<strong>Instantly, Smartlead, lemlist, Woodpecker, Apollo, Saleshandy and Snov.io</strong>—using verified USD list prices from each vendor’s official pricing page.
+  </p>
+
+  <h2>All 7 cold email tools: pricing side by side (Dec 2026)</h2>
+  <div class="not-prose my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-warm">
+    <table class="w-full min-w-[54rem] text-left text-sm">
+      <caption class="sr-only">Cold email software pricing compared across 7 platforms</caption>
+      <thead class="bg-brand-900 text-white">
+        <tr>
+          <th scope="col" class="px-3 py-2.5">Tool</th>
+          <th scope="col" class="px-3 py-2.5">Entry (monthly)</th>
+          <th scope="col" class="px-3 py-2.5">Entry (annual / mo)</th>
+          <th scope="col" class="px-3 py-2.5">Billing model</th>
+          <th scope="col" class="px-3 py-2.5">Free trial / tier</th>
+          <th scope="col" class="px-3 py-2.5">Full breakdown</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 align-top">
+        {PRICING_TOOLS.map(({ tool, pricingSlug, model }) => (
+          <tr class="odd:bg-white even:bg-slate-50">
+            <th scope="row" class="px-3 py-3 font-semibold text-slate-900">
+              <span class="flex items-center gap-2"><ToolBadge tool={tool.id} size="sm" />{tool.name}</span>
+            </th>
+            <td class="px-3 py-3 font-medium text-slate-900">{tool.entryMonthly}</td>
+            <td class="px-3 py-3 font-medium text-slate-900">{tool.entryYearly}</td>
+            <td class="px-3 py-3 text-slate-700">{model}</td>
+            <td class="px-3 py-3 text-slate-700">{tool.trial}</td>
+            <td class="px-3 py-3 whitespace-nowrap">
+              <a href={pricingSlug} class="font-semibold text-brand-600 hover:underline">{tool.name} pricing →</a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Key pricing takeaways before you buy</h2>
+  <ul>
+    <li><strong>Best for flat-rate multi-inbox sending:</strong> <a href="/smartlead-pricing/">Smartlead</a> ({sl.entryMonthly}/mo; {sl.entryYearly}/mo annual) and <a href="/instantly-pricing/">Instantly</a> ({inst.entryMonthly}/mo; {inst.entryYearly}/mo annual) include unlimited email accounts and warmup without per-seat fees.</li>
+    <li><strong>Lowest annual entry with unlimited seats:</strong> <a href="/woodpecker-pricing/">Woodpecker</a> ({wp.entryMonthly}/mo; {wp.entryYearly}/mo annual) includes unlimited team members and email accounts, making small-team budgeting predictable.</li>
+    <li><strong>Best all-in-one lead database + sequences:</strong> <a href="/apollo-pricing/">Apollo</a> ({apollo.entryMonthly}; {apollo.entryYearly} annual) gives a free tier to test contact coverage, while <a href="/snov-io-pricing/">Snov.io</a> ({snov.entryMonthly}; {snov.entryYearly} annual) avoids per-seat multiplication by offering unlimited seats and warm-ups.</li>
+    <li><strong>Best for multichannel (email + LinkedIn + calls):</strong> <a href="/lemlist-pricing/">lemlist</a> ({lem.entryMonthly}/mo; {lem.entryYearly}/mo annual) and <a href="/saleshandy-pricing/">Saleshandy</a> ({sh.entryMonthly}/mo; {sh.entryYearly}/mo annual) fit teams that want enrichment or multichannel outreach in one workspace.</li>
+  </ul>
+
+  <h2>What drives the real total cost?</h2>
+  <p>
+    Sticker price rarely tells the whole story for cold email outreach. Before committing to an annual plan, factor in three common add-ons:
+  </p>
+  <ol>
+    <li><strong>Lead data and verification:</strong> If you pick a pure sending tool like Instantly or Smartlead, you will still need verified prospect lists (either via Instantly’s separate Credits plan or a data provider like Apollo or Snov.io).</li>
+    <li><strong>Seat multiplication:</strong> Per-seat pricing (such as Apollo or lemlist Multichannel) scales linearly with every sales rep you add, whereas flat-plan tools keep software costs fixed as your team grows.</li>
+    <li><strong>Domains and mailboxes:</strong> Regardless of which sequencer you choose, secondary sending domains and Google Workspace / Microsoft 365 mailboxes are billed separately. Estimate what you need with our <a href="/tools/domain-warmup-calculator/">Domain Warmup Calculator</a> and <a href="/tools/cold-email-roi-calculator/">Cold Email ROI Calculator</a>.</li>
+  </ol>
+
+  <h2>Compare two tools head to head</h2>
+  <p>
+    Narrowed your list down? Jump straight into our most-read comparisons: <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a>, <a href="/instantly-vs-lemlist/">Instantly vs lemlist</a>, <a href="/instantly-vs-apollo/">Instantly vs Apollo</a>, <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a>, <a href="/saleshandy-vs-instantly/">Saleshandy vs Instantly</a>, <a href="/snov-io-vs-apollo/">Snov.io vs Apollo</a>, or browse <a href="/comparisons/">all head-to-head comparisons</a> and <a href="/price-changes/">our price change log</a>.
+  </p>
+
+  <div class="not-prose my-6 flex flex-wrap gap-2">
+    <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>
+    <AffiliateLink tool="smartlead" variant="secondary">Try Smartlead</AffiliateLink>
+    <AffiliateLink tool="apollo" variant="secondary">See Apollo plans</AffiliateLink>
+  </div>
+
+  <h2>Sources and methodology</h2>
+  <ul>
+    {PRICING_TOOLS.map(({ tool }) => (
+      <li>{tool.name} pricing: <a href={tool.pricingUrl} rel="nofollow noopener">{tool.pricingUrl}</a> — checked {tool.checked ?? CHECKED}.</li>
+    ))}
+    <li>All figures are USD list prices from each vendor’s official pricing page. Annual prices represent the effective per-month cost when billed annually.</li>
+  </ul>
+  <p class="text-sm text-slate-500">{DISCLOSURE_SENTENCE}</p>
+</ArticleLayout>
