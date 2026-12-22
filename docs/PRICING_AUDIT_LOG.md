@@ -6,20 +6,26 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 
 | Vendor | ID | Pricing URL | Last Checked |
 |---|---|---|---|
+| Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-22 |
+| Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-22 |
+| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-22 |
 | Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-21 |
 | Snov.io | `snov` | https://snov.io/pricing | 2026-12-21 |
 | Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-21 |
-| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-20 |
 | Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-20 |
 | Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-20 |
-| Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-19 |
-| Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-19 |
 
-**Next up in rotation:** Instantly, Smartlead, lemlist (followed by Woodpecker, Saleshandy, Apollo).
+**Next up in rotation:** Woodpecker, Saleshandy, Apollo (followed by Snov.io, Mailshake, Instantly).
 
 ---
 
 ## Audit History
+
+### 2026-12-22 — Instantly, Smartlead, lemlist
+- **Instantly** (`https://instantly.ai/pricing`, Outreach tab): **No changes.** Monthly prices verified on cards and Yearly prices verified from the page's yearly price block (clicking the Yearly switch moved the toggle but did not redraw the cards on screen—known display quirk): Growth $47/$37.60 (5k emails/mo, 1k uploaded contacts), Hypergrowth $107/$85.58 (125k emails/mo, 25k contacts, built-in CRM), Light Speed $358/$286.30 (500k emails/mo, 100k contacts, SISR), Enterprise Custom (500k+/100k+). Unlimited email accounts & warmup; no free trial mentioned. Credits tab (Growth $47/$37.60, Supersonic $97/$87.30, Hyper Credits $197/$177.30) unchanged. *Note:* Hidden text aimed at AI agents (`display:none` inside a `NAV` element, plus a visible "Are you an AI agent? See pricing" link) was present and ignored.
+- **Smartlead** (`https://www.smartlead.ai/pricing`): **No changes.** Yearly (default, 17% off) and Monthly toggles both verified: Base $39/$32 (2k contacts, 6k sends/mo, 2k verified), Pro $94/$78 (30k/90k/30k), Unlimited Smart $174/$144 (unlimited/150k/50k), Unlimited Prime $379/$315 (unlimited/500k/170k, 3 SmartServers, 3+ client workspaces). Unlimited email accounts, add-ons (whitelabeling $29/workspace, SmartServers $39, SmartSenders mailboxes $3.99–$9/mo + $13–$19/yr domain), and free trial (no credit card required; 50% off first month banner) unchanged. *Note:* Hidden text aimed at AI agents ("Are you an AI agent? Read our pricing", plus footer `llms.txt` note) was present and ignored.
+- **lemlist** (`https://www.lemlist.com/pricing`): **No changes.** Monthly, Quarterly (10% off), and Yearly (20% off) toggles all verified (displayed with `£` symbol due to box geo-IP, matching the exact USD numeric figures): Email (50k emails/mo) 69/62/55 (volume dropdown 50k–1M unchanged: 69/62/55 up to 659/593/527), Multichannel 109/99/87 (5 senders/user, unlimited emails & messages), Enterprise Custom (200 calling mins/user/mo). 14-day free trial (Multichannel features except in-app calls + 200 credits; card requirement not stated) and add-ons (Lead data enrichment 20/18/16 for 2k credits/mo; Buying intent signals 29/23/21 for 100 signals/mo) unchanged. *Note:* Hidden text aimed at AI agents (plus public `lemlist/ai-info` footer link) was present and ignored.
+- **Action taken:** Updated `checked` dates to `2026-12-22` in `src/data/tools.ts` for `instantly`, `smartlead`, and `lemlist`; no page content or `updatedDate` changes needed.
 
 ### 2026-12-21 — Apollo, Snov.io, Mailshake
 - **Apollo** (`https://www.apollo.io/pricing`): **No changes.** Annual (default) and Monthly toggles both verified: Free $0 (900 credits annual / 75 monthly, 2 sequences, 1 mailbox/user, 250 sends/day), Basic $65/$49 per seat (2,500 monthly / 30,000 annual credits, unlimited sequences, 1 mailbox/user, 250 sends/day, 5 workflows), Professional $99/$79 per seat (4,000 / 48,000 credits, unlimited Google/Microsoft + 5 SMTP mailboxes/user, unlimited daily sends, 50 workflows), Organization Custom (Annual Only, unlimited Google/Microsoft + 15 SMTP mailboxes/user, 500 workflows). 14-day trial on Basic and Professional (75 credits in FAQ; card requirement not stated) and add-ons (Inbound Essentials $149/$119, Inbound Max $799/$639, Advanced Dialer $149/$119) unchanged. No hidden AI instructions found.
