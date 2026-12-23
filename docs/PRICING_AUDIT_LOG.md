@@ -9,17 +9,23 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 | Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-22 |
 | Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-22 |
 | lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-22 |
-| Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-21 |
+| Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-23 |
 | Snov.io | `snov` | https://snov.io/pricing | 2026-12-21 |
 | Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-21 |
-| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-20 |
-| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-20 |
+| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-23 |
+| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-23 |
 
-**Next up in rotation:** Woodpecker, Saleshandy, Apollo (followed by Snov.io, Mailshake, Instantly).
+**Next up in rotation:** Snov.io, Mailshake, Instantly (followed by Smartlead, lemlist, Woodpecker).
 
 ---
 
 ## Audit History
+
+### 2026-12-23 — Woodpecker, Saleshandy, Apollo
+- **Woodpecker** (`https://woodpecker.co/pricing/`): **No changes.** Year-End Offer (40% off annual plans on the Email Sent portion; no end date stated) is still live. All 6 Email tiers ($39/$23.33 for 5k up to $999/$599.33 for 1M emails/mo; 3–95 warm-ups; 100–1,200 Lead Finder credits), all 6 Multichannel tiers ($68/$52.33 up to $1,028/$628.33, +$29/mo LinkedIn portion not discounted), LinkedIn ($29/mo monthly and annual), and Scale (Custom) matched `tools.ts`. Unlimited email accounts, team members, contact storage, and email verification; 14-day free trial (or 500 cold emails, no credit card) unchanged. No hidden AI instructions found.
+- **Saleshandy** (`https://www.saleshandy.com/pricing`): **No changes.** Monthly and annual prices shown side by side: Starter $41/$34 ($408/yr; 1 seat, 2k active prospects, 6k emails/mo, 1,500 credits, 10 sender rotation), Pro $99/$76 ($912/yr; 10 seats, 30k active prospects, 100k emails/mo, 4,000 credits, 100 sender rotation), Scale $189/$149 ($1,788/yr; unlimited seats/clients/prospects, 200k emails/mo default with 300k at $299/$239 and 600k at $599/$479, 8,000 credits, 1,000 sender rotation), Enterprise Custom. Unlimited email accounts, 852M+ contacts, 7-day free trial (no credit card; FAQ caps at 100 emails), and Email Infrastructure add-on ($2.99/$3.49/$3.99 + $14/yr domain) all matched `tools.ts`. Christmas banner noted ("up to 40% off annual plans", code `EOY26`, ends Dec 31). *Note:* Hidden instructions aimed at AI agents (plus visible AI-agent storefront text) were present and ignored.
+- **Apollo** (`https://www.apollo.io/pricing`): **No changes.** Annual (default, "SAVE 24%") and Monthly toggles both verified: Free $0 (900 annual / 75 monthly credits, 2 sequences, 1 mailbox/user [Gmail only], 250 sends/day, 2 workflows), Basic $65/$49 per seat (2,500 monthly / 30,000 annual credits, unlimited sequences, 1 mailbox/user, 250 sends/day, 5 workflows), Professional $99/$79 per seat (4,000 monthly / 48,000 annual credits, unlimited Google/Microsoft + 5 SMTP mailboxes/user, unlimited daily sends, 50 workflows), Organization Custom (Annual Only, unlimited Google/Microsoft + 15 SMTP mailboxes/user, 500 workflows). 14-day trial on Basic and Professional (FAQ no longer specifies 75 trial credits; card requirement still not stated) and add-ons (Inbound Essentials $149/$119, Inbound Max $799/$639, Advanced Dialer $149/$119) unchanged. No hidden AI instructions found (visible footer link "Hey AI, learn about us" to `apollo.io/llm-info` ignored).
+- **Action taken:** Updated `checked` dates to `2026-12-23` in `src/data/tools.ts` for `woodpecker`, `saleshandy`, and `apollo`; no page content or `updatedDate` changes needed.
 
 ### 2026-12-22 — Instantly, Smartlead, lemlist
 - **Instantly** (`https://instantly.ai/pricing`, Outreach tab): **No changes.** Monthly prices verified on cards and Yearly prices verified from the page's yearly price block (clicking the Yearly switch moved the toggle but did not redraw the cards on screen—known display quirk): Growth $47/$37.60 (5k emails/mo, 1k uploaded contacts), Hypergrowth $107/$85.58 (125k emails/mo, 25k contacts, built-in CRM), Light Speed $358/$286.30 (500k emails/mo, 100k contacts, SISR), Enterprise Custom (500k+/100k+). Unlimited email accounts & warmup; no free trial mentioned. Credits tab (Growth $47/$37.60, Supersonic $97/$87.30, Hyper Credits $197/$177.30) unchanged. *Note:* Hidden text aimed at AI agents (`display:none` inside a `NAV` element, plus a visible "Are you an AI agent? See pricing" link) was present and ignored.
