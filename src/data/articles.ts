@@ -244,9 +244,9 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'best-cold-email-software-for-marketing-agencies',
-    title: 'Best Cold Email Software for Marketing Agencies (2026)',
-    description: 'Smartlead, Saleshandy, Instantly, Woodpecker and lemlist ranked for marketing agencies: client workspaces, seats, mailboxes and per-client cost, from official pricing pages.',
-    date: '2026-12-16',
+    title: 'Best Cold Email Software for Agencies (2026)',
+    description: 'Compare the best cold email software for agencies in 2026: multi-client workspaces, white-label options, unlimited inboxes and per-client pricing.',
+    date: '2026-12-23',
     type: 'guide',
     tools: ['smartlead', 'saleshandy', 'instantly', 'woodpecker', 'lemlist'],
   },
