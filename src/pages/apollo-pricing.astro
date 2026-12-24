@@ -38,18 +38,28 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Apollo.io Pricing Explained (Dec 2026): Plans, Credits & Per-Seat Cost"
+  title="Apollo.io Pricing (Dec 2026): Plans, Credits & Seat Cost"
   description={`Apollo.io pricing checked ${CHECKED_LABEL}: Free ($0), Basic (${basic.monthly}/seat mo, ${basic.yearly} yr), Professional (${pro.monthly}/seat mo, ${pro.yearly} yr), credits and team math.`}
   slug="apollo-pricing"
   type="guide"
   tools={['apollo']}
   datePublished="2026-12-19"
-  dateModified="2026-12-19"
+  dateModified="2026-12-24"
   faqs={faqs}
 >
   <p>
     Apollo.io combines a B2B contact database with email sequencing, priced <strong>per seat per month</strong>. Unlike flat-rate sending platforms, every user seat adds a full license fee and all seats on an account must be on the same tier. All figures below were checked on <a href={apollo.pricingUrl} rel="nofollow noopener">apollo.io/pricing</a> on {CHECKED_LABEL}.
   </p>
+
+  <div class="not-prose my-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800">
+    <p class="mb-2 font-semibold text-slate-900">Apollo.io Pricing Quick Facts (Checked {CHECKED_LABEL})</p>
+    <ul class="grid gap-1.5 sm:grid-cols-2">
+      <li><strong>Free plan:</strong> $0 (900 credits/seat/year, granted monthly)</li>
+      <li><strong>Paid plans:</strong> Basic {basic.monthly}/seat/mo ({basic.yearly} yr) &middot; Pro {pro.monthly}/seat/mo ({pro.yearly} yr)</li>
+      <li><strong>Billing model:</strong> Per user seat; all seats must share one tier</li>
+      <li><strong>Credits &amp; trial:</strong> Unused credits expire each cycle; 14-day Pro trial</li>
+    </ul>
+  </div>
 
   <h2>Apollo plans at a glance</h2>
   <div class="not-prose my-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">

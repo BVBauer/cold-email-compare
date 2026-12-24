@@ -315,7 +315,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'instantly-pricing',
-    title: 'Instantly Pricing Explained (Dec 2026): Plans, Limits & Real Cost',
+    title: 'Instantly Pricing (Dec 2026): Plans, Limits & Real Cost',
     description: 'Instantly Outreach plans checked Dec 19, 2026: Growth ($47/mo), Hypergrowth ($107/mo), Light Speed ($358/mo), annual savings and separate lead-credit costs.',
     date: '2026-12-19',
     type: 'guide',
@@ -331,7 +331,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'apollo-pricing',
-    title: 'Apollo.io Pricing Explained (Dec 2026): Plans, Credits & Per-Seat Cost',
+    title: 'Apollo.io Pricing (Dec 2026): Plans, Credits & Seat Cost',
     description: 'Apollo.io plans checked Dec 19, 2026: Free ($0), Basic ($65/seat mo, $49 yr), Professional ($99/seat mo, $79 yr), credits and team math.',
     date: '2026-12-19',
     type: 'guide',
@@ -353,6 +353,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     date: '2026-12-18',
     type: 'guide',
     tools: ['woodpecker', 'lemlist', 'saleshandy', 'apollo', 'smartlead', 'instantly'],
+  },
+  {
+    slug: 'best-smartlead-alternatives',
+    title: 'Best Smartlead Alternatives (Dec 2026): 6 Tools Compared',
+    description: '6 best Smartlead alternatives compared with Dec 2026 pricing: Instantly ($47), lemlist ($69), Woodpecker ($39), Saleshandy ($41), Apollo ($0+) & Snov.io ($0+).',
+    date: '2026-12-24',
+    type: 'alt',
+    tools: ['smartlead', 'instantly', 'lemlist', 'woodpecker', 'saleshandy', 'apollo', 'snov'],
   },
   {
     slug: 'tools/domain-warmup-calculator',

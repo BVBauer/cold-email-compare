@@ -32,18 +32,28 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Instantly Pricing Explained (Dec 2026): Plans, Limits & Real Cost"
+  title="Instantly Pricing (Dec 2026): Plans, Limits & Real Cost"
   description={`Instantly Outreach pricing checked ${CHECKED_LABEL}: Growth (${growth.monthly}/mo), Hypergrowth (${hyper.monthly}/mo), Light Speed (${light.monthly}/mo), annual savings and separate lead-credit costs.`}
   slug="instantly-pricing"
   type="guide"
   tools={['instantly']}
   datePublished="2026-12-19"
-  dateModified="2026-12-19"
+  dateModified="2026-12-24"
   faqs={faqs}
 >
   <p>
     Instantly sells cold email sending under its <strong>Outreach</strong> plans, priced per plan rather than per seat or per inbox. Every Outreach tier includes unlimited email accounts and unlimited warmup, while lead data is sold separately. All figures below were checked on <a href={inst.pricingUrl} rel="nofollow noopener">instantly.ai/pricing</a> on {CHECKED_LABEL}.
   </p>
+
+  <div class="not-prose my-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800">
+    <p class="mb-2 font-semibold text-slate-900">Instantly Outreach Quick Facts (Checked {CHECKED_LABEL})</p>
+    <ul class="grid gap-1.5 sm:grid-cols-2">
+      <li><strong>Starting price:</strong> Growth {growth.monthly}/mo ({growth.yearly}/mo billed yearly)</li>
+      <li><strong>Higher tiers:</strong> Hypergrowth {hyper.monthly}/mo &middot; Light Speed {light.monthly}/mo</li>
+      <li><strong>Billing model:</strong> Flat rate per plan; unlimited email accounts &amp; warmup</li>
+      <li><strong>Lead database:</strong> Sold separately (SuperSearch Credits from $47/mo)</li>
+    </ul>
+  </div>
 
   <h2>Instantly Outreach plans at a glance</h2>
   <div class="not-prose my-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
