@@ -6,20 +6,26 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 
 | Vendor | ID | Pricing URL | Last Checked |
 |---|---|---|---|
-| Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-22 |
+| Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-24 |
 | Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-22 |
 | lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-22 |
 | Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-23 |
-| Snov.io | `snov` | https://snov.io/pricing | 2026-12-21 |
-| Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-21 |
+| Snov.io | `snov` | https://snov.io/pricing | 2026-12-24 |
+| Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-24 |
 | Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-23 |
 | Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-23 |
 
-**Next up in rotation:** Snov.io, Mailshake, Instantly (followed by Smartlead, lemlist, Woodpecker).
+**Next up in rotation:** Smartlead, lemlist, Woodpecker (followed by Saleshandy, Apollo, Snov.io).
 
 ---
 
 ## Audit History
+
+### 2026-12-24 — Snov.io, Mailshake, Instantly
+- **Snov.io** (`https://snov.io/pricing`): **No changes.** All three billing periods (Monthly, 3-month, Annual) and all Pro sizes verified: Starter $49/$36.75 (3-mo $46.55; 1,500 credits, 5,000 recipients, 100 tokens, 6,000 notetaker mins), Pro S $119/$89.25 (3-mo $113.05; 5k/25k/150/12k), Pro M $219/$164.25 (3-mo $208.05; 20k/50k/300/12k), Pro L $419/$314.25 (3-mo $398.05; 50k/100k/500/18k), Pro Ultra (`Ultra`) $799/$599.25 (3-mo $759.05; 100k/200k/750/18k), Custom Ultra (Custom; from 200k/400k). Free Trial ($0 renewable monthly: 50 credits, 100 recipients, 25 tokens, 1 warm-up slot), LinkedIn Automation add-on ($69/$55 per slot, 3-mo $66, 7-day trial, volume discounts down to ~$20/mo at 50+ slots), and Phone & Data Enrichment add-on ($0.02/token, 90-day validity) all matched `tools.ts`. No hidden AI instructions found.
+- **Mailshake** (`https://mailshake.com/pricing/`): **No changes.** Monthly and Yearly toggles both verified: Starter $29/$25 (1 email, 1,500 sends/mo, 50 Data Finder credits, 1 user), Email Outreach $49/$45 (2 emails, unlimited sends, 50 credits, unlimited users), Sales Engagement $99/$85 (10 emails, unlimited sends, 2,500 credits, 5 phone numbers + power dialer, unlimited users), Agency Custom ("Talk to Sales", unlimited emails). Add-ons unchanged (Data Finder $19/$17, Ready to Use Mailboxes $12/$11). No free trial (payment collected up front). No hidden AI instructions found.
+- **Instantly** (`https://instantly.ai/pricing`, Outreach & Credits tabs): **No changes.** Monthly and Yearly switch both verified (clicking the switch element toggled both tabs): Outreach Growth $47/$37.60 (5k emails/mo, 1k uploaded contacts), Hypergrowth $107/$85.58 (125k emails/mo, 25k contacts, built-in CRM with Unibox), Light Speed $358/$286.30 (500k emails/mo, 100k contacts, SISR; yearly view still displays "500 000+" / "100 000+"), Enterprise Custom (500k+/100k+). Unlimited email accounts & warmup; no free trial mentioned. Credits tab (Growth $47/$37.60, Supersonic $97/$87.30, Hyper Credits $197/$177.30, Enterprise Custom) unchanged. *Note:* Hidden instructions aimed at AI agents (plus visible "Are you an AI agent? See pricing" link to `pricing.md`) were present and ignored.
+- **Action taken:** Updated `checked` dates to `2026-12-24` in `src/data/tools.ts` for `snov`, `mailshake`, and `instantly`; no page content or `updatedDate` changes needed.
 
 ### 2026-12-23 — Woodpecker, Saleshandy, Apollo
 - **Woodpecker** (`https://woodpecker.co/pricing/`): **No changes.** Year-End Offer (40% off annual plans on the Email Sent portion; no end date stated) is still live. All 6 Email tiers ($39/$23.33 for 5k up to $999/$599.33 for 1M emails/mo; 3–95 warm-ups; 100–1,200 Lead Finder credits), all 6 Multichannel tiers ($68/$52.33 up to $1,028/$628.33, +$29/mo LinkedIn portion not discounted), LinkedIn ($29/mo monthly and annual), and Scale (Custom) matched `tools.ts`. Unlimited email accounts, team members, contact storage, and email verification; 14-day free trial (or 500 cold emails, no credit card) unchanged. No hidden AI instructions found.
