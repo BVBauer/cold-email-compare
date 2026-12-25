@@ -363,6 +363,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['smartlead', 'instantly', 'lemlist', 'woodpecker', 'saleshandy', 'apollo', 'snov'],
   },
   {
+    slug: 'best-saleshandy-alternatives',
+    title: 'Best Saleshandy Alternatives (Dec 2026): 6 Tools Compared',
+    description: '6 best Saleshandy alternatives compared with Dec 2026 pricing: Instantly ($47), Smartlead ($39), lemlist ($69), Woodpecker ($39), Apollo ($0+) & Snov.io ($0+).',
+    date: '2026-12-25',
+    type: 'alt',
+    tools: ['saleshandy', 'instantly', 'smartlead', 'lemlist', 'woodpecker', 'apollo', 'snov'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',
