@@ -7,19 +7,25 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 | Vendor | ID | Pricing URL | Last Checked |
 |---|---|---|---|
 | Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-24 |
-| Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-22 |
-| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-22 |
+| Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-25 |
+| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-25 |
 | Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-23 |
 | Snov.io | `snov` | https://snov.io/pricing | 2026-12-24 |
 | Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-24 |
-| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-23 |
+| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-25 |
 | Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-23 |
 
-**Next up in rotation:** Smartlead, lemlist, Woodpecker (followed by Saleshandy, Apollo, Snov.io).
+**Next up in rotation:** Saleshandy, Apollo, Snov.io (followed by Mailshake, Instantly, Smartlead).
 
 ---
 
 ## Audit History
+
+### 2026-12-25 — Smartlead, lemlist, Woodpecker
+- **Smartlead** (`https://www.smartlead.ai/pricing`): **No changes.** Yearly (default, 17% off) and Monthly toggles both verified: Base $39/$32 (2k contacts, 6k sends/mo, 2k verified), Pro $94/$78 (30k/90k/30k), Unlimited Smart $174/$144 (unlimited/150k/50k), Unlimited Prime $379/$315 (unlimited/500k/170k, 3 SmartServers, 3+ client workspaces). Unlimited email accounts on all plans, client workspace add-on ($29/mo from Pro up), call access add-on ($39), free trial (no credit card required, cancel anytime), and 50% off first month banner unchanged. *Note:* Hidden text aimed at AI agents (plus visible "Are you an AI agent? Read our pricing" link to `/pricing.md`) was present and ignored.
+- **lemlist** (`https://www.lemlist.com/pricing`): **No changes.** Monthly, Quarterly (10% off), and Yearly (20% off) toggles all verified: Email $69/$62/$55 (50k emails/mo, unlimited users & senders, 650M+ leads), Multichannel $109/$99/$87 (5 senders/user, unlimited emails & messages, LinkedIn/SMS/calls), Enterprise Custom (5+ senders/user, 200 calling mins/user/mo). Add-ons (Lead data enrichment $20/$18/$16 for 2k credits/mo; Buying intent signals $29/$23/$21 for 100 signals/mo; WhatsApp automation add-on without public price) and 14-day free trial (Multichannel features except in-app calls + 200 credits) unchanged. *Note:* Hidden text aimed at AI agents (plus footer "FOR AGENTS – Structured data for LLMs" link) was present and ignored.
+- **Woodpecker** (`https://woodpecker.co/pricing/`): **No changes.** Monthly and Annual toggles and all six volume tiers verified. Year-End Offer (−40% off annual plans on Email Sent) remains active: Email 5k $39/$23.33, 50k $79/$47.33, 100k $119/$71.33, 250k $219/$131.33, 500k $499/$299.33, 1M $999/$599.33; Multichannel 5k $68/$52.33, 50k $108/$76.33, 100k $148/$100.33, 250k $248/$160.33, 500k $528/$328.33, 1M $1,028/$628.33; LinkedIn $29/mo (same on annual, no 40% discount; 250 DMs/day, 50 InMails/mo, 30 connections/day, 500 profile visits/day, 100 credits); Scale Custom. Warm-ups (3/10/15/30/65/95), Lead Finder credits (100/250/300/450/800/1,200), unlimited contacts/verification/team/email accounts, and 14-day / 500 cold emails free trial (no card required) unchanged. No hidden AI instructions found.
+- **Action taken:** Updated `checked` dates to `2026-12-25` in `src/data/tools.ts` for `smartlead`, `lemlist`, and `woodpecker`; no page content or `updatedDate` changes needed.
 
 ### 2026-12-24 — Snov.io, Mailshake, Instantly
 - **Snov.io** (`https://snov.io/pricing`): **No changes.** All three billing periods (Monthly, 3-month, Annual) and all Pro sizes verified: Starter $49/$36.75 (3-mo $46.55; 1,500 credits, 5,000 recipients, 100 tokens, 6,000 notetaker mins), Pro S $119/$89.25 (3-mo $113.05; 5k/25k/150/12k), Pro M $219/$164.25 (3-mo $208.05; 20k/50k/300/12k), Pro L $419/$314.25 (3-mo $398.05; 50k/100k/500/18k), Pro Ultra (`Ultra`) $799/$599.25 (3-mo $759.05; 100k/200k/750/18k), Custom Ultra (Custom; from 200k/400k). Free Trial ($0 renewable monthly: 50 credits, 100 recipients, 25 tokens, 1 warm-up slot), LinkedIn Automation add-on ($69/$55 per slot, 3-mo $66, 7-day trial, volume discounts down to ~$20/mo at 50+ slots), and Phone & Data Enrichment add-on ($0.02/token, 90-day validity) all matched `tools.ts`. No hidden AI instructions found.
