@@ -9,17 +9,23 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 | Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-24 |
 | Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-25 |
 | lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-25 |
-| Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-23 |
-| Snov.io | `snov` | https://snov.io/pricing | 2026-12-24 |
+| Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-26 |
+| Snov.io | `snov` | https://snov.io/pricing | 2026-12-26 |
 | Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-24 |
 | Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-25 |
-| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-23 |
+| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-26 |
 
-**Next up in rotation:** Saleshandy, Apollo, Snov.io (followed by Mailshake, Instantly, Smartlead).
+**Next up in rotation:** Mailshake, Instantly, Smartlead (followed by lemlist, Woodpecker, Saleshandy).
 
 ---
 
 ## Audit History
+
+### 2026-12-26 — Saleshandy, Apollo, Snov.io
+- **Saleshandy** (`https://www.saleshandy.com/pricing`): **No changes.** Annual and monthly prices shown side by side (no toggle): Starter $41/$34 ($408/yr; 1 seat, 2k active prospects, 6k emails/mo, 1,500 credits), Pro $99/$76 ($912/yr; 10 seats, 30k active prospects, 100k emails/mo, 4,000 credits), Scale $189/$149 ($1,788/yr; unlimited seats/prospects, 200k emails/mo default with 300k/600k/Contact Us tiers, 8,000 credits), Enterprise Custom. Unlimited email accounts (sender rotation 10/100/1,000), 852M+ contacts, 7-day free trial (no credit card; FAQ caps at 100 emails), and Email Infrastructure add-on ($2.99/$3.49/$3.99 + $14/yr domain) all matched `tools.ts`. Christmas Offer promo banner (up to 40% off annual with code EOY26, ends Dec 31) shown. *Note:* Hidden instructions aimed at AI agents (plus visible AI agent storefront banner and `pricing.md` link) were present and ignored.
+- **Apollo** (`https://www.apollo.io/pricing`): **No changes.** Annual ("Save 24%") and Monthly toggles both verified: Free $0 (900 credits annual / 75 monthly, 2 sequences/team, 1 mailbox/user, 250 emails/day), Basic $65/$49 per seat (2,500/30,000 credits, unlimited sequences, 1 mailbox/user, 250 emails/day, 5 workflows/team), Professional $99/$79 per seat (4,000/48,000 credits, unlimited sequences + A/B testing, unlimited Google/Microsoft + 5 SMTP mailboxes/user, unlimited daily sends, 50 workflows/team), Organization Custom (unlimited Google/Microsoft + 15 SMTP, unlimited daily sends, 500 workflows/team). 14-day free trial (Professional on annual view; Basic & Professional on monthly view; FAQ notes 75 trial credits; card requirement not stated) and add-ons (Inbound Essentials $119/$149, Inbound Max $639/$799, Advanced Dialer $119/$149) all matched `tools.ts`. Visible footer link "Hey AI, learn about us" (`/llm-info`) present and ignored; no hidden AI instructions found.
+- **Snov.io** (`https://snov.io/pricing`): **No changes.** Annual (default, "Save 25%"), 3-months (-5%), and Monthly toggles all verified: Trial $0 (renews monthly; 50 credits, 100 recipients, 25 enrichment tokens, 1 warm-up slot), Starter $49/$36.75 (1,500 credits, 5k recipients, 100 tokens, 6k AI notetaker mins), Pro S $119/$89.25 (5k/25k/150/12k), Pro M $219/$164.25 (20k/50k/300/12k), Pro L $419/$314.25 (50k/100k/500/18k), Ultra $799/$599.25 (100k/200k/750/18k), Custom Ultra Custom (200k+/400k+/750/18k). Unlimited warm-ups, monthly emails, team seats, and prospect storage on paid plans, plus LinkedIn Automation add-on ($69/mo monthly, $55/mo annual, 7-day free trial, volume discounts up to 71% / as low as $20/mo) all matched `tools.ts`. No hidden AI instructions found.
+- **Action taken:** Updated `checked` dates to `2026-12-26` in `src/data/tools.ts` for `saleshandy`, `apollo`, and `snov`; no page content or `updatedDate` changes needed.
 
 ### 2026-12-25 — Smartlead, lemlist, Woodpecker
 - **Smartlead** (`https://www.smartlead.ai/pricing`): **No changes.** Yearly (default, 17% off) and Monthly toggles both verified: Base $39/$32 (2k contacts, 6k sends/mo, 2k verified), Pro $94/$78 (30k/90k/30k), Unlimited Smart $174/$144 (unlimited/150k/50k), Unlimited Prime $379/$315 (unlimited/500k/170k, 3 SmartServers, 3+ client workspaces). Unlimited email accounts on all plans, client workspace add-on ($29/mo from Pro up), call access add-on ($39), free trial (no credit card required, cancel anytime), and 50% off first month banner unchanged. *Note:* Hidden text aimed at AI agents (plus visible "Are you an AI agent? Read our pricing" link to `/pricing.md`) was present and ignored.
