@@ -8,18 +8,24 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 |---|---|---|---|
 | Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-27 |
 | Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-27 |
-| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-25 |
+| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-28 |
 | Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-26 |
 | Snov.io | `snov` | https://snov.io/pricing | 2026-12-26 |
 | Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-27 |
-| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-25 |
-| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-26 |
+| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-28 |
+| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-28 |
 
-**Next up in rotation:** lemlist, Woodpecker, Saleshandy (followed by Apollo, Snov.io, Mailshake).
+**Next up in rotation:** Apollo, Snov.io, Mailshake (followed by Instantly, Smartlead, lemlist).
 
 ---
 
 ## Audit History
+
+### 2026-12-28 — lemlist, Woodpecker, Saleshandy
+- **lemlist** (`https://www.lemlist.com/pricing`): **No changes.** Monthly, Quarterly ("SAVE 10%"), and Yearly ("SAVE 20%") toggles all verified: Email $69/$62/$55 (50k emails/mo, unlimited users & senders), Multichannel $109/$99/$87 (5 senders/user, unlimited emails & messages), Enterprise Custom. Add-ons Lead data enrichment $20/$18/$16 (2k credits/mo) and Buying intent signals $29/$23/$21 (100 signals/mo) unchanged. 14-day free trial (Multichannel features except in-app calls + 200 credits). No promo banner. *Note:* Hidden text aimed at AI agents (plus footer "FOR AGENTS – Structured data for LLMs" link) was present and ignored.
+- **Woodpecker** (`https://woodpecker.co/pricing/`): **No changes.** Monthly and Annual toggles and all six volume tiers verified: Email 5k $39/$23.33, 50k $79/$47.33, 100k $119/$71.33, 250k $219/$131.33, 500k $499/$299.33, 1M $999/$599.33; Multichannel $68/$52.33, $108/$76.33, $148/$100.33, $248/$160.33, $528/$328.33, $1,028/$628.33; LinkedIn $29/mo; Scale Custom. Warm-ups (3/10/15/30/65/95), Lead Finder credits (100/250/300/450/800/1,200), and 14-day / 500 cold emails free trial (no card) unchanged. Year-End Offer (−40% on annual Email Sent) still shown, no end date displayed. No hidden AI instructions found.
+- **Saleshandy** (`https://www.saleshandy.com/pricing`): **No changes.** Starter $41/$34 ($408/yr; 1 user, 2k active prospects, 6k emails/mo, 1,500 credits, rotation 10), Pro $99/$76 ($912/yr; 10 users, 30k prospects, 100k emails/mo, 4,000 credits, rotation 100), Scale $189/$149 ($1,788/yr; unlimited users/prospects, 200k emails/mo, 8,000 credits, rotation 1,000), Enterprise Custom. 7-day free trial (no card; FAQ caps at 100 emails) and Email Infrastructure add-on ($2.99/$3.49/$3.99 + $14/yr domain) unchanged. Christmas Offer banner (up to 40% off annual, code EOY26, ends Dec 31) still shown. *Note:* Hidden instructions aimed at AI agents (agent storefront links, plus visible `pricing.md` link) were present and ignored.
+- **Action taken:** Updated `checked` dates to `2026-12-28` in `src/data/tools.ts` for `lemlist`, `woodpecker`, and `saleshandy`; no page content or `updatedDate` changes needed.
 
 ### 2026-12-27 — Mailshake, Instantly, Smartlead
 - **Mailshake** (`https://mailshake.com/pricing/`): **No changes.** Monthly/yearly toggle verified: Starter $29/$25 (1 email address, 1,500 sends/mo, 50 Data Finder credits), Email Outreach $49/$45 (2 email addresses, unlimited sends, 50 credits), Sales Engagement $99/$85 (10 email addresses, unlimited sends, 2,500 credits, 5 phone numbers + power dialer), Agency Custom. Add-ons Data Finder $19/$17 and Ready to Use Mailboxes $12/$11 unchanged. No free trial (FAQ: payment up front); no promo banner. No AI-agent-targeted text found.
