@@ -1,0 +1,264 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp50k = plan(woodpecker, 'Email (50,000 emails/mo)');
+const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+
+const snov = toolById('snov');
+const snTrial = plan(snov, 'Trial');
+const snStarter = plan(snov, 'Starter');
+
+const mailshake = toolById('mailshake');
+const msStarter = plan(mailshake, 'Starter');
+const msEmail = plan(mailshake, 'Email Outreach');
+const msSales = plan(mailshake, 'Sales Engagement');
+
+const apollo = toolById('apollo');
+const apFree = plan(apollo, 'Free');
+const apBasic = plan(apollo, 'Basic');
+
+const CHECKED_TODAY = 'Dec 28, 2026';
+
+const verdict = {
+  overall: {
+    tool: 'instantly',
+    reason: `Best all-around Woodpecker alternative for cold email sending: Growth is ${instGrowth.monthly}/mo (${instGrowth.yearly}/mo yearly) with unlimited email accounts and unlimited warmup, while Woodpecker’s entry tier includes 3 warm-ups.`,
+  },
+  starter: {
+    tool: 'smartlead',
+    reason: `Base is ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) with unlimited email accounts, 6,000 email sends a month and a free trial.`,
+  },
+  teams: {
+    tool: 'lemlist',
+    reason: `Email is ${lemEmail.monthly}/mo (${lemEmail.yearly}/mo yearly) with unlimited users and email senders, 50,000 emails a month and a built-in 650M+ leads database.`,
+  },
+  note: `Woodpecker Email starts at ${wp5k.monthly}/mo for 5,000 emails (${wp5k.yearly}/mo yearly under its limited-time year-end offer) with unlimited team members and email accounts. Pick Instantly or Smartlead for sending across many inboxes, lemlist for LinkedIn, SMS and calls, Saleshandy or Snov.io for bundled lead data, Mailshake for phone calling, or Apollo.io for contact data with a $0 plan.`,
+};
+
+const faqs = [
+  {
+    q: 'What is the best overall Woodpecker alternative in 2026?',
+    a: `Instantly is the best overall Woodpecker alternative for cold email sending: Growth starts at ${instGrowth.monthly}/mo (${instGrowth.yearly}/mo yearly) with unlimited email accounts and unlimited warmup. Smartlead Base (${slBase.monthly}/mo, ${slBase.yearly}/mo yearly) is the closest match on monthly price and offers a free trial.`,
+  },
+  {
+    q: 'Which Woodpecker alternative is cheapest?',
+    a: `Apollo.io has a $0 Free plan and Snov.io has a $0 Trial that renews monthly. Among paid entry plans billed monthly, Mailshake Starter is the lowest at ${msStarter.monthly}/mo, but it includes 1 email address and 1,500 email sends a month. Smartlead Base and Woodpecker Email 5,000 both start at ${slBase.monthly}/mo billed monthly. On yearly billing, Woodpecker’s ${wp5k.yearly}/mo is lower, but that price is a limited-time year-end offer.`,
+  },
+  {
+    q: 'Which Woodpecker alternatives include unlimited team members?',
+    a: `lemlist Email (${lemEmail.monthly}/mo, ${lemEmail.yearly}/mo yearly) lists unlimited users and email senders, and Snov.io Starter (${snStarter.monthly}/mo, ${snStarter.yearly}/mo yearly) includes unlimited team seats. Saleshandy Starter is a single seat; Saleshandy Pro (${shPro.monthly}/mo, ${shPro.yearly}/mo yearly) covers ten users. Apollo.io charges per seat.`,
+  },
+  {
+    q: 'Which Woodpecker alternative is best for LinkedIn outreach?',
+    a: `lemlist Multichannel (${lemMulti.monthly}/mo, ${lemMulti.yearly}/mo yearly per user) combines email with LinkedIn automation, SMS automation and calls. Snov.io supports email and LinkedIn multichannel campaigns, with LinkedIn account slots sold separately. Saleshandy lists multichannel sequences. Woodpecker’s own Multichannel plan starts at ${wpMulti.monthly}/mo with 1 LinkedIn account.`,
+  },
+  {
+    q: 'Is Woodpecker cheaper at higher sending volume?',
+    a: `It depends on the volume. Woodpecker lists 50,000 emails a month for ${wp50k.monthly}/mo billed monthly, and lemlist Email lists 50,000 emails a month for ${lemEmail.monthly}/mo. Instantly Hypergrowth lists 125,000 emails a month for ${instHyper.monthly}/mo, and Smartlead Pro lists 90,000 email sends a month for ${slPro.monthly}/mo. Compare the plan that covers your monthly volume, not just the entry price.`,
+  },
+];
+
+const rows = [
+  { name: 'Woodpecker', href: '/woodpecker-pricing/', monthly: `${wp5k.monthly}/mo`, yearly: `${wp5k.yearly}/mo (year-end offer)`, seats: 'Unlimited email accounts & team members', leads: '100 Lead Finder credits on entry tier', best: 'Baseline: teams wanting unlimited seats' },
+  { name: 'Instantly', href: '/instantly-pricing/', monthly: `${instGrowth.monthly}/mo`, yearly: `${instGrowth.yearly}/mo`, seats: 'Unlimited accounts & warmup', leads: 'Separate Credits plan', best: 'Best overall for cold email sending' },
+  { name: 'Smartlead', href: '/smartlead-pricing/', monthly: `${slBase.monthly}/mo`, yearly: `${slBase.yearly}/mo`, seats: 'Unlimited email accounts', leads: '2,000 verified prospect emails on Base', best: 'Agencies & low-cost sending' },
+  { name: 'lemlist', href: '/lemlist-pricing/', monthly: `${lemEmail.monthly}/mo`, yearly: `${lemEmail.yearly}/mo`, seats: 'Unlimited users & email senders on Email; Multichannel per user', leads: 'Built-in 650M+ leads database', best: 'LinkedIn, SMS & calls' },
+  { name: 'Saleshandy', href: '/saleshandy-pricing/', monthly: `${shStarter.monthly}/mo`, yearly: `${shStarter.yearly}/mo`, seats: 'Unlimited accounts; 1 seat on Starter', leads: '1,500 lead credits/month on Starter', best: 'Solo senders who want lead credits' },
+  { name: 'Snov.io', href: '/snov-io-pricing/', monthly: `${snTrial.monthly} Trial / ${snStarter.monthly}`, yearly: `${snTrial.yearly} Trial / ${snStarter.yearly}`, seats: 'Unlimited senders; unlimited team seats on paid plans', leads: 'Email finder & verifier (1,500 credits on Starter)', best: 'Finding, verifying & emailing in one plan' },
+  { name: 'Mailshake', href: '', monthly: `${msStarter.monthly}/mo`, yearly: `${msStarter.yearly}/mo`, seats: '1 email address on Starter; up to 10 on Sales Engagement', leads: '50 Data Finder credits on Starter', best: 'Email plus phone calling' },
+  { name: 'Apollo.io', href: '/apollo-pricing/', monthly: `${apFree.monthly} / ${apBasic.monthly}`, yearly: `${apFree.yearly} / ${apBasic.yearly}`, seats: 'Per-seat pricing', leads: 'Built-in B2B database (Free tier)', best: 'Contact data first, with a $0 plan' },
+];
+---
+<ArticleLayout
+  title="Best Woodpecker Alternatives (Dec 2026): 7 Tools Compared"
+  description={`7 best Woodpecker alternatives with Dec 2026 pricing: Instantly (${instGrowth.monthly}), Smartlead (${slBase.monthly}), lemlist (${lemEmail.monthly}), Saleshandy, Snov.io, Mailshake & Apollo.`}
+  slug="best-woodpecker-alternatives"
+  type="alternatives"
+  verdict={verdict}
+  tools={['woodpecker', 'instantly', 'smartlead', 'lemlist', 'saleshandy', 'snov', 'mailshake', 'apollo']}
+  datePublished="2026-12-28"
+  dateModified="2026-12-28"
+  faqs={faqs}
+>
+  <p>
+    <a href="/reviews/woodpecker/"><strong>Woodpecker</strong></a> prices cold email by monthly send volume: Email starts at {wp5k.monthly}/mo for 5,000 emails ({wp5k.yearly}/mo yearly under its limited-time year-end offer) with unlimited team members and unlimited email accounts, and Multichannel adds LinkedIn from {wpMulti.monthly}/mo. Teams look for a <strong>Woodpecker alternative</strong> when they need more warm-ups (the entry tier includes 3), more lead data (100 Lead Finder credits on the entry tier), SMS or calling in the same tool, a $0 plan to start, or pricing that does not depend on a year-end promotion. Below are 7 alternatives, with prices read from each vendor’s official pricing page on {CHECKED_TODAY}. {DISCLOSURE_SENTENCE}
+  </p>
+  <p>
+    Looking for a narrower angle? Our <a href="/woodpecker-alternatives-for-high-volume-sending/">Woodpecker alternatives for high-volume sending</a> guide compares high-volume plans, and <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a>, <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a> and <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a> go head to head.
+  </p>
+
+  <h2>Woodpecker vs 7 top alternatives at a glance</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Entry monthly</th>
+        <th>Entry yearly</th>
+        <th>Mailboxes &amp; seats</th>
+        <th>Lead database</th>
+        <th>Best for</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <td>{r.href ? <a href={r.href}><strong>{r.name}</strong></a> : <strong>{r.name}</strong>}</td>
+          <td>{r.monthly}</td>
+          <td>{r.yearly}</td>
+          <td>{r.seats}</td>
+          <td>{r.leads}</td>
+          <td>{r.best}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>The 7 best Woodpecker alternatives</h2>
+
+  <h3>1. Instantly — best overall Woodpecker alternative</h3>
+  <p>
+    <strong>Instantly</strong> is the strongest Woodpecker alternative when cold email sending is the main job. Growth starts at {instGrowth.monthly}/mo ({instGrowth.yearly}/mo yearly) with 5,000 emails a month, 1,000 uploaded contacts, unlimited email accounts and unlimited warmup. Hypergrowth is {instHyper.monthly}/mo ({instHyper.yearly}/mo yearly) for 125,000 emails a month and adds a built-in CRM. Lead data is a separate Credits plan.
+  </p>
+  <p>
+    Read our head-to-head <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a> breakdown or check <a href="/instantly-pricing/">Instantly pricing</a>. <AffiliateLink tool="instantly">Visit Instantly</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Instantly"
+    pros={['Unlimited email accounts and warmup from Growth up', 'Hypergrowth adds a built-in CRM integrated with Unibox', 'High-volume tiers available']}
+    cons={[
+      `Higher entry price than Woodpecker (${instGrowth.monthly} vs ${wp5k.monthly} monthly)`,
+      'Growth limits uploaded contacts to 1,000 (Woodpecker lists unlimited contacts)',
+      'Lead database costs extra',
+    ]}
+  />
+
+  <h3>2. Smartlead — best for agencies and low-cost sending</h3>
+  <p>
+    <strong>Smartlead</strong> Base is {slBase.monthly}/mo ({slBase.yearly}/mo yearly) with unlimited email accounts, 2,000 contacts, 6,000 email sends a month and 2,000 verified prospect emails. Pro is {slPro.monthly}/mo ({slPro.yearly}/mo yearly) for 90,000 email sends a month, with client workspaces available as an add-on. Smartlead shows a free trial and a promotion of 50% off the first month on any plan.
+  </p>
+  <p>
+    See <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a> or our <a href="/best-smartlead-alternatives/">Best Smartlead Alternatives</a> hub. <AffiliateLink tool="smartlead">Visit Smartlead</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Smartlead"
+    pros={[`Same monthly entry price as Woodpecker (${slBase.monthly}) with 6,000 email sends vs 5,000`, 'Unlimited email accounts on every plan', 'Client workspaces for agencies from Pro']}
+    cons={['Base stores 2,000 contacts', 'Email-focused; no native LinkedIn automation steps', 'Client workspaces cost extra on Pro']}
+  />
+
+  <h3>3. lemlist — best for LinkedIn, SMS &amp; calls</h3>
+  <p>
+    <strong>lemlist</strong> Email is {lemEmail.monthly}/mo ({lemEmail.yearly}/mo yearly) with 50,000 emails a month, unlimited users and email senders, and a 650M+ leads database. Multichannel ({lemMulti.monthly}/mo, {lemMulti.yearly}/mo yearly per user) adds LinkedIn automation, SMS automation and calls. It suits teams that want more channels than Woodpecker’s email and LinkedIn combination.
+  </p>
+  <p>
+    Read <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a> or check <a href="/lemlist-pricing/">lemlist pricing</a>. <AffiliateLink tool="lemlist">Visit lemlist</AffiliateLink>
+  </p>
+  <ProsCons
+    title="lemlist"
+    pros={['Unlimited users and email senders on Email', 'Built-in 650M+ leads database', 'Multichannel adds LinkedIn, SMS and calls']}
+    cons={[`Higher entry price than Woodpecker (${lemEmail.monthly} vs ${wp5k.monthly} monthly)`, 'Multichannel is priced per user']}
+  />
+
+  <h3>4. Saleshandy — best for solo senders who want lead credits</h3>
+  <p>
+    <strong>Saleshandy</strong> pairs unlimited connected email accounts with a built-in B2B lead finder. Starter is {shStarter.monthly}/mo ({shStarter.yearly}/mo yearly) for 1 seat, 6,000 emails a month and 1,500 lead credits, and Pro ({shPro.monthly}/mo, {shPro.yearly}/mo yearly) covers a team of ten users and 100,000 emails a month. It has a 7-day free trial.
+  </p>
+  <p>
+    Check <a href="/saleshandy-pricing/">Saleshandy pricing</a> or our <a href="/best-saleshandy-alternatives/">Best Saleshandy Alternatives</a> hub. <AffiliateLink tool="saleshandy">Visit Saleshandy</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Saleshandy"
+    pros={['1,500 lead credits on Starter (Woodpecker’s entry tier includes 100)', 'Unlimited email accounts and multichannel sequences', '7-day free trial']}
+    cons={['Starter is single-seat (Woodpecker lists unlimited team members)', 'Sending volume capped per plan']}
+  />
+
+  <h3>5. Snov.io — best for finding, verifying and emailing in one plan</h3>
+  <p>
+    <strong>Snov.io</strong> bundles an email finder, email verifier, warmup and drip campaigns, with unlimited team seats on paid plans. Starter is {snStarter.monthly}/mo ({snStarter.yearly}/mo yearly) with 1,500 credits and 5,000 recipients, and the $0 Trial renews monthly with 50 credits and 100 recipients. Email and LinkedIn multichannel campaigns are supported, but LinkedIn account slots are sold separately.
+  </p>
+  <p>
+    Check <a href="/snov-io-pricing/">Snov.io pricing</a> or our <a href="/best-snov-io-alternatives/">Best Snov.io Alternatives</a> hub. <AffiliateLink tool="snov">Visit Snov.io</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Snov.io"
+    pros={['$0 Trial plan that renews monthly', 'Email finder and verifier built in', 'Unlimited team seats and warm-ups on paid plans']}
+    cons={['Starter is priced by credits and recipients, which takes planning', 'LinkedIn account slots cost extra']}
+  />
+
+  <h3>6. Mailshake — best for email plus phone calling</h3>
+  <p>
+    <strong>Mailshake</strong> Starter is {msStarter.monthly}/mo ({msStarter.yearly}/mo yearly) for 1 email address and 1,500 email sends a month. Email Outreach ({msEmail.monthly}/mo, {msEmail.yearly}/mo yearly) includes unlimited email sends across 2 email addresses, and Sales Engagement ({msSales.monthly}/mo, {msSales.yearly}/mo yearly) adds 5 phone numbers and a power dialer. Mailshake’s pricing FAQ says there is no free trial.
+  </p>
+  <p>
+    Read our <a href="/mailshake-alternatives-for-multichannel-outreach/">Mailshake alternatives for multichannel outreach</a> guide for more context. <AffiliateLink tool="mailshake">Visit Mailshake</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Mailshake"
+    pros={[`Lowest paid monthly entry price here (${msStarter.monthly})`, 'Unlimited email sends from Email Outreach up', 'Power phone dialer on Sales Engagement']}
+    cons={['Email addresses are limited on self-serve plans', 'No free trial']}
+  />
+
+  <h3>7. Apollo.io — best if contact data matters most</h3>
+  <p>
+    If you need prospects more than sending capacity, <strong>Apollo.io</strong> is the data-first alternative. It has a free-forever plan ($0), and Basic is {apBasic.monthly}/seat/mo ({apBasic.yearly}/seat/mo yearly). Because Apollo charges per seat, it fits solo founders and small SDR teams better than larger teams sharing Woodpecker’s unlimited seats.
+  </p>
+  <p>
+    See <a href="/apollo-pricing/">Apollo.io pricing</a>. <AffiliateLink tool="apollo">Visit Apollo.io</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Apollo.io"
+    pros={['Free-forever tier ($0) with credit grants', 'Built-in B2B contact database', 'Prospecting and email sequences in one subscription']}
+    cons={['Per-seat pricing scales quickly for larger teams', 'Free plan caps daily sending and mailboxes']}
+  />
+
+  <h2>Full pricing tables</h2>
+  <p>Compare full plan ladders from our verified pricing database (baseline Woodpecker plus all 7 alternatives). Woodpecker’s yearly prices are limited-time Year-End Offer prices (40% off annual plans); no end date is shown.</p>
+  <PricingTable tool={woodpecker} checked="2026-12-28" />
+  <PricingTable tool={instantly} checked="2026-12-28" />
+  <PricingTable tool={smartlead} checked="2026-12-28" />
+  <PricingTable tool={lemlist} checked="2026-12-28" />
+  <PricingTable tool={saleshandy} checked="2026-12-28" />
+  <PricingTable tool={snov} checked="2026-12-28" />
+  <PricingTable tool={mailshake} checked="2026-12-28" />
+  <PricingTable tool={apollo} checked="2026-12-28" />
+
+  <h2>How to pick the right Woodpecker alternative</h2>
+  <ul>
+    <li><strong>Cold email sending across many inboxes:</strong> Pick <strong>Instantly</strong> (best overall) or <strong>Smartlead</strong> (our pick for agencies and low-cost sending).</li>
+    <li><strong>LinkedIn, SMS and calls in one sequence:</strong> Pick <strong>lemlist Multichannel</strong>.</li>
+    <li><strong>More lead data bundled with sending:</strong> Pick <strong>Saleshandy</strong> or <strong>Snov.io</strong>.</li>
+    <li><strong>Email plus phone calling:</strong> Pick <strong>Mailshake</strong>.</li>
+    <li><strong>Contact data first, with a $0 plan to start:</strong> Pick <strong>Apollo.io</strong>.</li>
+    <li><strong>Shared team account with unlimited members and predictable volume pricing:</strong> Staying on <strong>Woodpecker</strong> may still make sense; see <a href="/woodpecker-pricing/">Woodpecker pricing</a> or our <a href="/cold-email-pricing/">Cold Email Software Pricing Compared (Dec 2026)</a> hub. <AffiliateLink tool="woodpecker">Visit Woodpecker</AffiliateLink></li>
+  </ul>
+  <p>We have not run campaigns on these tools; picks are based on published plans.</p>
+</ArticleLayout>

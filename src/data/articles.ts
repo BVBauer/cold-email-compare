@@ -395,6 +395,14 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
     tools: ['instantly', 'smartlead', 'lemlist', 'woodpecker', 'saleshandy', 'apollo', 'snov'],
   },
   {
+    slug: 'best-woodpecker-alternatives',
+    title: 'Best Woodpecker Alternatives (Dec 2026): 7 Tools Compared',
+    description: '7 best Woodpecker alternatives with Dec 2026 pricing: Instantly ($47), Smartlead ($39), lemlist ($69), Saleshandy, Snov.io, Mailshake & Apollo.',
+    date: '2026-12-28',
+    type: 'alt',
+    tools: ['woodpecker', 'instantly', 'smartlead', 'lemlist', 'saleshandy', 'snov', 'mailshake', 'apollo'],
+  },
+  {
     slug: 'tools/domain-warmup-calculator',
     title: 'Cold Email Sending Volume & Domain Warmup Calculator (Free)',
     description: 'Free calculator: enter your daily cold email volume and get the secondary domains, mailboxes and week-by-week warmup ramp you would need.',
