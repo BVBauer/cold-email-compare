@@ -1,0 +1,264 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import ProsCons from '../components/ProsCons.astro';
+import PricingTable from '../components/PricingTable.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import { toolById } from '../data/tools';
+import { DISCLOSURE_SENTENCE } from '../config/site';
+import type { Plan, Tool } from '../data/tools';
+
+function plan(tool: Tool, name: string): Plan {
+  const found = tool.plans.find((p) => p.name === name);
+  if (!found) throw new Error(`Missing plan "${name}" on ${tool.id}`);
+  return found;
+}
+
+const woodpecker = toolById('woodpecker');
+const wp5k = plan(woodpecker, 'Email (5,000 emails/mo)');
+const wp50k = plan(woodpecker, 'Email (50,000 emails/mo)');
+const wpMulti = plan(woodpecker, 'Multichannel (5,000 emails + 1 LinkedIn account)');
+
+const instantly = toolById('instantly');
+const instGrowth = plan(instantly, 'Growth');
+const instHyper = plan(instantly, 'Hypergrowth');
+
+const smartlead = toolById('smartlead');
+const slBase = plan(smartlead, 'Base');
+const slPro = plan(smartlead, 'Pro');
+
+const lemlist = toolById('lemlist');
+const lemEmail = plan(lemlist, 'Email');
+const lemMulti = plan(lemlist, 'Multichannel');
+
+const saleshandy = toolById('saleshandy');
+const shStarter = plan(saleshandy, 'Starter');
+const shPro = plan(saleshandy, 'Pro');
+
+const snov = toolById('snov');
+const snTrial = plan(snov, 'Trial');
+const snStarter = plan(snov, 'Starter');
+
+const mailshake = toolById('mailshake');
+const msStarter = plan(mailshake, 'Starter');
+const msEmail = plan(mailshake, 'Email Outreach');
+const msSales = plan(mailshake, 'Sales Engagement');
+
+const apollo = toolById('apollo');
+const apFree = plan(apollo, 'Free');
+const apBasic = plan(apollo, 'Basic');
+
+const CHECKED_TODAY = 'Dec 29, 2026';
+
+const verdict = {
+  overall: {
+    tool: 'instantly',
+    reason: `Best all-around Mailshake alternative for cold email sending: Growth is ${instGrowth.monthly}/mo (${instGrowth.yearly}/mo yearly) with unlimited email accounts and unlimited warmup, while Mailshake Starter includes 1 email address and Sales Engagement includes 10.`,
+  },
+  starter: {
+    tool: 'apollo',
+    reason: `Apollo.io has a $0 Free plan with access to its B2B contact database, and Basic and Professional show a 14-day trial. Mailshake has no free trial; its pricing FAQ says payment is collected up front.`,
+  },
+  teams: {
+    tool: 'lemlist',
+    reason: `Email is ${lemEmail.monthly}/mo (${lemEmail.yearly}/mo yearly) with unlimited users and email senders, 50,000 emails a month and a built-in 650M+ leads database. Multichannel adds LinkedIn, SMS and calls.`,
+  },
+  note: `Mailshake Starter is ${msStarter.monthly}/mo (${msStarter.yearly}/mo yearly) for 1 email address and 1,500 email sends a month, and Sales Engagement includes a power phone dialer. Pick Instantly or Smartlead for sending across many inboxes, lemlist or Woodpecker for LinkedIn, Saleshandy or Snov.io for bundled lead data, or Apollo.io for contact data with a $0 plan.`,
+};
+
+const faqs = [
+  {
+    q: 'What is the best overall Mailshake alternative in 2026?',
+    a: `Instantly is the best overall Mailshake alternative for cold email sending: Growth starts at ${instGrowth.monthly}/mo (${instGrowth.yearly}/mo yearly) with 5,000 emails a month, unlimited email accounts and unlimited warmup. Mailshake Starter is ${msStarter.monthly}/mo for 1 email address and 1,500 email sends a month.`,
+  },
+  {
+    q: 'Which Mailshake alternative is cheapest?',
+    a: `Apollo.io has a $0 Free plan and Snov.io has a $0 Trial that renews monthly. Among paid entry plans billed monthly, Mailshake Starter is still the lowest here at ${msStarter.monthly}/mo. The lowest paid monthly entry prices among the 7 alternatives are Smartlead Base and Woodpecker Email at ${slBase.monthly}/mo each; Woodpecker’s lower yearly price of ${wp5k.yearly}/mo is a limited-time year-end offer.`,
+  },
+  {
+    q: 'Which Mailshake alternatives include unlimited email accounts or senders?',
+    a: `Instantly and Smartlead list unlimited email accounts, Woodpecker lists unlimited email accounts and team members, lemlist Email lists unlimited users and email senders, and Snov.io Starter lists unlimited senders and team seats. Mailshake includes 1 email address on Starter, 2 on Email Outreach and 10 on Sales Engagement.`,
+  },
+  {
+    q: 'Which Mailshake alternative is best for LinkedIn outreach?',
+    a: `lemlist Multichannel (${lemMulti.monthly}/mo, ${lemMulti.yearly}/mo yearly per user) combines email with LinkedIn automation, SMS automation and calls. Woodpecker Multichannel starts at ${wpMulti.monthly}/mo with 1 LinkedIn account. Snov.io supports email and LinkedIn multichannel campaigns, with LinkedIn account slots sold separately.`,
+  },
+  {
+    q: 'Can I try a Mailshake alternative for free?',
+    a: `Yes. lemlist and Woodpecker offer 14-day free trials, Saleshandy offers a 7-day free trial, and Apollo.io shows a 14-day trial on Basic and Professional. Apollo.io Free and Snov.io’s renewing $0 Trial are other ways to start. Mailshake’s pricing FAQ says it has no free trial.`,
+  },
+];
+
+const rows = [
+  { name: 'Mailshake', href: '', monthly: `${msStarter.monthly}/mo`, yearly: `${msStarter.yearly}/mo`, seats: '1 email address on Starter; 2 on Email Outreach; 10 on Sales Engagement', leads: '50 Data Finder credits on Starter', best: 'Baseline: email plus phone calling' },
+  { name: 'Instantly', href: '/instantly-pricing/', monthly: `${instGrowth.monthly}/mo`, yearly: `${instGrowth.yearly}/mo`, seats: 'Unlimited accounts & warmup', leads: 'Separate Credits plan', best: 'Best overall for cold email sending' },
+  { name: 'Smartlead', href: '/smartlead-pricing/', monthly: `${slBase.monthly}/mo`, yearly: `${slBase.yearly}/mo`, seats: 'Unlimited email accounts', leads: '2,000 verified prospect emails on Base', best: 'Agencies & low-cost sending' },
+  { name: 'lemlist', href: '/lemlist-pricing/', monthly: `${lemEmail.monthly}/mo`, yearly: `${lemEmail.yearly}/mo`, seats: 'Unlimited users & email senders on Email; Multichannel per user', leads: 'Built-in 650M+ leads database', best: 'LinkedIn, SMS & calls' },
+  { name: 'Saleshandy', href: '/saleshandy-pricing/', monthly: `${shStarter.monthly}/mo`, yearly: `${shStarter.yearly}/mo`, seats: 'Unlimited accounts; 1 seat on Starter', leads: '1,500 lead credits/month on Starter', best: 'Solo senders who want lead credits' },
+  { name: 'Woodpecker', href: '/woodpecker-pricing/', monthly: `${wp5k.monthly}/mo`, yearly: `${wp5k.yearly}/mo (year-end offer)`, seats: 'Unlimited email accounts & team members', leads: '100 Lead Finder credits on entry tier', best: 'Email and LinkedIn with unlimited accounts' },
+  { name: 'Apollo.io', href: '/apollo-pricing/', monthly: `${apFree.monthly} / ${apBasic.monthly}`, yearly: `${apFree.yearly} / ${apBasic.yearly}`, seats: 'Per-seat pricing', leads: 'Built-in B2B database (Free tier)', best: 'Best free start for contact data' },
+  { name: 'Snov.io', href: '/snov-io-pricing/', monthly: `${snTrial.monthly} Trial / ${snStarter.monthly}`, yearly: `${snTrial.yearly} Trial / ${snStarter.yearly}`, seats: 'Unlimited senders; unlimited team seats on paid plans', leads: 'Email finder & verifier (1,500 credits on Starter)', best: 'Finding, verifying & emailing in one plan' },
+];
+---
+<ArticleLayout
+  title="Best Mailshake Alternatives (Dec 2026): 7 Tools Compared"
+  description=`7 best Mailshake alternatives with Dec 2026 pricing: Instantly (${instGrowth.monthly}), Smartlead (${slBase.monthly}), lemlist (${lemEmail.monthly}), Saleshandy, Woodpecker, Apollo & Snov.io.`
+  slug="best-mailshake-alternatives"
+  type="alternatives"
+  verdict={verdict}
+  tools={['mailshake', 'instantly', 'smartlead', 'lemlist', 'saleshandy', 'woodpecker', 'apollo', 'snov']}
+  datePublished="2026-12-29"
+  dateModified="2026-12-29"
+  faqs={faqs}
+>
+  <p>
+    <strong>Mailshake</strong> combines cold email with phone calling on its higher tier. Starter is {msStarter.monthly}/mo for 1 email address and 1,500 email sends a month, Email Outreach ({msEmail.monthly}/mo) includes 2 email addresses with unlimited email sends, and Sales Engagement ({msSales.monthly}/mo) includes 10 email addresses and a power dialer. People look for a <strong>Mailshake alternative</strong> when they want to send from more email addresses, add LinkedIn to sequences, get more lead data, or try a tool before paying. Below are 7 alternatives, with prices read from each vendor’s official pricing page on {CHECKED_TODAY}. {DISCLOSURE_SENTENCE}
+  </p>
+  <p>
+    Looking for a narrower angle? Our <a href="/mailshake-alternatives-for-multichannel-outreach/">Mailshake alternatives for multichannel outreach</a> guide compares lemlist, Woodpecker and Snov.io for outreach across several channels.
+  </p>
+
+  <h2>Mailshake vs 7 top alternatives at a glance</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Entry monthly</th>
+        <th>Entry yearly</th>
+        <th>Mailboxes &amp; seats</th>
+        <th>Lead database</th>
+        <th>Best for</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <td>{r.href ? <a href={r.href}><strong>{r.name}</strong></a> : <strong>{r.name}</strong>}</td>
+          <td>{r.monthly}</td>
+          <td>{r.yearly}</td>
+          <td>{r.seats}</td>
+          <td>{r.leads}</td>
+          <td>{r.best}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>The 7 best Mailshake alternatives</h2>
+
+  <h3>1. Instantly — best overall Mailshake alternative</h3>
+  <p>
+    <strong>Instantly</strong> is the strongest Mailshake alternative when cold email sending is the main job. Growth starts at {instGrowth.monthly}/mo ({instGrowth.yearly}/mo yearly) with 5,000 emails a month, 1,000 uploaded contacts, unlimited email accounts and unlimited warmup. Hypergrowth is {instHyper.monthly}/mo ({instHyper.yearly}/mo yearly) for 125,000 emails a month and adds a built-in CRM. Lead data is a separate Credits plan.
+  </p>
+  <p>
+    Read our <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a> breakdown or check <a href="/instantly-pricing/">Instantly pricing</a>. <AffiliateLink tool="instantly">Visit Instantly</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Instantly"
+    pros={['Unlimited email accounts and warmup from Growth up', 'Hypergrowth adds a built-in CRM integrated with Unibox', 'High-volume tiers available']}
+    cons={[
+      `Higher entry price than Mailshake Starter (${instGrowth.monthly} vs ${msStarter.monthly} monthly)`,
+      'Growth limits uploaded contacts to 1,000 (Mailshake lists unlimited uploaded contacts)',
+      'Lead database costs extra',
+    ]}
+  />
+
+  <h3>2. Smartlead — best for agencies and low-cost sending</h3>
+  <p>
+    <strong>Smartlead</strong> Base is {slBase.monthly}/mo ({slBase.yearly}/mo yearly) with unlimited email accounts, 2,000 contacts, 6,000 email sends a month and 2,000 verified prospect emails. Pro is {slPro.monthly}/mo ({slPro.yearly}/mo yearly) for 90,000 email sends a month, with client workspaces available as an add-on. Smartlead shows a free trial and a promotion of 50% off the first month on any plan.
+  </p>
+  <p>
+    See <a href="/instantly-vs-smartlead/">Instantly vs Smartlead</a> or our <a href="/best-smartlead-alternatives/">Best Smartlead Alternatives</a> hub. <AffiliateLink tool="smartlead">Visit Smartlead</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Smartlead"
+    pros={[`6,000 email sends on Base versus 1,500 on Mailshake Starter`, 'Unlimited email accounts on every plan', 'Client workspaces for agencies from Pro']}
+    cons={['Higher entry price than Mailshake Starter', 'Base stores 2,000 contacts', 'Email-focused; no native LinkedIn automation steps', 'Client workspaces cost extra on Pro']}
+  />
+
+  <h3>3. lemlist — best for LinkedIn, SMS &amp; calls</h3>
+  <p>
+    <strong>lemlist</strong> Email is {lemEmail.monthly}/mo ({lemEmail.yearly}/mo yearly) with 50,000 emails a month, unlimited users and email senders, and a 650M+ leads database. Multichannel ({lemMulti.monthly}/mo, {lemMulti.yearly}/mo yearly per user) adds LinkedIn automation, SMS automation and calls. It suits teams that want LinkedIn and SMS alongside email.
+  </p>
+  <p>
+    Read <a href="/instantly-vs-lemlist/">Instantly vs lemlist</a> or check <a href="/lemlist-pricing/">lemlist pricing</a>. <AffiliateLink tool="lemlist">Visit lemlist</AffiliateLink>
+  </p>
+  <ProsCons
+    title="lemlist"
+    pros={['Unlimited users and email senders on Email', 'Built-in 650M+ leads database', 'Multichannel adds LinkedIn, SMS and calls']}
+    cons={[`Higher entry price than Mailshake Starter (${lemEmail.monthly} vs ${msStarter.monthly} monthly)`, 'Multichannel is priced per user']}
+  />
+
+  <h3>4. Saleshandy — best for solo senders who want lead credits</h3>
+  <p>
+    <strong>Saleshandy</strong> pairs unlimited connected email accounts with a built-in B2B lead finder. Starter is {shStarter.monthly}/mo ({shStarter.yearly}/mo yearly) for 1 seat, 6,000 emails a month and 1,500 lead credits, and Pro ({shPro.monthly}/mo, {shPro.yearly}/mo yearly) covers a team of ten users and 100,000 emails a month. It has a 7-day free trial.
+  </p>
+  <p>
+    Check <a href="/saleshandy-pricing/">Saleshandy pricing</a> or our <a href="/best-saleshandy-alternatives/">Best Saleshandy Alternatives</a> hub. <AffiliateLink tool="saleshandy">Visit Saleshandy</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Saleshandy"
+    pros={['1,500 lead credits on Starter (Mailshake Starter includes 50 Data Finder credits)', 'Unlimited email accounts and multichannel sequences', '7-day free trial']}
+    cons={['Starter is single-seat', 'Sending volume capped per plan']}
+  />
+
+  <h3>5. Woodpecker — best for unlimited email accounts &amp; LinkedIn</h3>
+  <p>
+    <strong>Woodpecker</strong> prices cold email by monthly send volume. Email starts at {wp5k.monthly}/mo for 5,000 emails ({wp5k.yearly}/mo yearly under its limited-time year-end offer) with unlimited team members and unlimited email accounts. Multichannel starts at {wpMulti.monthly}/mo and adds 1 LinkedIn account. Woodpecker offers a 14-day free trial with no credit card required.
+  </p>
+  <p>
+    Check <a href="/woodpecker-pricing/">Woodpecker pricing</a> or our <a href="/best-woodpecker-alternatives/">Best Woodpecker Alternatives</a> hub. <AffiliateLink tool="woodpecker">Visit Woodpecker</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Woodpecker"
+    pros={['Unlimited email accounts and team members from the entry tier', 'Multichannel combines email and LinkedIn', '14-day free trial with no credit card required']}
+    cons={['Entry tier includes 3 warm-ups and 100 Lead Finder credits', 'The lower yearly Email prices are a limited-time year-end offer']}
+  />
+
+  <h3>6. Apollo.io — best free start if contact data matters most</h3>
+  <p>
+    If you need prospects more than sending capacity, <strong>Apollo.io</strong> is the data-first alternative. It has a free-forever plan ($0), and Basic is {apBasic.monthly}/seat/mo ({apBasic.yearly}/seat/mo yearly). Because Apollo charges per seat, it fits solo founders and small SDR teams better than larger teams sharing lemlist’s or Woodpecker’s unlimited users.
+  </p>
+  <p>
+    See <a href="/apollo-pricing/">Apollo.io pricing</a>. <AffiliateLink tool="apollo">Visit Apollo.io</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Apollo.io"
+    pros={['Free-forever tier ($0) with credit grants', 'Built-in B2B contact database', 'Prospecting and email sequences in one subscription']}
+    cons={['Per-seat pricing scales quickly for larger teams', 'Free plan caps daily sending and mailboxes']}
+  />
+
+  <h3>7. Snov.io — best for finding, verifying and emailing in one plan</h3>
+  <p>
+    <strong>Snov.io</strong> bundles an email finder, email verifier, warmup and drip campaigns, with unlimited team seats on paid plans. Starter is {snStarter.monthly}/mo ({snStarter.yearly}/mo yearly) with 1,500 credits and 5,000 recipients, and the $0 Trial renews monthly with 50 credits and 100 recipients. Email and LinkedIn multichannel campaigns are supported, but LinkedIn account slots are sold separately.
+  </p>
+  <p>
+    Check <a href="/snov-io-pricing/">Snov.io pricing</a> or our <a href="/best-snov-io-alternatives/">Best Snov.io Alternatives</a> hub. <AffiliateLink tool="snov">Visit Snov.io</AffiliateLink>
+  </p>
+  <ProsCons
+    title="Snov.io"
+    pros={['$0 Trial plan that renews monthly', 'Email finder and verifier built in', 'Unlimited team seats and warm-ups on paid plans']}
+    cons={['Starter is priced by credits and recipients, which takes planning', 'LinkedIn account slots cost extra']}
+  />
+
+<h2>Full pricing tables</h2>
+  <p>Compare full plan ladders from our verified pricing database (baseline Mailshake plus all 7 alternatives). Woodpecker’s yearly Email prices are limited-time Year-End Offer prices (40% off annual plans); no end date is shown.</p>
+  <PricingTable tool={mailshake} checked="2026-12-29" />
+  <PricingTable tool={instantly} checked="2026-12-29" />
+  <PricingTable tool={smartlead} checked="2026-12-29" />
+  <PricingTable tool={lemlist} checked="2026-12-29" />
+  <PricingTable tool={saleshandy} checked="2026-12-29" />
+  <PricingTable tool={woodpecker} checked="2026-12-29" />
+  <PricingTable tool={apollo} checked="2026-12-29" />
+  <PricingTable tool={snov} checked="2026-12-29" />
+
+  <h2>How to pick the right Mailshake alternative</h2>
+  <ul>
+    <li><strong>Cold email sending across many inboxes:</strong> Pick <strong>Instantly</strong> (best overall) or <strong>Smartlead</strong> (our pick for agencies and low-cost sending).</li>
+    <li><strong>LinkedIn, SMS and calls in one sequence, or a team with unlimited senders:</strong> Pick <strong>lemlist</strong> (our pick for teams).</li>
+    <li><strong>Unlimited email accounts plus LinkedIn:</strong> Pick <strong>Woodpecker</strong>.</li>
+    <li><strong>More lead data bundled with sending:</strong> Pick <strong>Saleshandy</strong> or <strong>Snov.io</strong>.</li>
+    <li><strong>Contact data first, with a $0 plan to start:</strong> Pick <strong>Apollo.io</strong> (our starter pick).</li>
+    <li><strong>Low entry price, or email plus a built-in power phone dialer:</strong> Staying on <strong>Mailshake</strong> may still make sense; compare all plans on our <a href="/cold-email-pricing/">Cold Email Software Pricing Compared (Dec 2026)</a> hub. <AffiliateLink tool="mailshake">Visit Mailshake</AffiliateLink></li>
+  </ul>
+  <p>We have not run campaigns on these tools; picks are based on published plans.</p>
+</ArticleLayout>

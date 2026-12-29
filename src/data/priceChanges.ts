@@ -14,6 +14,13 @@ export interface PriceChange {
 
 export const PRICE_CHANGES: PriceChange[] = [
   {
+    date: '2026-12-29', toolId: 'mailshake', kind: 'clarified', commit: 'HEAD', source: 'https://mailshake.com/pricing/',
+    summary: 'Mailshake prices unchanged. Its pricing page now says billing is based on the plan and any add-on mailboxes: Starter includes 1 user, and Email Outreach, Sales Engagement and Agency include unlimited users. Our earlier record (2026-12-17) described billing as per user.',
+    rows: [
+      { plan: 'Email Outreach and Sales Engagement', field: 'Billing basis', before: 'Per user', after: 'Based on the plan and add-on mailboxes; unlimited users' },
+    ],
+  },
+  {
     date: '2026-12-29', toolId: 'apollo', kind: 'clarified', commit: 'HEAD', source: 'https://www.apollo.io/pricing',
     summary: 'Browser audit: Apollo prices, credits and limits unchanged. The “Start 14-day trial” button now appears on Basic as well as Professional in the annual-billing view (previously Professional only in that view; the monthly view already showed it on both).',
     rows: [
