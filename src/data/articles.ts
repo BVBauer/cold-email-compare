@@ -212,7 +212,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'best-cold-email-software-for-real-estate-agents',
-    title: 'Best Cold Email Software for Real Estate Agents (2026)',
+    title: 'Best Cold Email Software for Real Estate Agents and Teams',
     description: 'Woodpecker, Smartlead, Saleshandy, lemlist and Instantly ranked for real estate agents: local lists, small volume, follow-up and compliance, with prices from official pages.',
     date: '2026-12-14',
     type: 'guide',
@@ -252,7 +252,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: 'best-cold-email-software-for-financial-advisors',
-    title: 'Best Cold Email Software for Financial Advisors (2026)',
+    title: 'Best Cold Email Software for Financial Advisors and Advisory Firms',
     description: 'Woodpecker, lemlist, Saleshandy, Smartlead and Instantly ranked for financial advisors: low-volume personal outreach, CRM fit and compliance questions to ask, from official pricing pages.',
     date: '2026-12-16',
     type: 'guide',
