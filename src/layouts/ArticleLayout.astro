@@ -4,6 +4,7 @@
  * Provides: top FTC disclosure, breadcrumbs, H1, byline/dates, sticky CTA (sidebar + mobile bar),
  * JSON-LD (Article, BreadcrumbList, FAQPage, ItemList of SoftwareApplication w/ Offers, optional Review).
  */
+import DisclaimerNote from '../components/DisclaimerNote.astro';
 import BaseLayout from './BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -206,6 +207,7 @@ if (faqs.length) {
           </aside>
         )}
       </div>
+      <DisclaimerNote />
     </article>
     <StickyCTA tools={tools} variant="sidebar" />
   </div>

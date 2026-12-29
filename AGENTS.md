@@ -22,6 +22,7 @@ Consult these guides before working on related tasks:
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
 ## Project conventions
+- Disclaimer: every page must use `BaseLayout`, whose shared `Footer` carries the general-information disclaimer and links to `/disclaimer/`. Articles (reviews, comparisons, pricing) and tools must use the shared article and tool layouts, which automatically add a brief disclaimer note. Daily publishing inherits all of this; do not duplicate, remove, or bypass it. `/disclaimer/` is a legal page, not an article, so it is not listed in `articles.ts`.
 - Every new page must be added to `src/data/articles.ts` (with `type` and `tools`); indexes, nav and Related Comparisons & Reviews update automatically. Only add pages that are live.
 - All CTA links go through `AffiliateLink.astro` / `affiliateUrl()` in `src/config/affiliate.ts`.
 - IndexNow: after `git push origin main`, wait 60 seconds for the Cloudflare deploy, then run `npm run indexnow -- <new page URLs>` (or `-- --all` after a build). 200/202 = accepted. Details in README.md.

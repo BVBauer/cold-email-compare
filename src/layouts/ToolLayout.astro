@@ -1,5 +1,6 @@
 ---
 /** Layout for free calculator pages: BaseLayout + top FTC disclosure, breadcrumbs, WebApplication + FAQPage + BreadcrumbList JSON-LD, FAQ. */
+import DisclaimerNote from '../components/DisclaimerNote.astro';
 import BaseLayout from './BaseLayout.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -50,5 +51,6 @@ const jsonLd = [
       <slot />
       <FAQ items={faqs} />
     </div>
+    <DisclaimerNote />
   </main>
 </BaseLayout>
