@@ -70,7 +70,8 @@
  * now browser-rendered, confirming the 2026-12-11 HTTP-fetch figures) re-checked in the browser; every price and limit matched.
  * No price changed. Apollo's Free plan shows 900 credits in the annual view and 75 in the monthly view; its trial is a "Start
  * 14-day trial" button on Professional (and on Basic in the monthly view), with "credits and access to most features" per the
- * FAQ (the 75-credit trial figure was seen 2026-12-08 only). Mailshake's per-user billing is confirmed in its FAQ. Their own
+ * FAQ (the 75-credit trial figure was seen 2026-12-08 only). 2026-12-29: Apollo's annual view now also shows the 14-day trial on
+ * Basic (previously Professional only in that view); prices and limits unchanged. Mailshake's per-user billing is confirmed in its FAQ. Their own
  * `checked` dates are now 2026-12-17. Snov.io was not re-checked (its `checked` stays 2026-12-08).
  * 2026-12-18: Instantly (Outreach Monthly and Yearly; Yearly switch worked, confirming $37.60 / $85.58 / $286.30), Smartlead
  * (Monthly and Yearly, all four plans, 50% off first month banner, free trial with no card), lemlist (Email and Multichannel
@@ -414,7 +415,7 @@ export const TOOLS: Tool[] = [
     name: 'Apollo',
     url: 'https://www.apollo.io',
     pricingUrl: 'https://www.apollo.io/pricing',
-    checked: '2026-12-26',
+    checked: '2026-12-29',
     tagline: 'Sales intelligence platform: B2B contact data on credits, plus email sequences, priced per seat.',
     bestFor: 'Sales teams that need contact data first, with sequences built in',
     entryMonthly: 'Free plan ($0); Basic $65/seat',
@@ -423,7 +424,7 @@ export const TOOLS: Tool[] = [
     mailboxes: '1 mailbox per user on Free and Basic (250 emails/day); unlimited Google/Microsoft + 5 SMTP mailboxes per user on Professional',
     leadData: 'Built-in B2B database on credits: 900 on Free; Basic 2,500 (monthly billing) or 30,000 (annual billing); Professional 4,000 or 48,000',
     multichannel: 'Email sequences; Advanced Dialer and Inbound sold as add-ons',
-    trial: '14-day trial on Professional (also offered on Basic in the monthly view) with credits and access to most features, then upgrade or stay on the free plan; 75 trial credits as seen 2026-12-08; card requirement not confirmed',
+    trial: '14-day trial on Basic and Professional (shown in both the monthly and annual views as of 2026-12-29) with credits and access to most features, then upgrade or stay on the free plan; 75 trial credits as seen 2026-12-08; card requirement not confirmed',
     plans: [
       {
         name: 'Free',
@@ -459,7 +460,7 @@ export const TOOLS: Tool[] = [
       },
     ],
     pricingNotes: [
-      'Prices and limits were browser-read on https://www.apollo.io/pricing on 2026-12-08 and re-checked in the browser on 2026-12-17 (no price or limit changes; Free shows 900 credits in the annual view and 75 in the monthly view; the “Start 14-day trial” button appears on Professional, and on Basic in the monthly view). Prices are per seat per month; annual billing shows “Save 24%”. Annual is a 12-month commitment; monthly is cancel anytime.',
+      'Prices and limits were browser-read on https://www.apollo.io/pricing on 2026-12-08 and re-checked in the browser on 2026-12-17 (no price or limit changes; Free shows 900 credits in the annual view and 75 in the monthly view; the “Start 14-day trial” button appears on Professional, and on Basic in the monthly view). Re-checked 2026-12-29: prices and limits unchanged; the “Start 14-day trial” button now appears on both Basic and Professional in the annual view as well as the monthly view. Prices are per seat per month; annual billing shows “Save 24%”. Annual is a 12-month commitment; monthly is cancel anytime.',
       'Credits are pooled across the team, reset each billing cycle and do not roll over. Credit costs listed: email 1, phone number 8, enrichment 1–8, AI research 1 per run, US dialer 1 per 30 seconds.',
       'Free and Basic cap sending at 250 emails/day with 1 mailbox per user (Free connects Gmail only). The page states no monthly email cap on paid plans and no contact cap.',
       'Add-ons (per team per month): Inbound Essentials $119 annual / $149 monthly, Inbound Max $639 / $799; Advanced Dialer $119 / $149.',
@@ -471,7 +472,7 @@ export const TOOLS: Tool[] = [
     name: 'Snov.io',
     url: 'https://snov.io',
     pricingUrl: 'https://snov.io/pricing',
-    checked: '2026-12-26',
+    checked: '2026-12-29',
     tagline: 'Email finder, email verifier and multichannel (email + LinkedIn) outreach, priced by credits and recipients, with unlimited team seats.',
     bestFor: 'Teams that want lead finding, verification and outreach in one plan with unlimited seats',
     entryMonthly: 'Free Trial plan; Starter $49',
@@ -553,7 +554,7 @@ export const TOOLS: Tool[] = [
     name: 'Mailshake',
     url: 'https://mailshake.com',
     pricingUrl: 'https://mailshake.com/pricing/',
-    checked: '2026-12-27',
+    checked: '2026-12-29',
     tagline: 'Cold email and sales engagement: email sequences, a built-in phone dialer and social steps, with a Data Finder add-on.',
     bestFor: 'Teams that want cold email plus built-in phone calling in one sequence',
     entryMonthly: '$29',

@@ -66,7 +66,7 @@ const faqs = [
   },
   {
     q: 'Is there a free Snov.io or Apollo plan?',
-    a: `Snov.io: ${snov.trial}. Apollo: a Free plan (${apFreeCredits}, ${apFreeDaily}, ${apFreeMailbox}) with no time limit, plus a 14-day Professional trial with credits and access to most features (75 trial credits as seen 2026-12-08).`,
+    a: `Snov.io: ${snov.trial}. Apollo: a Free plan (${apFreeCredits}, ${apFreeDaily}, ${apFreeMailbox}) with no time limit, plus a 14-day trial on Basic or Professional with credits and access to most features (75 trial credits as seen 2026-12-08).`,
   },
   {
     q: 'How much does Apollo Organization cost?',
@@ -81,7 +81,7 @@ const verdict = {
   },
   starter: {
     tool: 'apollo',
-    reason: `Free plan with no time limit: ${apFreeCredits} per seat per year, granted monthly, plus a 14-day Professional trial. It caps sending at 250 emails a day on 1 mailbox; Snov.io’s free Trial plan has ${snTrialCredits} and ${snTrialRecipients}.`,
+    reason: `Free plan with no time limit: ${apFreeCredits} per seat per year, granted monthly, plus a 14-day trial on Basic or Professional. It caps sending at 250 emails a day on 1 mailbox; Snov.io’s free Trial plan has ${snTrialCredits} and ${snTrialRecipients}.`,
   },
   teams: {
     tool: 'snov',
@@ -96,7 +96,7 @@ const verdict = {
   type="comparison"
   tools={['snov', 'apollo']}
   datePublished="2026-12-08"
-  dateModified="2026-12-21"
+  dateModified="2026-12-29"
   faqs={faqs}
   verdict={verdict}
   verdictChecked={SNOV_CHECKED}
@@ -146,7 +146,7 @@ const verdict = {
   <ProsCons
     title="Apollo"
     pros={[
-      `Free plan with no time limit (${apFreeCredits}), plus a 14-day Professional trial with credits and access to most features (75 trial credits as seen 2026-12-08).`,
+      `Free plan with no time limit (${apFreeCredits}), plus a 14-day trial on Basic or Professional with credits and access to most features (75 trial credits as seen 2026-12-08).`,
       'Contact data credits built into every plan and pooled across the team.',
       `Professional lists unlimited daily sends and ${apProMailboxes.replace('Unlimited', 'unlimited')}.`,
     ]}

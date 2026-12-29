@@ -429,7 +429,7 @@ export const REVIEWS: ReviewEntry[] = [
     title: 'Snov.io Review: Honest Pros, Cons & Real Pricing (2026)',
     description: 'Snov.io review: updated Dec 2026 Sales Suite prices, credits, recipients, unlimited seats, LinkedIn add-on and renewable free Trial, from snov.io/pricing.',
     datePublished: '2026-12-18',
-    dateModified: '2026-12-21',
+    dateModified: '2026-12-29',
     checked: '2026-12-21',
     verdict: {
       summary: 'Snov.io bundles prospect finding, email verification, email warm-up, cold email sequences and a built-in CRM in one Sales Suite with unlimited team seats on every paid plan. Starter is $49 a month ($36.75 billed annually) for 1,500 credits and 5,000 recipients, and Pro S is $119 a month ($89.25 annually) for 5,000 credits and 25,000 recipients; LinkedIn automation is a separate $69/month ($55 annually) add-on per LinkedIn account slot. We have not run campaigns on Snov.io, so this verdict is based on its published plans and limits rather than deliverability testing.',

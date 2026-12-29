@@ -14,6 +14,13 @@ export interface PriceChange {
 
 export const PRICE_CHANGES: PriceChange[] = [
   {
+    date: '2026-12-29', toolId: 'apollo', kind: 'clarified', commit: 'HEAD', source: 'https://www.apollo.io/pricing',
+    summary: 'Browser audit: Apollo prices, credits and limits unchanged. The “Start 14-day trial” button now appears on Basic as well as Professional in the annual-billing view (previously Professional only in that view; the monthly view already showed it on both).',
+    rows: [
+      { plan: 'Basic', field: 'Trial (annual view)', before: 'No trial button', after: '14-day trial' },
+    ],
+  },
+  {
     date: '2026-12-21', toolId: 'snov', kind: 'change', commit: 'HEAD', source: 'https://snov.io/pricing',
     summary: 'Browser audit of Snov.io’s Pro tier buttons confirmed higher list prices on Pro M, Pro L and Pro Ultra (previously last read 2026-12-08), alongside unlimited monthly emails and Jevu AI notetaker minutes (12,000 on Pro M; 18,000 on Pro L and Pro Ultra). Starter and Pro S matched 2026-12-18.',
     rows: [
