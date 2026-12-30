@@ -50,7 +50,7 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
   faqs={entry.faqs}
   review={{ toolId: entry.toolId, summary: entry.verdict.summary }}
   verdict={entry.quickVerdict}
-  verdictChecked={entry.quickVerdict ? entry.checked : undefined}
+  verdictChecked={entry.quickVerdict || entry.slug === "smartlead" ? entry.checked : undefined}
   noindex={draft}
   linkedTools={entry.compareWith}
 >
