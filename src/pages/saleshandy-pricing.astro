@@ -1,4 +1,5 @@
 ---
+import PricingSummary from '../components/PricingSummary.astro';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import { toolById } from '../data/tools';
@@ -41,17 +42,19 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Saleshandy Pricing (2027): Every Plan, Add-on & What You’ll Actually Pay"
-  seoTitle="Saleshandy Pricing (2027): Plans, Add-ons & Real Costs"
-  description={`Saleshandy plans cost ${starter.yearly}–${scale.yearly}/mo billed annually or ${starter.monthly}–${scale.monthly}/mo monthly, with lead credits included. Limits, add-ons and trial, from the official page.`}
+  title="Saleshandy Pricing (2027): Plans, Costs & Features"
+  seoTitle="Saleshandy Pricing (2027): Plans, Costs & Features"
+  description="Saleshandy Pricing (2027): Plans, Costs & Features. Starter $34/mo, Pro $76/mo and Scale $149/mo billed annually; compare monthly prices and limits."
   slug="saleshandy-pricing"
   type="guide"
   tools={['saleshandy']}
   datePublished="2026-12-14"
-  dateModified={CHECKED_ON}
+  dateModified="2026-12-31"
   verdictChecked={CHECKED_ON}
   faqs={faqs}
 >
+  <PricingSummary slot="top" tool={sh} planNames={["Starter", "Pro", "Scale"]} />
+
   <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Saleshandy’s official pricing page (<a href={sh.pricingUrl} rel="nofollow noopener">{sh.pricingUrl}</a>). Prices are in USD and can change at any time, so confirm on Saleshandy’s site before you buy.</p>
 
   <p>Saleshandy bundles cold email sending with a built-in B2B lead finder: every plan includes unlimited email accounts and a monthly allowance of lead credits, and the plans differ in seats, active prospects, monthly sends and credits. Here is every plan, the annual and monthly price, what is included and what costs extra.</p>

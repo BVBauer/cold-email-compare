@@ -1,4 +1,5 @@
 ---
+import PricingSummary from '../components/PricingSummary.astro';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import { toolById } from '../data/tools';
@@ -60,17 +61,19 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Woodpecker Pricing Explained (2027): Every Plan, Add-on & What You’ll Actually Pay"
-  seoTitle="Woodpecker.co Pricing (2027): $39/mo Plans & Limits"
-  description={`Woodpecker.co pricing (2027): ${e5k.monthly}–${e1m.monthly}/mo (${e5k.yearly}/mo yearly w/ 40% offer), unlimited seats & accounts, Multichannel ${multi.monthly}/mo, 14-day trial.`}
+  title="Woodpecker Pricing (2027): Plans, Costs & Limits"
+  seoTitle="Woodpecker Pricing (2027): Plans, Costs & Limits"
+  description="Woodpecker Pricing (2027): Plans, Costs & Limits. Email from $39/mo monthly or $23.33/mo annually (year-end offer); compare Multichannel and LinkedIn."
   slug="woodpecker-pricing"
   type="guide"
   tools={['woodpecker']}
   datePublished="2026-12-15"
-  dateModified="2026-12-21"
+  dateModified="2026-12-31"
   verdictChecked={CHECKED_ON}
   faqs={faqs}
 >
+  <PricingSummary slot="top" tool={wp} planNames={["Email (5,000 emails/mo)", "Email (50,000 emails/mo)", "Multichannel (5,000 emails + 1 LinkedIn account)", "LinkedIn"]} note="Annual Email prices reflect a limited-time 40% year-end offer. Other volume tiers are listed below." />
+
   <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Woodpecker’s official pricing page (<a href={wp.pricingUrl} rel="nofollow noopener">{wp.pricingUrl}</a>), in USD. Annual prices include a limited-time year-end offer (40% off annual plans, no end date shown). Prices can change at any time, so confirm on Woodpecker’s site before you buy.</p>
 
   <p>Woodpecker prices cold email by sending volume, not by seat: every plan includes unlimited team members, unlimited email accounts, unlimited contact storage and unlimited email verification. You choose how many emails you send a month, and optionally add LinkedIn. Here is every tier, the monthly and annual price, what is included and what costs extra.</p>

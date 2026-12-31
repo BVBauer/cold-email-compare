@@ -60,6 +60,89 @@ for (const t of ALL_NAMED) {
   bodyHtml = bodyHtml.replace(new RegExp(`(<th\\b[^>]*\\bscope="col"[^>]*>)\\s*${esc}\\s*(</th>)`, 'g'), `$1${badgeHtml(t.name, t.id)}$2`);
 }
 
+
+// Contextual links to the dedicated Saleshandy, Woodpecker and Snov.io pricing pages (#126).
+const pricingLinkTargets = [
+  { id: 'saleshandy', name: 'Saleshandy', slug: 'saleshandy-pricing' },
+  { id: 'woodpecker', name: 'Woodpecker', slug: 'woodpecker-pricing' },
+  { id: 'snov', name: 'Snov.io', slug: 'snov-io-pricing' },
+];
+if (['comparison', 'alternatives', 'review', 'guide'].includes(type) &&
+    (!slug.endsWith('-pricing') || slug === 'cold-email-pricing')) {
+  const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const insertions = new Map<number, string[]>();
+  for (const target of pricingLinkTargets) {
+    if (slug === target.slug) continue;
+    const href = '/' + target.slug + '/';
+    const anchor = '<a href="' + href + '">' + target.name + ' pricing</a>';
+    if (bodyHtml.includes(anchor)) continue;
+    const nameRe = new RegExp(target.name.replace('.', '\\.').replace('Snov\\.io', 'Snov(?:\\.io)?'), 'i');
+    const pricingRe = /\$\s*\d|\bpric(?:e|es|ed|ing)\b|\bcosts?\b|\bper month\b|\/mo\b|\ba month\b/i;
+    let position = -1;
+    let fallback = -1;
+    const blocks = /<(p|table)(\s[^>]*)?>[\s\S]*?<\/\1>/g;
+    let m: RegExpExecArray | null;
+    while ((m = blocks.exec(bodyHtml)) !== null) {
+      const html = m[0];
+      const end = m.index + html.length;
+      if (m[1] === 'p') {
+        const text = plain(html);
+        if (/^(Source:|Sources:|Disclaimer)/i.test(text) || /DISCLOSURE|affiliate disclosure/i.test(text)) continue;
+        const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z])/);
+        if (sentences.some((sentence) => nameRe.test(sentence) && pricingRe.test(sentence))) {
+          position = end;
+          break;
+        }
+        // A vendor-specific heading followed by a paragraph describing its price.
+        const before = bodyHtml.slice(0, m.index);
+        const headings = [...before.matchAll(/<h[23](?:\s[^>]*)?>([\s\S]*?)<\/h[23]>/g)];
+        const heading = headings.length ? plain(headings[headings.length - 1][1]) : '';
+        if (fallback < 0 && nameRe.test(heading) && /\$\s*\d/.test(text)) fallback = end;
+        if (fallback < 0 && tools.includes(target.id) && tools.length === 1 && pricingRe.test(text) && /\$\s*\d/.test(text)) fallback = end;
+      } else if (fallback < 0) {
+        const rows = [...html.matchAll(/<tr(?:\s[^>]*)?>[\s\S]*?<\/tr>/g)];
+        const header = rows.length ? plain(rows[0][0]) : '';
+        const relevant = rows.slice(1).some((r) => {
+          const row = plain(r[0]);
+          return nameRe.test(row) && pricingRe.test(row);
+        }) || (nameRe.test(header) && /\$\s*\d/.test(plain(html)) && /pric|month|annual|yearly|\$/i.test(plain(html)));
+        if (relevant) {
+          // Place the link after the table's wrapper when the table is wrapped in a div.
+          const openDivs = (bodyHtml.slice(0, m.index).match(/<div\b[^>]*>|<\/div>/g) ?? []);
+          let depth = 0;
+          for (const d of openDivs) depth += d === '</div>' ? -1 : 1;
+          const preceding = bodyHtml.slice(0, m.index);
+          const wrapper = /<div\b[^>]*>\s*$/.test(preceding);
+          const following = bodyHtml.slice(end);
+          const close = following.match(/^\s*<\/div>/);
+          if (depth > 0 && wrapper && close) {
+            // PricingTable places its source line after the table wrapper; leave that source with its table.
+            let pos = end + close[0].length;
+            const source = bodyHtml.slice(pos).match(/^\s*<p\b[^>]*>\s*Source:[\s\S]*?<\/p>/);
+            if (source) pos += source[0].length;
+            fallback = pos;
+          } else if (!wrapper) {
+            fallback = end;
+          }
+        }
+      }
+    }
+    // Prefer an earlier table over a much later paragraph only when no paragraph matched.
+    if (position < 0) position = fallback;
+    if (position >= 0) {
+      const current = insertions.get(position) ?? [];
+      current.push('<p>For every plan and billing option, see ' + anchor + '.</p>');
+      insertions.set(position, current);
+    }
+  }
+  for (const [position, added] of [...insertions.entries()].sort((a, b) => b[0] - a[0])) {
+    const prefix = '<p>For every plan and billing option, see ';
+    const links = added.map((html) => html.substring(prefix.length, html.length - 5));
+    const joined = links.length === 1 ? links[0] : links.slice(0, -1).join(', ') + ' and ' + links[links.length - 1];
+    bodyHtml = bodyHtml.slice(0, position) + prefix + joined + '.</p>' + bodyHtml.slice(position);
+  }
+}
+
 // Table of contents from the article's own <h2>s (ids added at build time) + reading time from the word count.
 const slugify = (t: string) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const toc: { id: string; text: string }[] = [];
@@ -169,7 +252,7 @@ if (faqs.length) {
       <slot name="top" />
       {verdict && <QuickVerdict verdict={verdict} checked={verdictChecked} note={verdictNote} affiliate={hasAffiliate} />}
       {pricingPages.length > 0 && (
-        <p class="my-4 rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm text-slate-700"><strong class="text-slate-900">Full pricing breakdowns:</strong> {pricingPages.map((a, i) => <>{i > 0 && ' · '}<a href={`/${a.slug}/`} class="font-semibold text-brand-600 underline-offset-2 hover:underline">{a.title.split(' (')[0]}</a></>)} (every plan, add-on and trial, checked {[...new Set(pricingPages.map((a) => a.date))].join(' / ')}).</p>
+        <p class="my-4 rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm text-slate-700"><strong class="text-slate-900">Full pricing breakdowns:</strong> {pricingPages.map((a, i) => <>{i > 0 && ' · '}<a href={`/${a.slug}/`} class="font-semibold text-brand-600 underline-offset-2 hover:underline">{pricingLinkTargets.find((t) => t.slug === a.slug) ? pricingLinkTargets.find((t) => t.slug === a.slug)!.name + ' pricing' : a.title.split(' (')[0]}</a></>)} (every plan, add-on and trial, checked {[...new Set(pricingPages.map((a) => a.tools[0] && TOOLS.some((t) => t.id === a.tools[0]) ? TOOLS.find((t) => t.id === a.tools[0])!.checked ?? a.date : a.date))].join(' / ')}).</p>
       )}
       {toc.length >= 3 && (
         <nav aria-label="On this page" class="card my-6 p-4 sm:p-5">

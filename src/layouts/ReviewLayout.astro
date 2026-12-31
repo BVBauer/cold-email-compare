@@ -11,7 +11,7 @@ import ToolBadge from '../components/ToolBadge.astro';
 import PricingTable from '../components/PricingTable.astro';
 import ProsCons from '../components/ProsCons.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
-import { toolById, TOOLS } from '../data/tools';
+import { toolById, TOOLS, checkedOf } from '../data/tools';
 import { LIVE_ARTICLES } from '../data/articles';
 import { AFFILIATE_LINKS } from '../config/affiliate';
 import { SITE } from '../config/site';
@@ -86,7 +86,7 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
     <p class="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-600">
       <span>From <strong class="text-slate-900">{tool.entryMonthly}/mo</strong> ({tool.entryYearly}/mo billed yearly). Checked <time datetime={entry.checked}>{entry.checked}</time>.</span>
       <AffiliateLink tool={entry.toolId}>See {tool.name} plans</AffiliateLink>
-      {pricingPage && <a href={`/${pricingPage.slug}/`} class="font-semibold text-brand-600 underline">{tool.name} pricing explained →</a>}
+      {pricingPage && <a href={`/${pricingPage.slug}/`} class="font-semibold text-brand-600 underline">{['saleshandy', 'woodpecker', 'snov'].includes(tool.id) ? tool.name + ' pricing' : tool.name + ' pricing explained →'}</a>}
     </p>
     <p class="mt-2 text-xs text-slate-500">We do not give star ratings or scores; the verdict is an editorial summary of published plans and features. {isAffiliate ? 'The button above is an affiliate link.' : 'The button above is a plain link.'}</p>
   </section>
@@ -95,7 +95,7 @@ const alternatives = TOOLS.filter((t) => t.id !== entry.toolId).map((t) => ({ t,
   {entry.whoItsFor.map((w) => (<><h3>{w.heading}</h3><p>{w.text}</p></>))}
 
   <h2>{tool.name} pricing</h2>
-  {pricingPage && <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Full breakdown:</strong> see our dedicated <a href={`/${pricingPage.slug}/`}>{tool.name} pricing page</a> for every plan, yearly savings, add-ons and the trial (prices checked {pricingPage.date}).</p>}
+  {pricingPage && <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Full breakdown:</strong> see our dedicated <a href={`/${pricingPage.slug}/`}>{['saleshandy', 'woodpecker', 'snov'].includes(tool.id) ? tool.name + ' pricing' : tool.name + ' pricing page'}</a> for every plan, yearly savings, add-ons and the trial (prices checked {TOOLS.some((t) => t.id === tool.id) ? checkedOf(tool.id) : pricingPage.date}).</p>}
   <PricingTable tool={tool} checked={entry.checked} />
   {entry.pricingNotes && <ul>{entry.pricingNotes.map((n) => <li>{n}</li>)}</ul>}
 

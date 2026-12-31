@@ -1,0 +1,31 @@
+---
+import type { Tool } from '../data/tools';
+interface Props { tool: Tool; planNames: string[]; note?: string }
+const { tool, planNames, note } = Astro.props;
+const plans = planNames.map((name) => {
+  const p = tool.plans.find((x) => x.name === name);
+  if (!p || p.status !== 'verified') throw new Error('Missing verified plan: ' + tool.id + ' / ' + name);
+  return p;
+});
+const price = (v?: string) => !v ? '—' : v.startsWith('$') && v !== '$0' ? v + '/mo' : v;
+---
+<section aria-label={tool.name + ' pricing summary'} class="my-4 rounded-xl border border-edge bg-white p-3 shadow-warm sm:p-4" data-pricing-summary={tool.id}>
+  <p class="mb-2 text-sm font-bold text-slate-900">Plans and costs at a glance <span class="font-normal text-slate-600">(USD; checked <time datetime={tool.checked}>{tool.checked}</time>)</span></p>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-oat text-slate-900">
+        <tr><th scope="col" class="px-2 py-1.5">Plan</th><th scope="col" class="px-2 py-1.5">Monthly billing</th><th scope="col" class="px-2 py-1.5">Annual billing{tool.id === 'woodpecker' ? ' (year-end offer)' : ''}</th></tr>
+      </thead>
+      <tbody>
+        {plans.map((p) => (
+          <tr class="border-t border-edge">
+            <th scope="row" class="px-2 py-1.5 font-semibold text-slate-900">{p.name}</th>
+            <td class="px-2 py-1.5 text-slate-700">{price(p.monthly)}</td>
+            <td class="px-2 py-1.5 text-slate-700">{price(p.yearly)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-xs text-slate-600">Annual billing shows the effective monthly price.{note ? ' ' + note : ''}</p>
+</section>

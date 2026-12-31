@@ -1,4 +1,5 @@
 ---
+import PricingSummary from '../components/PricingSummary.astro';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import { toolById } from '../data/tools';
@@ -41,17 +42,19 @@ const faqs = [
 ];
 ---
 <ArticleLayout
-  title="Snov.io Pricing Explained (2027): Every Plan, Add-on & What You’ll Actually Pay"
-  seoTitle="Snov.io Pricing (2027): Plans, Add-ons & Real Costs"
-  description={`Snov.io Sales Suite plans checked ${CHECKED_LABEL}: Starter ${starter.monthly}/mo (${starter.yearly} annual), Pro S ${proS.monthly}/mo (${proS.yearly} annual), LinkedIn add-on $69/mo ($55 annual), Trial.`}
+  title="Snov.io Pricing (2027): Plans, Costs & Features"
+  seoTitle="Snov.io Pricing (2027): Plans, Costs & Features"
+  description="Snov.io Pricing (2027): Plans, Costs & Features. Trial $0; Starter $49/mo monthly or $36.75/mo annually. Compare Pro and Ultra plans."
   slug="snov-io-pricing"
   type="guide"
   tools={['snov']}
   datePublished="2026-12-18"
-  dateModified={CHECKED_ON}
+  dateModified="2026-12-31"
   verdictChecked={CHECKED_ON}
   faqs={faqs}
 >
+  <PricingSummary slot="top" tool={snov} planNames={["Trial", "Starter", "Pro S", "Pro M", "Pro L", "Ultra"]} />
+
   <p class="rounded-lg border border-edge border-l-4 border-l-terra-500 bg-white px-4 py-3 text-sm"><strong>Prices checked on {CHECKED_LABEL}</strong> on Snov.io’s official pricing page (<a href={snov.pricingUrl} rel="nofollow noopener">{snov.pricingUrl}</a>), in USD. <strong>December 2026 price updates verified across all tiers:</strong> Starter {starter.monthly}/mo ({starter.yearly} annual), Pro S {proS.monthly}/mo ({proS.yearly} annual), Pro M {proM.monthly}/mo ({proM.yearly} annual), Pro L {proL.monthly}/mo ({proL.yearly} annual) and Pro Ultra {ultra.monthly}/mo ({ultra.yearly} annual).</p>
 
   <p>Snov.io prices its Sales Suite by monthly credits, contacted recipients and enrichment tokens rather than per user seat: every paid plan includes unlimited team seats, unlimited sender email accounts, unlimited email warm-ups and unlimited monthly emails. LinkedIn automation is billed separately per LinkedIn account slot. Here is every tier, what changed on Dec 21, 2026, monthly vs annual billing and what costs extra.</p>
