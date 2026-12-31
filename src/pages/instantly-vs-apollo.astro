@@ -48,7 +48,7 @@ const apPro5Yearly = `$${(num(apPro.yearly ?? '0') * SEATS).toLocaleString('en-U
 
 const instEnt = plan(instantly, 'Enterprise');
 const apOrg = plan(apollo, 'Organization');
-const CHECKED_LABEL = 'Dec 17, 2026';
+const CHECKED_LABEL = 'Dec 31, 2026';
 const seat = (p: Plan) => (p.monthly === '$0' ? '$0' : p.monthly === 'Custom' ? 'Custom (see official pricing)' : `${p.monthly}/seat/mo monthly${p.yearly ? ` · ${p.yearly}/seat/mo billed yearly` : ''}`);
 const instCell = (p: Plan) => (p.monthly === 'Custom' ? 'Custom (see official pricing)' : `${p.monthly}/mo monthly${p.yearly ? ` · ${p.yearly}/mo billed yearly` : ''}`);
 // Side-by-side pricing rows (all figures from src/data/tools.ts; both official pricing pages re-read on 2026-12-17, no price changes).
@@ -103,7 +103,7 @@ const verdict = {
 };
 ---
 <ArticleLayout
-  title="Instantly vs Apollo: Pricing, Features & Which Is Better (2026)"
+  title="Instantly vs Apollo: Pricing, Features & Which Is Better (2027)"
   description="Instantly vs Apollo: plan prices, per-seat costs, credits, daily send limits and trials, read from each vendor’s official pricing page and dated."
   slug="instantly-vs-apollo"
   type="comparison"

@@ -43,7 +43,7 @@ const dateModified = dateModifiedProp ?? updatedDate ?? datePublished;
 if (!verdict && (type === 'comparison' || type === 'alternatives' || type === 'platform')) throw new Error(`ArticleLayout: "${slug}" needs a verdict prop (Quick Verdict picks).`);
 const url = new URL(`/${slug}/`, Astro.site).href;
 // <title> for search results: an explicit seoTitle wins; otherwise the long comparison format is shortened to stay ~60 chars.
-const autoSeoTitle = title.replace(': Pricing, Features & Which Is Better (2026)', ': Pricing & Features Compared (2026)');
+const autoSeoTitle = title.replace(': Pricing, Features & Which Is Better (2027)', ': Pricing & Features Compared (2027)');
 const pageTitle = seoTitle ?? autoSeoTitle;
 const siteUrl = SITE.url;
 const toolObjs = tools.map(anyToolById);

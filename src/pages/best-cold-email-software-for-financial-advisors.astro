@@ -143,7 +143,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its Yearly switch on 2026-12-16. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
 
   <h2>Compliance questions to ask before you buy</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
@@ -263,7 +263,7 @@ const verdict = {
 
   <h2>Sources and methodology</h2>
   <ul>
-    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices re-confirmed 2026-12-16)' : ''}.</li>)}
+    {ranked.map((t) => <li>{t.name} pricing: <a href={t.pricingUrl} rel="nofollow noopener">{t.pricingUrl}</a> — checked {t.checked ?? CHECKED}{t.id === 'instantly' ? ' (yearly prices re-confirmed 2026-12-31)' : ''}.</li>)}
     <li>CAN-SPAM summary: FTC, “CAN-SPAM Act: A Compliance Guide for Business”.</li>
     <li>Financial industry rules named on this page (SEC Rule 17a-4, FINRA Rules 2210, 3110 and 4511, Advisers Act Rule 204-2 and the SEC Marketing Rule) are listed as topics to raise with compliance, summarized at a general level; read the rules themselves or ask your firm for how they apply to you.</li>
     <li>Rankings are editorial and based on published plan limits, prices, seats and trials for an advisor sending low-volume, personal prospecting email. Prices are USD list prices and can change at any time. We have not run campaigns on these tools for this page.</li>

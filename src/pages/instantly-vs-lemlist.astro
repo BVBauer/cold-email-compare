@@ -33,7 +33,7 @@ const instLightContacts = includeMatching(instLight, /contact/i);
 const lemEmailVolume = includeMatching(lemEmail, /emails/i);
 const instEnt = plan(instantly, 'Enterprise');
 const lemEnt = plan(lemlist, 'Enterprise');
-const CHECKED_LABEL = 'Dec 16, 2026';
+const CHECKED_LABEL = 'Dec 31, 2026';
 const priceCell = (p: Plan) => (p.monthly === 'Custom' ? 'Custom (see official pricing)' : `${p.monthly}/mo monthly` + (p.quarterly ? ` · ${p.quarterly}/mo quarterly` : '') + (p.yearly ? ` · ${p.yearly}/mo billed yearly` : ''));
 // Side-by-side pricing rows (all figures from src/data/tools.ts, re-read on both official pricing pages on 2026-12-16).
 const sideBySide = [
@@ -83,7 +83,7 @@ const verdict = {
 };
 ---
 <ArticleLayout
-  title="Instantly vs lemlist: Pricing, Features & Which Is Better (2026)"
+  title="Instantly vs lemlist: Pricing, Features & Which Is Better (2027)"
   description="Instantly vs lemlist plan prices, send limits and multichannel features, compared using figures read from each vendor’s official pricing page."
   slug="instantly-vs-lemlist"
   type="comparison"

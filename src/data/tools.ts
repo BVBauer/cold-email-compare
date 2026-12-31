@@ -82,7 +82,7 @@
  * matched 2026-12-17. No price or limit changed. Apollo's `checked` date updated to 2026-12-18. Mailshake (2026-12-17) and Snov.io
  * (2026-12-08) were not re-checked.
  */
-export const CHECKED = '2026-12-18';
+export const CHECKED = '2026-12-31';
 export type Status = 'verified' | 'verify';
 
 export interface Plan {
@@ -123,7 +123,7 @@ export const TOOLS: Tool[] = [
     name: 'Instantly',
     url: 'https://instantly.ai',
     pricingUrl: 'https://instantly.ai/pricing',
-    checked: '2026-12-30',
+    checked: '2026-12-31',
     tagline: 'Cold email sending with unlimited accounts and warmup, plus an optional lead database.',
     bestFor: 'Founders and small teams who want sending + leads in one app',
     entryMonthly: '$47',
@@ -181,7 +181,7 @@ export const TOOLS: Tool[] = [
     name: 'Smartlead',
     url: 'https://www.smartlead.ai',
     pricingUrl: 'https://www.smartlead.ai/pricing',
-    checked: '2026-12-30',
+    checked: '2026-12-31',
     tagline: 'Cold email platform priced by send volume, popular with agencies.',
     bestFor: 'Agencies and technical teams running many client workspaces',
     entryMonthly: '$39',
@@ -238,7 +238,7 @@ export const TOOLS: Tool[] = [
     name: 'lemlist',
     url: 'https://www.lemlist.com',
     pricingUrl: 'https://www.lemlist.com/pricing',
-    checked: '2026-12-30',
+    checked: '2026-12-31',
     tagline: 'Multichannel outreach (email, LinkedIn, calls, SMS) with a built-in lead database.',
     bestFor: 'Sales teams that want email + LinkedIn in one sequence',
     entryMonthly: '$69',
@@ -285,7 +285,7 @@ export const TOOLS: Tool[] = [
     name: 'Woodpecker',
     url: 'https://woodpecker.co',
     pricingUrl: 'https://woodpecker.co/pricing/',
-    checked: '2026-12-30',
+    checked: '2026-12-31',
     tagline: 'Cold email and LinkedIn outreach with unlimited team members and email accounts.',
     bestFor: 'Small teams and agencies that want predictable, per-volume pricing',
     entryMonthly: '$39',
@@ -383,7 +383,7 @@ export const TOOLS: Tool[] = [
     name: 'Saleshandy',
     url: 'https://www.saleshandy.com',
     pricingUrl: 'https://www.saleshandy.com/pricing',
-    checked: '2026-12-30',
+    checked: '2026-12-31',
     tagline: 'Cold email platform with a built-in B2B lead finder and multichannel sequences.',
     bestFor: 'Budget-conscious teams that want leads and sending in one tool',
     entryMonthly: '$41',

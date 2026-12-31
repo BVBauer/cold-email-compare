@@ -6,20 +6,25 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 
 | Vendor | ID | Pricing URL | Last Checked |
 |---|---|---|---|
-| Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-30 |
-| Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-30 |
-| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-30 |
+| Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-31 |
+| Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-31 |
+| lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-31 |
 | Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-31 |
 | Snov.io | `snov` | https://snov.io/pricing | 2026-12-31 |
 | Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-31 |
-| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-28 |
-| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-28 |
+| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-31 |
+| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-31 |
 
-**Next up in rotation:** Woodpecker, Saleshandy (last browser audit logged 2026-12-28; their tools.ts check dates read 2026-12-30 from the #122/#125 refresh), then Instantly, Smartlead, lemlist.
+**Next up in rotation:** Instantly, Smartlead, lemlist (all eight cold-email vendors re-checked 2026-12-31).
 
 ---
 
 ## Audit History
+
+### 2026-12-31 — All cold-email vendors (year rollover, #28)
+- **Instantly, Smartlead, lemlist, Woodpecker, Saleshandy, Apollo, Snov.io, Mailshake:** Official pricing pages re-checked by HTTP fetch and headless browser. All recorded plan prices matched; no price changed. Woodpecker’s Year-End Offer (40% off annual plans) was still shown. Instantly’s yearly figures were read from the official page HTML.
+- **Seller platforms:** Gumroad and Stan Store plan prices matched. Etsy and Payhip returned HTTP 403; their prices and shared seller-platform check date were left unchanged.
+- **Action taken:** Updated check dates for verified cold-email vendors; rolled editorial titles, headings and metadata to 2027.
 
 ### 2026-12-31 — Apollo, Snov.io, Mailshake
 - **Apollo** (`https://www.apollo.io/pricing`): **One clarification (trial availability); no price change.** Annual ("SAVE 24%") and Monthly views: Free $0 (900 / 75 credits, 2 sequences/team, 1 mailbox/user, 250 emails/day), Basic $49/$65 per seat (30,000 / 2,500 credits, unlimited sequences, 250 emails/day), Professional $79/$99 per seat (48,000 / 4,000 credits, unlimited Google/Microsoft + 5 SMTP mailboxes/user, unlimited daily sends), Organization Custom (annual only, 15 SMTP). Add-ons unchanged: Inbound Essentials $119/$149, Inbound Max $639/$799, Advanced Dialer $119/$149 (introductory pricing). **Changed:** "Start 14-day trial" button showed on Professional only in the annual view (2026-12-29: Basic and Professional); monthly view still shows it on Basic and Professional. FAQ: trial includes 75 credits; card requirement not stated. Footer links "Hey AI, learn about us" / "Ask AI About Apollo" present, not opened; no AI-directed instructions seen in page text.
