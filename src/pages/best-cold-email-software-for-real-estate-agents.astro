@@ -91,7 +91,7 @@ const faqs = [
   type="guide"
   tools={['woodpecker', 'smartlead', 'saleshandy', 'lemlist', 'instantly']}
   datePublished="2026-12-14"
-  updatedDate="2026-12-30"
+  updatedDate="2027-01-01"
   verdictChecked={pricesChecked}
   faqs={faqs}
 >
@@ -124,7 +124,7 @@ const faqs = [
 
   <h2>Ranked shortlist for real estate agents</h2>
   <ol>
-    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month (or {wp5k.yearly}/month billed yearly under a limited-time year-end offer) for {wp5kEmails}, unlimited contacts, unlimited team members and email accounts, and {wp5kCredits.toLowerCase()}. The 14-day free trial needs no card. If you also prospect on LinkedIn, the Multichannel plan is {wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account.</li>
+    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month (or {wp5k.yearly}/month billed yearly) for {wp5kEmails}, unlimited contacts, unlimited team members and email accounts, and {wp5kCredits.toLowerCase()}. The 14-day free trial needs no card. If you also prospect on LinkedIn, the Multichannel plan is {wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account.</li>
     <li><strong>Smartlead</strong> — best low-cost starter. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. The 2,000-contact cap is fine for most local lists. Its agency features (client workspaces) are more than an agent needs.</li>
     <li><strong>Saleshandy</strong> — best if you also need to find B2B contacts. Starter is {shStarter.monthly}/month billed monthly or {shStarter.yearly}/month billed annually for {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits} from an 852M+ B2B contact database. Starter is a single seat. The lead data is business data, useful for finding property managers or investors’ companies, not homeowner lists.</li>
     <li><strong>lemlist</strong> — best for brokerage teams and multichannel follow-up. Email is {lemEmail.monthly}/month ({lemEmail.yearly} billed yearly) with {lemEmailVolume} and unlimited users. Multichannel ({lemMulti.monthly}/month per user, {lemMulti.yearly} yearly) adds LinkedIn, SMS and calls. It is the most expensive entry price here.</li>
@@ -143,7 +143,7 @@ const faqs = [
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {pricesChecked}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {pricesChecked}. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
 
   <h2>Pricing in detail</h2>
   <PricingTable tool={woodpecker} />
@@ -163,7 +163,6 @@ const faqs = [
     ]}
     cons={[
       'No SMS or calling steps listed',
-      'The low yearly price is a limited-time offer with no stated end date',
       `Only ${wp5kCredits.toLowerCase()} on the entry plan, so bring your own list`,
     ]}
   />

@@ -8,8 +8,8 @@ import type { Plan, Tool } from '../data/tools';
 export const PRICING_PAGES_CHECKED = '2026-12-31';
 export const PRICING_PAGES_CHECKED_LABEL = 'Dec 31, 2026';
 /** /woodpecker-pricing/ (task #40): woodpecker.co/pricing/ fetched 2026-12-15. */
-export const WOODPECKER_PRICING_CHECKED = '2026-12-31';
-export const WOODPECKER_PRICING_CHECKED_LABEL = 'Dec 31, 2026';
+export const WOODPECKER_PRICING_CHECKED = '2027-01-01';
+export const WOODPECKER_PRICING_CHECKED_LABEL = 'Jan 1, 2027';
 /** /snov-io-pricing/ (task #58): snov.io/pricing browser-verified 2026-12-21 (all Pro tiers). */
 export const SNOV_PRICING_CHECKED = '2026-12-31';
 export const SNOV_PRICING_CHECKED_LABEL = 'Dec 31, 2026';

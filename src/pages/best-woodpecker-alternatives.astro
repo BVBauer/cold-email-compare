@@ -62,7 +62,7 @@ const verdict = {
     tool: 'lemlist',
     reason: `Email is ${lemEmail.monthly}/mo (${lemEmail.yearly}/mo yearly) with unlimited users and email senders, 50,000 emails a month and a built-in 650M+ leads database.`,
   },
-  note: `Woodpecker Email starts at ${wp5k.monthly}/mo for 5,000 emails (${wp5k.yearly}/mo yearly under its limited-time year-end offer) with unlimited team members and email accounts. Pick Instantly or Smartlead for sending across many inboxes, lemlist for LinkedIn, SMS and calls, Saleshandy or Snov.io for bundled lead data, Mailshake for phone calling, or Apollo.io for contact data with a $0 plan.`,
+  note: `Woodpecker Email starts at ${wp5k.monthly}/mo for 5,000 emails (${wp5k.yearly}/mo yearly) with unlimited team members and email accounts. Pick Instantly or Smartlead for sending across many inboxes, lemlist for LinkedIn, SMS and calls, Saleshandy or Snov.io for bundled lead data, Mailshake for phone calling, or Apollo.io for contact data with a $0 plan.`,
 };
 
 const faqs = [
@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     q: 'Which Woodpecker alternative is cheapest?',
-    a: `Apollo.io has a $0 Free plan and Snov.io has a $0 Trial that renews monthly. Among paid entry plans billed monthly, Mailshake Starter is the lowest at ${msStarter.monthly}/mo, but it includes 1 email address and 1,500 email sends a month. Smartlead Base and Woodpecker Email 5,000 both start at ${slBase.monthly}/mo billed monthly. On yearly billing, Woodpecker’s ${wp5k.yearly}/mo is lower, but that price is a limited-time year-end offer.`,
+    a: `Apollo.io has a $0 Free plan and Snov.io has a $0 Trial that renews monthly. Among paid entry plans billed monthly, Mailshake Starter is the lowest at ${msStarter.monthly}/mo, but it includes 1 email address and 1,500 email sends a month. Smartlead Base and Woodpecker Email 5,000 both start at ${slBase.monthly}/mo billed monthly. On yearly billing, Woodpecker is lower than Smartlead Base (${wp5k.yearly}/mo versus ${slBase.yearly}/mo). Mailshake Starter has the lowest paid yearly entry price at ${msStarter.yearly}/mo, with the smaller limits noted above.`,
   },
   {
     q: 'Which Woodpecker alternatives include unlimited team members?',
@@ -89,7 +89,7 @@ const faqs = [
 ];
 
 const rows = [
-  { name: 'Woodpecker', href: '/woodpecker-pricing/', monthly: `${wp5k.monthly}/mo`, yearly: `${wp5k.yearly}/mo (year-end offer)`, seats: 'Unlimited email accounts & team members', leads: '100 Lead Finder credits on entry tier', best: 'Baseline: teams wanting unlimited seats' },
+  { name: 'Woodpecker', href: '/woodpecker-pricing/', monthly: `${wp5k.monthly}/mo`, yearly: `${wp5k.yearly}/mo`, seats: 'Unlimited email accounts & team members', leads: '100 Lead Finder credits on entry tier', best: 'Baseline: teams wanting unlimited seats' },
   { name: 'Instantly', href: '/instantly-pricing/', monthly: `${instGrowth.monthly}/mo`, yearly: `${instGrowth.yearly}/mo`, seats: 'Unlimited accounts & warmup', leads: 'Separate Credits plan', best: 'Best overall for cold email sending' },
   { name: 'Smartlead', href: '/smartlead-pricing/', monthly: `${slBase.monthly}/mo`, yearly: `${slBase.yearly}/mo`, seats: 'Unlimited email accounts', leads: '2,000 verified prospect emails on Base', best: 'Agencies & low-cost sending' },
   { name: 'lemlist', href: '/lemlist-pricing/', monthly: `${lemEmail.monthly}/mo`, yearly: `${lemEmail.yearly}/mo`, seats: 'Unlimited users & email senders on Email; Multichannel per user', leads: 'Built-in 650M+ leads database', best: 'LinkedIn, SMS & calls' },
@@ -107,11 +107,11 @@ const rows = [
   verdict={verdict}
   tools={['woodpecker', 'instantly', 'smartlead', 'lemlist', 'saleshandy', 'snov', 'mailshake', 'apollo']}
   datePublished="2026-12-28"
-  dateModified="2026-12-31"
+  dateModified="2027-01-01"
   faqs={faqs}
 >
   <p>
-    <a href="/reviews/woodpecker/"><strong>Woodpecker</strong></a> prices cold email by monthly send volume: Email starts at {wp5k.monthly}/mo for 5,000 emails ({wp5k.yearly}/mo yearly under its limited-time year-end offer) with unlimited team members and unlimited email accounts, and Multichannel adds LinkedIn from {wpMulti.monthly}/mo. Teams look for a <strong>Woodpecker alternative</strong> when they need more warm-ups (the entry tier includes 3), more lead data (100 Lead Finder credits on the entry tier), SMS or calling in the same tool, a $0 plan to start, or pricing that does not depend on a year-end promotion. Below are 7 alternatives, with prices read from each vendor’s official pricing page on {CHECKED_TODAY}. {DISCLOSURE_SENTENCE}
+    <a href="/reviews/woodpecker/"><strong>Woodpecker</strong></a> prices cold email by monthly send volume: Email starts at {wp5k.monthly}/mo for 5,000 emails ({wp5k.yearly}/mo yearly) with unlimited team members and unlimited email accounts, and Multichannel adds LinkedIn from {wpMulti.monthly}/mo. Teams look for a <strong>Woodpecker alternative</strong> when they need more warm-ups (the entry tier includes 3), more lead data (100 Lead Finder credits on the entry tier), SMS or calling in the same tool or a $0 plan to start. Below are 7 alternatives, with prices read from each vendor’s official pricing page on {CHECKED_TODAY}. {DISCLOSURE_SENTENCE}
   </p>
   <p>
     Looking for a narrower angle? Our <a href="/woodpecker-alternatives-for-high-volume-sending/">Woodpecker alternatives for high-volume sending</a> guide compares high-volume plans, and <a href="/instantly-vs-woodpecker/">Instantly vs Woodpecker</a>, <a href="/smartlead-vs-woodpecker/">Smartlead vs Woodpecker</a> and <a href="/lemlist-vs-woodpecker/">lemlist vs Woodpecker</a> go head to head.
@@ -241,7 +241,7 @@ const rows = [
   />
 
   <h2>Full pricing tables</h2>
-  <p>Compare full plan ladders from our verified pricing database (baseline Woodpecker plus all 7 alternatives). Woodpecker’s yearly prices are limited-time Year-End Offer prices (40% off annual plans); no end date is shown.</p>
+  <p>Compare full plan ladders from our verified pricing database (baseline Woodpecker plus all 7 alternatives). As of 2027-01-01, Woodpecker lists its regular annual prices and labels annual billing “Save 33%”.</p>
   <PricingTable tool={woodpecker} checked="2026-12-31" />
   <PricingTable tool={instantly} checked="2026-12-31" />
   <PricingTable tool={smartlead} checked="2026-12-31" />

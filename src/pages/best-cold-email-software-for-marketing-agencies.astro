@@ -100,7 +100,7 @@ const verdict = {
   },
   starter: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails} with unlimited team members, contacts and email accounts, plus a 14-day free trial with no card: a low-cost first client.`,
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly) for ${wp5kEmails} with unlimited team members, contacts and email accounts, plus a 14-day free trial with no card: a low-cost first client.`,
   },
   teams: {
     tool: 'saleshandy',
@@ -116,7 +116,7 @@ const verdict = {
   type="guide"
   tools={['smartlead', 'saleshandy', 'instantly', 'woodpecker', 'lemlist']}
   datePublished="2026-12-16"
-  updatedDate="2026-12-23"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run agency campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing."
@@ -162,7 +162,7 @@ const verdict = {
     <li><strong>Smartlead</strong> — best overall for multi-client agencies. It is the only tool we track that publishes a per-client price: {slProWorkspaces.toLowerCase()} from Pro ({slPro.monthly}/month, {slPro.yearly}/month billed yearly, {slProEmails} and {slProContacts.toLowerCase()}). Unlimited Smart ({slSmart.monthly}/month) lists {slSmartEmails}; Unlimited Prime ({slPrime.monthly}/month) lists {slPrimeEmails} and includes {slPrimeIncluded.replace(/ included$/, '')}. Unlimited email accounts on all plans, a free trial and 50% off the first month shown on its page. Seat limits are not stated on the pricing page (verify).</li>
     <li><strong>Saleshandy</strong> — best flat price for a growing agency team. Scale is {shScale.monthly}/month ({shScale.yearly}/month billed annually) with {shScaleSeats.toLowerCase()}, {shScaleClients.toLowerCase()}, {shScaleEmails} and {shScaleCredits}, so adding clients or staff does not change the plan price. Pro ({shPro.monthly}/month) covers a {shProSeats.toLowerCase()} with {shProEmails}. Unlimited email accounts with sender rotation; 7-day free trial.</li>
     <li><strong>Instantly</strong> — best for high email volume across many client mailboxes. Every plan lists unlimited email accounts and warmup. Hypergrowth is {instHyper.monthly}/month ({instHyper.yearly} yearly) for {instHyperEmails} and {instHyperContacts.toLowerCase()}; Light Speed ({instLight.monthly}/month) lists {instLightEmails}. Client workspaces are not priced on the pricing page and per-plan seat limits are not stated (verify); the page states no free trial.</li>
-    <li><strong>Woodpecker</strong> — best low-cost start for a small agency. {wp5k.monthly}/month for {wp5kEmails}, up to {wp100k.monthly}/month for {wp100kEmails} with {wp100kWarmups}, and unlimited team members, contacts and email accounts on every plan. Yearly prices ({wp5k.yearly} and {wp100k.yearly}/month) are a limited-time year-end offer. The Agency Panel is an optional add-on whose price we have not recorded. 14-day free trial with no card.</li>
+    <li><strong>Woodpecker</strong> — best low-cost start for a small agency. {wp5k.monthly}/month for {wp5kEmails}, up to {wp100k.monthly}/month for {wp100kEmails} with {wp100kWarmups}, and unlimited team members, contacts and email accounts on every plan. Billed yearly, those tiers are {wp5k.yearly} and {wp100k.yearly}/month. The Agency Panel is an optional add-on whose price we have not recorded. 14-day free trial with no card.</li>
     <li><strong>lemlist</strong> — best for agencies that also run LinkedIn outreach for clients. Email is {lemEmail.monthly}/month ({lemEmail.yearly} yearly) for {lemEmailVolume} with {lemEmailUsers.toLowerCase()}; Multichannel ({lemMulti.monthly}/month per user, {lemMulti.yearly} yearly) adds LinkedIn, SMS and calls with {lemMultiSenders.toLowerCase()}. Client workspaces are not priced on its pricing page (verify). 14-day free trial.</li>
   </ol>
 
@@ -178,7 +178,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. lemlist Multichannel prices are for 1 user.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. lemlist Multichannel prices are for 1 user.</p>
 
   <h2>Clients and seats at a glance</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
@@ -190,7 +190,7 @@ const verdict = {
         <tr><th scope="row" class="px-3 py-2">Smartlead Unlimited Prime</th><td class="px-3 py-2">{slPrime.monthly}</td><td class="px-3 py-2">{slPrime.yearly}</td><td class="px-3 py-2">{slPrimeEmails}</td><td class="px-3 py-2">3 client workspaces included</td><td class="px-3 py-2">Not stated (verify)</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy Scale</th><td class="px-3 py-2">{shScale.monthly}</td><td class="px-3 py-2">{shScale.yearly}</td><td class="px-3 py-2">{shScaleEmails}</td><td class="px-3 py-2">{shScaleClients}</td><td class="px-3 py-2">{shScaleSeats}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Instantly Hypergrowth</th><td class="px-3 py-2">{instHyper.monthly}</td><td class="px-3 py-2">{instHyper.yearly}</td><td class="px-3 py-2">{instHyperEmails}</td><td class="px-3 py-2">Not priced (verify)</td><td class="px-3 py-2">Not stated (verify)</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 100,000</th><td class="px-3 py-2">{wp100k.monthly}</td><td class="px-3 py-2">{wp100k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp100kEmails}</td><td class="px-3 py-2">Agency Panel add-on (price not recorded)</td><td class="px-3 py-2">Unlimited team members</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 100,000</th><td class="px-3 py-2">{wp100k.monthly}</td><td class="px-3 py-2">{wp100k.yearly}</td><td class="px-3 py-2">{wp100kEmails}</td><td class="px-3 py-2">Agency Panel add-on (price not recorded)</td><td class="px-3 py-2">Unlimited team members</td></tr>
         <tr><th scope="row" class="px-3 py-2">lemlist Email</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly}</td><td class="px-3 py-2">{lemEmailVolume}</td><td class="px-3 py-2">Not priced (verify)</td><td class="px-3 py-2">Unlimited users</td></tr>
       </tbody>
     </table>
@@ -252,7 +252,6 @@ const verdict = {
     ]}
     cons={[
       'Agency Panel is a separate add-on; its price was not recorded',
-      'The low yearly prices are a limited-time offer with no stated end date',
       'Small lead-finder allowance; bring client lists',
     ]}
   />

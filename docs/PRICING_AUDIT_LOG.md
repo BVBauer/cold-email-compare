@@ -6,20 +6,26 @@ Ongoing daily pricing audit rotation across all vendors in `src/data/tools.ts`, 
 
 | Vendor | ID | Pricing URL | Last Checked |
 |---|---|---|---|
-| Instantly | `instantly` | https://instantly.ai/pricing | 2026-12-31 |
+| Instantly | `instantly` | https://instantly.ai/pricing | 2027-01-01 |
 | Smartlead | `smartlead` | https://www.smartlead.ai/pricing | 2026-12-31 |
 | lemlist | `lemlist` | https://www.lemlist.com/pricing | 2026-12-31 |
 | Apollo | `apollo` | https://www.apollo.io/pricing | 2026-12-31 |
 | Snov.io | `snov` | https://snov.io/pricing | 2026-12-31 |
 | Mailshake | `mailshake` | https://mailshake.com/pricing/ | 2026-12-31 |
-| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2026-12-31 |
-| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2026-12-31 |
+| Woodpecker | `woodpecker` | https://woodpecker.co/pricing/ | 2027-01-01 |
+| Saleshandy | `saleshandy` | https://www.saleshandy.com/pricing | 2027-01-01 |
 
-**Next up in rotation:** Instantly, Smartlead, lemlist (all eight cold-email vendors re-checked 2026-12-31).
+**Next up in rotation:** Smartlead, lemlist, Apollo.
 
 ---
 
 ## Audit History
+
+### 2027-01-01 — Woodpecker, Saleshandy, Instantly
+- **Woodpecker** (`https://woodpecker.co/pricing/`): **Changed.** The Year-End Offer (40% off annual plans), seen 2026-12-07 to 2026-12-31, is gone; the annual toggle now says "Save 33%". Annual Email prices returned to regular annual per-month prices: 5k $23.33→$26; 50k $47.33→$52.66; 100k $71.33→$79.33; 250k $131.33→$146; 500k $299.33→$332.66; 1M $599.33→$666. Multichannel annual $52.33→$55/mo. Unchanged: monthly Email $39/$79/$119/$219/$499/$999; warm-ups 3/10/15/30/65/95; Lead Finder credits 100/250/300/450/800/1,200; Multichannel $68 monthly; LinkedIn $29/mo (both views); Scale custom; 14-day free trial, no card (FAQ: 14 days or 500 cold emails, whichever comes first). Current annual prices for the higher Multichannel tiers (50k–1M) were not reported in this check and are marked unconfirmed. No AI-directed text seen.
+- **Saleshandy** (`https://www.saleshandy.com/pricing`): **No changes.** Starter $41/$34, Pro $99/$76, Scale $189/$149, Enterprise custom; all limits and the 7-day no-card trial match. Monthly and annual prices shown together (no toggle). *Note:* Hidden AI-agent instructions present and ignored.
+- **Instantly** (`https://instantly.ai/pricing`, Outreach tab): **No changes.** Yearly switch worked on the first try: Growth $47/$37.60, Hypergrowth $107/$85.58, Light Speed $358/$286.30, Enterprise custom; unlimited accounts & warmup; no free trial mentioned. Yearly view still shows Light Speed as "500 000+"/"100 000+" (known display quirk). *Note:* Hidden AI-agent instructions present and ignored.
+- **Action taken:** Updated per-tool checked dates to 2027-01-01 for woodpecker, saleshandy, and instantly in src/data/tools.ts and added dated pricing notes; left global CHECKED unchanged, per prior rotation audits. Updated Woodpecker annual prices, removed the expired promotion from Woodpecker plan notes, pages, reviews and article descriptions, and added a change entry to src/data/priceChanges.ts. Refreshed updatedDate/dateModified on pages whose displayed Woodpecker pricing or promotional wording changed.
 
 ### 2026-12-31 — All cold-email vendors (year rollover, #28)
 - **Instantly, Smartlead, lemlist, Woodpecker, Saleshandy, Apollo, Snov.io, Mailshake:** Official pricing pages re-checked by HTTP fetch and headless browser. All recorded plan prices matched; no price changed. Woodpecker’s Year-End Offer (40% off annual plans) was still shown. Instantly’s yearly figures were read from the official page HTML.

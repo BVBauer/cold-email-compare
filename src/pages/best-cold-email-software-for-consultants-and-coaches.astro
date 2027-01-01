@@ -65,7 +65,7 @@ const ranked = [woodpecker, lemlist, saleshandy, apollo, smartlead, instantly];
 const faqs = [
   {
     q: 'What is the best cold email software for independent consultants and coaches?',
-    a: `For most solo consultants and coaches, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month yearly under a limited-time year-end offer) for ${wp5kEmails}, unlimited contacts, ${wp5kVerify.toLowerCase()}, ${wp5kCredits} and a 14-day free trial with no card. If you want email and LinkedIn together in one sequence, look at Woodpecker Multichannel (${wpMulti.monthly}/month) or lemlist Multichannel (${lemMulti.monthly}/user/month, 14-day trial). Prices were checked on ${CHECKED}.`,
+    a: `For most solo consultants and coaches, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month yearly) for ${wp5kEmails}, unlimited contacts, ${wp5kVerify.toLowerCase()}, ${wp5kCredits} and a 14-day free trial with no card. If you want email and LinkedIn together in one sequence, look at Woodpecker Multichannel (${wpMulti.monthly}/month) or lemlist Multichannel (${lemMulti.monthly}/user/month, 14-day trial). Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'How many cold emails should a consultant or coach send per week?',
@@ -73,7 +73,7 @@ const faqs = [
   },
   {
     q: 'Which tool lets a consultant combine email and LinkedIn outreach?',
-    a: `Woodpecker Multichannel (${wpMulti.monthly}/month, ${wpMulti.yearly}/month yearly under the year-end offer) pairs 5,000 emails/month with 1 LinkedIn account. lemlist Multichannel (${lemMulti.monthly}/user/month, ${lemMulti.yearly}/user/month yearly) combines email, LinkedIn and SMS in one sequence with ${lemMultiSenders.toLowerCase()} and a 14-day free trial.`,
+    a: `Woodpecker Multichannel (${wpMulti.monthly}/month, ${wpMulti.yearly}/month yearly) pairs 5,000 emails/month with 1 LinkedIn account. lemlist Multichannel (${lemMulti.monthly}/user/month, ${lemMulti.yearly}/user/month yearly) combines email, LinkedIn and SMS in one sequence with ${lemMultiSenders.toLowerCase()} and a 14-day free trial.`,
   },
   {
     q: 'Is there a free tool for a coach who just wants to test outbound?',
@@ -88,7 +88,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}, unlimited contacts, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card — sized for personal, low-volume consulting outreach.`,
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly) for ${wp5kEmails}, unlimited contacts, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card — sized for personal, low-volume consulting outreach.`,
   },
   starter: {
     tool: 'apollo',
@@ -108,7 +108,7 @@ const verdict = {
   type="guide"
   tools={['woodpecker', 'lemlist', 'saleshandy', 'apollo', 'smartlead', 'instantly']}
   datePublished="2026-12-18"
-  updatedDate="2026-12-31"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote={`We have not run consulting or coaching campaigns on these tools for this page, so picks reflect published plan limits, channels, lead data and trials checked in the browser on ${CHECKED}, not deliverability tests.`}
@@ -127,11 +127,11 @@ const verdict = {
 
   <h2>Ranked shortlist for consultants and coaches</h2>
   <ol>
-    <li><strong>Woodpecker</strong> — best overall for solo consultants and coaches. Email 5,000 is {wp5k.monthly}/month ({wp5k.yearly}/month yearly under a limited-time year-end offer) for {wp5kEmails}, unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits}, unlimited team members and unlimited email accounts. Want LinkedIn too? Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month yearly) with 1 LinkedIn account. 14-day free trial with no card (or 500 cold emails).</li>
+    <li><strong>Woodpecker</strong> — best overall for solo consultants and coaches. Email 5,000 is {wp5k.monthly}/month ({wp5k.yearly}/month yearly) for {wp5kEmails}, unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits}, unlimited team members and unlimited email accounts. Want LinkedIn too? Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month yearly) with 1 LinkedIn account. 14-day free trial with no card (or 500 cold emails).</li>
     <li><strong>lemlist</strong> — best for email + LinkedIn relationship outreach and boutique firms. Multichannel ({lemMulti.monthly}/user/month, {lemMulti.yearly}/user/month yearly) combines email, LinkedIn and SMS in one sequence with {lemMultiSenders.toLowerCase()}. For email-only advisory practices with multiple partners, the Email plan ({lemEmail.monthly}/month, {lemEmail.yearly}/month yearly) includes {lemEmailUsers.toLowerCase()} and {lemEmailSends}. 14-day free trial with 200 credits.</li>
     <li><strong>Saleshandy</strong> — best all-in-one if you need to find decision-makers too. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}, plus unlimited email accounts and warmup. 7-day free trial with no card (up to 100 emails during the trial).</li>
     <li><strong>Apollo</strong> — best $0 starting point for building a targeted executive list. The Free plan ($0) includes {apFreeCredits} (annual-billing view; 75 credits in the monthly view), {apFreeSequences}, {apFreeMailbox.toLowerCase()} and {apFreeDaily}. Basic is {apBasic.monthly}/seat monthly ({apBasic.yearly}/seat yearly), with a 14-day trial on Basic and Professional.</li>
-    <li><strong>Smartlead</strong> — lowest regular yearly entry price for email-only outreach. Base is {slBase.monthly}/month ({slBase.yearly}/month yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial (no card) and 50% off the first month shown on its page. Note that warmup is a $59/month add-on on Base and Pro, and it is geared more toward agencies than solo coaches.</li>
+    <li><strong>Smartlead</strong> — room to scale email-only outreach. Base is {slBase.monthly}/month ({slBase.yearly}/month yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial (no card) and 50% off the first month shown on its page. Note that warmup is a $59/month add-on on Base and Pro, and it is geared more toward agencies than solo coaches.</li>
     <li><strong>Instantly</strong> — best only for larger coaching firms running high-volume outbound. Growth ({instGrowth.monthly}/month, {instGrowth.yearly}/month yearly) gives {instGrowthEmails} and {instGrowthContacts.toLowerCase()} with unlimited accounts and warmup, while Hypergrowth ({instHyper.monthly}/month) scales to {instHyperEmails}. No free trial is stated on its pricing page, which makes it harder to justify for a solo practice.</li>
   </ol>
 
@@ -147,7 +147,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans on the email portion, end date not stated). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page on {CHECKED}. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat.</p>
 
   <h2>Pricing in detail</h2>
   <PricingTable tool={woodpecker} />
@@ -166,7 +166,6 @@ const verdict = {
       '14-day free trial with no credit card (or 500 cold emails)',
     ]}
     cons={[
-      'The low yearly price is a limited-time year-end offer with no stated end date',
       'Only 100 Lead Finder credits and 3 warm-ups on the 5,000-email tier',
       'Integrations and API are listed as add-ons without public prices',
     ]}
@@ -213,7 +212,7 @@ const verdict = {
   <ProsCons
     title="Smartlead"
     pros={[
-      `Lowest regular yearly entry price (${slBase.yearly}/mo billed yearly; ${slBase.monthly}/mo monthly)`,
+      `Entry price (${slBase.yearly}/mo billed yearly; ${slBase.monthly}/mo monthly)`,
       'Free trial with no card and 50% off the first month shown on its page',
       'Unlimited email accounts on every plan',
     ]}
@@ -243,7 +242,7 @@ const verdict = {
     <li><strong>Consultant or boutique firm combining email with LinkedIn outreach:</strong> lemlist Multichannel (or Woodpecker Multichannel for a lower monthly bill).</li>
     <li><strong>Solo advisor who needs to find target executives and email them in one app:</strong> Saleshandy Starter (1,500 lead credits/mo, 7-day trial).</li>
     <li><strong>Testing outbound on a $0 budget:</strong> Apollo Free (900 credits/yr on the annual view, 1 Gmail mailbox).</li>
-    <li><strong>Email-only outreach at the lowest regular yearly price:</strong> Smartlead Base (free trial + 50% off first month; remember warmup is extra on Base).</li>
+    <li><strong>Email-only outreach with room to scale:</strong> Smartlead Base (free trial + 50% off first month; remember warmup is extra on Base).</li>
   </ul>
 
   <h2>Compliance basics (not legal advice)</h2>

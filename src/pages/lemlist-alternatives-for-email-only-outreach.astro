@@ -115,7 +115,7 @@ const verdict = {
   type="alternatives"
   tools={['instantly', 'smartlead', 'woodpecker', 'saleshandy']}
   datePublished="2026-12-10"
-  dateModified="2026-12-16"
+  dateModified="2027-01-01"
   verdictChecked={CHECKED}
   faqs={faqs}
   verdict={verdict}
@@ -146,13 +146,13 @@ const verdict = {
       <tbody class="divide-y divide-slate-200">
         <tr><th scope="row" class="px-3 py-2">Instantly (Growth)</th><td class="px-3 py-2">{instGrowth.monthly}</td><td class="px-3 py-2">{instGrowth.yearly} (re-confirmed {CHECKED})</td><td class="px-3 py-2">{instGrowthEmails}</td><td class="px-3 py-2">{instGrowthContacts}</td><td class="px-3 py-2">Unlimited email accounts and warmup</td><td class="px-3 py-2">None stated</td></tr>
         <tr><th scope="row" class="px-3 py-2">Smartlead (Base)</th><td class="px-3 py-2">{slBase.monthly}</td><td class="px-3 py-2">{slBase.yearly}</td><td class="px-3 py-2">{slBaseEmails}</td><td class="px-3 py-2">{slBaseContacts}</td><td class="px-3 py-2">Unlimited email accounts</td><td class="px-3 py-2">Free trial, no card; 50% off first month</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">Unlimited email accounts; {wp5kWarmups}</td><td class="px-3 py-2">14 days, no card</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly}</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">Unlimited email accounts; {wp5kWarmups}</td><td class="px-3 py-2">14 days, no card</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy (Starter)</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">{shStarterEmails}</td><td class="px-3 py-2">{shStarterProspects}</td><td class="px-3 py-2">Unlimited connected; rotation up to 10</td><td class="px-3 py-2">7 days, no card</td></tr>
         <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">For reference: lemlist (Email)</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly} ({lemEmail.quarterly} quarterly)</td><td class="px-3 py-2">{lemEmailVolume}</td><td class="px-3 py-2">Unlimited (comparison table)</td><td class="px-3 py-2">Unlimited users and email senders</td><td class="px-3 py-2">Free trial</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="text-sm">Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly prices were re-confirmed on its official pricing page on {CHECKED}. Saleshandy counts “active prospects”, which is not the same as stored contacts.</p>
+  <p class="text-sm">Instantly’s yearly prices were re-confirmed on its official pricing page on {CHECKED}. Saleshandy counts “active prospects”, which is not the same as stored contacts.</p>
 
   <h2>Closest match to lemlist Email’s volume</h2>
   <p>lemlist Email lists {lemEmailVolume}. These are the nearest plans by monthly volume, billed monthly:</p>
@@ -162,14 +162,14 @@ const verdict = {
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool and plan</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Emails per month</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
         <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">lemlist Email</th><td class="px-3 py-2">{lemEmail.monthly}</td><td class="px-3 py-2">{lemEmail.yearly}</td><td class="px-3 py-2">{lemEmailVolume}</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 50,000</th><td class="px-3 py-2">{wp50k.monthly}</td><td class="px-3 py-2">{wp50k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp50kEmails}</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 50,000</th><td class="px-3 py-2">{wp50k.monthly}</td><td class="px-3 py-2">{wp50k.yearly}</td><td class="px-3 py-2">{wp50kEmails}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Smartlead Pro</th><td class="px-3 py-2">{slPro.monthly}</td><td class="px-3 py-2">{slPro.yearly}</td><td class="px-3 py-2">{slProEmails}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy Pro</th><td class="px-3 py-2">{shPro.monthly}</td><td class="px-3 py-2">{shPro.yearly}</td><td class="px-3 py-2">{shProEmails}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Instantly Hypergrowth</th><td class="px-3 py-2">{instHyper.monthly}</td><td class="px-3 py-2">{instHyper.yearly} (re-confirmed {CHECKED})</td><td class="px-3 py-2">{instHyperEmails}</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Billed yearly, Woodpecker’s 50,000-email tier ({wp50k.yearly}/month under the limited-time offer) is below lemlist Email’s {lemEmail.yearly}. Before you choose a tier, estimate the volume you need: our free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many domains and mailboxes a daily volume requires, and the <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> shows what a campaign has to return to cover the tool.</p>
+  <p>Billed yearly, Woodpecker’s 50,000-email tier ({wp50k.yearly}/month) is below lemlist Email’s {lemEmail.yearly}. Before you choose a tier, estimate the volume you need: our free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many domains and mailboxes a daily volume requires, and the <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> shows what a campaign has to return to cover the tool.</p>
 
   <h2>Pricing breakdown</h2>
   <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually.</p>
@@ -218,11 +218,10 @@ const verdict = {
     pros={[
       'Unlimited team members and email accounts on every plan.',
       '14-day free trial with all features and no card.',
-      `Low yearly prices under the limited-time offer (${wp5k.yearly}/month on the entry tier).`,
+      `Low yearly prices (${wp5k.yearly}/month on the entry tier).`,
     ]}
     cons={[
       `Warm-ups are counted per tier (${wp5kWarmups} on the entry plan).`,
-      'The low yearly price depends on a promotion with no stated end date.',
       'The pricing FAQ says the trial lasts 14 days or 500 cold emails, whichever comes first.',
     ]}
   />

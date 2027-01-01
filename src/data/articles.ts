@@ -133,7 +133,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   {
     slug: 'reviews/woodpecker',
     title: 'Woodpecker Review: Honest Pros, Cons & Real Pricing (2027)',
-    description: 'Woodpecker plans, prices, send tiers, LinkedIn plans, trial terms and its time-limited 40% off annual offer, read from Woodpecker’s official pricing page on December 31, 2026.',
+    description: 'Woodpecker plans, prices, send tiers, LinkedIn plans and trial terms, read from Woodpecker’s official pricing page on January 1, 2027.',
     date: '2026-12-12',
     type: 'review',
     tools: ['woodpecker'],
@@ -300,7 +300,7 @@ export const LIVE_ARTICLES: ArticleMeta[] = [
   },  {
     slug: 'woodpecker-pricing',
     title: "Woodpecker Pricing (2027): Plans, Costs & Limits",
-    description: "Woodpecker Pricing (2027): Plans, Costs & Limits. Email from $39/mo monthly or $23.33/mo annually (year-end offer); compare Multichannel and LinkedIn.",
+    description: "Woodpecker Pricing (2027): Plans, Costs & Limits. Email from $39/mo monthly or $26/mo annually; compare Multichannel and LinkedIn.",
     date: '2026-12-15',
     type: 'guide',
     tools: ['woodpecker'],

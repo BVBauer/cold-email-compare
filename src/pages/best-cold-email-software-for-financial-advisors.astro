@@ -54,7 +54,7 @@ const ranked = [woodpecker, lemlist, saleshandy, smartlead, instantly];
 const faqs = [
   {
     q: 'What is the best cold email software for a financial advisor?',
-    a: `For most advisors sending a small number of personal emails to business owners or professionals, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) for ${wp5kEmails}, with unlimited team members, contacts and email accounts and a 14-day free trial with no card. If your practice runs on a CRM and you want outreach logged there, look at lemlist Email (${lemEmail.monthly}/month), which lists “${lemEmailCrm}”. Prices were checked on ${CHECKED}. Whichever you pick, get your firm’s compliance sign-off first.`,
+    a: `For most advisors sending a small number of personal emails to business owners or professionals, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly) for ${wp5kEmails}, with unlimited team members, contacts and email accounts and a 14-day free trial with no card. If your practice runs on a CRM and you want outreach logged there, look at lemlist Email (${lemEmail.monthly}/month), which lists “${lemEmailCrm}”. Prices were checked on ${CHECKED}. Whichever you pick, get your firm’s compliance sign-off first.`,
   },
   {
     q: 'Do FINRA or SEC rules apply to prospecting emails?',
@@ -81,7 +81,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}: right-sized for low-volume personal outreach, with unlimited team members, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card.`,
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly) for ${wp5kEmails}: right-sized for low-volume personal outreach, with unlimited team members, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card.`,
   },
   starter: {
     tool: 'smartlead',
@@ -96,12 +96,12 @@ const verdict = {
 <ArticleLayout
   title="Best Cold Email Software for Financial Advisors and Advisory Firms"
   seoTitle="Best Cold Email Software for Financial Advisors: From $39"
-  description="Find the right cold email tool for a financial advisory firm from $39/mo. Compare 5 tools for small lists, CRM fit and compliance questions; pricing checked Dec 2026."
+  description="Cold email tools for financial advisory firms from $39/mo. Compare 5 tools for small lists, CRM fit and compliance questions; pricing checked Jan 2027."
   slug="best-cold-email-software-for-financial-advisors"
   type="guide"
   tools={['woodpecker', 'lemlist', 'saleshandy', 'smartlead', 'instantly']}
   datePublished="2026-12-16"
-  updatedDate="2026-12-31"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run advisor campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing or compliance review. Nothing here is legal or compliance advice."
@@ -112,7 +112,7 @@ const verdict = {
       <li><strong class="text-slate-900">Best overall — <a class="text-brand-600 underline" href="#ranked-shortlist-for-financial-advisors">Woodpecker</a>:</strong> {wp5k.monthly}/mo for {wp5kEmails}, with unlimited team members and a 14-day free trial with no card.</li>
       <li><strong class="text-slate-900">Best for CRM-based practices — <a class="text-brand-600 underline" href="#ranked-shortlist-for-financial-advisors">lemlist</a>:</strong> Email is {lemEmail.monthly}/mo with {lemEmailUsers.toLowerCase()} and lists “{lemEmailCrm}”.</li>
       <li><strong class="text-slate-900">Best for a solo advisor who needs prospect data — <a class="text-brand-600 underline" href="#ranked-shortlist-for-financial-advisors">Saleshandy</a>:</strong> Starter is {shStarter.monthly}/mo and includes {shStarterCredits}.</li>
-      <li><strong class="text-slate-900">Lowest regular entry price — <a class="text-brand-600 underline" href="#ranked-shortlist-for-financial-advisors">Smartlead</a>:</strong> Base is {slBase.monthly}/mo with unlimited email accounts and 50% off the first month shown.</li>
+      <li><strong class="text-slate-900">Discounted first month for testing — <a class="text-brand-600 underline" href="#ranked-shortlist-for-financial-advisors">Smartlead</a>:</strong> Base is {slBase.monthly}/mo with unlimited email accounts and 50% off the first month shown.</li>
     </ul>
     <div class="mt-3 flex flex-wrap gap-2">
       <AffiliateLink tool="woodpecker">Try Woodpecker free</AffiliateLink>
@@ -140,10 +140,10 @@ const verdict = {
 
   <h2>Ranked shortlist for financial advisors</h2>
   <ol>
-    <li><strong>Woodpecker</strong> — best overall for low-volume personal outreach. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, team members and email accounts and {wp5kVerify.toLowerCase()} on every plan. The yearly price ({wp5k.yearly}/month) is a limited-time year-end offer. 14-day free trial with no card (14 days or 500 emails, whichever comes first), which gives compliance time to review how it works. Integrations are listed as optional add-ons, so confirm CRM sync.</li>
+    <li><strong>Woodpecker</strong> — best overall for low-volume personal outreach. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, team members and email accounts and {wp5kVerify.toLowerCase()} on every plan. The yearly price is {wp5k.yearly}/month. 14-day free trial with no card (14 days or 500 emails, whichever comes first), which gives compliance time to review how it works. Integrations are listed as optional add-ons, so confirm CRM sync.</li>
     <li><strong>lemlist</strong> — best for a practice that runs on a CRM. Email is {lemEmail.monthly}/month ({lemEmail.yearly}/month billed yearly) for {lemEmailVolume} with {lemEmailUsers.toLowerCase()} and “{lemEmailCrm}”, the only entry plan of the five whose recorded plan details list CRM integrations. It costs more than the others and its volume is far beyond what most advisors need. 14-day free trial.</li>
     <li><strong>Saleshandy</strong> — best for a solo advisor who needs prospect data. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}. Pro ({shPro.monthly}/month) covers a {shProSeats.toLowerCase()}. 7-day free trial with no card. Check any purchased or found data against your firm’s rules on prospect lists.</li>
-    <li><strong>Smartlead</strong> — lowest regular entry price. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built for scale more than for a small personal list, and seat limits are not stated on the pricing page (verify).</li>
+    <li><strong>Smartlead</strong> — discounted first month for testing. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built for scale more than for a small personal list, and seat limits are not stated on the pricing page (verify).</li>
     <li><strong>Instantly</strong> — built for volume, which most advisors do not need. Growth is {instGrowth.monthly}/month ({instGrowth.yearly} yearly) for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}, with unlimited email accounts and warmup. The pricing page states no free trial, and lead data is a separate Credits subscription.</li>
   </ol>
 
@@ -159,7 +159,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
 
   <h2>Compliance questions to ask before you buy</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
@@ -191,7 +191,6 @@ const verdict = {
       '14-day free trial with no card',
     ]}
     cons={[
-      'The low yearly price is a limited-time offer with no stated end date',
       'Integrations are listed as optional add-ons; confirm CRM sync',
       'No compliance archiving or approval workflow listed',
     ]}
@@ -225,7 +224,7 @@ const verdict = {
   <ProsCons
     title="Smartlead"
     pros={[
-      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) is the lowest regular entry price here`,
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) matches Woodpecker on monthly billing and includes 6,000 sends`,
       'Free trial and 50% off the first month shown on its page',
       'Unlimited email accounts on all plans',
     ]}

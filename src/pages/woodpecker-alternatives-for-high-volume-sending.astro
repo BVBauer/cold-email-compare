@@ -61,13 +61,13 @@ const lemlist = toolById('lemlist');
 const lemMulti = plan(lemlist, 'Multichannel');
 
 const rows = [
-  { label: 'Woodpecker Email 100,000', p: wp100k, emails: wp100kEmails, note: 'yearly is a limited-time offer' },
+  { label: 'Woodpecker Email 100,000', p: wp100k, emails: wp100kEmails, note: '' },
   { label: 'Instantly Hypergrowth', p: instHyper, emails: instHyperEmails, note: 'yearly confirmed 2026-12-31' },
   { label: 'Smartlead Pro', p: slPro, emails: slProEmails, note: '' },
   { label: 'Saleshandy Pro', p: shPro, emails: shProEmails, note: '' },
   { label: 'Smartlead Unlimited Smart', p: slSmart, emails: slSmartEmails, note: '' },
   { label: 'Saleshandy Scale', p: shScale, emails: shScaleEmails, note: '' },
-  { label: 'Woodpecker Email 500,000', p: wp500k, emails: wp500kEmails, note: 'yearly is a limited-time offer' },
+  { label: 'Woodpecker Email 500,000', p: wp500k, emails: wp500kEmails, note: '' },
   { label: 'Instantly Light Speed', p: instLight, emails: instLightEmails, note: 'yearly confirmed 2026-12-31' },
   { label: 'Smartlead Unlimited Prime', p: slPrime, emails: slPrimeEmails, note: '' },
 ];
@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: 'Is Woodpecker cheaper if I pay yearly?',
-    a: `Often, for now. Woodpecker shows a limited-time year-end offer of 40% off annual plans (end date not stated): ${wp100k.yearly}/month for 100,000 emails and ${wp500k.yearly}/month for 500,000. Instantly’s yearly prices (last confirmed 2026-12-06) are ${instHyper.yearly} for Hypergrowth and ${instLight.yearly} for Light Speed. If the offer ends, Woodpecker’s regular annual prices were previously higher.`,
+    a: `Yes, compared with paying Woodpecker’s own prices monthly. Its annual toggle shows “Save 33%”: Woodpecker is ${wp100k.yearly}/month billed yearly for 100,000 emails (${wp100k.monthly} billed monthly) and ${wp500k.yearly}/month for 500,000 (${wp500k.monthly} billed monthly). Other tools can still cost less at high volume: Instantly’s yearly prices are ${instHyper.yearly} for Hypergrowth and ${instLight.yearly} for Light Speed.`,
   },
   {
     q: 'Which tool sends the most emails per dollar?',
@@ -118,7 +118,7 @@ const verdict = {
   type="alternatives"
   tools={['instantly', 'smartlead', 'saleshandy']}
   datePublished="2026-12-10"
-  dateModified="2026-12-10"
+  dateModified="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and prices, not deliverability testing. Per-1,000-email figures are our arithmetic from monthly list prices."
@@ -140,11 +140,11 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">Woodpecker rows are shaded for reference. Woodpecker’s yearly prices are a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly prices were last confirmed on its official pricing page on 2026-12-31. Per-1,000 figures divide the monthly list price by the plan’s monthly email cap.</p>
+  <p class="text-sm">Woodpecker rows are shaded for reference. Instantly’s yearly prices were last confirmed on its official pricing page on 2026-12-31. Per-1,000 figures divide the monthly list price by the plan’s monthly email cap.</p>
   <p>Planning a big ramp? Our free <a href="/tools/domain-warmup-calculator/">domain warmup calculator</a> shows how many domains and mailboxes a daily volume needs, and the <a href="/tools/cold-email-roi-calculator/">cold email ROI calculator</a> shows what the campaign has to return.</p>
 
   <h2>Pricing breakdown</h2>
-  <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually. For every Woodpecker tier, the year-end annual offer and add-ons, see <a href="/woodpecker-pricing/">Woodpecker pricing explained</a>.</p>
+  <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually. For every Woodpecker tier, annual billing and add-ons, see <a href="/woodpecker-pricing/">Woodpecker pricing explained</a>.</p>
   <PricingTable tool={instantly} />
   <PricingTable tool={smartlead} />
   <PricingTable tool={saleshandy} />
@@ -211,7 +211,7 @@ const verdict = {
   <h3>Pick Saleshandy if…</h3>
   <p>A team or agency sends from one account and you want published seat terms (no seat limit on Scale). This is our pick for teams.</p>
   <h3>Stay on Woodpecker if…</h3>
-  <p>You can lock in its yearly year-end offer, or you value unlimited team members and its LinkedIn add-on more than the lowest monthly price.</p>
+  <p>You plan to pay annually, or you value unlimited team members and its LinkedIn add-on more than the lowest monthly price.</p>
   <p>Ready to compare? Check each vendor’s published plans directly:</p>
   <div class="flex flex-wrap gap-2">
     <AffiliateLink tool="instantly">See Instantly plans</AffiliateLink>

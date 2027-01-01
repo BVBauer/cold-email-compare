@@ -14,7 +14,7 @@ const price = (v?: string) => !v ? '—' : v.startsWith('$') && v !== '$0' ? v +
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm">
       <thead class="bg-oat text-slate-900">
-        <tr><th scope="col" class="px-2 py-1.5">Plan</th><th scope="col" class="px-2 py-1.5">Monthly billing</th><th scope="col" class="px-2 py-1.5">Annual billing{tool.id === 'woodpecker' ? ' (year-end offer)' : ''}</th></tr>
+        <tr><th scope="col" class="px-2 py-1.5">Plan</th><th scope="col" class="px-2 py-1.5">Monthly billing</th><th scope="col" class="px-2 py-1.5">Annual billing</th></tr>
       </thead>
       <tbody>
         {plans.map((p) => (

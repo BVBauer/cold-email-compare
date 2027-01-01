@@ -123,19 +123,19 @@ export const REVIEWS: ReviewEntry[] = [
     status: 'live',
     title: 'Woodpecker Review: Honest Pros, Cons & Real Pricing (2027)',
     seoTitle: 'Woodpecker.co Review (2027): $39/mo Pricing, Pros & Cons',
-    description: 'Honest Woodpecker.co review (2027): $39/mo for 5,000 emails ($23.33/mo yearly), unlimited accounts & seats, 14-day free trial, LinkedIn add-on & pros/cons.',
+    description: 'Honest Woodpecker.co review (2027): $39/mo for 5,000 emails ($26/mo yearly), unlimited accounts & seats, 14-day free trial, LinkedIn add-on & pros/cons.',
     datePublished: '2026-12-12',
-    dateModified: '2026-12-21',
+    dateModified: '2027-01-01',
     quickFacts: [
-      { label: 'Starting price', value: '$39/mo monthly ($23.33/mo yearly with 40% Year-End Offer)' },
+      { label: 'Starting price', value: '$39/mo monthly ($26/mo yearly)' },
       { label: 'Accounts & seats', value: 'Unlimited email accounts and unlimited team members on every Email plan' },
       { label: 'Send volume tiers', value: '5,000 to 1,000,000 emails/mo (6 tiers)' },
-      { label: 'Multichannel / LinkedIn', value: 'From $68/mo (5,000 emails + 1 LinkedIn) or $49/mo LinkedIn-only' },
+      { label: 'Multichannel / LinkedIn', value: 'From $68/mo (5,000 emails + 1 LinkedIn) or $29/mo LinkedIn-only' },
       { label: 'Free trial', value: '14 days or 500 cold emails, no credit card required' },
     ],
-    checked: '2026-12-31',
+    checked: '2027-01-01',
     verdict: {
-      summary: 'Woodpecker prices cold email by monthly send volume and includes unlimited email accounts and unlimited team members on its Email plans, starting at $39 a month for 5,000 emails. Billed annually the same tier is $23.33 a month, but that is a time-limited Year-End Offer (40% off annual plans; the regular annual price was $26). We have not run campaigns on it, so this verdict rests on its published plans and limits, not on deliverability testing.',
+      summary: 'Woodpecker prices cold email by monthly send volume and includes unlimited email accounts and unlimited team members on its Email plans, starting at $39 a month for 5,000 emails. Billed annually the same tier is $26 a month. We have not run campaigns on it, so this verdict rests on its published plans and limits, not on deliverability testing.',
       bestFor: [
         'Small teams and agencies that want to add teammates and mailboxes without per-seat or per-mailbox fees',
         'Senders who want a price that scales with email volume (six tiers from 5,000 to 1,000,000 emails a month)',
@@ -149,14 +149,14 @@ export const REVIEWS: ReviewEntry[] = [
     },
     quickVerdict: {
       overall: { tool: 'woodpecker', reason: 'Unlimited email accounts and team members on every Email plan, volume-based pricing from $39/mo for 5,000 emails, and email + LinkedIn in one campaign from $68/mo.' },
-      starter: { tool: 'woodpecker', reason: 'No free plan, but a 14-day trial with no card (or 500 cold emails, whichever comes first). $23.33/mo billed yearly is the lowest paid yearly entry price we track, while the time-limited Year-End Offer lasts.' },
+      starter: { tool: 'woodpecker', reason: 'No free plan, but a 14-day trial with no card (or 500 cold emails, whichever comes first). $26/mo billed yearly, below Smartlead Base ($32), Saleshandy Starter ($34) and Instantly Growth ($37.60). Mailshake Starter is $1 less at $25/mo billed yearly, but covers 1 email address and 1,500 sends a month.' },
       teams: { tool: 'woodpecker', reason: 'Unlimited team members on every Email plan, so adding a colleague does not change the price. Saleshandy Starter is a single seat and its Pro plan covers 10 users at $99/mo.' },
     },
     compareWith: ['smartlead', 'saleshandy', 'instantly', 'lemlist'],
     whoItsFor: [
-      { heading: 'Small teams that share one account', text: 'The 5,000-email tier is $39 a month ($23.33 billed yearly under the Year-End Offer) and lists unlimited team members, unlimited email accounts and unlimited contacts storage. Per-seat tools charge more as you add people; Woodpecker does not on these plans.' },
+      { heading: 'Small teams that share one account', text: 'The 5,000-email tier is $39 a month ($26 billed yearly) and lists unlimited team members, unlimited email accounts and unlimited contacts storage. Per-seat tools charge more as you add people; Woodpecker does not on these plans.' },
       { heading: 'Growing senders', text: 'The Email plan steps up by volume: 50,000 emails for $79, 100,000 for $119, 250,000 for $219, 500,000 for $499 and 1,000,000 for $999 a month (billed monthly). Warm-ups and Lead Finder credits rise with each tier, from 3 warm-ups and 100 credits to 95 and 1,200.' },
-      { heading: 'Teams adding LinkedIn', text: 'Multichannel puts email and LinkedIn in one campaign with 1 LinkedIn account, from $68 a month for 5,000 emails ($52.33 billed yearly under the offer). A LinkedIn-only plan is $29 a month for 1 LinkedIn account.' },
+      { heading: 'Teams adding LinkedIn', text: 'Multichannel puts email and LinkedIn in one campaign with 1 LinkedIn account, from $68 a month for 5,000 emails ($55 billed yearly). A LinkedIn-only plan is $29 a month for 1 LinkedIn account.' },
     ],
     features: [
       { name: 'Unlimited email accounts and team members', detail: 'Listed on every Email and Multichannel tier, alongside unlimited contacts storage.' },
@@ -176,7 +176,6 @@ export const REVIEWS: ReviewEntry[] = [
       'Six clear email-volume tiers from 5,000 to 1,000,000 emails a month, with monthly and annual prices published.',
     ],
     cons: [
-      'The low annual prices are a time-limited Year-End Offer (40% off annual plans) with no end date stated; the regular annual price for the entry tier was $26 a month.',
       'Warm-ups are capped by tier (3 on the 5,000-email tier) even though email accounts are unlimited.',
       'Lead data is light at the entry level: 100 Lead Finder credits on the 5,000-email tier, versus 1,500 lead credits on Saleshandy Starter.',
       'Multichannel includes 1 LinkedIn account; we did not see more accounts priced on the plan card.',
@@ -184,13 +183,13 @@ export const REVIEWS: ReviewEntry[] = [
     ],
     pricingNotes: [
       'All six Email tiers and all six Multichannel tiers (monthly and annual) and the $29 LinkedIn plan were read on Woodpecker’s official pricing page on December 12, 2026 and matched the figures we recorded on December 7 to 10.',
-      'Time-limited: the page shows a “Year-End Offer: 40% off annual plans”. The annual (yearly) prices in the table are offer prices; the offer end date is not stated and it may end without notice. Monthly prices are not part of the offer.',
+      'On January 1, 2027, Woodpecker’s annual prices were back to its regular annual prices and the annual toggle showed “Save 33%”. The earlier 40% year-end offer, seen from December 7 to December 31, 2026, has ended.',
       'Unconfirmed: add-ons (Lead Finder, warm-up/emails/domains, integrations, Agency Panel) all showed $0 on the page, which we could not interpret, and the LinkedIn plan’s annual price was not captured. Check both on Woodpecker’s page before buying.',
     ],
-    testing: 'We have not run campaigns on Woodpecker or tested its deliverability. This review reads its published plans, limits and features from its own pricing page (checked December 31, 2026) and compares them with the other tools we track. When a figure is unclear we say so instead of guessing.',
+    testing: 'We have not run campaigns on Woodpecker or tested its deliverability. This review reads its published plans, limits and features from its own pricing page (checked January 1, 2027) and compares them with the other tools we track. When a figure is unclear we say so instead of guessing.',
     faqs: [
       { q: 'How much does Woodpecker cost?', a: 'The Email plan is priced by monthly send volume: $39 a month for 5,000 emails, $79 for 50,000, $119 for 100,000, $219 for 250,000, $499 for 500,000 and $999 for 1,000,000, billed monthly. Multichannel (email + LinkedIn) runs from $68 to $1,028 a month, the LinkedIn plan is $29 a month and Scale is custom. We read these on December 12, 2026.' },
-      { q: 'Is Woodpecker’s 40% off annual offer permanent?', a: 'No. Woodpecker labels it a Year-End Offer (40% off annual plans). Under the offer the 5,000-email tier is $23.33 a month billed annually; the regular annual price was $26 a month. No end date is stated, so confirm the price on Woodpecker’s page before you buy.' },
+      { q: 'What does Woodpecker cost when billed annually?', a: 'On January 1, 2027, the 5,000-email tier was $26 a month billed annually, versus $39 billed monthly, and Woodpecker’s annual toggle showed “Save 33%”. The earlier 40% year-end offer has ended; confirm the price on Woodpecker’s page before you buy.' },
       { q: 'Does Woodpecker have a free trial?', a: 'Yes. Woodpecker lists a 14-day free trial with all features and no credit card required. Its pricing FAQ says the trial ends after 14 days or 500 cold emails, whichever comes first, and that the trial can be extended via chat.' },
       { q: 'Does Woodpecker charge per user or per mailbox?', a: 'Not on the Email and Multichannel plans: they list unlimited team members and unlimited email accounts. The price depends on monthly email volume instead. Warm-ups are capped per tier, starting at 3.' },
       { q: 'Can Woodpecker do LinkedIn outreach?', a: 'Yes. The Multichannel plan combines email and LinkedIn in one campaign with 1 LinkedIn account (from $68 a month), and a LinkedIn-only plan is $29 a month with up to 250 direct messages and 30 connection requests a day.' },
@@ -209,8 +208,8 @@ export const REVIEWS: ReviewEntry[] = [
     seoTitle: 'Saleshandy Review (2027): From $41/mo, Pros & Cons',
     description: 'Saleshandy review: lead data and cold email from $41/mo ($34 yearly), with pros and cons for solo senders and teams. Pricing checked Dec 2026.',
     datePublished: '2026-12-12',
-    dateModified: '2026-12-30',
-    checked: '2026-12-31',
+    dateModified: '2027-01-01',
+    checked: '2027-01-01',
     verdict: {
       summary: 'Saleshandy is our pick for buyers who want a B2B lead finder bundled with cold email sending: Starter is $41 a month ($34 a month billed annually) for 6,000 emails, 2,000 active prospects and 1,500 lead credits a month, with unlimited email accounts. The catch is seats: Starter is a single user, and a team of ten needs Pro at $99 a month. We have not run campaigns on it, so this verdict rests on its published plans and limits, not on deliverability testing.',
       bestFor: [
@@ -226,7 +225,7 @@ export const REVIEWS: ReviewEntry[] = [
     },
     quickVerdict: {
       overall: { tool: 'saleshandy', reason: 'Lead data and sending in one plan: Starter is $41/mo ($34 billed yearly) with 6,000 emails, 1,500 lead credits a month and unlimited email accounts.' },
-      starter: { tool: 'saleshandy', reason: 'No free plan, but a 7-day free trial. Starter costs $2 more per month than Woodpecker or Smartlead and adds 1,500 lead credits. If you only need sending, Woodpecker’s time-limited $23.33/mo yearly price is cheaper.' },
+      starter: { tool: 'saleshandy', reason: 'No free plan, but a 7-day free trial. Starter costs $2 more per month than Woodpecker or Smartlead and adds 1,500 lead credits. If you only need sending, Woodpecker’s $26/mo yearly price is cheaper.' },
       teams: { tool: 'saleshandy', reason: 'Pro covers 10 users with 30,000 active prospects, 100,000 emails and 4,000 lead credits for $99/mo ($76 billed yearly); Scale removes the seat limit. Woodpecker lists unlimited team members if you do not need lead credits.' },
     },
     compareWith: ['woodpecker', 'smartlead', 'instantly', 'lemlist'],
@@ -283,7 +282,7 @@ export const REVIEWS: ReviewEntry[] = [
     title: 'lemlist Review: Honest Pros, Cons & Real Pricing (2027)',
     description: 'lemlist review: Email and Multichannel plan prices, billing options, lead data, LinkedIn steps, add-ons and trial, from lemlist’s official pricing page.',
     datePublished: '2026-12-13',
-    dateModified: '2026-12-13',
+    dateModified: '2027-01-01',
     checked: '2026-12-31',
     verdict: {
       summary: 'lemlist is a multichannel outreach tool: its Email plan is $69 a month ($55 a month billed yearly) for 50,000 emails a month with unlimited users and senders and a 650M+ lead database, and its Multichannel plan ($109 a month for 1 user) adds LinkedIn, SMS and calls to the same sequence. It costs more at entry than the email-only tools we track, so it makes most sense when you will use the lead data or the extra channels. We have not run campaigns on it, so this verdict rests on its published plans and features, not on deliverability testing.',
@@ -359,8 +358,8 @@ export const REVIEWS: ReviewEntry[] = [
     title: 'Instantly Review: Honest Pros, Cons & Real Pricing (2027)',
     description: 'Instantly review: Outreach plan prices, send and contact limits, the separate lead Credits plan, trial and seats, from Instantly’s official pricing page.',
     datePublished: '2026-12-13',
-    dateModified: '2026-12-13',
-    checked: '2026-12-31',
+    dateModified: '2027-01-01',
+    checked: '2027-01-01',
     verdict: {
       summary: 'Instantly is a cold email sending platform with unlimited email accounts and warmup on every Outreach plan, from $47 a month for 5,000 emails ($37.60 a month billed yearly). Its higher tiers are priced competitively for volume (Light Speed lists 500,000 emails for $358 a month), but lead data is a separate Credits subscription and no free trial is stated on the pricing page. We have not run campaigns on it, so this verdict rests on its published plans and limits, not on deliverability testing.',
       bestFor: [
@@ -433,7 +432,7 @@ export const REVIEWS: ReviewEntry[] = [
     title: 'Snov.io Review: Honest Pros, Cons & Real Pricing (2027)',
     description: 'Snov.io review: updated Dec 2026 Sales Suite prices, credits, recipients, unlimited seats, LinkedIn add-on and renewable free Trial, from snov.io/pricing.',
     datePublished: '2026-12-18',
-    dateModified: '2026-12-31',
+    dateModified: '2027-01-01',
     checked: '2026-12-31',
     verdict: {
       summary: 'Snov.io bundles prospect finding, email verification, email warm-up, cold email sequences and a built-in CRM in one Sales Suite with unlimited team seats on every paid plan. Starter is $49 a month ($36.75 billed annually) for 1,500 credits and 5,000 recipients, and Pro S is $119 a month ($89.25 annually) for 5,000 credits and 25,000 recipients; LinkedIn automation is a separate $69/month ($55 annually) add-on per LinkedIn account slot. We have not run campaigns on Snov.io, so this verdict is based on its published plans and limits rather than deliverability testing.',

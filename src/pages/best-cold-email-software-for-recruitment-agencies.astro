@@ -94,7 +94,7 @@ const verdict = {
   },
   starter: {
     tool: 'woodpecker',
-    reason: `Multichannel is ${wpMulti.monthly}/mo (${wpMulti.yearly}/mo yearly, limited-time offer) for 5,000 emails plus 1 LinkedIn account, with unlimited team members and a 14-day free trial with no card.`,
+    reason: `Multichannel is ${wpMulti.monthly}/mo (${wpMulti.yearly}/mo yearly) for 5,000 emails plus 1 LinkedIn account, with unlimited team members and a 14-day free trial with no card.`,
   },
   teams: {
     tool: 'saleshandy',
@@ -110,7 +110,7 @@ const verdict = {
   type="guide"
   tools={['lemlist', 'woodpecker', 'saleshandy', 'smartlead', 'instantly', 'snov']}
   datePublished="2026-12-14"
-  updatedDate="2026-12-21"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run recruitment campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Snov.io prices were browser-checked on 2026-12-31."
@@ -130,7 +130,7 @@ const verdict = {
   <h2>Ranked shortlist for recruitment agencies</h2>
   <ol>
     <li><strong>lemlist</strong> — best overall for multichannel recruiting. Multichannel is {lemMulti.monthly}/month per user billed monthly ({lemMulti.quarterly} quarterly, {lemMulti.yearly} yearly) with LinkedIn and SMS automation, calls and VoIP integrations, and {lemMultiSenders.toLowerCase()}. Email-only desks can use the Email plan: {lemEmail.monthly}/month ({lemEmail.yearly} yearly), {lemEmailVolume}, unlimited users and email senders. A 650M+ leads database is included and there is a 14-day free trial.</li>
-    <li><strong>Woodpecker</strong> — best value for email plus LinkedIn. Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month billed yearly under a limited-time offer) for 5,000 emails plus 1 LinkedIn account; the standalone LinkedIn plan is {wpLinkedIn.monthly}/month. Unlimited team members and email accounts, and a 14-day free trial with no card. Volume per plan is modest, which suits personal candidate outreach.</li>
+    <li><strong>Woodpecker</strong> — best value for email plus LinkedIn. Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month billed yearly) for 5,000 emails plus 1 LinkedIn account; the standalone LinkedIn plan is {wpLinkedIn.monthly}/month. Unlimited team members and email accounts, and a 14-day free trial with no card. Volume per plan is modest, which suits personal candidate outreach.</li>
     <li><strong>Saleshandy</strong> — best for growing teams. Pro is {shPro.monthly}/month billed monthly or {shPro.yearly}/month billed annually: a {shProSeats.toLowerCase()}, {shProProspects.toLowerCase()}, {shProEmails} and {shProCredits} for finding client contacts. Scale ({shScale.monthly}/month, {shScale.yearly} billed annually) has no seat limit and {shScaleEmails}. It lists calls, LinkedIn and WhatsApp steps alongside email. Starter ({shStarter.monthly}/month) is a single seat.</li>
     <li><strong>Smartlead</strong> — best for high-volume email sourcing. Pro is {slPro.monthly}/month ({slPro.yearly} yearly) for {slProContacts.toLowerCase()} and {slProEmails}, with unlimited email accounts. Base starts at {slBase.monthly}/month. It is email-focused, with no LinkedIn steps listed, and seat limits are not stated on the pricing page (verify).</li>
     <li><strong>Instantly</strong> — strong for email volume, weak for LinkedIn. Hypergrowth is {instHyper.monthly}/month for {instHyperEmails} and {instHyperContacts.toLowerCase()}, plus a built-in CRM; Growth starts at {instGrowth.monthly}/month. Unlimited email accounts and warmup, but no LinkedIn steps listed and no free trial stated.</li>
@@ -149,7 +149,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">Figures from each vendor’s official pricing page, checked {CHECKED} (Snov.io {SNOV_CHECKED}). Woodpecker’s yearly prices are a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. lemlist Multichannel prices are for 1 user.</p>
+  <p class="text-sm">Figures from each vendor’s official pricing page, checked {CHECKED} (Snov.io {SNOV_CHECKED}). Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. lemlist Multichannel prices are for 1 user.</p>
 
   <h2>Pricing in detail</h2>
   <PricingTable tool={lemlist} />
@@ -182,7 +182,6 @@ const verdict = {
     cons={[
       `Entry plans cap sending at ${wp5kEmails}; higher volume costs more`,
       'No SMS or calling steps listed',
-      'The low yearly price is a limited-time offer',
     ]}
   />
   <ProsCons

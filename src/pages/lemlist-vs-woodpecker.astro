@@ -37,7 +37,7 @@ const wpPromo = woodpecker.promo ?? '';
 const faqs = [
   {
     q: 'Is lemlist or Woodpecker cheaper?',
-    a: `It depends on volume. Woodpecker has the lower entry price: ${wp5k.monthly}/month billed monthly for ${wp5kEmails} (${wp5k.yearly}/month billed yearly under a limited-time year-end offer). lemlist Email is ${lemEmail.monthly}/month billed monthly (${lemEmail.quarterly}/month quarterly, ${lemEmail.yearly}/month yearly) and lists ${lemEmailVolume}. At 50,000 emails a month, lemlist Email (${lemEmail.monthly}) costs less than Woodpecker’s 50,000-email tier (${wp50k.monthly}) on monthly billing; billed yearly, Woodpecker’s 50,000 tier is ${wp50k.yearly}/month during the offer versus ${lemEmail.yearly} for lemlist Email. Prices were checked on ${CHECKED}.`,
+    a: `It depends on volume. Woodpecker has the lower entry price: ${wp5k.monthly}/month billed monthly for ${wp5kEmails} (${wp5k.yearly}/month billed yearly). lemlist Email is ${lemEmail.monthly}/month billed monthly (${lemEmail.quarterly}/month quarterly, ${lemEmail.yearly}/month yearly) and lists ${lemEmailVolume}. At 50,000 emails a month, lemlist Email (${lemEmail.monthly}) costs less than Woodpecker’s 50,000-email tier (${wp50k.monthly}) on monthly billing; billed yearly, Woodpecker’s 50,000 tier is ${wp50k.yearly}/month during the offer versus ${lemEmail.yearly} for lemlist Email. Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'Do lemlist and Woodpecker charge per user or per mailbox?',
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: 'Which is better for LinkedIn and multichannel outreach?',
-    a: `For the broadest channel mix, lemlist: Multichannel (${lemMulti.monthly}/month per user billed monthly, ${lemMulti.yearly}/month billed yearly) lists LinkedIn and SMS automation plus calls and VoIP integrations. For the cheapest email + LinkedIn option, Woodpecker: its Multichannel plan is ${wpMulti.monthly}/month (${wpMulti.yearly}/month billed yearly during the year-end offer) for 5,000 emails and 1 LinkedIn account, and a standalone LinkedIn plan is ${wpLinkedIn.monthly}/month.`,
+    a: `For the broadest channel mix, lemlist: Multichannel (${lemMulti.monthly}/month per user billed monthly, ${lemMulti.yearly}/month billed yearly) lists LinkedIn and SMS automation plus calls and VoIP integrations. For the cheapest email + LinkedIn option, Woodpecker: its Multichannel plan is ${wpMulti.monthly}/month (${wpMulti.yearly}/month billed yearly) for 5,000 emails and 1 LinkedIn account, and a standalone LinkedIn plan is ${wpLinkedIn.monthly}/month.`,
   },
   {
     q: 'Do lemlist or Woodpecker offer a free trial?',
@@ -64,7 +64,7 @@ const verdict = {
   },
   starter: {
     tool: 'woodpecker',
-    reason: `Lowest entry price: ${wp5k.monthly}/mo for ${wp5kEmails} (${wp5k.yearly}/mo billed yearly during a limited-time year-end offer), with unlimited contacts. Trial: ${woodpecker.trial}.`,
+    reason: `Lowest entry price: ${wp5k.monthly}/mo for ${wp5kEmails} (${wp5k.yearly}/mo billed yearly), with unlimited contacts. Trial: ${woodpecker.trial}.`,
   },
   teams: {
     tool: 'lemlist',
@@ -79,7 +79,7 @@ const verdict = {
   type="comparison"
   tools={['lemlist', 'woodpecker']}
   datePublished="2026-12-07"
-  dateModified="2026-12-09"
+  dateModified="2027-01-01"
   faqs={faqs}
   verdict={verdict}
 >
@@ -90,7 +90,7 @@ const verdict = {
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Feature</th><th scope="col" class="px-3 py-2">lemlist</th><th scope="col" class="px-3 py-2">Woodpecker</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
         <tr><th scope="row" class="px-3 py-2">Entry plan (monthly billing)</th><td class="px-3 py-2">{lemEmail.name} — {lemEmail.monthly}/mo</td><td class="px-3 py-2">Email (5,000 emails) — {wp5k.monthly}/mo</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{lemEmail.yearly} ({lemEmail.quarterly} billed quarterly)</td><td class="px-3 py-2">{wp5k.yearly} (limited-time year-end offer)</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Entry plan (yearly billing, per month)</th><td class="px-3 py-2">{lemEmail.yearly} ({lemEmail.quarterly} billed quarterly)</td><td class="px-3 py-2">{wp5k.yearly}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Entry plan send limit</th><td class="px-3 py-2">{lemEmailVolume}</td><td class="px-3 py-2">{wp5kEmails}</td></tr>
         <tr><th scope="row" class="px-3 py-2">~50,000 emails/month</th><td class="px-3 py-2">{lemEmail.name} — {lemEmail.monthly}/mo ({lemEmail.yearly} yearly)</td><td class="px-3 py-2">{wp50k.monthly}/mo ({wp50k.yearly} yearly, offer price)</td></tr>
         <tr><th scope="row" class="px-3 py-2">Users / email accounts</th><td class="px-3 py-2">{lemlist.mailboxes}; Multichannel priced per user ({lemMultiSenders})</td><td class="px-3 py-2">{woodpecker.mailboxes}</td></tr>
@@ -104,7 +104,7 @@ const verdict = {
   </div>
 
   <h2>Pricing breakdown</h2>
-  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. lemlist offers monthly, quarterly (10% off) and yearly (20% off) billing. Woodpecker prices its Email plan by monthly send volume, and its yearly prices currently reflect a limited-time year-end offer.</p>
+  <p>Below are the plans as published on each vendor’s pricing page, checked {CHECKED}. lemlist offers monthly, quarterly (10% off) and yearly (20% off) billing. Woodpecker prices its Email plan by monthly send volume, and as of 2027-01-01 its yearly prices are the regular annual prices.</p>
   <p>The two price ladders cross. At 5,000 emails a month Woodpecker is clearly cheaper ({wp5k.monthly}/month versus {lemEmail.monthly} for lemlist Email). At 50,000 emails a month the order flips on monthly billing: lemlist Email lists {lemEmailVolume} for {lemEmail.monthly}, while Woodpecker charges {wp50k.monthly}. Billed yearly, Woodpecker’s 50,000 tier is {wp50k.yearly}/month during the offer, versus {lemEmail.yearly} for lemlist Email, so check the offer is still running before you decide. lemlist Email also bundles a 650M+ leads database, where Woodpecker includes {wp50kCredits} at that tier.</p>
   <p>For email + LinkedIn, Woodpecker Multichannel ({wpMulti.monthly}/month for 5,000 emails and 1 LinkedIn account) costs much less than lemlist Multichannel ({lemMulti.monthly}/month per user), but lemlist’s plan also lists SMS, calls and unlimited emails and messages.</p>
   <PricingTable tool={lemlist} />
@@ -129,7 +129,7 @@ const verdict = {
   <ProsCons
     title="Woodpecker"
     pros={[
-      `Lowest entry price here: ${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly (limited-time year-end offer), for ${wp5kEmails}.`,
+      `Lowest entry price here: ${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly, for ${wp5kEmails}.`,
       'Unlimited contacts, email verification, team members and email accounts listed on the Email plan.',
       `Cheapest email + LinkedIn option on this page: Multichannel at ${wpMulti.monthly}/month, plus a ${wpLinkedIn.monthly}/month LinkedIn plan.`,
       woodpecker.trial + '.',
@@ -137,7 +137,6 @@ const verdict = {
     cons={[
       `At 50,000 emails a month it costs more than lemlist Email on monthly billing (${wp50k.monthly} vs ${lemEmail.monthly}).`,
       'Lead Finder credits (100 to 1,200 depending on tier) rather than a full built-in lead database.',
-      'Current yearly prices are a limited-time offer with no stated end date.',
     ]}
   />
 
@@ -145,7 +144,7 @@ const verdict = {
   <h3>Pick lemlist if…</h3>
   <p>You send tens of thousands of emails a month, want a lead database included in the same plan, or want LinkedIn, SMS and calls in one sequence. lemlist Email ({lemEmail.monthly}/month for {lemEmailVolume}) is the better value once you outgrow about 5,000 emails a month, and Multichannel is the more complete channel mix if your budget covers {lemMulti.monthly} per user.</p>
   <h3>Pick Woodpecker if…</h3>
-  <p>You send around 5,000 emails a month, want unlimited contacts and team members on a small budget, or want a low-cost email + LinkedIn plan ({wpMulti.monthly}/month). Its 14-day free trial needs no card, and the year-end offer makes its yearly prices lower than usual while it lasts.</p>
+  <p>You send around 5,000 emails a month, want unlimited contacts and team members on a small budget, or want a low-cost email + LinkedIn plan ({wpMulti.monthly}/month). Its 14-day free trial needs no card, and annual billing lowers its per-month price (the annual toggle shows “Save 33%”).</p>
   <p>Both tools are among our picks for <a href="/best-cold-email-software-for-real-estate-agents/">agents and real estate teams</a>, where lemlist is the option for teams that want SMS and calls alongside email.</p>
   <p>Not sure yet? Check each vendor’s published plans directly:</p>
   <div class="flex flex-wrap gap-2">

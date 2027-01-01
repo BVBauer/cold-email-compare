@@ -117,7 +117,7 @@ const verdict = {
   type="alternatives"
   tools={['woodpecker', 'apollo', 'saleshandy', 'instantly']}
   datePublished="2026-12-09"
-  dateModified="2026-12-31"
+  dateModified="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictChecked={CHECKED}
@@ -132,7 +132,7 @@ const verdict = {
       <caption class="sr-only">Entry plans of Snov.io alternatives, checked {CHECKED}</caption>
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool (entry plan)</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Seats</th><th scope="col" class="px-3 py-2">Lead data</th><th scope="col" class="px-3 py-2">Sending</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
-        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly} (limited-time offer)</td><td class="px-3 py-2">Unlimited team members</td><td class="px-3 py-2">{wp5kCredits}; {wp5kVerify.toLowerCase()}</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">14 days, no card</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly}</td><td class="px-3 py-2">Unlimited team members</td><td class="px-3 py-2">{wp5kCredits}; {wp5kVerify.toLowerCase()}</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">14 days, no card</td></tr>
         <tr><th scope="row" class="px-3 py-2">Apollo (Free / Basic)</th><td class="px-3 py-2">$0 / {apBasic.monthly} per seat</td><td class="px-3 py-2">$0 / {apBasic.yearly} per seat</td><td class="px-3 py-2">Per seat</td><td class="px-3 py-2">{apFreeCredits} on Free</td><td class="px-3 py-2">{apFreeDaily} and 1 mailbox per user on Free and Basic</td><td class="px-3 py-2">14-day Professional trial</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy (Starter)</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">Single seat (Pro: {shProSeats.toLowerCase()})</td><td class="px-3 py-2">{shStarterCredits}</td><td class="px-3 py-2">{shStarterEmails}</td><td class="px-3 py-2">7 days, no card</td></tr>
         <tr><th scope="row" class="px-3 py-2">Instantly (Growth)</th><td class="px-3 py-2">{inGrowth.monthly}</td><td class="px-3 py-2">{inGrowth.yearly} (confirmed 2026-12-06)</td><td class="px-3 py-2">Not stated (verify)</td><td class="px-3 py-2">Separate Credits subscription</td><td class="px-3 py-2">{inGrowthEmails}</td><td class="px-3 py-2">None on plan cards (see FAQ)</td></tr>
@@ -142,7 +142,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">Snov.io prices were last read in full on {SNOV_CHECKED} and Apollo’s on {APOLLO_CHECKED}; the others on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Lead-data allowances are defined differently by each vendor, so they are not directly comparable. Snov.io counts “recipients” (leads you contact), not emails sent.</p>
+  <p class="text-sm">Snov.io prices were last read in full on {SNOV_CHECKED} and Apollo’s on {APOLLO_CHECKED}; the others on {CHECKED}. Lead-data allowances are defined differently by each vendor, so they are not directly comparable. Snov.io counts “recipients” (leads you contact), not emails sent.</p>
 
   <h2>Pricing breakdown</h2>
   <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually. Apollo prices are per seat.</p>
@@ -153,7 +153,7 @@ const verdict = {
 
   <h2>The alternatives, one by one</h2>
   <h3>1. Woodpecker: best all-in-one match at the same price</h3>
-  <p>Woodpecker Email starts at {wp5k.monthly}/month, the same as Snov.io Starter ({snStarter.monthly}), and prices sending in emails: {wp5kEmails} with unlimited contacts. It lists {wp5kVerify.toLowerCase()}, {wp5kCredits} and {wp5kWarmups}, with unlimited team members and email accounts. The next tier up ({wp50k.monthly}/month) lists {wp50kEmails}. Billed yearly it is {wp5k.yearly}/month under a limited-time year-end offer.</p>
+  <p>Woodpecker Email starts at {wp5k.monthly}/month, the same as Snov.io Starter ({snStarter.monthly}), and prices sending in emails: {wp5kEmails} with unlimited contacts. It lists {wp5kVerify.toLowerCase()}, {wp5kCredits} and {wp5kWarmups}, with unlimited team members and email accounts. The next tier up ({wp50k.monthly}/month) lists {wp50kEmails}. Billed yearly it is {wp5k.yearly}/month.</p>
   <ProsCons
     title="Woodpecker"
     pros={[

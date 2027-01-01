@@ -73,7 +73,7 @@ const ranked = [lemlist, woodpecker, saleshandy, smartlead, instantly, apollo];
 const faqs = [
   {
     q: 'What is the best cold email software for e-commerce brands?',
-    a: `For B2B e-commerce outreach — wholesale buyers, retail stockists, creators and press — we would start with lemlist if you want email and LinkedIn together (Email ${lemEmail.monthly}/month with ${lemEmailUsers.toLowerCase()}, Multichannel ${lemMulti.monthly}/user/month, 14-day free trial) or Woodpecker if you want a lean email-first start (${wp5k.monthly}/month, ${wp5k.yearly}/month yearly under a limited-time year-end offer, 14-day free trial with no card). Prices were checked on ${CHECKED}.`,
+    a: `For B2B e-commerce outreach — wholesale buyers, retail stockists, creators and press — we would start with lemlist if you want email and LinkedIn together (Email ${lemEmail.monthly}/month with ${lemEmailUsers.toLowerCase()}, Multichannel ${lemMulti.monthly}/user/month, 14-day free trial) or Woodpecker if you want a lean email-first start (${wp5k.monthly}/month, ${wp5k.yearly}/month yearly, 14-day free trial with no card). Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'Should an e-commerce brand use cold email software for customer newsletters?',
@@ -100,7 +100,7 @@ const verdict = {
   },
   starter: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}, ${wp5kVerify.toLowerCase()} and ${wp5kCredits}, with a 14-day free trial (no card) for testing wholesale or press outreach.`,
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly) for ${wp5kEmails}, ${wp5kVerify.toLowerCase()} and ${wp5kCredits}, with a 14-day free trial (no card) for testing wholesale or press outreach.`,
   },
   teams: {
     tool: 'saleshandy',
@@ -116,7 +116,7 @@ const verdict = {
   type="guide"
   tools={['lemlist', 'woodpecker', 'saleshandy', 'smartlead', 'instantly', 'apollo']}
   datePublished="2026-12-18"
-  updatedDate="2026-12-31"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote={`We have not run e-commerce outreach campaigns on these tools for this page, so picks reflect published plan limits, channels, lead data and trials checked in the browser on ${CHECKED}, not deliverability tests.`}
@@ -135,7 +135,7 @@ const verdict = {
   <h2>Ranked shortlist for e-commerce brands</h2>
   <ol>
     <li><strong>lemlist</strong> — best overall for retail buyers, partnerships and creator outreach. The Email plan is {lemEmail.monthly}/month ({lemEmail.yearly}/month yearly) with {lemEmailUsers.toLowerCase()}, unlimited contacts and {lemEmailSends}. When you want LinkedIn and SMS alongside email in one sequence, Multichannel is {lemMulti.monthly}/user/month ({lemMulti.yearly}/user/month yearly) with {lemMultiSenders.toLowerCase()}. 14-day free trial with Multichannel features (except in-app calls) plus 200 credits.</li>
-    <li><strong>Woodpecker</strong> — best starter value for lean DTC brands. Email 5,000 is {wp5k.monthly}/month ({wp5k.yearly}/month yearly under a limited-time year-end offer) for {wp5kEmails}, unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits}, unlimited team members and unlimited email accounts. Need LinkedIn too? Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month yearly) with 1 LinkedIn account. 14-day free trial with no card (or 500 cold emails).</li>
+    <li><strong>Woodpecker</strong> — best starter value for lean DTC brands. Email 5,000 is {wp5k.monthly}/month ({wp5k.yearly}/month yearly) for {wp5kEmails}, unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits}, unlimited team members and unlimited email accounts. Need LinkedIn too? Multichannel is {wpMulti.monthly}/month ({wpMulti.yearly}/month yearly) with 1 LinkedIn account. 14-day free trial with no card (or 500 cold emails).</li>
     <li><strong>Saleshandy</strong> — best for finding wholesale and corporate-gifting leads in one tool. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}. Growing brand teams can move to Pro ({shPro.monthly}/month, {shPro.yearly}/month annually) for a {shProUsers.toLowerCase()}, {shProEmails} and {shProCredits}. 7-day free trial, no card (up to 100 emails during the trial).</li>
     <li><strong>Smartlead</strong> — best budget option for scaling volume. Base is {slBase.monthly}/month ({slBase.yearly}/month yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()} with unlimited email accounts, a free trial (no card) and 50% off the first month shown on its page; Pro ({slPro.monthly}/month, {slPro.yearly}/month yearly) jumps to {slProEmails} and {slProContacts.toLowerCase()}. Note that warmup is a $59/month add-on on Base and Pro.</li>
     <li><strong>Instantly</strong> — best for high-volume affiliate or wholesale campaigns. Growth ({instGrowth.monthly}/month, {instGrowth.yearly}/month yearly) gives {instGrowthEmails} and {instGrowthContacts.toLowerCase()} with unlimited accounts and warmup, which fills up fast on creator lists. Hypergrowth ({instHyper.monthly}/month, {instHyper.yearly}/month yearly) scales to {instHyperEmails} and {instHyperContacts.toLowerCase()}. No free trial is stated on the pricing page.</li>
@@ -154,7 +154,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans on the email portion, end date not stated). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page on {CHECKED}. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat.</p>
 
   <h2>Pricing in detail</h2>
   <PricingTable tool={lemlist} />
@@ -186,7 +186,6 @@ const verdict = {
       '14-day free trial with no credit card (or 500 cold emails)',
     ]}
     cons={[
-      'The low yearly price is a limited-time year-end offer with no stated end date',
       'Only 3 warm-ups and 100 Lead Finder credits on the 5,000-email tier',
       'Integrations and API are listed as add-ons without public prices',
     ]}

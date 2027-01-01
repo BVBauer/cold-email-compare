@@ -113,7 +113,7 @@ const verdict = {
   type="guide"
   tools={['lemlist', 'saleshandy', 'instantly', 'smartlead', 'woodpecker']}
   datePublished="2026-12-15"
-  updatedDate="2026-12-15"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run SaaS outbound campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing."
@@ -136,7 +136,7 @@ const verdict = {
     <li><strong>Saleshandy</strong> — best for a small SDR team that also needs leads. Pro is {shPro.monthly}/month ({shPro.yearly}/month billed annually) for a {shProSeats.toLowerCase()}, {shProProspects.toLowerCase()}, {shProEmails} and {shProCredits} from an 852M+ B2B contact database, with unlimited email accounts and sender rotation. Starter ({shStarter.monthly}/month) is a single seat for the founder stage; Scale ({shScale.monthly}/month) has no seat limit and {shScaleEmails}. 7-day free trial.</li>
     <li><strong>Instantly</strong> — best for scaling email volume across many mailboxes. Every plan lists unlimited email accounts and warmup. Growth is {instGrowth.monthly}/month ({instGrowth.yearly} yearly) for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}; Hypergrowth is {instHyper.monthly}/month ({instHyper.yearly} yearly) for {instHyperEmails} and {instHyperContacts.toLowerCase()}, with a built-in CRM. Per-plan seat limits are not stated, lead data is a separate Credits subscription, and the pricing page states no free trial.</li>
     <li><strong>Smartlead</strong> — best low-cost start with room to grow. Base is {slBase.monthly}/month ({slBase.yearly} yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}; Pro is {slPro.monthly}/month ({slPro.yearly} yearly) for {slProEmails} and {slProContacts.toLowerCase()}. Unlimited email accounts on all plans, a free trial with no card and 50% off the first month shown on its page. Seat limits are not stated on the pricing page (verify).</li>
-    <li><strong>Woodpecker</strong> — simple volume pricing with unlimited team members. {wp5k.monthly}/month for {wp5kEmails}, or {wp50k.monthly}/month for {wp50kEmails} with {wp50kWarmups}; yearly prices ({wp5k.yearly} and {wp50k.yearly}/month) are a limited-time year-end offer. Unlimited contacts, team members and email accounts. 14-day free trial with no card. Integrations are listed as optional add-ons, so check CRM sync before you buy.</li>
+    <li><strong>Woodpecker</strong> — simple volume pricing with unlimited team members. {wp5k.monthly}/month for {wp5kEmails}, or {wp50k.monthly}/month for {wp50kEmails} with {wp50kWarmups}; billed yearly, those tiers are {wp5k.yearly} and {wp50k.yearly}/month. Unlimited contacts, team members and email accounts. 14-day free trial with no card. Integrations are listed as optional add-ons, so check CRM sync before you buy.</li>
   </ol>
 
   <h2>Comparison table</h2>
@@ -151,7 +151,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. lemlist Multichannel prices are for 1 user.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. lemlist Multichannel prices are for 1 user.</p>
 
   <h2>Seats and scaling at a glance</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
@@ -163,7 +163,7 @@ const verdict = {
         <tr><th scope="row" class="px-3 py-2">Saleshandy Pro</th><td class="px-3 py-2">{shPro.monthly}</td><td class="px-3 py-2">{shPro.yearly}</td><td class="px-3 py-2">{shProEmails}</td><td class="px-3 py-2">{shProSeats}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Instantly Hypergrowth</th><td class="px-3 py-2">{instHyper.monthly}</td><td class="px-3 py-2">{instHyper.yearly}</td><td class="px-3 py-2">{instHyperEmails}</td><td class="px-3 py-2">Not stated (verify)</td></tr>
         <tr><th scope="row" class="px-3 py-2">Smartlead Pro</th><td class="px-3 py-2">{slPro.monthly}</td><td class="px-3 py-2">{slPro.yearly}</td><td class="px-3 py-2">{slProEmails}</td><td class="px-3 py-2">Not stated (verify)</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 50,000</th><td class="px-3 py-2">{wp50k.monthly}</td><td class="px-3 py-2">{wp50k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp50kEmails}</td><td class="px-3 py-2">Unlimited team members</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 50,000</th><td class="px-3 py-2">{wp50k.monthly}</td><td class="px-3 py-2">{wp50k.yearly}</td><td class="px-3 py-2">{wp50kEmails}</td><td class="px-3 py-2">Unlimited team members</td></tr>
       </tbody>
     </table>
   </div>
@@ -237,7 +237,6 @@ const verdict = {
       '14-day free trial with no card (14 days or 500 emails, whichever comes first)',
     ]}
     cons={[
-      'The low yearly prices are a limited-time offer with no stated end date',
       'Integrations are listed as optional add-ons; confirm CRM sync',
       'Small lead-finder allowance; bring your own list',
     ]}

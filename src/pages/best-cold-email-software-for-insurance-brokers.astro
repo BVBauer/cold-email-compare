@@ -55,7 +55,7 @@ const ranked = [woodpecker, saleshandy, lemlist, smartlead, instantly];
 const faqs = [
   {
     q: 'What is the best cold email software for an insurance broker?',
-    a: `For most brokers sending a modest number of personal emails to business owners, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) for ${wp5kEmails}, with ${wp5kTeam.toLowerCase()}, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card. A solo producer who needs to build prospect lists could start with Saleshandy Starter (${shStarter.monthly}/month, ${shStarterCredits}). Prices were checked on ${CHECKED}. Check your agency’s marketing and compliance policies before you send.`,
+    a: `For most brokers sending a modest number of personal emails to business owners, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly) for ${wp5kEmails}, with ${wp5kTeam.toLowerCase()}, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card. A solo producer who needs to build prospect lists could start with Saleshandy Starter (${shStarter.monthly}/month, ${shStarterCredits}). Prices were checked on ${CHECKED}. Check your agency’s marketing and compliance policies before you send.`,
   },
   {
     q: 'Do state insurance rules apply to prospecting emails?',
@@ -82,7 +82,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}: sized for personal, low-volume prospecting, with ${wp5kTeam.toLowerCase()}, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card.`,
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly) for ${wp5kEmails}: sized for personal, low-volume prospecting, with ${wp5kTeam.toLowerCase()}, ${wp5kVerify.toLowerCase()} and a 14-day free trial with no card.`,
   },
   starter: {
     tool: 'saleshandy',
@@ -102,7 +102,7 @@ const verdict = {
   type="guide"
   tools={['woodpecker', 'saleshandy', 'lemlist', 'smartlead', 'instantly']}
   datePublished="2026-12-17"
-  updatedDate="2026-12-17"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run insurance campaigns on these tools for this page, so picks reflect published plan limits and features, not deliverability testing or compliance review. Nothing here is legal or compliance advice."
@@ -126,10 +126,10 @@ const verdict = {
 
   <h2>Ranked shortlist for insurance brokers</h2>
   <ol>
-    <li><strong>Woodpecker</strong> — best overall for low-volume personal prospecting. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, {wp5kTeam.toLowerCase()} and email accounts, and {wp5kVerify.toLowerCase()} to keep lists clean. The yearly price ({wp5k.yearly}/month) is a limited-time year-end offer. 14-day free trial with no card (14 days or 500 emails, whichever comes first), which gives you time to check unsubscribe handling and show the setup to whoever approves your marketing. Integrations are listed as optional add-ons, so confirm CRM sync.</li>
+    <li><strong>Woodpecker</strong> — best overall for low-volume personal prospecting. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, {wp5kTeam.toLowerCase()} and email accounts, and {wp5kVerify.toLowerCase()} to keep lists clean. The yearly price is {wp5k.yearly}/month. 14-day free trial with no card (14 days or 500 emails, whichever comes first), which gives you time to check unsubscribe handling and show the setup to whoever approves your marketing. Integrations are listed as optional add-ons, so confirm CRM sync.</li>
     <li><strong>Saleshandy</strong> — best for a solo producer who needs business prospects. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}, so you can find and email businesses in your niche from one tool. Pro ({shPro.monthly}/month) covers a {shProSeats.toLowerCase()}. 7-day free trial with no card. Check found data against your agency’s rules on prospect lists.</li>
     <li><strong>lemlist</strong> — best for an agency that runs on a CRM. Email is {lemEmail.monthly}/month ({lemEmail.yearly}/month billed yearly) for {lemEmailVolume} with {lemEmailUsers.toLowerCase()} and “{lemEmailCrm}”, the only entry plan of the five whose recorded plan details list CRM integrations. It costs more than the others and its volume is far beyond what most brokers need. 14-day free trial.</li>
-    <li><strong>Smartlead</strong> — lowest regular entry price. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built for scale more than for a small personal list, and seat limits are not stated on the pricing page (verify).</li>
+    <li><strong>Smartlead</strong> — discounted first month for testing. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built for scale more than for a small personal list, and seat limits are not stated on the pricing page (verify).</li>
     <li><strong>Instantly</strong> — built for volume, which most brokers do not need. Growth is {instGrowth.monthly}/month ({instGrowth.yearly} yearly) for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}, with unlimited email accounts and warmup. The pricing page states no free trial, and lead data is a separate Credits subscription.</li>
   </ol>
 
@@ -145,7 +145,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Instantly’s yearly figures were re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
 
   <h2>Compliance questions to ask before you buy</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
@@ -178,7 +178,6 @@ const verdict = {
       '14-day free trial with no card',
     ]}
     cons={[
-      'The low yearly price is a limited-time offer with no stated end date',
       'Integrations are listed as optional add-ons; confirm CRM sync',
       'No insurance compliance archiving or approval workflow listed',
     ]}
@@ -212,7 +211,7 @@ const verdict = {
   <ProsCons
     title="Smartlead"
     pros={[
-      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) is the lowest regular entry price here`,
+      `Base ${slBase.monthly}/mo (${slBase.yearly}/mo yearly) matches Woodpecker on monthly billing and includes 6,000 sends`,
       'Free trial and 50% off the first month shown on its page',
       'Unlimited email accounts on all plans',
     ]}
@@ -245,7 +244,7 @@ const verdict = {
     <li><strong>Broker sending a small number of personal emails:</strong> Woodpecker (5,000-email entry plan, unlimited team members, 14-day free trial).</li>
     <li><strong>Solo producer who needs to find business prospects:</strong> Saleshandy Starter (lead credits included, 7-day free trial).</li>
     <li><strong>Agency with producers and account managers that runs on a CRM:</strong> lemlist Email (unlimited users, CRM integrations listed).</li>
-    <li><strong>Broker testing cold email at the lowest regular price:</strong> Smartlead Base (free trial, 50% off the first month).</li>
+    <li><strong>Broker testing cold email with a discounted first month:</strong> Smartlead Base (free trial, 50% off the first month).</li>
     <li><strong>Agency running high-volume outreach (rare for brokers):</strong> Instantly, after compliance approves the setup.</li>
   </ul>
 

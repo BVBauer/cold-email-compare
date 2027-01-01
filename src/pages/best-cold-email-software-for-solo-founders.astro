@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: 'What is the cheapest plan that covers a small list?',
-    a: `Billed monthly, the lowest entry prices we track are Smartlead Base and Woodpecker at ${slBase.monthly}/month, then Saleshandy Starter at ${shStarter.monthly}. Billed yearly, Woodpecker is ${wp5k.yearly}/month under a limited-time year-end offer (end date not stated), Smartlead Base ${slBase.yearly}/month and Saleshandy Starter ${shStarter.yearly}/month (billed $408 upfront). A list of a few hundred to a couple of thousand contacts fits inside any of these entry plans.`,
+    a: `Billed monthly, the lowest entry prices we track are Smartlead Base and Woodpecker at ${slBase.monthly}/month, then Saleshandy Starter at ${shStarter.monthly}. Billed yearly, Woodpecker is ${wp5k.yearly}/month, Smartlead Base ${slBase.yearly}/month and Saleshandy Starter ${shStarter.yearly}/month (billed $408 upfront). A list of a few hundred to a couple of thousand contacts fits inside any of these entry plans.`,
   },
   {
     q: 'Which tools have a free trial?',
@@ -78,7 +78,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo for ${wp5kEmails} with unlimited contacts, and a 14-day free trial with no card. ${wp5k.yearly}/mo billed yearly under a limited-time offer.`,
+    reason: `${wp5k.monthly}/mo for ${wp5kEmails} with unlimited contacts, and a 14-day free trial with no card. ${wp5k.yearly}/mo billed yearly.`,
   },
   starter: {
     tool: 'smartlead',
@@ -98,7 +98,7 @@ const verdict = {
   type="guide"
   tools={['woodpecker', 'smartlead', 'saleshandy', 'instantly', 'lemlist']}
   datePublished="2026-12-15"
-  updatedDate="2026-12-15"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run solo-founder campaigns on these tools for this page, so picks reflect published plan limits, prices and trials, not deliverability testing."
@@ -118,7 +118,7 @@ const verdict = {
 
   <h2>Ranked shortlist for solo founders</h2>
   <ol>
-    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month (or {wp5k.yearly}/month billed yearly under a limited-time year-end offer) for {wp5kEmails}, unlimited contacts, unlimited email accounts, {wp5kWarmups} and {wp5kCredits.toLowerCase()}. The 14-day free trial needs no card (14 days or 500 emails, whichever comes first). Unlimited team members means a first hire costs nothing extra.</li>
+    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month (or {wp5k.yearly}/month billed yearly) for {wp5kEmails}, unlimited contacts, unlimited email accounts, {wp5kWarmups} and {wp5kCredits.toLowerCase()}. The 14-day free trial needs no card (14 days or 500 emails, whichever comes first). Unlimited team members means a first hire costs nothing extra.</li>
     <li><strong>Smartlead</strong> — best low-cost starter. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails}, {slBaseContacts.toLowerCase()} and {slBaseVerified}, with unlimited email accounts. Its page shows a free trial with no card required (length not stated) and 50% off the first month.</li>
     <li><strong>Saleshandy</strong> — best if you need to find leads too. Starter is {shStarter.monthly}/month billed monthly or {shStarter.yearly}/month billed annually ($408 a year upfront) for {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}. It is a single seat, which is all a solo founder needs. 7-day free trial with no card (Saleshandy’s FAQ says up to 100 emails can be sent during the trial).</li>
     <li><strong>Instantly</strong> — easy to set up, but no trial. Growth is {instGrowth.monthly}/month ({instGrowth.yearly}/month billed yearly) for {instGrowthEmails} and {instGrowthContacts.toLowerCase()}, with unlimited email accounts and warmup. The pricing page states no free trial, and lead data is a separate Credits subscription.</li>
@@ -137,7 +137,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Instantly’s yearly figure was re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page, checked {CHECKED}. Instantly’s yearly figure was re-confirmed on its official pricing page on 2026-12-31. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront.</p>
 
   <h2>Entry plans side by side</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
@@ -145,7 +145,7 @@ const verdict = {
       <caption class="sr-only">Entry plan limits for a solo founder, from official pricing pages, checked {CHECKED}</caption>
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Entry plan</th><th scope="col" class="px-3 py-2">Monthly</th><th scope="col" class="px-3 py-2">Yearly (per month)</th><th scope="col" class="px-3 py-2">Emails</th><th scope="col" class="px-3 py-2">Contacts</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
-        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 5,000</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly} (limited-time offer)</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">Unlimited contacts</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker Email 5,000</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly}</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">Unlimited contacts</td></tr>
         <tr><th scope="row" class="px-3 py-2">Smartlead Base</th><td class="px-3 py-2">{slBase.monthly}</td><td class="px-3 py-2">{slBase.yearly}</td><td class="px-3 py-2">{slBaseEmails}</td><td class="px-3 py-2">{slBaseContacts}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy Starter</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">{shStarterEmails}</td><td class="px-3 py-2">{shStarterProspects}</td></tr>
         <tr><th scope="row" class="px-3 py-2">Instantly Growth</th><td class="px-3 py-2">{instGrowth.monthly}</td><td class="px-3 py-2">{instGrowth.yearly}</td><td class="px-3 py-2">{instGrowthEmails}</td><td class="px-3 py-2">{instGrowthContacts}</td></tr>
@@ -170,7 +170,6 @@ const verdict = {
       'Unlimited team members and email accounts if you grow',
     ]}
     cons={[
-      'The low yearly price is a limited-time offer with no stated end date',
       `Only ${wp5kCredits.toLowerCase()}, so bring your own list`,
       'Trial ends early if you send 500 emails',
     ]}

@@ -58,7 +58,7 @@ const ranked = [woodpecker, saleshandy, smartlead, mailshake, apollo];
 const faqs = [
   {
     q: 'What is the best cold email software for a commercial cleaning company?',
-    a: `For most cleaning companies and other local B2B service businesses, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) for ${wp5kEmails}, with ${wp5kVerify.toLowerCase()}, ${wp5kCredits} and a 14-day free trial with no card. If you need to find local businesses to contact, Saleshandy Starter (${shStarter.monthly}/month) includes ${shStarterCredits}. Prices were checked on ${CHECKED}.`,
+    a: `For most cleaning companies and other local B2B service businesses, we would start with Woodpecker: ${wp5k.monthly}/month (${wp5k.yearly}/month billed yearly) for ${wp5kEmails}, with ${wp5kVerify.toLowerCase()}, ${wp5kCredits} and a 14-day free trial with no card. If you need to find local businesses to contact, Saleshandy Starter (${shStarter.monthly}/month) includes ${shStarterCredits}. Prices were checked on ${CHECKED}.`,
   },
   {
     q: 'Is there a free cold email tool for a small local business?',
@@ -85,7 +85,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) for ${wp5kEmails}, with ${wp5kVerify.toLowerCase()} and ${wp5kCredits}: simple to set up, sized for a local list, and a 14-day free trial with no card.`,
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly) for ${wp5kEmails}, with ${wp5kVerify.toLowerCase()} and ${wp5kCredits}: simple to set up, sized for a local list, and a 14-day free trial with no card.`,
   },
   starter: {
     tool: 'apollo',
@@ -105,7 +105,7 @@ const verdict = {
   type="guide"
   tools={['woodpecker', 'saleshandy', 'smartlead', 'mailshake', 'apollo']}
   datePublished="2026-12-17"
-  updatedDate="2026-12-31"
+  updatedDate="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote={`We have not run campaigns for local service businesses on these tools for this page, so picks reflect published plan limits and features, not deliverability testing. Apollo and Mailshake prices were re-checked in the browser on ${APOLLO_CHECKED === MAILSHAKE_CHECKED ? APOLLO_CHECKED : `${APOLLO_CHECKED} and ${MAILSHAKE_CHECKED} respectively`}, with no price changes.`}
@@ -125,7 +125,7 @@ const verdict = {
 
   <h2>Ranked shortlist for commercial cleaning and local B2B services</h2>
   <ol>
-    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits} and unlimited team members and email accounts. The yearly price ({wp5k.yearly}/month) is a limited-time year-end offer. 14-day free trial with no card (14 days or 500 emails, whichever comes first), so you can test with your own local list.</li>
+    <li><strong>Woodpecker</strong> — best overall. {wp5k.monthly}/month for {wp5kEmails}, with unlimited contacts, {wp5kVerify.toLowerCase()}, {wp5kCredits} and unlimited team members and email accounts. The yearly price is {wp5k.yearly}/month. 14-day free trial with no card (14 days or 500 emails, whichever comes first), so you can test with your own local list.</li>
     <li><strong>Saleshandy</strong> — best for finding local businesses to contact. Starter is {shStarter.monthly}/month ({shStarter.yearly}/month billed annually) for a {shStarterSeat.toLowerCase()}, {shStarterProspects.toLowerCase()}, {shStarterEmails} and {shStarterCredits}, so you can build and email a territory list in one tool. 7-day free trial with no card.</li>
     <li><strong>Smartlead</strong> — low-cost paid option. Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) for {slBaseEmails} and {slBaseContacts.toLowerCase()}, with unlimited email accounts, a free trial and 50% off the first month shown on its page. It is built with agencies and scale in mind, so expect more settings than a local business needs.</li>
     <li><strong>Mailshake</strong> — lowest paid list price for very low volume. Starter is {msStarter.monthly}/month ({msStarter.yearly}/month billed yearly) for {msStarterSends}, {msStarterAddress.toLowerCase()} and {msStarterVerify.toLowerCase()}. There is no free trial (payment is collected up front), and its pricing FAQ (read 2026-12-29) says Starter includes 1 user and 1 connected email address, while Email Outreach and Sales Engagement include unlimited users. Prices checked in the browser on {MAILSHAKE_CHECKED}.</li>
@@ -145,7 +145,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">All figures from each vendor’s official pricing page on the date shown. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat. Mailshake was read from its pricing page HTML, not in a browser.</p>
+  <p class="text-sm">All figures from each vendor’s official pricing page on the date shown. Saleshandy’s “yearly” figure is the per-month price of a plan billed annually upfront. Apollo prices are per seat. Mailshake was read from its pricing page HTML, not in a browser.</p>
 
   <h2>Entry plans side by side</h2>
   <div class="overflow-x-auto rounded-lg border border-slate-200">
@@ -178,7 +178,6 @@ const verdict = {
       '14-day free trial with no card',
     ]}
     cons={[
-      'The low yearly price is a limited-time offer with no stated end date',
       'Integrations are listed as optional add-ons',
       'Lead Finder credits on the entry plan are limited',
     ]}

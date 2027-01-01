@@ -82,7 +82,7 @@ const teamCost = {
 const faqs = [
   {
     q: 'What is the cheapest Smartlead alternative for a small team?',
-    a: `For a team of several people, Woodpecker and Snov.io. Both start at ${wp5k.monthly}/month billed monthly, the same as Smartlead Base (${slBase.monthly}), and both list unlimited team members or seats on that plan. Billed yearly, Woodpecker is ${wp5k.yearly}/month under a limited-time year-end offer and Snov.io Starter is ${snStarter.yearly}/month. Prices were checked on ${CHECKED} (Snov.io on ${snov.checked ?? CHECKED}).`,
+    a: `For a team of several people, Woodpecker and Snov.io. Both start at ${wp5k.monthly}/month billed monthly, the same as Smartlead Base (${slBase.monthly}), and both list unlimited team members or seats on that plan. Billed yearly, Woodpecker is ${wp5k.yearly}/month and Snov.io Starter is ${snStarter.yearly}/month. Prices were checked on ${CHECKED} (Snov.io on ${snov.checked ?? CHECKED}).`,
   },
   {
     q: 'Is there a free Smartlead alternative?',
@@ -105,7 +105,7 @@ const faqs = [
 const verdict = {
   overall: {
     tool: 'woodpecker',
-    reason: `Same ${wp5k.monthly}/mo entry price as Smartlead Base, but with unlimited contacts, team members and email accounts, plus a 14-day free trial with no card. ${wp5k.yearly}/mo billed yearly (limited-time offer).`,
+    reason: `Same ${wp5k.monthly}/mo entry price as Smartlead Base, but with unlimited contacts, team members and email accounts, plus a 14-day free trial with no card. ${wp5k.yearly}/mo billed yearly.`,
   },
   starter: {
     tool: 'snov',
@@ -125,7 +125,7 @@ const verdict = {
   type="alternatives"
   tools={['woodpecker', 'snov', 'saleshandy', 'apollo']}
   datePublished="2026-12-09"
-  dateModified="2026-12-31"
+  dateModified="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictNote="We have not run campaigns on these tools for this page, so verdicts reflect published plan limits and features, not deliverability testing. Snov.io and Apollo prices were browser-checked on 2026-12-31."
@@ -139,7 +139,7 @@ const verdict = {
       <caption class="sr-only">Entry plans of Smartlead alternatives for small teams, checked {CHECKED}</caption>
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool (entry plan)</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Seats</th><th scope="col" class="px-3 py-2">Contacts</th><th scope="col" class="px-3 py-2">Sending</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
-        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly} (limited-time offer)</td><td class="px-3 py-2">Unlimited team members</td><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">14 days, no card</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker (Email 5,000)</th><td class="px-3 py-2">{wp5k.monthly}</td><td class="px-3 py-2">{wp5k.yearly}</td><td class="px-3 py-2">Unlimited team members</td><td class="px-3 py-2">Unlimited</td><td class="px-3 py-2">{wp5kEmails}</td><td class="px-3 py-2">14 days, no card</td></tr>
         <tr><th scope="row" class="px-3 py-2">Snov.io (Starter)</th><td class="px-3 py-2">{snStarter.monthly}</td><td class="px-3 py-2">{snStarter.yearly}</td><td class="px-3 py-2">Unlimited team seats</td><td class="px-3 py-2">{snStarterRecipients}</td><td class="px-3 py-2">Unlimited monthly emails</td><td class="px-3 py-2">Free Trial plan, renews monthly</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy (Starter)</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">Single seat (Pro: {shProSeats.toLowerCase()})</td><td class="px-3 py-2">{shStarterProspects}</td><td class="px-3 py-2">{shStarterEmails}</td><td class="px-3 py-2">7 days, no card</td></tr>
         <tr><th scope="row" class="px-3 py-2">Apollo (Free / Basic)</th><td class="px-3 py-2">$0 / {apBasic.monthly} per seat</td><td class="px-3 py-2">$0 / {apBasic.yearly} per seat</td><td class="px-3 py-2">Per seat</td><td class="px-3 py-2">No contact cap (per Apollo’s page)</td><td class="px-3 py-2">{apFreeDaily} and 1 mailbox per user on Free and Basic</td><td class="px-3 py-2">14-day Professional trial</td></tr>
@@ -149,7 +149,7 @@ const verdict = {
       </tbody>
     </table>
   </div>
-  <p class="text-sm">Snov.io and Apollo prices were read on {snov.checked ?? CHECKED}; the others on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). Snov.io counts “recipients” (people you contact), which is not the same as stored contacts.</p>
+  <p class="text-sm">Snov.io and Apollo prices were read on {snov.checked ?? CHECKED}; the others on {CHECKED}. Snov.io counts “recipients” (people you contact), which is not the same as stored contacts.</p>
 
   <h2>What a three-person team would pay</h2>
   <p>Seat rules change the real price more than the headline does. Here is our arithmetic from the listed monthly prices for a team of {TEAM}:</p>
@@ -183,13 +183,12 @@ const verdict = {
     title="Woodpecker"
     pros={[
       'Unlimited team members, email accounts and contacts on every plan.',
-      `${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly under the limited-time year-end offer.`,
+      `${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly.`,
       '14-day free trial with all features and no card.',
       'Email + LinkedIn available on the Multichannel plan.',
     ]}
     cons={[
       `Only ${wp5kEmails.replace(' sent/month', '')} a month and ${wp5kWarmups} on the entry tier.`,
-      'The low yearly price depends on a promotion with no stated end date.',
       'The pricing FAQ says the trial lasts 14 days or 500 cold emails, whichever comes first.',
     ]}
   />

@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: 'Which alternative is cheapest for a new agency?',
-    a: `Woodpecker’s entry Email plan is ${wp5k.monthly}/month billed monthly (${wp5k.yearly}/month billed yearly under a limited-time year-end offer) and lists unlimited team members and email accounts, with ${wp5kEmails}. Its agency panel is an add-on whose price we have not recorded. Smartlead Base is also ${slBase.monthly}/month, but client workspaces start on Pro (${slPro.monthly}/month).`,
+    a: `Woodpecker’s entry Email plan is ${wp5k.monthly}/month billed monthly (${wp5k.yearly}/month billed yearly) and lists unlimited team members and email accounts, with ${wp5kEmails}. Its agency panel is an add-on whose price we have not recorded. Smartlead Base is also ${slBase.monthly}/month, but client workspaces start on Pro (${slPro.monthly}/month).`,
   },
   {
     q: 'Which tools list unlimited seats for an agency team?',
@@ -110,7 +110,7 @@ const verdict = {
   },
   starter: {
     tool: 'woodpecker',
-    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly, limited-time offer) with unlimited team members and email accounts, plus a 14-day free trial with no card. Its agency panel is a separately priced add-on.`,
+    reason: `${wp5k.monthly}/mo (${wp5k.yearly}/mo yearly) with unlimited team members and email accounts, plus a 14-day free trial with no card. Its agency panel is a separately priced add-on.`,
   },
   teams: {
     tool: 'saleshandy',
@@ -126,7 +126,7 @@ const verdict = {
   type="alternatives"
   tools={['smartlead', 'saleshandy', 'woodpecker', 'snov']}
   datePublished="2026-12-09"
-  dateModified="2026-12-21"
+  dateModified="2027-01-01"
   verdictChecked={CHECKED}
   faqs={faqs}
   verdict={verdict}
@@ -137,7 +137,7 @@ const verdict = {
   <h2>Best Instantly alternatives at a glance</h2>
   <ul>
     <li><strong>Best overall: Smartlead</strong> — Base is {slBase.monthly}/month ({slBase.yearly}/month billed yearly) with unlimited email accounts on every plan, and client workspaces are $29 per client per month from Pro ({slPro.monthly}/month, {slProEmails}).</li>
-    <li><strong>Best low-cost start: Woodpecker</strong> — {wp5k.monthly}/month for {wp5kEmails}, with unlimited team members and email accounts and a 14-day free trial ({wp5k.yearly}/month billed yearly under a limited-time year-end offer).</li>
+    <li><strong>Best low-cost start: Woodpecker</strong> — {wp5k.monthly}/month for {wp5kEmails}, with unlimited team members and email accounts and a 14-day free trial ({wp5k.yearly}/month billed yearly).</li>
     <li><strong>Best for growing teams: Saleshandy</strong> — Scale is {shScale.monthly}/month ({shScale.yearly}/month billed yearly) and lists {shScaleSeats.toLowerCase()}, {shScaleClients.toLowerCase()} and {shScaleEmails}.</li>
     <li><strong>Best for LinkedIn, SMS and calls: lemlist</strong> — Email is {lemEmail.monthly}/month with a 650M+ lead database and unlimited users; the Multichannel plan adds LinkedIn, SMS and calls.</li>
     <li><strong>Best when lead finding comes first: Snov.io</strong> — Starter is {snStarter.monthly}/month with {snStarterCredits} and unlimited team seats; Apollo is the data-first option if you prefer per-seat pricing (Basic {apBasic.monthly}/seat/month).</li>
@@ -178,7 +178,7 @@ const verdict = {
   </ul>
 
   <h2>Pricing breakdown</h2>
-  <p>The plans below come straight from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually. Woodpecker’s yearly prices reflect a limited-time year-end offer (40% off annual plans; end date not stated). Saleshandy shows annual prices as its headline with the monthly-billing price beside them.</p>
+  <p>The plans below come straight from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually. Saleshandy shows annual prices as its headline with the monthly-billing price beside them.</p>
   <PricingTable tool={smartlead} />
   <PricingTable tool={saleshandy} />
   <PricingTable tool={woodpecker} />
@@ -223,7 +223,7 @@ const verdict = {
     title="Woodpecker"
     pros={[
       'Unlimited team members and email accounts on every plan.',
-      `Low entry price: ${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly under the limited-time year-end offer.`,
+      `Low entry price: ${wp5k.monthly}/month, or ${wp5k.yearly}/month billed yearly.`,
       'Email + LinkedIn on the Multichannel plan.',
       '14-day free trial with all features and no card.',
     ]}

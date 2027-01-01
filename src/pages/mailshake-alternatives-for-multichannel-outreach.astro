@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: 'Which alternative is cheapest for email plus LinkedIn?',
-    a: `Woodpecker’s Multichannel plan is ${wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account (${wpMulti.yearly}/month billed yearly under a limited-time year-end offer), with a 14-day no-card trial. A standalone LinkedIn plan is ${wpLinkedIn.monthly}/month. Snov.io Starter is ${snStarter.monthly}/month, but each LinkedIn account slot costs $69/month extra ($55 annual).`,
+    a: `Woodpecker’s Multichannel plan is ${wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account (${wpMulti.yearly}/month billed yearly), with a 14-day no-card trial. A standalone LinkedIn plan is ${wpLinkedIn.monthly}/month. Snov.io Starter is ${snStarter.monthly}/month, but each LinkedIn account slot costs $69/month extra ($55 annual).`,
   },
   {
     q: 'Which tool is best if phone calls are my main channel?',
@@ -98,7 +98,7 @@ const verdict = {
   type="alternatives"
   tools={['lemlist', 'woodpecker', 'snov']}
   datePublished="2026-12-11"
-  dateModified="2026-12-29"
+  dateModified="2027-01-01"
   faqs={faqs}
   verdict={verdict}
   verdictChecked={CHECKED}
@@ -116,14 +116,14 @@ const verdict = {
       <thead class="bg-slate-100"><tr><th scope="col" class="px-3 py-2">Tool (plan)</th><th scope="col" class="px-3 py-2">Billed monthly</th><th scope="col" class="px-3 py-2">Billed yearly (per month)</th><th scope="col" class="px-3 py-2">Channels listed</th><th scope="col" class="px-3 py-2">Seats / senders</th><th scope="col" class="px-3 py-2">Trial</th></tr></thead>
       <tbody class="divide-y divide-slate-200">
         <tr><th scope="row" class="px-3 py-2">lemlist (Multichannel)</th><td class="px-3 py-2">{lemMulti.monthly} per user</td><td class="px-3 py-2">{lemMulti.yearly} per user</td><td class="px-3 py-2">Email, LinkedIn, SMS, calls and VoIP integrations</td><td class="px-3 py-2">{lemMultiSenders}</td><td class="px-3 py-2">14-day free trial</td></tr>
-        <tr><th scope="row" class="px-3 py-2">Woodpecker (Multichannel 5,000)</th><td class="px-3 py-2">{wpMulti.monthly}</td><td class="px-3 py-2">{wpMulti.yearly} (limited-time offer)</td><td class="px-3 py-2">Email + LinkedIn (1 LinkedIn account)</td><td class="px-3 py-2">Unlimited team members and email accounts</td><td class="px-3 py-2">14 days, no card</td></tr>
+        <tr><th scope="row" class="px-3 py-2">Woodpecker (Multichannel 5,000)</th><td class="px-3 py-2">{wpMulti.monthly}</td><td class="px-3 py-2">{wpMulti.yearly}</td><td class="px-3 py-2">Email + LinkedIn (1 LinkedIn account)</td><td class="px-3 py-2">Unlimited team members and email accounts</td><td class="px-3 py-2">14 days, no card</td></tr>
         <tr><th scope="row" class="px-3 py-2">Snov.io (Starter)</th><td class="px-3 py-2">{snStarter.monthly}</td><td class="px-3 py-2">{snStarter.yearly}</td><td class="px-3 py-2">Email + LinkedIn (LinkedIn slots extra: $69/mo, $55 annual)</td><td class="px-3 py-2">Unlimited team seats and senders</td><td class="px-3 py-2">Free Trial plan, renews monthly</td></tr>
         <tr><th scope="row" class="px-3 py-2">Saleshandy (Starter)</th><td class="px-3 py-2">{shStarter.monthly}</td><td class="px-3 py-2">{shStarter.yearly}</td><td class="px-3 py-2">{saleshandy.multichannel} (per-plan availability not confirmed)</td><td class="px-3 py-2">Single seat</td><td class="px-3 py-2">7 days, no card</td></tr>
         <tr class="bg-rowtint"><th scope="row" class="px-3 py-2">For reference: Mailshake (Sales Engagement)</th><td class="px-3 py-2">{msSE.monthly}</td><td class="px-3 py-2">{msSE.yearly}</td><td class="px-3 py-2">Email + phone dialer; “social” steps (LinkedIn not named)</td><td class="px-3 py-2">{msSEAddresses}; unlimited users</td><td class="px-3 py-2">None (payment up front)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="text-sm">Mailshake figures were first read from its official pricing page HTML on 2026-12-11 and browser-confirmed on {MS_CHECKED} (no changes). Snov.io was last read on {SNOV_CHECKED}; the others on {CHECKED}. Woodpecker’s yearly price is a limited-time year-end offer (40% off annual plans, end date not stated). lemlist’s Multichannel price is for 1 user; it has a user selector.</p>
+  <p class="text-sm">Mailshake figures were first read from its official pricing page HTML on 2026-12-11 and browser-confirmed on {MS_CHECKED} (no changes). Snov.io was last read on {SNOV_CHECKED}; the others on {CHECKED}. lemlist’s Multichannel price is for 1 user; it has a user selector.</p>
 
   <h2>Pricing breakdown</h2>
   <p>Full plan ladders from our pricing data, read from each vendor’s official pricing page. Yearly figures are effective monthly prices when billed annually.</p>
@@ -150,7 +150,7 @@ const verdict = {
   />
 
   <h3>2. Woodpecker: best starter value for email + LinkedIn</h3>
-  <p>Woodpecker’s Multichannel plan is {wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account ({wpMulti.yearly}/month billed yearly under a limited-time year-end offer). Higher email tiers follow the same dropdown, and a standalone LinkedIn plan is {wpLinkedIn.monthly}/month. Team members and email accounts are unlimited.</p>
+  <p>Woodpecker’s Multichannel plan is {wpMulti.monthly}/month for 5,000 emails plus 1 LinkedIn account ({wpMulti.yearly}/month billed yearly). Higher email tiers follow the same dropdown, and a standalone LinkedIn plan is {wpLinkedIn.monthly}/month. Team members and email accounts are unlimited.</p>
   <ProsCons
     title="Woodpecker"
     pros={[
@@ -161,7 +161,6 @@ const verdict = {
     cons={[
       'No phone dialer or SMS listed.',
       'One LinkedIn account on the entry Multichannel plan.',
-      'The yearly price is a limited-time offer with no stated end date.',
     ]}
   />
 

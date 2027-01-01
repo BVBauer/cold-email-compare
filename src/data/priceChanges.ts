@@ -14,6 +14,19 @@ export interface PriceChange {
 
 export const PRICE_CHANGES: PriceChange[] = [
   {
+    date: '2027-01-01', toolId: 'woodpecker', kind: 'change', commit: 'HEAD', source: 'https://woodpecker.co/pricing/',
+    summary: 'Woodpecker’s 40% year-end offer on annual plans, seen 2026-12-07 to 2026-12-31, ended. Yearly prices returned to the regular annual prices; the annual toggle now shows “Save 33%”. Monthly prices, limits and the 14-day no-card trial did not change.',
+    rows: [
+      { plan: 'Email (5,000 emails/mo)', field: 'Yearly, per month', before: '$23.33', after: '$26' },
+      { plan: 'Email (50,000 emails/mo)', field: 'Yearly, per month', before: '$47.33', after: '$52.66' },
+      { plan: 'Email (100,000 emails/mo)', field: 'Yearly, per month', before: '$71.33', after: '$79.33' },
+      { plan: 'Email (250,000 emails/mo)', field: 'Yearly, per month', before: '$131.33', after: '$146' },
+      { plan: 'Email (500,000 emails/mo)', field: 'Yearly, per month', before: '$299.33', after: '$332.66' },
+      { plan: 'Email (1,000,000 emails/mo)', field: 'Yearly, per month', before: '$599.33', after: '$666' },
+      { plan: 'Multichannel (5,000 emails + 1 LinkedIn account)', field: 'Yearly, per month', before: '$52.33', after: '$55' },
+    ],
+  },
+  {
     date: '2026-12-31', toolId: 'apollo', kind: 'clarified', commit: 'HEAD', source: 'https://www.apollo.io/pricing',
     summary: 'Browser audit: Apollo prices, credits, limits and add-ons unchanged. In the annual-billing view the “Start 14-day trial” button showed on Professional only again (on 2026-12-29 it also showed on Basic); the monthly view still shows it on both Basic and Professional.',
     rows: [
